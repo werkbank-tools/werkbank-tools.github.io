@@ -95,7 +95,7 @@ $19–$79 per month
 - Helm Mail is the email-only chief of staff, the entry price
 - Helm Desktop includes Helm Mail; the eng core app is free
 
-Test prices, waitlist only. Nothing is charged yet. Prices plus VAT.
+Launch prices, waitlist only. Nothing is charged yet. Prices plus VAT.
 
 [Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 

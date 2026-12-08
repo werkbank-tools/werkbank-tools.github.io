@@ -95,7 +95,7 @@ Eine App wählen
 - Helm Mail ist der Stabschef nur fürs Postfach – der günstigste Einstieg
 - Helm Desktop enthält Helm Mail; die eng-Basis-App ist kostenlos
 
-Testpreise, nur Warteliste. Es wird noch nichts abgebucht. Preise zzgl. MwSt.
+Startpreise, nur Warteliste. Es wird noch nichts abgebucht. Preise zzgl. MwSt.
 
 [Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 

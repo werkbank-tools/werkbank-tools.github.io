@@ -197,7 +197,7 @@ $19–$79 per month
 - Helm Mail is the email-only chief of staff, the entry price
 - Helm Desktop includes Helm Mail; the eng core app is free
 
-Test prices, waitlist only. Nothing is charged yet. Prices plus VAT.
+Launch prices, waitlist only. Nothing is charged yet. Prices plus VAT.
 
 [Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
@@ -767,7 +767,7 @@ Eine App wählen
 - Helm Mail ist der Stabschef nur fürs Postfach – der günstigste Einstieg
 - Helm Desktop enthält Helm Mail; die eng-Basis-App ist kostenlos
 
-Testpreise, nur Warteliste. Es wird noch nichts abgebucht. Preise zzgl. MwSt.
+Startpreise, nur Warteliste. Es wird noch nichts abgebucht. Preise zzgl. MwSt.
 
 [Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
@@ -1383,7 +1383,7 @@ PrepPilot ist ein Produkttest von Werkbank, einem Startup-Studio. Wir bauen es e
 
 ## Welches Paket würde passen?
 
-Testpreise, kein Kauf möglich. Preise zzgl. gesetzlicher MwSt. Die Auswahl ist unverbindlich und hilft uns nur zu verstehen, was Ihnen wichtig ist.
+Startpreise – ein Kauf ist noch nicht möglich, tragen Sie sich in die Warteliste ein. Preise zzgl. gesetzlicher MwSt. Die Auswahl ist unverbindlich und hilft uns nur zu verstehen, was Ihnen wichtig ist.
 
 ## So geht es weiter
 
@@ -1442,7 +1442,7 @@ WerkstattOS ist ein Produkttest von Werkbank, einem Startup-Studio. Unser Maskot
 
 ## Welches Paket würde passen?
 
-Testpreise, kein Kauf möglich. Preise zzgl. gesetzlicher MwSt. Die Auswahl ist unverbindlich und hilft uns nur zu verstehen, was Ihnen wichtig ist.
+Startpreise – ein Kauf ist noch nicht möglich, tragen Sie sich in die Warteliste ein. Preise zzgl. gesetzlicher MwSt. Die Auswahl ist unverbindlich und hilft uns nur zu verstehen, was Ihnen wichtig ist.
 
 ## So geht es weiter
 
@@ -1749,7 +1749,7 @@ AbrechnungsLotse ist ein Produkttest von Werkbank, einem Startup-Studio. Wir bau
 
 ## Welches Paket würde passen?
 
-Testpreise, kein Kauf möglich. Preise zzgl. gesetzlicher MwSt. Die Auswahl ist unverbindlich und hilft uns nur zu verstehen, was Ihnen wichtig ist.
+Startpreise – ein Kauf ist noch nicht möglich, tragen Sie sich in die Warteliste ein. Preise zzgl. gesetzlicher MwSt. Die Auswahl ist unverbindlich und hilft uns nur zu verstehen, was Ihnen wichtig ist.
 
 ## So geht es weiter
 
@@ -2213,7 +2213,7 @@ BelegBote ist ein Produkttest von Werkbank, einem Startup-Studio. Wir bauen ihn 
 
 ## Welches Paket würde passen?
 
-Testpreise, kein Kauf möglich. Preise zzgl. gesetzlicher MwSt. Die Auswahl ist unverbindlich und hilft uns nur zu verstehen, was Ihnen wichtig ist.
+Startpreise – ein Kauf ist noch nicht möglich, tragen Sie sich in die Warteliste ein. Preise zzgl. gesetzlicher MwSt. Die Auswahl ist unverbindlich und hilft uns nur zu verstehen, was Ihnen wichtig ist.
 
 ## So geht es weiter
 
@@ -2392,7 +2392,7 @@ Jetzt nutzen
 
 ### Helm Desktop
 
-Testpreise. Ein Kauf ist auf dieser Seite noch nicht möglich, es wird nichts abgebucht.
+Startpreise. Ein Kauf ist auf dieser Seite noch nicht möglich, es wird nichts abgebucht.
 
 ### Helm Mail buchen
 
@@ -2543,7 +2543,7 @@ Antworten sind der risikoärmste Einstieg. Der kostenlose Antwort-Generator lief
 
 ## Wo Helm hineinpasst
 
-Helm ist ein Produkttest von Werkbank, einem Startup-Studio. Wir planen drei Stufen: Stufe 1 ist das kostenlose Tool oben. Stufe 2 (Mail) soll Antworten entwerfen und Ihr Postfach sortieren. Stufe 3 (Desktop) ist ein Mac-Agent für die Desktop-Arbeit aus diesem Ratgeber, mit den Grenzen aus der Checkliste. Stufe 2 und 3 sind in Entwicklung und noch nicht verfügbar. Was Stufe 3 nutzen würde und was bei Ihnen bleibt, steht in der Stufenübersicht. Unten können Sie sich auf die Warteliste setzen. Es wird nichts abgebucht, die Preise sind Testpreise, und ein Kauf ist auf diesen Seiten nicht möglich.
+Helm ist ein Produkttest von Werkbank, einem Startup-Studio. Wir planen drei Stufen: Stufe 1 ist das kostenlose Tool oben. Stufe 2 (Mail) soll Antworten entwerfen und Ihr Postfach sortieren. Stufe 3 (Desktop) ist ein Mac-Agent für die Desktop-Arbeit aus diesem Ratgeber, mit den Grenzen aus der Checkliste. Stufe 2 und 3 sind in Entwicklung und noch nicht verfügbar. Was Stufe 3 nutzen würde und was bei Ihnen bleibt, steht in der Stufenübersicht. Unten können Sie sich auf die Warteliste setzen. Es wird nichts abgebucht, die Preise sind Startpreise, und ein Kauf ist auf diesen Seiten nicht möglich.
 
 Auf die Warteliste für Stufe 3
 
@@ -3823,7 +3823,7 @@ Replies are the lowest-risk place to begin. The free reply generator gives you a
 
 ## Where Helm fits
 
-Helm is a product test by Werkbank, a startup studio. We're planning it in three tiers: Tier 1 is the free tool above. Tier 2 (Mail) is meant to draft replies and sort your inbox. Tier 3 (Desktop) is a Mac agent for the wider desktop work described here, with the limits from the checklist. Tiers 2 and 3 are in development and not available yet. You can see what Tier 3 would access and what stays yours on the tier overview, and join the waitlist below. Nothing is charged, and the prices shown are test prices.
+Helm is a product test by Werkbank, a startup studio. We're planning it in three tiers: Tier 1 is the free tool above. Tier 2 (Mail) is meant to draft replies and sort your inbox. Tier 3 (Desktop) is a Mac agent for the wider desktop work described here, with the limits from the checklist. Tiers 2 and 3 are in development and not available yet. You can see what Tier 3 would access and what stays yours on the tier overview, and join the waitlist below. Nothing is charged, and the prices shown are launch prices.
 
 Join the Tier 3 waitlist
 
@@ -3986,7 +3986,7 @@ Helm is a product test by Werkbank, a startup studio. We're building it with the
 
 ## Three tiers: start free, step up when you want help
 
-Tier 1 is live today. Tiers 2 and 3 are in development: join the waitlist for the one you would use. Nothing is charged and no payment details are collected. The prices are test prices we'd like to check with you; no purchase is possible on this site.
+Tier 1 is live today. Tiers 2 and 3 are in development: join the waitlist for the one you would use. Nothing is charged and no payment details are collected. The prices are launch prices we'd like to check with you; no purchase is possible on this site.
 
 ### Free
 
@@ -4020,7 +4020,7 @@ An assistant that takes care of anything you want done on your computer, within 
 
 - Mac first. In development after Tier 2
 
-Test prices, shown per month; no purchase is possible on this site. This is a waitlist, not an offer to sell. If we launch a paid plan you'll see the final price and terms before you decide.
+Launch prices, shown per month; not on sale yet, join the waitlist. This is a waitlist, not an offer to sell. If we launch a paid plan you'll see the final price and terms before you decide.
 
 ### Tier 3 in plain words: what the desktop agent would access, and what stays yours
 
@@ -4453,7 +4453,7 @@ W9 Wrangler is a product test by Werkbank, a startup studio known for German pre
 
 ## Which plan would fit?
 
-Test prices; no purchase is possible on this site. Your pick is non-binding and only tells us what matters to you.
+Launch prices – not on sale yet, join the waitlist. Your pick is non-binding and only tells us what matters to you.
 
 ## What happens next
 
