@@ -10,7 +10,7 @@ lang: en
 
 # Use all of our tools for free.
 
-Built in our German and US startup studio. Run your own AI chief of staff, autonomous engineer, bilingual marketing assistant and startup CFO right in your browser: free, no account, no lock-in. Want more? Try Helm Mail for your inbox, or buy the apps and own the code.
+Built in our German and US startup studio. Run your own AI chief of staff, autonomous engineer, bilingual marketing assistant and startup CFO right in your browser: free, no account, no lock-in. Want more? Get the full apps whenever you are ready.
 
 No signup for the free tools. They run in your browser, and what you type stays on your device: a repair quote in two minutes, a replacement receipt in one, a 1099-NEC check in five questions.
 
@@ -46,7 +46,7 @@ BYO Key · Live Preview
 
 Free Web
 
-### Beacon / Post-Maxer Lite
+### Beacon Post-Maxer Lite
 
 Bilingual DE/EN CMO engine. Scores drafts 0–100 against 18 anti-slop rules instantly (no key needed) and generates Sie-first DE + EN pairs.
 
@@ -201,7 +201,7 @@ Describe a page or widget, watch it build live, export the HTML. Bring your own 
 
 [Open](https://werkbank-tools.github.io/suite.html#enge)
 
-[Beacon / Post-Maxer Lite](https://werkbank-tools.github.io/suite.html#beacon)Free · no key
+[Beacon Post-Maxer Lite](https://werkbank-tools.github.io/suite.html#beacon)Free · no key
 
 Score a social post from 0 to 100 and get an English and German version.
 

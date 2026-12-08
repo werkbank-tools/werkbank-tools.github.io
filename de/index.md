@@ -10,7 +10,7 @@ lang: de
 
 # Nutzen Sie alle unsere Werkzeuge kostenlos.
 
-Entwickelt in unserem deutsch-amerikanischen Startup-Studio. Nutzen Sie Ihren eigenen KI-Stabschef, autonomen Entwickler, zweisprachigen Marketing-Assistenten und Startup-CFO direkt im Browser: kostenlos, ohne Konto, ohne Bindung. Mehr gewünscht? Probieren Sie Helm Mail fürs Postfach oder kaufen Sie die Apps samt Code.
+Entwickelt in unserem deutsch-amerikanischen Startup-Studio. Nutzen Sie Ihren eigenen KI-Stabschef, autonomen Entwickler, zweisprachigen Marketing-Assistenten und Startup-CFO direkt im Browser: kostenlos, ohne Konto, ohne Bindung. Mehr gewünscht? Holen Sie sich die vollen Apps, wann immer Sie bereit sind.
 
 Die kostenlosen Tools brauchen keine Anmeldung. Sie laufen in Ihrem Browser, und Ihre Eingaben bleiben auf Ihrem Gerät: ein Kfz-Kostenvoranschlag in zwei Minuten, ein Eigenbeleg in einer Minute, ein 1099-NEC-Check in fünf Fragen.
 
@@ -46,7 +46,7 @@ BYO Key · Live Preview
 
 Gratis Web
 
-### Beacon / Post-Maxer Lite
+### Beacon Post-Maxer Lite
 
 Zweisprachige DE/EN-Marketing-Engine. Bewertet Entwürfe sofort (0–100) nach 18 Qualitätsregeln und erstellt saubere DE + EN Posts.
 
@@ -201,7 +201,7 @@ Seite oder Widget beschreiben, live beim Bauen zusehen, HTML exportieren. Eigene
 
 [Öffnen](https://werkbank-tools.github.io/suite.html#enge)
 
-[Beacon / Post-Maxer Lite](https://werkbank-tools.github.io/suite.html#beacon)Gratis · ohne Schlüssel
+[Beacon Post-Maxer Lite](https://werkbank-tools.github.io/suite.html#beacon)Gratis · ohne Schlüssel
 
 Social-Post von 0 bis 100 bewerten und eine englische und deutsche Fassung erhalten.
 

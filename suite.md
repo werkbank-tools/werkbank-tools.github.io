@@ -46,7 +46,7 @@ Sandboxed
 
 Bilingual CMO · Zero Key Needed for Scorer
 
-## Beacon / Post-Maxer Lite — Fix Weak Posts & Ship in EN + DE
+## Beacon Post-Maxer Lite — Fix Weak Posts & Ship in EN + DE
 
 **Step 1:** Click a sample button below or paste your draft. · **Step 2:** Click **Score Draft** for an instant 0–100 score from 18 preflight checks, R1–R18 (no key required). · **Step 3:** Click **AI Bilingual EN + DE Rewrite** to polish both languages.
 
