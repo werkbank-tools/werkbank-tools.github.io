@@ -6,11 +6,11 @@ lang: de
 
 # Werkbank: Nutzen Sie alle unsere Werkzeuge kostenlos
 
-✓ 100 % Kostenlose Kern-Suite · Eigener SI-Schlüssel
+✓ 100 % kostenlose Kern-Suite · Eigener SI-Schlüssel
 
 # Nutzen Sie alle unsere Werkzeuge kostenlos.
 
-Entwickelt in unserem deutsch-amerikanischen Startup-Studio. Nutzen Sie Ihren eigenen SI-Stabschef, autonomen Entwickler, zweisprachigen Marketing-Assistenten und Startup-CFO direkt im Browser: kostenlos, ohne Konto, ohne Bindung. Mehr gewünscht? Holen Sie sich die vollen Apps, wann immer Sie bereit sind.
+Entwickelt in unserem deutsch-amerikanischen Startup-Studio. Nutzen Sie Ihren eigenen SI-Stabschef, autonomen Entwickler, zweisprachigen Marketing-Assistenten und Startup-CFO direkt im Browser: kostenlos, ohne Konto, ohne Bindung. Mehr gewünscht? Die Vollversionen holen Sie sich, wann immer Sie so weit sind.
 
 Die kostenlosen Tools brauchen keine Anmeldung. Sie laufen in Ihrem Browser, und Ihre Eingaben bleiben auf Ihrem Gerät: ein Kfz-Kostenvoranschlag in zwei Minuten, ein Eigenbeleg in einer Minute, ein 1099-NEC-Check in fünf Fragen.
 
@@ -48,7 +48,7 @@ Gratis Web
 
 ### Beacon Post-Maxer Lite
 
-Zweisprachige DE/EN-Marketing-Engine. Bewertet Entwürfe sofort (0–100) nach 18 Qualitätsregeln und erstellt saubere DE + EN Posts.
+Zweisprachige DE/EN-Marketing-Engine. Bewertet Entwürfe sofort (0–100) nach 18 Qualitätsregeln und erstellt saubere Posts auf Deutsch und Englisch.
 
 DE + EN · R1–R18 Scorer
 [Starten →](https://werkbank-tools.github.io/suite.html#beacon)
@@ -92,7 +92,7 @@ Eine App wählen
 - Startup CFO**19 €/Monat**
 
 - Eine App, monatlich abgerechnet
-- Helm Mail ist der Stabschef nur fürs Postfach, der Einstiegspreis
+- Helm Mail ist der Stabschef nur fürs Postfach – der günstigste Einstieg
 - Helm Desktop enthält Helm Mail; die eng-Basis-App ist kostenlos
 
 Testpreise, nur Warteliste. Es wird noch nichts abgebucht. Preise zzgl. MwSt.
@@ -128,7 +128,7 @@ Ab 10.000 $ individuelles Angebot
 
 Ein Ort für jedes Produkt, jedes kostenlose Werkzeug, jeden Ratgeber und jede Warteliste. Die kostenlosen Werkzeuge brauchen keine Anmeldung. Helm und eng stehen vorn.
 
-6 Produkte · 16 kostenlose Werkzeuge · 26 Ratgeber · 14 Wartelisten
+6 Produkte · 20 kostenlose Werkzeuge · 26 Ratgeber · 14 Wartelisten
 
 ### Produkte
 
@@ -454,7 +454,7 @@ Erzählerin
 Auf Instagram
 
 Das ist Jana. Sie erzählt, was an unserer Werkbank passiert.
-Wir bauen Tools, für Deutschland und die USA. Ein paar davon kannst du heute kostenlos nutzen.
+Wir bauen Tools für Deutschland und die USA. Einige davon können Sie heute kostenlos nutzen.
 
 Meet Jana. She tells you what happens at our workbench.
 We build tools, for Germany and the US. Some of them you can use free today.
@@ -486,14 +486,14 @@ CTO · der TÜV
 Auf Instagram
 
 Jana stellt vor: Bruno Kraft, CTO. Spitzname: der TÜV.
-Sein Urteil kommt flach, oft ohne aufzusehen: „Geht nicht.“
+Sein Urteil kommt trocken, oft ohne aufzusehen: „Geht nicht.“
 Seine einzige Frage im Vorstellungsgespräch: „Wer wartet das?“
 
 Meet Bruno Kraft, our CTO. Nickname: der TÜV.
 His verdict comes flat, often without looking up: Won't work.
 His only interview question: Who maintains that?
 
-[Jana, Hugo und Bruno sind Illustrationen. Die Tools sind echt. Mehr über sie →](https://werkbank-tools.github.io/startup-test-pages/us/werkbank/about.html)
+[Jana, Hugo und Bruno sind Illustrationen. Die Tools sind echt. Mehr über sie →](https://werkbank-tools.github.io/startup-test-pages/de/werkbank/ueber-uns.html)
 
 ### Zweisprachige Social-Media-Beiträge (@werkbanktools · EN + DE)
 
@@ -509,8 +509,8 @@ DEUTSCH
 
 Wortwechsel mit Jana.
 Für Amerika: Kostenvoranschlag (KOS-ten-for-AHN-shlahk). Ein schriftlicher Preis vor der Reparatur.
-Für Deutschland: ballpark figure. Eine grobe Schätzung über den Daumen.
-Der Unterschied kostet Geld: Eine Schätzung ist kein Kostenvoranschlag. Schreib es auf, bevor du anfängst.
+Für Deutschland: ballpark figure. Eine grobe Schätzung, über den Daumen gepeilt.
+Der Unterschied kostet Geld: Eine Schätzung ist kein Kostenvoranschlag. Schreiben Sie es auf, bevor Sie anfangen.
 
 ENGLISH
 
@@ -526,9 +526,9 @@ The difference costs money: a ballpark isn't a quote. Write it down before you s
 DEUTSCH
 
 Wortwechsel mit Jana.
-Für Amerika: Feierabend (FIRE-ah-bent). Der Moment, in dem die Arbeit aufhört und der Abend dir gehört.
-Für Deutschland: out of office. Die automatische Antwort, wenn du weg bist.
-Der Unterschied: Out of office sagt es dem Postfach. Feierabend sagst du dir selbst. Die Mails von heute? Morgen früh, 20 Sekunden pro Antwort.
+Für Amerika: Feierabend (FIRE-ah-bent). Der Moment, in dem die Arbeit aufhört und der Abend Ihnen gehört.
+Für Deutschland: out of office. Die automatische Antwort, wenn Sie nicht da sind.
+Der Unterschied: Out of office sagt es dem Postfach. Feierabend sagen Sie sich selbst. Die Mails von heute? Morgen früh, 20 Sekunden pro Antwort.
 
 ENGLISH
 
@@ -547,7 +547,7 @@ WERKSTATT-JOURNAL · JANA, HUGO, BRUNO
 
 Artikel von Jana, Hugo und Bruno.
 
-[Zum Werkstatt-Journal →](https://werkbank-tools.github.io/startup-test-pages/us/werkbank/build-journal.html)
+[Zum Werkstatt-Journal →](https://werkbank-tools.github.io/startup-test-pages/de/werkbank/werkstatt-journal.html)
 
 ARTIKEL · USA · 1099-NEC
 
@@ -555,7 +555,7 @@ ARTIKEL · USA · 1099-NEC
 
 Formular 1099-NEC für Zahlungen aus 2026 ist am 1. Februar 2027 fällig. Die 2.000-Dollar-Schwelle, was woanders hingehört, und ein Check in fünf Fragen.
 
-[Zum Artikel →](https://werkbank-tools.github.io/startup-test-pages/us/werkbank/who-maintains-that-1099-nec.html)
+[Zum Artikel →](https://werkbank-tools.github.io/startup-test-pages/de/werkbank/wer-wartet-das-1099-nec.html)
 
 ## Für SI-Agenten
 
