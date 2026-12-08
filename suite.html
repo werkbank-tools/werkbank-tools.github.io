@@ -118,7 +118,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Werkbank">
-<meta property="og:title" content="Werkbank Free Web Suite — Helm, Enge, Beacon &amp;amp; Startup CFO Lite">
+<meta property="og:title" content="Werkbank Free Web Suite — Helm, Enge, Beacon &amp; Startup CFO Lite">
 <meta property="og:description" content="100% free browser-based startup suite from Werkbank. Bring your own API key (Gemini, OpenAI, Claude, or local Ollama) or use zero-key Startup CFO and Post-Maxer tools.">
 <meta property="og:url" content="https://werkbank-tools.github.io/suite.html">
 <meta property="og:image" content="https://werkbank-tools.github.io/assets/og/suite.png">
@@ -132,7 +132,7 @@
 <body>
 
 <div class="topbar">
-  <a class="brand" href="/"><span class="stripe"></span><span>WERKBANK FREE SUITE</span></a>
+  <a class="brand" href="/"><span class="stripe"></span><h1 style="font:inherit;margin:0;display:inline;letter-spacing:inherit">WERKBANK FREE SUITE</h1></a>
   <div class="tabs">
     <button type="button" class="tab active" data-pane="helm">1 · Helm Lite</button>
     <button type="button" class="tab" data-pane="enge">2 · Enge Lite</button>
@@ -168,7 +168,7 @@
         <option value="openai">OpenAI API</option>
         <option value="ollama">Local Ollama (localhost:11434)</option>
       </select>
-      <input type="password" id="apiKeyInput" placeholder="Paste your API key (optional)…" style="width:240px" />
+      <input type="password" id="apiKeyInput" aria-label="Your AI API key (optional)" placeholder="Paste your API key (optional)…" style="width:240px" />
       <button type="button" class="btn" id="saveKeyBtn">Save Locally</button>
       <span id="keyStatus" style="font-size:12px;color:var(--green)"></span>
     </div>
@@ -196,7 +196,7 @@
         <div class="log-line ok">Helm Lite ready · Click any 1-click example above or type your own goal below.</div>
       </div>
       <div style="display:flex;gap:8px">
-        <input type="text" id="helmInput" placeholder="Tell Helm Lite what to plan, build, or check…" style="flex:1" />
+        <input type="text" id="helmInput" aria-label="Tell Helm Lite what to do" placeholder="Tell Helm Lite what to plan, build, or check…" style="flex:1" />
         <button type="button" class="btn" id="helmSendBtn">Ask Helm →</button>
       </div>
     </div>
@@ -215,7 +215,7 @@
         <div class="stream" id="engeStream">
           <div class="log-line ok">Enge Lite sandbox ready · Describe what to build below and click Generate &amp; Preview.</div>
         </div>
-        <textarea id="engePrompt" rows="3" placeholder="Example: Build a dark pricing calculator for a B2B SaaS with 3 tiers…"></textarea>
+        <textarea id="engePrompt" aria-label="Describe what Enge Lite should build" rows="3" placeholder="Example: Build a dark pricing calculator for a B2B SaaS with 3 tiers…"></textarea>
         <div style="display:flex;gap:8px">
           <button type="button" class="btn" id="engeBuildBtn" style="flex:1">1 · Generate &amp; Preview</button>
           <button type="button" class="btn-ghost" id="engeExportBtn">2 · Export HTML</button>
@@ -245,14 +245,14 @@
           <button type="button" class="btn-ghost" onclick="document.getElementById('beaconDraft').value='In today\'s fast-paced world, we are thrilled to unleash a game-changer that will revolutionize your synergy! #ai #startup #growth #hustle #tech #innovation';document.getElementById('beaconScoreBtn').click()">Weak AI-Slop Post</button>
           <button type="button" class="btn-ghost" onclick="document.getElementById('beaconDraft').value='Stop paying $200/month to click between 5 AI tabs. We opened all 4 Werkbank startup tools free in your browser—zero signup, zero server lock-in.';document.getElementById('beaconScoreBtn').click()">Strong Founder Post</button>
         </div>
-        <textarea id="beaconDraft" rows="6" placeholder="Paste your X, Instagram, or LinkedIn draft here…"></textarea>
+        <textarea id="beaconDraft" aria-label="Your social post draft" rows="6" placeholder="Paste your X, Instagram, or LinkedIn draft here…"></textarea>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0">
           <label style="font-size:12px;color:var(--zink);font-weight:700">Platform<select id="beaconPlatform" style="width:100%"><option value="x">X</option><option value="instagram">Instagram</option><option value="linkedin">LinkedIn</option><option value="facebook">Facebook</option></select></label>
           <label style="font-size:12px;color:var(--zink);font-weight:700">Language<select id="beaconLang" style="width:100%"><option value="auto">Auto</option><option value="en">English</option><option value="de">Deutsch</option></select></label>
           <label style="font-size:12px;color:var(--zink);font-weight:700">Keyword (optional)<input type="text" id="beaconKeyword" placeholder="e.g. runway" style="width:100%"></label>
         </div>
         <label style="font-size:12px;color:var(--zink);font-weight:700;display:flex;gap:6px;align-items:center;margin-bottom:4px"><input type="checkbox" id="beaconHasImage" style="width:auto"> Post has an image</label>
-        <textarea id="beaconAlt" rows="2" placeholder="Image alt text (optional, 60–250 characters)"></textarea>
+        <textarea id="beaconAlt" aria-label="Image alt text (optional)" rows="2" placeholder="Image alt text (optional, 60–250 characters)"></textarea>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn" id="beaconScoreBtn">1 · Score Draft (Free · Instant)</button>
           <button type="button" class="btn-ghost" id="beaconRewriteBtn">2 · AI Bilingual EN + DE Rewrite</button>
@@ -287,23 +287,23 @@
         </div>
         <div class="slider-row">
           <label><span>Cash in Bank</span><span id="cfoLblCash">$250,000</span></label>
-          <input type="range" id="cfoCash" min="10000" max="3000000" step="10000" value="250000" />
+          <input type="range" id="cfoCash" aria-label="Cash in bank" min="10000" max="3000000" step="10000" value="250000" />
         </div>
         <div class="slider-row">
           <label><span>Monthly Gross Burn</span><span id="cfoLblBurn">$28,000/mo</span></label>
-          <input type="range" id="cfoBurn" min="1000" max="200000" step="1000" value="28000" />
+          <input type="range" id="cfoBurn" aria-label="Monthly gross burn" min="1000" max="200000" step="1000" value="28000" />
         </div>
         <div class="slider-row">
           <label><span>Current Monthly Revenue (MRR)</span><span id="cfoLblRev">$10,000/mo</span></label>
-          <input type="range" id="cfoRev" min="0" max="200000" step="1000" value="10000" />
+          <input type="range" id="cfoRev" aria-label="Current monthly revenue (MRR)" min="0" max="200000" step="1000" value="10000" />
         </div>
         <div class="slider-row">
           <label><span>Planned New Hires ($8k/mo each)</span><span id="cfoLblHires">1 hire</span></label>
-          <input type="range" id="cfoHires" min="0" max="15" step="1" value="1" />
+          <input type="range" id="cfoHires" aria-label="Planned new hires" min="0" max="15" step="1" value="1" />
         </div>
         <div class="slider-row">
           <label><span>Monthly MRR Growth Rate</span><span id="cfoLblGrowth">10%/mo</span></label>
-          <input type="range" id="cfoGrowth" min="0" max="35" step="1" value="10" />
+          <input type="range" id="cfoGrowth" aria-label="Monthly MRR growth rate" min="0" max="35" step="1" value="10" />
         </div>
       </div>
 
