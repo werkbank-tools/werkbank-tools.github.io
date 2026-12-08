@@ -64,7 +64,7 @@ Zero-login founder runway, gross burn, hiring, and pricing simulator. Adjust sli
 
 ## Plans: start free, add one app, or take them all
 
-The web suite is free. Each app is a monthly subscription: $19 for Helm Mail, $79 for Helm Desktop (Helm Mail included), $29 for Beacon, $19 for Startup CFO and $10 for eng Pro, or $129 a month for everything in Helm Complete. The eng core app will be free. Subscriptions are on the waitlist, so nothing is charged yet.
+The web suite is free. Each app is a monthly subscription: $19 for Helm Mail, $79 for Helm Desktop (Helm Mail included), $29 for Beacon, $19 for Startup CFO and $10 for eng Pro, or $129 a month for everything in Helm Complete. The eng core app is free. Subscriptions are on the waitlist, so nothing is charged yet.
 
 Free
 

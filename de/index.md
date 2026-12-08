@@ -64,7 +64,7 @@ Runway-, Burn-, Einstellungs- und Preis-Simulator ohne Login. Regler anpassen un
 
 ## Tarife: kostenlos starten, eine App wählen oder alle nehmen
 
-Die Web-Suite ist kostenlos. Jede App ist ein Monatsabo: 19 € für Helm Mail, 79 € für Helm Desktop (Helm Mail inklusive), 29 € für Beacon, 19 € für Startup CFO und 10 € für eng Pro, oder 129 € im Monat für alles in Helm Complete. Die eng-Basis-App wird kostenlos. Die Abos stehen auf der Warteliste, es wird also noch nichts abgebucht. Preise zzgl. MwSt.
+Die Web-Suite ist kostenlos. Jede App ist ein Monatsabo: 19 € für Helm Mail, 79 € für Helm Desktop (Helm Mail inklusive), 29 € für Beacon, 19 € für Startup CFO und 10 € für eng Pro, oder 129 € im Monat für alles in Helm Complete. Die eng-Basis-App ist kostenlos. Die Abos stehen auf der Warteliste, es wird also noch nichts abgebucht. Preise zzgl. MwSt.
 
 Gratis
 
