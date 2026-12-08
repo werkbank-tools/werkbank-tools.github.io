@@ -699,5 +699,7 @@
 })();
 </script>
 <script data-goatcounter="https://bkstartups.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script id="used-event">/* 'used' events: fires once per pane when a visitor works in a suite tool (Helm Lite, eng, Beacon, Startup CFO) */
+(function(){var seen={};document.addEventListener('click',function(e){var b=e.target.closest('button,a.btn,[role=button]');if(!b)return;var p=b.closest('section.pane');if(!p||!p.id)return;var k=p.id.replace(/^pane-/,'');if(seen[k])return;seen[k]=true;try{sessionStorage.setItem('wbLastTool','suite-'+k);}catch(x){}function go(){if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'used-suite-'+k,title:'used suite '+k,event:true});}else{setTimeout(go,800);}}go();},true);})();</script>
 </body>
 </html>
