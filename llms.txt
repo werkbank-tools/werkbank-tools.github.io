@@ -86,7 +86,7 @@ Each page has a markdown copy: replace .html with .md.
 - Server card: https://werkbank-tools.github.io/.well-known/mcp.json
 - npm (stdio): `npx -y @ksystemnotifications/werkbank-mcp` (https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp); source: https://github.com/werkbank-tools/werkbank-mcp; MCP Registry: io.github.werkbank-tools/werkbank-mcp
 - Full text of every page in one file: https://werkbank-tools.github.io/llms-full.txt
-- Tools (16): `helm_reply`, `eigenbeleg_build`, `missing_receipts_checklist`, `erechnung_2027_check`, `bewirtungsbeleg_build`, `nec_1099_check`, `nec_1099_batch_check`, `w9_request_email`, `food_cost_calc`, `allergen_label_text`, `kfz_kva_build`, `kleinunternehmer_check`, `goae_kuerzung_check`, `goae_faktor_rechner`, `bot_handoff_pack`, `bot_gate_check`
+- Tools (17): `helm_reply`, `eigenbeleg_build`, `missing_receipts_checklist`, `erechnung_2027_check`, `bewirtungsbeleg_build`, `nec_1099_check`, `nec_1099_batch_check`, `w9_request_email`, `food_cost_calc`, `allergen_label_text`, `kfz_kva_build`, `kleinunternehmer_check`, `goae_kuerzung_check`, `goae_faktor_rechner`, `bot_handoff_pack`, `bot_gate_check`, `beacon_preflight`
 
 ## Optional
 

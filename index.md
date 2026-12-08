@@ -392,13 +392,13 @@ Use our tools from your own agent or automation.
 
 [Werkbank MCP](https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp)Free · for AI agents
 
-16 offline tools for AI agents: email replies, Eigenbeleg, 1099 checks, E-Rechnung 2027, food cost and allergen labels, Kfz quotes, GOÄ. No account, nothing stored.
+17 offline tools for AI agents: email replies, Eigenbeleg, 1099 checks, E-Rechnung 2027, food cost and allergen labels, Kfz quotes, GOÄ. No account, nothing stored.
 
 [npm](https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp)[GitHub](https://github.com/werkbank-tools/werkbank-mcp)[Official MCP registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.werkbank-tools)
 
 [Werkbank remote tools (no install)](https://werkbank-mcp-remote.ksystemnotifications.workers.dev/tools)Free · for AI agents
 
-The same 16 tools over the web for agents and automations (MCP and plain REST), with an OpenAPI file for Custom GPTs, n8n and Zapier.
+The same 17 tools over the web for agents and automations (MCP and plain REST), with an OpenAPI file for Custom GPTs, n8n and Zapier.
 
 [Tool list](https://werkbank-mcp-remote.ksystemnotifications.workers.dev/tools)[OpenAPI](https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json)
 
@@ -535,7 +535,7 @@ Form 1099-NEC for 2026 payments is due Feb 1, 2027. The $2,000 threshold, what g
 
 ## For AI agents
 
-Assistants and agents can use 16 of our free tools directly: a hosted MCP server, no key, no account. Every page also has a plain-text copy.
+Assistants and agents can use 17 of our free tools directly: a hosted MCP server, no key, no account. Every page also has a plain-text copy.
 
 - MCP`https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp`
 - OpenAPI<https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json>
