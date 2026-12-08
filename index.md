@@ -97,7 +97,7 @@ $19–$49 per month
 
 Test prices, waitlist only. Nothing is charged yet. Helm Mail founding price: $14.25/mo for the first 12 months, first 100 customers.
 
-[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/#wl)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
 Best value
 
@@ -109,7 +109,7 @@ $199 per month, all apps
 - Less than buying the apps one by one
 - Everything runs together under one Helm
 
-[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/#wl)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
 Own it
 
@@ -123,7 +123,7 @@ $2,000 one-time payment
 
 On request: we confirm what is included before you pay.
 
-[Ask about owning the apps →](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/#wl)
+[Ask about owning the apps →](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)
 [Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
 Business
@@ -136,7 +136,7 @@ From $10k custom quote
 - Custom quote for your company, agency or resale
 - Offline or EU-hosted setup available
 
-[Talk to us →](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/#wl)
+[Talk to us →](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)
 [Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
 ## Everything we are building
@@ -149,17 +149,17 @@ One place for every product, free tool, guide and waitlist. Free tools need no s
 
 What we sell or will sell. Prices are in the plans above.
 
-[Helm Mail](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/)Waitlist · $19/mo
+[Helm Mail](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Waitlist · $19/mo
 
 Your AI chief of staff for email. Forward or CC an email, get a draft reply in your tone, and approve every reply yourself. Founding price $14.25/mo for the first 100 customers. 14 days free planned at launch.
 
-[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
+[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
-[Helm Desktop](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/)Waitlist · $49/mo
+[Helm Desktop](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Waitlist · $49/mo
 
 A Mac assistant that handles tasks across your mail, calendar and files, only with the permissions you switch on. Comes after Helm Mail.
 
-[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
+[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
 Enge for MacComing soon
 
@@ -243,11 +243,11 @@ PKV hat gekürzt? Kürzungsgrund wählen und prüfen: Steigerungsfaktor, Analogb
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-kuerzung-checkliste.html)
 
-[Email Reply Generator](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/email-reply-generator.html)Free · US
+[Email Reply Generator](https://werkbank-tools.github.io/startup-test-pages/us/helm/email-reply-generator.html)Free · US
 
 Decline, reschedule, follow up or confirm by email in seconds. Formal or casual.
 
-[Open](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/email-reply-generator.html)
+[Open](https://werkbank-tools.github.io/startup-test-pages/us/helm/email-reply-generator.html)
 
 [1099-NEC Checker + W-9 Request](https://werkbank-tools.github.io/startup-test-pages/us/w9wrangler/1099-checker-and-w9-request.html)Free · US
 
@@ -295,7 +295,7 @@ Short how-tos and copy-and-paste templates, grouped by product. Each one has a M
 
 #### Helm · email templates (US)
 
-[Polite decline email templates](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/polite-decline-email-template.html)[Reschedule a meeting by email](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/reschedule-meeting-email.html)[Follow-up email after no response](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/follow-up-email-no-response.html)[AI chief of staff for founders](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/ai-chief-of-staff-for-founders.html)
+[Polite decline email templates](https://werkbank-tools.github.io/startup-test-pages/us/helm/polite-decline-email-template.html)[Reschedule a meeting by email](https://werkbank-tools.github.io/startup-test-pages/us/helm/reschedule-meeting-email.html)[Follow-up email after no response](https://werkbank-tools.github.io/startup-test-pages/us/helm/follow-up-email-no-response.html)[AI chief of staff for founders](https://werkbank-tools.github.io/startup-test-pages/us/helm/ai-chief-of-staff-for-founders.html)
 
 #### BelegBote (DE)
 
@@ -321,11 +321,11 @@ Short how-tos and copy-and-paste templates, grouped by product. Each one has a M
 
 Join the ones you would use. Nothing is charged and nothing can be bought yet. Paused ideas stay online but are not being built right now.
 
-[Helm (US)](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/)Waitlist
+[Helm (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Waitlist
 
 AI chief of staff for your inbox and desktop. Free reply generator today; Helm Mail $19/mo and Helm Desktop $49/mo on the waitlist.
 
-[Open](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/)
+[Open](https://werkbank-tools.github.io/startup-test-pages/us/helm/)
 
 [Helm (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)Warteliste
 

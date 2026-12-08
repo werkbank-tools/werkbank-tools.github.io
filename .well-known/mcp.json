@@ -32,7 +32,7 @@
   "llms_txt": "https://werkbank-tools.github.io/llms.txt",
   "tools": [
     {
-      "name": "inboxchef_reply",
+      "name": "helm_reply",
       "title": "Helm: Business email reply template (DE & EN)"
     },
     {

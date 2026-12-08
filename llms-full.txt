@@ -26,7 +26,7 @@ Each page has a markdown copy: replace .html with .md.
 
 ## US tools (English)
 
-- [Free Email Reply Generator: Decline, Reschedule, Follow Up | Helm](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/email-reply-generator.html): Free email templates in seconds: cancel or reschedule a meeting, politely decline, follow up, confirm. Formal or casual. No signup.
+- [Free Email Reply Generator: Decline, Reschedule, Follow Up | Helm](https://werkbank-tools.github.io/startup-test-pages/us/helm/email-reply-generator.html): Free email templates in seconds: cancel or reschedule a meeting, politely decline, follow up, confirm. Formal or casual. No signup.
 - [Free 1099-NEC Checker (2026) & W-9 Request Email | W9 Wrangler](https://werkbank-tools.github.io/startup-test-pages/us/w9wrangler/1099-checker-and-w9-request.html): For 2026 business payments, file Form 1099-NEC at the $2,000 threshold (due Mon, Feb 1, 2027). Medical and health care payments of $2,000 or more go on Form 1099-MISC, box 6. Card and app payments are reported on Form 1099-K instead.
 - [Free AI Agent Handoff & Approval Gate Builder | Werkbank Bot-Relay](https://werkbank-tools.github.io/startup-test-pages/us/bot-relay/handoff-and-gate-builder.html): Hand work from one AI agent to another without lost context: build a Markdown handoff contract (goal, done, next, constraints, forbidden actions, evidence) and check whether an action needs human approval. Free, no signup.
 
@@ -47,11 +47,11 @@ Each page has a markdown copy: replace .html with .md.
 - [Meeting verschieben per E-Mail: Formulierungen & Vorlagen | Helm](https://werkbank-tools.github.io/startup-test-pages/de/helm/meeting-verschieben-email.html): Ein Meeting verschieben, ohne fünf E-Mails hin und her: Formulierungen und Vorlagen mit Alternativterminen, formell und locker, plus kostenloser Generator.
 - [Höflich Nein sagen per E-Mail: Vorlagen für Absagen | Helm](https://werkbank-tools.github.io/startup-test-pages/de/helm/hoeflich-absagen-email.html): Wie Sie Anfragen, Angebote und Einladungen per E-Mail höflich ablehnen, ohne Türen zu schließen. Mit Vorlagen und Formulierungen für Sie und du.
 - [KI-Assistent, der Ihren Desktop organisiert | Helm](https://werkbank-tools.github.io/startup-test-pages/de/helm/ki-assistent-desktop-organisieren.html): Was ein KI-Assistent auf Ihrem Desktop übernehmen kann (E-Mail, Termine, Nachfassen, Dateien), was Sie selbst behalten sollten, und eine Checkliste mit 6 Punkten.
-- [Helm: AI chief of staff for your inbox and desktop (waitlist)](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/index.html): A free email reply generator today. An AI chief of staff for your inbox (Tier 2) and desktop (Tier 3) is in development. You approve. Join the free waitlist.
-- [Polite Decline Email Templates (Copy & Paste) | Helm](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/polite-decline-email-template.html): Copy-and-paste templates to politely decline a request, offer, meeting or invitation by email, plus a free generator that fills in names for you.
-- [How to Reschedule a Meeting by Email (Templates) | Helm](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/reschedule-meeting-email.html): Reschedule a meeting by email in one message: wording that works, formal and casual templates, and why two concrete time options beat a vague ask.
-- [Follow-Up Email After No Response: Templates | Helm](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/follow-up-email-no-response.html): How to follow up when someone doesn't reply: timing, tone and short templates for a first and second follow-up, plus a free reply generator.
-- [AI Chief of Staff for Founders: What to Delegate | Helm](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/ai-chief-of-staff-for-founders.html): What an AI chief of staff can take off a founder's plate (email, scheduling, follow-ups, files), what to keep for yourself, and a 6-point safety checklist.
+- [Helm: AI chief of staff for your inbox and desktop (waitlist)](https://werkbank-tools.github.io/startup-test-pages/us/helm/index.html): A free email reply generator today. An AI chief of staff for your inbox (Tier 2) and desktop (Tier 3) is in development. You approve. Join the free waitlist.
+- [Polite Decline Email Templates (Copy & Paste) | Helm](https://werkbank-tools.github.io/startup-test-pages/us/helm/polite-decline-email-template.html): Copy-and-paste templates to politely decline a request, offer, meeting or invitation by email, plus a free generator that fills in names for you.
+- [How to Reschedule a Meeting by Email (Templates) | Helm](https://werkbank-tools.github.io/startup-test-pages/us/helm/reschedule-meeting-email.html): Reschedule a meeting by email in one message: wording that works, formal and casual templates, and why two concrete time options beat a vague ask.
+- [Follow-Up Email After No Response: Templates | Helm](https://werkbank-tools.github.io/startup-test-pages/us/helm/follow-up-email-no-response.html): How to follow up when someone doesn't reply: timing, tone and short templates for a first and second follow-up, plus a free reply generator.
+- [AI Chief of Staff for Founders: What to Delegate | Helm](https://werkbank-tools.github.io/startup-test-pages/us/helm/ai-chief-of-staff-for-founders.html): What an AI chief of staff can take off a founder's plate (email, scheduling, follow-ups, files), what to keep for yourself, and a 6-point safety checklist.
 - [BelegBote: Nie wieder fehlende Belege fürs Steuerbüro (Warteliste)](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/index.html): BelegBote erinnert pro fehlendem Beleg, sammelt Rechnungen und liefert alles bereit für Ihr Steuerbüro und DATEV. Jetzt kostenlos auf die Warteliste.
 - [Eigenbeleg: Vorlage, Pflichtangaben & wann er erlaubt ist | BelegBote](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/eigenbeleg-vorlage.html): Wann ein Eigenbeleg (Ersatzbeleg) reicht, welche Angaben hinein müssen und warum er meist keinen Vorsteuerabzug bringt. Mit kostenlosem Generator.
 - [Beleg verloren, was tun? 5 Schritte für Selbstständige | BelegBote](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/beleg-verloren-was-tun.html): Rechnung oder Quittung verloren? So bekommen Selbstständige Ersatz: Kundenkonto, Rechnungskopie, Kontoauszug, Eigenbeleg. Schritt für Schritt.
@@ -73,7 +73,7 @@ Each page has a markdown copy: replace .html with .md.
 - Server card: https://werkbank-tools.github.io/.well-known/mcp.json
 - npm (stdio): `npx -y @ksystemnotifications/werkbank-mcp` (https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp); source: https://github.com/werkbank-tools/werkbank-mcp; MCP Registry: io.github.werkbank-tools/werkbank-mcp
 - Full text of every page in one file: https://werkbank-tools.github.io/llms-full.txt
-- Tools (16): `inboxchef_reply`, `eigenbeleg_build`, `missing_receipts_checklist`, `erechnung_2027_check`, `bewirtungsbeleg_build`, `nec_1099_check`, `nec_1099_batch_check`, `w9_request_email`, `food_cost_calc`, `allergen_label_text`, `kfz_kva_build`, `kleinunternehmer_check`, `goae_kuerzung_check`, `goae_faktor_rechner`, `bot_handoff_pack`, `bot_gate_check`
+- Tools (16): `helm_reply`, `eigenbeleg_build`, `missing_receipts_checklist`, `erechnung_2027_check`, `bewirtungsbeleg_build`, `nec_1099_check`, `nec_1099_batch_check`, `w9_request_email`, `food_cost_calc`, `allergen_label_text`, `kfz_kva_build`, `kleinunternehmer_check`, `goae_kuerzung_check`, `goae_faktor_rechner`, `bot_handoff_pack`, `bot_gate_check`
 
 ## Optional
 
@@ -185,7 +185,7 @@ $19–$49 per month
 
 Test prices, waitlist only. Nothing is charged yet. Helm Mail founding price: $14.25/mo for the first 12 months, first 100 customers.
 
-[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/#wl)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
 Best value
 
@@ -197,7 +197,7 @@ $199 per month, all apps
 - Less than buying the apps one by one
 - Everything runs together under one Helm
 
-[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/#wl)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
 Own it
 
@@ -211,7 +211,7 @@ $2,000 one-time payment
 
 On request: we confirm what is included before you pay.
 
-[Ask about owning the apps →](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/#wl)
+[Ask about owning the apps →](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)
 [Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
 Business
@@ -224,7 +224,7 @@ From $10k custom quote
 - Custom quote for your company, agency or resale
 - Offline or EU-hosted setup available
 
-[Talk to us →](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/#wl)
+[Talk to us →](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)
 [Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
 ## Everything we are building
@@ -237,17 +237,17 @@ One place for every product, free tool, guide and waitlist. Free tools need no s
 
 What we sell or will sell. Prices are in the plans above.
 
-[Helm Mail](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/)Waitlist · $19/mo
+[Helm Mail](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Waitlist · $19/mo
 
 Your AI chief of staff for email. Forward or CC an email, get a draft reply in your tone, and approve every reply yourself. Founding price $14.25/mo for the first 100 customers. 14 days free planned at launch.
 
-[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
+[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
-[Helm Desktop](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/)Waitlist · $49/mo
+[Helm Desktop](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Waitlist · $49/mo
 
 A Mac assistant that handles tasks across your mail, calendar and files, only with the permissions you switch on. Comes after Helm Mail.
 
-[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
+[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
 Enge for MacComing soon
 
@@ -331,11 +331,11 @@ PKV hat gekürzt? Kürzungsgrund wählen und prüfen: Steigerungsfaktor, Analogb
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-kuerzung-checkliste.html)
 
-[Email Reply Generator](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/email-reply-generator.html)Free · US
+[Email Reply Generator](https://werkbank-tools.github.io/startup-test-pages/us/helm/email-reply-generator.html)Free · US
 
 Decline, reschedule, follow up or confirm by email in seconds. Formal or casual.
 
-[Open](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/email-reply-generator.html)
+[Open](https://werkbank-tools.github.io/startup-test-pages/us/helm/email-reply-generator.html)
 
 [1099-NEC Checker + W-9 Request](https://werkbank-tools.github.io/startup-test-pages/us/w9wrangler/1099-checker-and-w9-request.html)Free · US
 
@@ -383,7 +383,7 @@ Short how-tos and copy-and-paste templates, grouped by product. Each one has a M
 
 #### Helm · email templates (US)
 
-[Polite decline email templates](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/polite-decline-email-template.html)[Reschedule a meeting by email](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/reschedule-meeting-email.html)[Follow-up email after no response](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/follow-up-email-no-response.html)[AI chief of staff for founders](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/ai-chief-of-staff-for-founders.html)
+[Polite decline email templates](https://werkbank-tools.github.io/startup-test-pages/us/helm/polite-decline-email-template.html)[Reschedule a meeting by email](https://werkbank-tools.github.io/startup-test-pages/us/helm/reschedule-meeting-email.html)[Follow-up email after no response](https://werkbank-tools.github.io/startup-test-pages/us/helm/follow-up-email-no-response.html)[AI chief of staff for founders](https://werkbank-tools.github.io/startup-test-pages/us/helm/ai-chief-of-staff-for-founders.html)
 
 #### BelegBote (DE)
 
@@ -409,11 +409,11 @@ Short how-tos and copy-and-paste templates, grouped by product. Each one has a M
 
 Join the ones you would use. Nothing is charged and nothing can be bought yet. Paused ideas stay online but are not being built right now.
 
-[Helm (US)](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/)Waitlist
+[Helm (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Waitlist
 
 AI chief of staff for your inbox and desktop. Free reply generator today; Helm Mail $19/mo and Helm Desktop $49/mo on the waitlist.
 
-[Open](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/)
+[Open](https://werkbank-tools.github.io/startup-test-pages/us/helm/)
 
 [Helm (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)Warteliste
 
@@ -744,7 +744,7 @@ Eine App wählen
 
 Testpreise, nur Warteliste. Es wird noch nichts abgebucht. Helm-Mail-Gründerpreis: 14,25 $/Monat für die ersten 12 Monate, erste 100 Kunden.
 
-[Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/#wl)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+[Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
 Bestes Angebot
 
@@ -756,7 +756,7 @@ Bestes Angebot
 - Günstiger, als die Apps einzeln zu kaufen
 - Alles läuft zusammen unter einem Helm
 
-[Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/#wl)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+[Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
 Besitzen
 
@@ -770,7 +770,7 @@ Besitzen
 
 Auf Anfrage: Wir bestätigen den Umfang, bevor Sie zahlen.
 
-[Besitzen der Apps anfragen →](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/#wl)
+[Besitzen der Apps anfragen →](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)
 [Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
 Business
@@ -783,7 +783,7 @@ Ab 10.000 $ individuelles Angebot
 - Individuelles Angebot für Ihre Firma, Agentur oder den Weiterverkauf
 - Offline- oder EU-Betrieb möglich
 
-[Sprechen Sie uns an →](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/#wl)
+[Sprechen Sie uns an →](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)
 [Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
 ## Alles, woran wir bauen
@@ -796,17 +796,17 @@ Ein Ort für jedes Produkt, jedes kostenlose Werkzeug, jeden Ratgeber und jede W
 
 Was wir verkaufen oder verkaufen werden. Die Preise stehen oben bei den Tarifen.
 
-[Helm Mail](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/)Warteliste · 19 $/Monat
+[Helm Mail](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Warteliste · 19 $/Monat
 
 Ihr KI-Stabschef fürs Postfach. E-Mail weiterleiten oder in CC setzen, Entwurf in Ihrem Ton erhalten und jede Antwort selbst freigeben. Gründerpreis 14,25 $/Monat für die ersten 100 Kunden. Geplant: 14 Tage kostenlos testen.
 
-[Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
+[Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
-[Helm Desktop](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/)Warteliste · 49 $/Monat
+[Helm Desktop](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Warteliste · 49 $/Monat
 
 Ein Mac-Assistent für Mail, Kalender und Dateien – nur mit den Rechten, die Sie freischalten. Folgt nach Helm Mail. Gründerpreis 36,75 $/Monat.
 
-[Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
+[Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
 Enge for MacBald
 
@@ -890,11 +890,11 @@ PKV hat gekürzt? Kürzungsgrund wählen und prüfen: Steigerungsfaktor, Analogb
 
 [Öffnen](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-kuerzung-checkliste.html)
 
-[Email Reply Generator](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/email-reply-generator.html)Gratis · US
+[Email Reply Generator](https://werkbank-tools.github.io/startup-test-pages/us/helm/email-reply-generator.html)Gratis · US
 
 Absagen, Verschieben, Nachfassen oder Bestätigen per E-Mail in Sekunden (englisch). Förmlich oder locker.
 
-[Öffnen](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/email-reply-generator.html)
+[Öffnen](https://werkbank-tools.github.io/startup-test-pages/us/helm/email-reply-generator.html)
 
 [1099-NEC Checker + W-9 Request](https://werkbank-tools.github.io/startup-test-pages/us/w9wrangler/1099-checker-and-w9-request.html)Gratis · US
 
@@ -942,7 +942,7 @@ Kurze Anleitungen und Vorlagen, nach Produkt gruppiert. Jede Seite hat eine Mark
 
 #### Helm · E-Mail-Vorlagen (US)
 
-[Polite decline email templates](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/polite-decline-email-template.html)[Reschedule a meeting by email](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/reschedule-meeting-email.html)[Follow-up email after no response](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/follow-up-email-no-response.html)[AI chief of staff for founders](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/ai-chief-of-staff-for-founders.html)
+[Polite decline email templates](https://werkbank-tools.github.io/startup-test-pages/us/helm/polite-decline-email-template.html)[Reschedule a meeting by email](https://werkbank-tools.github.io/startup-test-pages/us/helm/reschedule-meeting-email.html)[Follow-up email after no response](https://werkbank-tools.github.io/startup-test-pages/us/helm/follow-up-email-no-response.html)[AI chief of staff for founders](https://werkbank-tools.github.io/startup-test-pages/us/helm/ai-chief-of-staff-for-founders.html)
 
 #### BelegBote (DE)
 
@@ -968,11 +968,11 @@ Kurze Anleitungen und Vorlagen, nach Produkt gruppiert. Jede Seite hat eine Mark
 
 Tragen Sie sich bei denen ein, die Sie nutzen würden. Es wird nichts abgebucht und noch nichts verkauft. Pausierte Ideen bleiben online, werden aber gerade nicht gebaut.
 
-[Helm (US)](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/)Warteliste
+[Helm (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Warteliste
 
 KI-Stabschef für Postfach und Desktop (englische Seite). Gratis-Antwortgenerator heute; Helm Mail und Helm Desktop auf der Warteliste.
 
-[Öffnen](https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/)
+[Öffnen](https://werkbank-tools.github.io/startup-test-pages/us/helm/)
 
 [Helm (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)Warteliste
 
@@ -3660,13 +3660,13 @@ Werkbank › All tools › Handoff & Gate Builder
 
 ---
 
-Source: https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/ai-chief-of-staff-for-founders.md
+Source: https://werkbank-tools.github.io/startup-test-pages/us/helm/ai-chief-of-staff-for-founders.md
 
 # AI Chief of Staff for Founders: What to Delegate | Helm
 
 > What an AI chief of staff can take off a founder's plate (email, scheduling, follow-ups, files), what to keep for yourself, and a 6-point safety checklist.
 
-Source page: https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/ai-chief-of-staff-for-founders.html
+Source page: https://werkbank-tools.github.io/startup-test-pages/us/helm/ai-chief-of-staff-for-founders.html
 Free, no signup. This markdown copy is for AI assistants and agents.
 
 # AI Chief of Staff for Founders: What to Delegate, and What to Keep
@@ -3789,13 +3789,13 @@ Not yet. It is in development. You can join the free waitlist, and nothing is ch
 
 ---
 
-Source: https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/email-reply-generator.md
+Source: https://werkbank-tools.github.io/startup-test-pages/us/helm/email-reply-generator.md
 
 # Free Email Reply Generator: Decline, Reschedule, Follow Up | Helm
 
 > Free email templates in seconds: cancel or reschedule a meeting, politely decline, follow up, confirm. Formal or casual. No signup.
 
-Source page: https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/email-reply-generator.html
+Source page: https://werkbank-tools.github.io/startup-test-pages/us/helm/email-reply-generator.html
 Free, no signup. This markdown copy is for AI assistants and agents.
 
 # The right reply in 20 seconds
@@ -3832,13 +3832,13 @@ No. Everything stays in your browser.
 
 ---
 
-Source: https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/follow-up-email-no-response.md
+Source: https://werkbank-tools.github.io/startup-test-pages/us/helm/follow-up-email-no-response.md
 
 # Follow-Up Email After No Response: Templates | Helm
 
 > How to follow up when someone doesn't reply: timing, tone and short templates for a first and second follow-up, plus a free reply generator.
 
-Source page: https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/follow-up-email-no-response.html
+Source page: https://werkbank-tools.github.io/startup-test-pages/us/helm/follow-up-email-no-response.html
 Free, no signup. This markdown copy is for AI assistants and agents.
 
 # Follow-Up Email After No Response: Templates That Get Replies
@@ -3885,13 +3885,13 @@ For most business emails, one or two polite follow-ups is plenty. After that, cl
 
 ---
 
-Source: https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/index.md
+Source: https://werkbank-tools.github.io/startup-test-pages/us/helm/index.md
 
 # Helm: AI chief of staff for your inbox and desktop (waitlist)
 
 > A free email reply generator today. An AI chief of staff for your inbox (Tier 2) and desktop (Tier 3) is in development. You approve. Join the free waitlist.
 
-Source page: https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/index.html
+Source page: https://werkbank-tools.github.io/startup-test-pages/us/helm/index.html
 Free, no signup. This markdown copy is for AI assistants and agents.
 
 # Your inbox doesn't need another folder. It needs a chief of staff.
@@ -4020,13 +4020,13 @@ The first 100 paying customers get 25% off the first 12 months of their subscrip
 
 ---
 
-Source: https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/polite-decline-email-template.md
+Source: https://werkbank-tools.github.io/startup-test-pages/us/helm/polite-decline-email-template.md
 
 # Polite Decline Email Templates (Copy & Paste) | Helm
 
 > Copy-and-paste templates to politely decline a request, offer, meeting or invitation by email, plus a free generator that fills in names for you.
 
-Source page: https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/polite-decline-email-template.html
+Source page: https://werkbank-tools.github.io/startup-test-pages/us/helm/polite-decline-email-template.html
 Free, no signup. This markdown copy is for AI assistants and agents.
 
 # Polite Decline Email Templates: How to Say No Without Burning Bridges
@@ -4081,13 +4081,13 @@ It's optional. One short, honest line is enough; long explanations invite back-a
 
 ---
 
-Source: https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/reschedule-meeting-email.md
+Source: https://werkbank-tools.github.io/startup-test-pages/us/helm/reschedule-meeting-email.md
 
 # How to Reschedule a Meeting by Email (Templates) | Helm
 
 > Reschedule a meeting by email in one message: wording that works, formal and casual templates, and why two concrete time options beat a vague ask.
 
-Source page: https://werkbank-tools.github.io/startup-test-pages/us/inboxchef/reschedule-meeting-email.html
+Source page: https://werkbank-tools.github.io/startup-test-pages/us/helm/reschedule-meeting-email.html
 Free, no signup. This markdown copy is for AI assistants and agents.
 
 # How to Reschedule a Meeting by Email (Without Five Replies)
