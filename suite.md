@@ -97,7 +97,7 @@ Raise Soon
 Status
 
 **Want more than the browser?**
-Want more than the browser? One app from $19/mo (Helm Mail) up to $79/mo (Helm Desktop), everything in Helm Complete for $129/mo, or run the whole stack under your own brand.
+Want more than the browser? Paid plans start with Chief of Staff at $20/mo and go up to Pro at $249/mo; Enterprise starts at $2,500/mo, or run the whole stack under your own brand.
 
 [See plans & prices →](https://werkbank-tools.github.io/#pricing)
 

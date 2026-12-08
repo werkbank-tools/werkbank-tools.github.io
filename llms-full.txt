@@ -10,7 +10,7 @@ Each page has a markdown copy: replace .html with .md.
 
 - [Werkbank auf Deutsch (Startseite)](https://werkbank-tools.github.io/de/): Die Startseite auf Deutsch, mit allen kostenlosen Tools für Deutschland.
 
-- [Werkbank home: free web suite, plans and the full list of everything we build](https://werkbank-tools.github.io/): Free browser tools (Helm Lite, eng Lite, Beacon Post-Maxer Lite, Startup CFO Lite), plans (Free web suite $0; single app: Helm Mail $19/mo, Helm Desktop $79/mo with Helm Mail included, Beacon $29/mo, Startup CFO $19/mo, eng Pro $10/mo on top of the free eng core app; Helm Complete, everything in one, $129/mo; White-label custom quote from $10k), and a list of every product, free tool, guide and waitlist.
+- [Werkbank home: free web suite, plans and the full list of everything we build](https://werkbank-tools.github.io/): Free browser tools (Helm Lite, eng Lite, Beacon Post-Maxer Lite, Startup CFO Lite), plans (Free web suite + eng download $0; Chief of Staff $20/mo; Chief of Staff + eng bundle $30/mo, waitlist only, the Mail → eng hand-off is coming; Essential $79/mo with basic Beacon; Pro $249/mo with the full Beacon factory; Enterprise from $2,500/mo; buy it outright about $5,000 one-time; white label $10k–$30k+; add-on: Startup CFO $19/mo, planned; waitlist only, nothing is charged yet), and a list of every product, free tool, guide and waitlist.
 - [Free Web Suite](https://werkbank-tools.github.io/suite.html): Four free tools in the browser. Bring your own SI key; no account.
 - [All tools, guides and waitlists (index)](https://werkbank-tools.github.io/startup-test-pages/): Full index. By country: [Deutschland](https://werkbank-tools.github.io/startup-test-pages/de/index.html), [United States](https://werkbank-tools.github.io/startup-test-pages/us/index.html).
 
@@ -164,67 +164,112 @@ Zero-login founder runway, gross burn, hiring, and pricing simulator. Adjust sli
 100% Client-Side
 [Launch →](https://werkbank-tools.github.io/suite.html#cfo)
 
-## Plans: start free, add one app, or take them all
+## Plans: start free and move up the ladder
 
-The web suite is free. Each app is a monthly subscription: $19 for Helm Mail, $79 for Helm Desktop (Helm Mail included), $29 for Beacon, $19 for Startup CFO and $10 for eng Pro, or $129 a month for everything in Helm Complete. The eng core app is free. Subscriptions are on the waitlist, so nothing is charged yet.
+The web tools are free, and so is the eng download. Paid plans start with your chief of staff. Subscriptions are on the waitlist, so nothing is charged yet.
 
 Free
 
-### Free web suite
+### Free web suite + eng download
 
 $0 forever
 
-- Helm, eng, Beacon and CFO Lite in your browser
-- Bring your own SI key, no markup
+- Helm, eng, Beacon Post-Maxer and CFO Lite in your browser
+- The eng core app for Mac: free download
 - Every free tool and guide in the list below
 - No account needed to start
 
 [Start free](https://werkbank-tools.github.io/suite.html)
 
-Pick one app
+Entry
 
-### Single app
+### Chief of Staff
 
-$19–$79 per month
+$20 / month
 
-- Helm Mail**$19/mo**
-- Helm Desktop**$79/mo**
-- eng Pro**$10/mo**
-- Beacon**$29/mo**
-- Startup CFO**$19/mo**
+- Helm Mail: your chief of staff for email
+- Drafts replies in your tone; you approve each one
+- The email-only chief of staff
 
-- One app, billed monthly
-- Helm Mail is the email-only chief of staff, the entry price
-- Helm Desktop includes Helm Mail; the eng core app is free
+[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl) · [Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
-Launch prices, waitlist only. Nothing is charged yet. Prices plus VAT.
+Bundle · waitlist
 
-[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+### Chief of Staff + eng
 
-All in
+$30 / month
 
-### Helm Complete
+- Everything in Chief of Staff
+- Mail → eng hand-off: email a job, get the tested result back by email
+- The hosted loop and eng Pro
+- The eng download stays free on its own
+- Waitlist only: the Mail → eng hand-off is coming.
 
-$129 per month
+[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl) · [Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
-- Helm Desktop with Helm Mail, Beacon, eng Pro and Startup CFO unlocked
-- One purchase opens every part inside Helm
-- Everything runs together under one Helm
+Essential
 
-[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+### Essential
+
+$79 / month
+
+- Helm Desktop with Helm Mail
+- Basic Beacon: ask → check, up to 2 dual-use tools from 3 templates
+- llms.txt and a weekly scorecard
+- Weekly list of about 10 items to refresh or retire
+
+[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl) · [Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+
+Pro
+
+### Pro
+
+$249 / month
+
+- Everything in Essential
+- The full Beacon factory: up to 10 dual-use tools
+- Hosted MCP endpoint per tool, registry listings prepared for your OK
+- Custom domain, lead capture, refresh and retire at scale
+- Weekly check of what SI assistants say about you
+
+[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl) · [Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+
+Enterprise
+
+### Enterprise
+
+From $2,500 / month
+
+- Everything in Pro, for several brands and sites
+- Roles and approval chains, audit log
+- Frankfurt-only EU hosting plus a German AVV
+- SSO/RBAC and private MCP access
+
+[Talk to us →](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)
+
+Buy it
+
+### Buy it outright
+
+About $5,000 one-time
+
+- You own the stack and run it on your own hosting
+- Enterprise features included
+
+[Talk to us →](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)
 
 Business
 
-### White-label
+### White label
 
-From $10k custom quote
+$10k–$30k+ custom quote
 
-- Run the whole stack under your own name and logo
-- Custom quote for your company, agency or resale
-- Offline or EU-hosted setup available
+- The whole stack under your own name, logo and domain
+- Custom quote for your company or agency
 
 [Talk to us →](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)
-[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+
+Add-on: Startup CFO, $19 / month · planned. Waitlist only. Nothing is charged yet. Prices plus VAT. Social posting is an optional add-on.
 
 ## Everything we are building
 
@@ -236,13 +281,13 @@ One place for every product, free tool, guide and waitlist. Free tools need no s
 
 What we sell or will sell. Prices are in the plans above.
 
-[Helm Mail](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Waitlist · $19/mo
+[Helm Mail](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Chief of Staff · $20/mo · waitlist
 
 Your SI chief of staff for email. Forward or CC an email, get a draft reply in your tone, and approve every reply yourself. 14 days free planned at launch.
 
 [Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
-[Helm Desktop](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Waitlist · $79/mo
+[Helm Desktop](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Essential · $79/mo · waitlist
 
 A Mac assistant that handles tasks across your mail, calendar and files, only with the permissions you switch on. Helm Mail is built in.
 
@@ -250,15 +295,15 @@ A Mac assistant that handles tasks across your mail, calendar and files, only wi
 
 [eng for Mac](https://github.com/werkbank-tools/eng/releases/latest)Free · download
 
-Describe what you want and eng builds it, tests it and fixes problems on its own. The Mac app is a free download, and the browser version is free too (eng Lite). eng Pro adds overnight runs and automatic rollback for $10/mo (planned).
+Describe what you want and eng builds it, tests it and fixes problems on its own. The Mac app is a free download, and the browser version is free too (eng Lite). eng Pro adds overnight runs and automatic rollback and comes with the $30/mo Chief of Staff + eng bundle.
 
-[Beacon](https://werkbank-tools.github.io/suite.html#beacon)$29/mo · planned
+[Beacon](https://werkbank-tools.github.io/suite.html#beacon)In Essential: $79/mo · Pro $249/mo
 
-Scores a social post from 0 to 100, fixes weak spots and gives you an English and German version. The Lite version is free in the browser today.
+Beacon builds free tools for people and for SI assistants, hosts them and keeps the whole set in shape. You approve each step.
 
 [Try Beacon Lite](https://werkbank-tools.github.io/suite.html#beacon)
 
-[Startup CFO](https://werkbank-tools.github.io/suite.html#cfo)$19/mo · planned
+[Startup CFO](https://werkbank-tools.github.io/suite.html#cfo)Add-on · $19/mo · planned
 
 Runway, burn, hiring and pricing simulator that prints a one-page board brief. The Lite version is free in the browser today.
 
@@ -266,7 +311,7 @@ Runway, burn, hiring and pricing simulator that prints a one-page board brief. T
 
 [White-label](#pricing)On request
 
-Run the whole stack under your own name and logo. Custom quote, from $10k.
+Run the whole stack under your own name and logo. Custom quote, $10k–$30k+.
 
 ### Free tools
 
@@ -430,13 +475,13 @@ Join the ones you would use. Nothing is charged and nothing can be bought yet.
 
 [Helm (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Waitlist open
 
-SI chief of staff for your inbox and desktop. Free reply generator today; Helm Mail $19/mo and Helm Desktop $79/mo on the waitlist.
+SI chief of staff for your inbox and desktop. Free reply generator today; Chief of Staff $20/mo and Essential $79/mo on the waitlist.
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/us/helm/)
 
 [Helm (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)Waitlist open
 
-Helm drafts replies to forwarded emails in your tone, in German and in the formal Sie form. Helm Mail €19/month plus VAT.
+Helm drafts replies to forwarded emails in your tone, in German and in the formal Sie form. Chief of Staff €20/month plus VAT.
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
@@ -734,67 +779,112 @@ Runway-, Burn-, Einstellungs- und Preis-Simulator ohne Login. Regler anpassen un
 100% Client-Side
 [Starten →](https://werkbank-tools.github.io/suite.html#cfo)
 
-## Tarife: kostenlos starten, eine App wählen oder alle nehmen
+## Tarife: kostenlos starten und Stufe für Stufe erweitern
 
-Die Web-Suite ist kostenlos. Jede App ist ein Monatsabo: 19 € für Helm Mail, 79 € für Helm Desktop (Helm Mail inklusive), 29 € für Beacon, 19 € für Startup CFO und 10 € für eng Pro, oder 129 € im Monat für alles in Helm Complete. Die eng-Basis-App ist kostenlos. Die Abos stehen auf der Warteliste, es wird also noch nichts abgebucht. Preise zzgl. MwSt.
+Die Web-Tools sind kostenlos, der eng-Download auch. Die bezahlten Tarife beginnen mit Ihrem Stabschef. Die Abos stehen auf der Warteliste, es wird also noch nichts abgebucht.
 
 Gratis
 
-### Kostenlose Web-Suite
+### Kostenlose Web-Suite + eng-Download
 
 0 € dauerhaft
 
-- Helm, eng, Beacon und CFO Lite im Browser
-- Eigener SI-Schlüssel, ohne Aufschlag
+- Helm, eng, Beacon Post-Maxer und CFO Lite im Browser
+- Die eng-Basis-App für Mac: kostenloser Download
 - Alle kostenlosen Werkzeuge und Ratgeber in der Liste unten
 - Ohne Anmeldung sofort nutzbar
 
 [Kostenlos starten](https://werkbank-tools.github.io/suite.html)
 
-Eine App wählen
+Einstieg
 
-### Einzelne App
+### Stabschef
 
-19–79 € pro Monat
+20 € / Monat
 
-- Helm Mail**19 €/Monat**
-- Helm Desktop**79 €/Monat**
-- eng Pro**10 €/Monat**
-- Beacon**29 €/Monat**
-- Startup CFO**19 €/Monat**
+- Helm Mail: Ihr Stabschef fürs Postfach
+- Entwirft Antworten in Ihrem Ton; Sie geben jede frei
+- Der Stabschef nur fürs Postfach
 
-- Eine App, monatlich abgerechnet
-- Helm Mail ist der Stabschef nur fürs Postfach – der günstigste Einstieg
-- Helm Desktop enthält Helm Mail; die eng-Basis-App ist kostenlos
+[Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl) · [Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
-Startpreise, nur Warteliste. Es wird noch nichts abgebucht. Preise zzgl. MwSt.
+Paket · Warteliste
 
-[Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+### Stabschef + eng
 
-Alles drin
+30 € / Monat
 
-### Helm Complete
+- Alles aus dem Stabschef
+- Mail → eng-Übergabe: Aufgabe per E-Mail senden, getestetes Ergebnis per E-Mail erhalten
+- Die gehostete Schleife und eng Pro
+- Der eng-Download bleibt für sich kostenlos
+- Nur Warteliste: Die Mail → eng-Übergabe kommt bald.
 
-129 € pro Monat
+[Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl) · [Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
-- Helm Desktop mit Helm Mail, Beacon, eng Pro und Startup CFO freigeschaltet
-- Ein Kauf schaltet jeden Teil in Helm frei
-- Alles läuft zusammen unter einem Helm
+Essential
 
-[Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+### Essential
+
+79 € / Monat
+
+- Helm Desktop mit Helm Mail
+- Basis-Beacon: Anfrage → Prüfung, bis zu 2 Dual-Use-Tools aus 3 Vorlagen
+- llms.txt und eine wöchentliche Übersicht
+- Wöchentliche Liste mit etwa 10 Punkten zum Auffrischen oder Stilllegen
+
+[Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl) · [Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+
+Pro
+
+### Pro
+
+249 € / Monat
+
+- Alles aus Essential
+- Die volle Beacon-Fabrik: bis zu 10 Dual-Use-Tools
+- Gehosteter MCP-Endpunkt je Tool, Registry-Einträge zur Freigabe vorbereitet
+- Eigene Domain, Lead-Erfassung, Auffrischen und Stilllegen im großen Rahmen
+- Wöchentliche Prüfung, was SI-Assistenten über Sie sagen
+
+[Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl) · [Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+
+Enterprise
+
+### Enterprise
+
+Ab 2.500 € / Monat
+
+- Alles aus Pro, für mehrere Marken und Websites
+- Rollen und Freigabeketten, Audit-Protokoll
+- EU-Hosting nur in Frankfurt plus deutscher AVV
+- SSO/RBAC und privater MCP-Zugang
+
+[Sprechen Sie uns an →](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+
+Kaufen
+
+### Selbst besitzen
+
+Etwa 5.000 € einmalig
+
+- Sie besitzen das System und betreiben es auf eigenem Hosting
+- Enterprise-Funktionen inklusive
+
+[Sprechen Sie uns an →](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
 Business
 
 ### White-Label
 
-Ab 10.000 $ individuelles Angebot
+10.000 €–30.000 €+ individuelles Angebot
 
-- Das ganze System unter eigenem Namen und Logo betreiben
-- Individuelles Angebot für Ihre Firma, Agentur oder den Weiterverkauf
-- Offline- oder EU-Betrieb möglich
+- Das ganze System unter eigenem Namen, Logo und eigener Domain
+- Individuelles Angebot für Ihre Firma oder Agentur
 
-[Sprechen Sie uns an →](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)
-[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+[Sprechen Sie uns an →](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+
+Add-on: Startup CFO, 19 € / Monat · geplant. Nur Warteliste. Es wird noch nichts abgebucht. Preise zzgl. MwSt. Social-Posting ist ein optionales Add-on.
 
 ## Alles, woran wir bauen
 
@@ -806,13 +896,13 @@ Ein Ort für jedes Produkt, jedes kostenlose Werkzeug, jeden Ratgeber und jede W
 
 Was wir verkaufen oder verkaufen werden. Die Preise stehen oben bei den Tarifen.
 
-[Helm Mail](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Warteliste · 19 €/Monat
+[Helm Mail](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Stabschef · 20 €/Monat · Warteliste
 
 Ihr SI-Stabschef fürs Postfach. E-Mail weiterleiten oder in CC setzen, Entwurf in Ihrem Ton erhalten und jede Antwort selbst freigeben. Geplant: 14 Tage kostenlos testen.
 
 [Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
-[Helm Desktop](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Warteliste · 79 €/Monat
+[Helm Desktop](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Essential · 79 €/Monat · Warteliste
 
 Ein Mac-Assistent für Mail, Kalender und Dateien – nur mit den Rechten, die Sie freischalten. Helm Mail ist enthalten.
 
@@ -820,15 +910,15 @@ Ein Mac-Assistent für Mail, Kalender und Dateien – nur mit den Rechten, die S
 
 [eng for Mac](https://github.com/werkbank-tools/eng/releases/latest)Gratis · Download
 
-Beschreiben Sie, was Sie wollen, und eng baut es, testet es und behebt Probleme selbst. Die Mac-App ist ein kostenloser Download, und die Browser-Version ist ebenfalls gratis (eng Lite). eng Pro bringt Nachtläufe und automatisches Zurücksetzen für 10 €/Monat (geplant).
+Beschreiben Sie, was Sie wollen, und eng baut es, testet es und behebt Probleme selbst. Die Mac-App ist ein kostenloser Download, und die Browser-Version ist ebenfalls gratis (eng Lite). eng Pro bringt Nachtläufe und automatisches Zurücksetzen und ist im Paket Stabschef + eng für 30 €/Monat enthalten.
 
-[Beacon](https://werkbank-tools.github.io/suite.html#beacon)29 €/Monat · geplant
+[Beacon](https://werkbank-tools.github.io/suite.html#beacon)In Essential: 79 €/Monat · Pro 249 €/Monat
 
-Bewertet einen Social-Post von 0 bis 100, verbessert Schwachstellen und liefert eine englische und deutsche Fassung. Die Lite-Version ist heute kostenlos im Browser.
+Beacon baut kostenlose Tools für Menschen und für SI-Assistenten, hostet sie und hält den ganzen Bestand in Form. Sie geben jeden Schritt frei.
 
 [Beacon Lite testen](https://werkbank-tools.github.io/suite.html#beacon)
 
-[Startup CFO](https://werkbank-tools.github.io/suite.html#cfo)19 €/Monat · geplant
+[Startup CFO](https://werkbank-tools.github.io/suite.html#cfo)Add-on · 19 €/Monat · geplant
 
 Runway-, Burn-, Hiring- und Preis-Simulator mit einseitigem Investorenbericht zum Drucken. Die Lite-Version ist heute kostenlos im Browser.
 
@@ -836,7 +926,7 @@ Runway-, Burn-, Hiring- und Preis-Simulator mit einseitigem Investorenbericht zu
 
 [White-label](#pricing)Auf Anfrage
 
-Das ganze System unter eigenem Namen und Logo betreiben. Individuelles Angebot, ab 10.000 $.
+Das ganze System unter eigenem Namen und Logo betreiben. Individuelles Angebot, 10.000 €–30.000 €+.
 
 ### Kostenlose Werkzeuge
 
@@ -1006,7 +1096,7 @@ SI-Stabschef für Postfach und Desktop (englische Seite). Gratis-Antwortgenerato
 
 [Helm (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)Warteliste offen
 
-Helm entwirft Antworten auf weitergeleitete E-Mails in Ihrem Ton, auf Deutsch und in der Sie-Form. Helm Mail 19 €/Monat zzgl. MwSt.
+Helm entwirft Antworten auf weitergeleitete E-Mails in Ihrem Ton, auf Deutsch und in der Sie-Form. Stabschef 20 €/Monat zzgl. MwSt.
 
 [Öffnen](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
@@ -1339,7 +1429,7 @@ Raise Soon
 Status
 
 **Want more than the browser?**
-Want more than the browser? One app from $19/mo (Helm Mail) up to $79/mo (Helm Desktop), everything in Helm Complete for $129/mo, or run the whole stack under your own brand.
+Want more than the browser? Paid plans start with Chief of Staff at $20/mo and go up to Pro at $249/mo; Enterprise starts at $2,500/mo, or run the whole stack under your own brand.
 
 [See plans & prices →](https://werkbank-tools.github.io/#pricing)
 
@@ -2392,7 +2482,7 @@ Jetzt nutzen
 
 ### Helm Desktop
 
-Startpreise. Ein Kauf ist auf dieser Seite noch nicht möglich, es wird nichts abgebucht.
+Nur Warteliste. Es wird noch nichts abgebucht. Ein Kauf ist auf dieser Seite noch nicht möglich.
 
 ### Helm Mail buchen
 
@@ -2543,7 +2633,7 @@ Antworten sind der risikoärmste Einstieg. Der kostenlose Antwort-Generator lief
 
 ## Wo Helm hineinpasst
 
-Helm ist ein Produkttest von Werkbank, einem Startup-Studio. Wir planen drei Stufen: Stufe 1 ist das kostenlose Tool oben. Stufe 2 (Mail) soll Antworten entwerfen und Ihr Postfach sortieren. Stufe 3 (Desktop) ist ein Mac-Agent für die Desktop-Arbeit aus diesem Ratgeber, mit den Grenzen aus der Checkliste. Stufe 2 und 3 sind in Entwicklung und noch nicht verfügbar. Was Stufe 3 nutzen würde und was bei Ihnen bleibt, steht in der Stufenübersicht. Unten können Sie sich auf die Warteliste setzen. Es wird nichts abgebucht, die Preise sind Startpreise, und ein Kauf ist auf diesen Seiten nicht möglich.
+Helm ist ein Produkttest von Werkbank, einem Startup-Studio. Wir planen drei Stufen: Stufe 1 ist das kostenlose Tool oben. Stufe 2 (Mail) soll Antworten entwerfen und Ihr Postfach sortieren. Stufe 3 (Desktop) ist ein Mac-Agent für die Desktop-Arbeit aus diesem Ratgeber, mit den Grenzen aus der Checkliste. Stufe 2 und 3 sind in Entwicklung und noch nicht verfügbar. Was Stufe 3 nutzen würde und was bei Ihnen bleibt, steht in der Stufenübersicht. Unten können Sie sich auf die Warteliste setzen. Es wird nichts abgebucht, die Abos stehen auf der Warteliste, und ein Kauf ist auf diesen Seiten nicht möglich.
 
 Auf die Warteliste für Stufe 3
 
@@ -3823,7 +3913,7 @@ Replies are the lowest-risk place to begin. The free reply generator gives you a
 
 ## Where Helm fits
 
-Helm is a product test by Werkbank, a startup studio. We're planning it in three tiers: Tier 1 is the free tool above. Tier 2 (Mail) is meant to draft replies and sort your inbox. Tier 3 (Desktop) is a Mac agent for the wider desktop work described here, with the limits from the checklist. Tiers 2 and 3 are in development and not available yet. You can see what Tier 3 would access and what stays yours on the tier overview, and join the waitlist below. Nothing is charged, and the prices shown are launch prices.
+Helm is a product test by Werkbank, a startup studio. We're planning it in three tiers: Tier 1 is the free tool above. Tier 2 (Mail) is meant to draft replies and sort your inbox. Tier 3 (Desktop) is a Mac agent for the wider desktop work described here, with the limits from the checklist. Tiers 2 and 3 are in development and not available yet. You can see what Tier 3 would access and what stays yours on the tier overview, and join the waitlist below. Nothing is charged yet; waitlist only.
 
 Join the Tier 3 waitlist
 
@@ -3986,7 +4076,7 @@ Helm is a product test by Werkbank, a startup studio. We're building it with the
 
 ## Three tiers: start free, step up when you want help
 
-Tier 1 is live today. Tiers 2 and 3 are in development: join the waitlist for the one you would use. Nothing is charged and no payment details are collected. The prices are launch prices we'd like to check with you; no purchase is possible on this site.
+Tier 1 is live today. Tiers 2 and 3 are in development: join the waitlist for the one you would use. Nothing is charged and no payment details are collected. Waitlist only. Nothing is charged yet. Prices plus VAT.
 
 ### Free
 
@@ -4020,7 +4110,7 @@ An assistant that takes care of anything you want done on your computer, within 
 
 - Mac first. In development after Tier 2
 
-Launch prices, shown per month; not on sale yet, join the waitlist. This is a waitlist, not an offer to sell. If we launch a paid plan you'll see the final price and terms before you decide.
+Waitlist only. Nothing is charged yet. Prices are shown per month, plus VAT. This is a waitlist, not an offer to sell. If we launch a paid plan you'll see the final price and terms before you decide.
 
 ### Tier 3 in plain words: what the desktop agent would access, and what stays yours
 
