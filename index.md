@@ -34,7 +34,7 @@ Helm Mail and eng work as one flow: your chief of staff takes the job, eng build
 
 Today: eng's email bridge works in the free Mac app. Send yourself a task with [ENG] in the subject. The hand-off from Helm Mail is planned. Pictures show example data.
 
-[See Helm Mail](#app-helm-mail) · [Get eng free](https://github.com/werkbank-tools/eng/releases/tag/v1.0.0)
+[See Helm Mail](#app-helm-mail) · [Get eng free](https://github.com/werkbank-tools/eng/releases/latest)
 
 ## Our apps in pictures
 
@@ -103,7 +103,7 @@ Queue a task in plain words. eng builds it on its own git branch, runs your test
 - Commits locally and never pushes. Nothing is sent to us.
 - Needs a coding agent on your Mac, for example goose or opencode.
 
-[Get eng for Mac](https://github.com/werkbank-tools/eng/releases/tag/v1.0.0) · [Try eng Lite](https://werkbank-tools.github.io/suite.html#enge)
+[Get eng for Mac](https://github.com/werkbank-tools/eng/releases/latest) · [Try eng Lite](https://werkbank-tools.github.io/suite.html#enge)
 
 ### Startup CFO
 

@@ -34,7 +34,7 @@ Helm Mail und eng arbeiten als ein Ablauf: Ihr Stabschef nimmt den Auftrag an, e
 
 Heute: Die E-Mail-Brücke von eng läuft in der kostenlosen Mac-App. Schicken Sie sich selbst eine Aufgabe mit [ENG] im Betreff. Die Übergabe aus Helm Mail ist geplant. Die Bilder zeigen Beispieldaten.
 
-[Helm Mail ansehen](#app-helm-mail) · [eng kostenlos holen](https://github.com/werkbank-tools/eng/releases/tag/v1.0.0)
+[Helm Mail ansehen](#app-helm-mail) · [eng kostenlos holen](https://github.com/werkbank-tools/eng/releases/latest)
 
 ## Unsere Apps im Bild
 
@@ -103,7 +103,7 @@ Reihen Sie eine Aufgabe in einfachen Worten ein. eng baut sie auf einem eigenen 
 - Committet nur lokal und pusht nie. Nichts wird an uns gesendet.
 - Braucht einen Coding-Agenten auf Ihrem Mac, zum Beispiel goose oder opencode.
 
-[eng für Mac holen](https://github.com/werkbank-tools/eng/releases/tag/v1.0.0) · [eng Lite testen](https://werkbank-tools.github.io/suite.html#enge)
+[eng für Mac holen](https://github.com/werkbank-tools/eng/releases/latest) · [eng Lite testen](https://werkbank-tools.github.io/suite.html#enge)
 
 ### Startup CFO
 
