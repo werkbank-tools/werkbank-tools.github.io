@@ -37,7 +37,7 @@ BYO Key · Browser
 
 Gratis Web
 
-### Enge Lite
+### eng Lite
 
 Autonomer Code-Builder mit Live-Protokoll, direkter HTML/CSS/JS-Vorschau und 1-Klick-Export direkt aus dem Browser.
 
@@ -64,15 +64,15 @@ Runway-, Burn-, Einstellungs- und Preis-Simulator ohne Login. Regler anpassen un
 
 ## Tarife: kostenlos starten, eine App wählen oder alle nehmen
 
-Die Web-Suite ist kostenlos. Jede App ist ein Monatsabo: 19 $ im Monat für Helm Mail, 49 $ im Monat für jede andere App oder 199 $ im Monat für alle. Wenn Sie die Software lieber besitzen möchten, kaufen Sie die Apps einmal und ändern den Code selbst oder betreiben sie unter eigener Marke. Abos und das Paket sind auf der Warteliste, es wird also noch nichts abgebucht.
+Die Web-Suite ist kostenlos. Jede App ist ein Monatsabo: 19 € für Helm Mail, 79 € für Helm Desktop (Helm Mail inklusive), 29 € für Beacon, 19 € für Startup CFO und 10 € für eng Pro, oder 129 € im Monat für alles in Helm Complete. Die eng-Basis-App wird kostenlos. Die Abos stehen auf der Warteliste, es wird also noch nichts abgebucht. Preise zzgl. MwSt.
 
 Gratis
 
 ### Kostenlose Web-Suite
 
-0 $ dauerhaft
+0 € dauerhaft
 
-- Helm, Enge, Beacon und CFO Lite im Browser
+- Helm, eng, Beacon und CFO Lite im Browser
 - Eigener KI-Schlüssel, ohne Aufschlag
 - Alle kostenlosen Werkzeuge und Ratgeber in der Liste unten
 - Ohne Anmeldung sofort nutzbar
@@ -83,48 +83,33 @@ Eine App wählen
 
 ### Einzelne App
 
-19–49 $ pro Monat
+19–79 € pro Monat
 
-- Helm Mail**19 $/Monat**
-- Helm Desktop**49 $/Monat**
-- Enge**49 $/Monat**
-- Beacon**49 $/Monat**
-- Startup CFO**49 $/Monat**
+- Helm Mail**19 €/Monat**
+- Helm Desktop**79 €/Monat**
+- eng Pro**10 €/Monat**
+- Beacon**29 €/Monat**
+- Startup CFO**19 €/Monat**
 
 - Eine App, monatlich abgerechnet
 - Helm Mail ist der Stabschef nur fürs Postfach, der Einstiegspreis
-- Jede volle App kostet 49 $ im Monat
+- Helm Desktop enthält Helm Mail; die eng-Basis-App ist kostenlos
 
-Testpreise, nur Warteliste. Es wird noch nichts abgebucht. Helm-Mail-Gründerpreis: 14,25 $/Monat für die ersten 12 Monate, erste 100 Kunden.
+Testpreise, nur Warteliste. Es wird noch nichts abgebucht. Preise zzgl. MwSt.
 
 [Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
-Bestes Angebot
+Alles drin
 
-### Alle Apps im Paket
+### Helm Complete
 
-199 $ pro Monat, alle Apps
+129 € pro Monat
 
-- Helm Mail, Helm Desktop, Enge, Beacon und Startup CFO
-- Günstiger, als die Apps einzeln zu kaufen
+- Helm Desktop mit Helm Mail, Beacon, eng Pro und Startup CFO freigeschaltet
+- Ein Kauf schaltet jeden Teil in Helm frei
 - Alles läuft zusammen unter einem Helm
 
 [Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
-
-Besitzen
-
-### Die Apps besitzen
-
-2.000 $ einmalige Zahlung
-
-- Alle Apps, und sie gehören Ihnen
-- Sie erhalten den vollen Code: alles ändern, beliebig nutzen
-- Läuft auf Ihrem eigenen Rechner mit eigenen KI-Schlüsseln oder lokalen Modellen
-
-Auf Anfrage: Wir bestätigen den Umfang, bevor Sie zahlen.
-
-[Besitzen der Apps anfragen →](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)
-[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
 Business
 
@@ -141,45 +126,41 @@ Ab 10.000 $ individuelles Angebot
 
 ## Alles, woran wir bauen
 
-Ein Ort für jedes Produkt, jedes kostenlose Werkzeug, jeden Ratgeber und jede Warteliste. Die kostenlosen Werkzeuge brauchen keine Anmeldung. Helm und Enge stehen vorn.
+Ein Ort für jedes Produkt, jedes kostenlose Werkzeug, jeden Ratgeber und jede Warteliste. Die kostenlosen Werkzeuge brauchen keine Anmeldung. Helm und eng stehen vorn.
 
-7 Produkte · 16 kostenlose Werkzeuge · 26 Ratgeber · 14 Wartelisten
+6 Produkte · 16 kostenlose Werkzeuge · 26 Ratgeber · 14 Wartelisten
 
 ### Produkte
 
 Was wir verkaufen oder verkaufen werden. Die Preise stehen oben bei den Tarifen.
 
-[Helm Mail](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Warteliste · 19 $/Monat
+[Helm Mail](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Warteliste · 19 €/Monat
 
-Ihr KI-Stabschef fürs Postfach. E-Mail weiterleiten oder in CC setzen, Entwurf in Ihrem Ton erhalten und jede Antwort selbst freigeben. Gründerpreis 14,25 $/Monat für die ersten 100 Kunden. Geplant: 14 Tage kostenlos testen.
+Ihr KI-Stabschef fürs Postfach. E-Mail weiterleiten oder in CC setzen, Entwurf in Ihrem Ton erhalten und jede Antwort selbst freigeben. Geplant: 14 Tage kostenlos testen.
 
 [Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
-[Helm Desktop](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Warteliste · 49 $/Monat
+[Helm Desktop](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Warteliste · 79 €/Monat
 
-Ein Mac-Assistent für Mail, Kalender und Dateien – nur mit den Rechten, die Sie freischalten. Folgt nach Helm Mail. Gründerpreis 36,75 $/Monat.
+Ein Mac-Assistent für Mail, Kalender und Dateien – nur mit den Rechten, die Sie freischalten. Helm Mail ist enthalten.
 
 [Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
 [eng for Mac](https://github.com/werkbank-tools/eng/releases/latest)Gratis · Download
 
-Beschreiben Sie, was Sie wollen, und eng baut es, testet es und behebt Probleme selbst. Die Mac-App ist ein kostenloser Download, und die Browser-Version ist ebenfalls gratis (Enge Lite).
+Beschreiben Sie, was Sie wollen, und eng baut es, testet es und behebt Probleme selbst. Die Mac-App ist ein kostenloser Download, und die Browser-Version ist ebenfalls gratis (eng Lite). eng Pro bringt Nachtläufe und automatisches Zurücksetzen für 10 €/Monat (geplant).
 
-[Beacon](https://werkbank-tools.github.io/suite.html#beacon)49 $/Monat · geplant
+[Beacon](https://werkbank-tools.github.io/suite.html#beacon)29 €/Monat · geplant
 
 Bewertet einen Social-Post von 0 bis 100, verbessert Schwachstellen und liefert eine englische und deutsche Fassung. Die Lite-Version ist heute kostenlos im Browser.
 
 [Beacon Lite testen](https://werkbank-tools.github.io/suite.html#beacon)
 
-[Startup CFO](https://werkbank-tools.github.io/suite.html#cfo)49 $/Monat · geplant
+[Startup CFO](https://werkbank-tools.github.io/suite.html#cfo)19 €/Monat · geplant
 
 Runway-, Burn-, Hiring- und Preis-Simulator mit einseitigem Investorenbericht zum Drucken. Die Lite-Version ist heute kostenlos im Browser.
 
 [CFO Lite testen](https://werkbank-tools.github.io/suite.html#cfo)
-
-[Own the apps](#pricing)Auf Anfrage
-
-Alle Apps einmalig für 2.000 $ kaufen, den vollen Code erhalten und alles ändern, was Sie möchten.
 
 [White-label](#pricing)Auf Anfrage
 
@@ -195,7 +176,7 @@ Sagen Sie Ihrem Stabschef auf Deutsch oder Englisch, was Sie wollen. Eigener KI-
 
 [Öffnen](https://werkbank-tools.github.io/suite.html#helm)
 
-[Enge Lite](https://werkbank-tools.github.io/suite.html#enge)Gratis · Browser
+[eng Lite](https://werkbank-tools.github.io/suite.html#enge)Gratis · Browser
 
 Seite oder Widget beschreiben, live beim Bauen zusehen, HTML exportieren. Eigener KI-Schlüssel.
 

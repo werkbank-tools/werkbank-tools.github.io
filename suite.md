@@ -24,7 +24,7 @@ Web Chief of Staff
 
 ## Helm Lite — Tell Your Chief of Staff What You Want
 
-**Step 1:** Click a 1-click example below or type any startup goal. · **Step 2:** Helm plans your steps or opens the right tool (Enge, Beacon, or CFO). · **Step 3:** Add your own API key above for custom AI answers.
+**Step 1:** Click a 1-click example below or type any startup goal. · **Step 2:** Helm plans your steps or opens the right tool (eng, Beacon, or CFO). · **Step 3:** Add your own API key above for custom AI answers.
 
 1-Click Examples:
 
@@ -32,13 +32,13 @@ Helm Lite ready · Click any 1-click example above or type your own goal below.
 
 Web Code Builder
 
-## Enge Lite — Build & Preview a Web Page in Seconds
+## eng Lite — Build & Preview a Web Page in Seconds
 
 **Step 1:** Describe any page or widget below (with your API key in the top bar). · **Step 2:** Watch it render live on the right. · **Step 3:** Click **Export HTML** to download a ready-to-host file.
 
-### Enge Lite — Prompt & Ops Log
+### eng Lite — Prompt & Ops Log
 
-Enge Lite sandbox ready · Describe what to build below and click Generate & Preview.
+eng Lite sandbox ready · Describe what to build below and click Generate & Preview.
 
 ### Live Tool Preview Window
 
@@ -97,7 +97,7 @@ Raise Soon
 Status
 
 **Want more than the browser?**
-Want more than the browser? One app from $19/mo (Helm Mail) or $49/mo, all apps together for $199/mo, buy the apps with full code for $2,000 one-time, or run the whole stack under your own brand.
+Want more than the browser? One app from $19/mo (Helm Mail) up to $79/mo (Helm Desktop), everything in Helm Complete for $129/mo, or run the whole stack under your own brand.
 
 [See plans & prices →](https://werkbank-tools.github.io/#pricing)
 

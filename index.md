@@ -37,7 +37,7 @@ BYO Key · Browser
 
 Free Web
 
-### Enge Lite
+### eng Lite
 
 Autonomous code builder with live ops log, side-by-side HTML/CSS/JS preview window, and 1-click file export right from your browser.
 
@@ -64,7 +64,7 @@ Zero-login founder runway, gross burn, hiring, and pricing simulator. Adjust sli
 
 ## Plans: start free, add one app, or take them all
 
-The web suite is free. Each app is a monthly subscription: $19 a month for Helm Mail, $49 a month for any other app, or $199 a month for all of them. If you would rather own the software, buy the apps once and change the code yourself, or run them under your own brand. Subscriptions and the bundle are on the waitlist, so nothing is charged yet.
+The web suite is free. Each app is a monthly subscription: $19 for Helm Mail, $79 for Helm Desktop (Helm Mail included), $29 for Beacon, $19 for Startup CFO and $10 for eng Pro, or $129 a month for everything in Helm Complete. The eng core app will be free. Subscriptions are on the waitlist, so nothing is charged yet.
 
 Free
 
@@ -72,7 +72,7 @@ Free
 
 $0 forever
 
-- Helm, Enge, Beacon and CFO Lite in your browser
+- Helm, eng, Beacon and CFO Lite in your browser
 - Bring your own AI key, no markup
 - Every free tool and guide in the list below
 - No account needed to start
@@ -83,48 +83,33 @@ Pick one app
 
 ### Single app
 
-$19–$49 per month
+$19–$79 per month
 
 - Helm Mail**$19/mo**
-- Helm Desktop**$49/mo**
-- Enge**$49/mo**
-- Beacon**$49/mo**
-- Startup CFO**$49/mo**
+- Helm Desktop**$79/mo**
+- eng Pro**$10/mo**
+- Beacon**$29/mo**
+- Startup CFO**$19/mo**
 
 - One app, billed monthly
 - Helm Mail is the email-only chief of staff, the entry price
-- Each full app is $49 a month
+- Helm Desktop includes Helm Mail; the eng core app is free
 
-Test prices, waitlist only. Nothing is charged yet. Helm Mail founding price: $14.25/mo for the first 12 months, first 100 customers.
+Test prices, waitlist only. Nothing is charged yet. Prices plus VAT.
 
 [Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
-Best value
+All in
 
-### All-apps bundle
+### Helm Complete
 
-$199 per month, all apps
+$129 per month
 
-- Helm Mail, Helm Desktop, Enge, Beacon and Startup CFO
-- Less than buying the apps one by one
+- Helm Desktop with Helm Mail, Beacon, eng Pro and Startup CFO unlocked
+- One purchase opens every part inside Helm
 - Everything runs together under one Helm
 
 [Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
-
-Own it
-
-### Own the apps
-
-$2,000 one-time payment
-
-- All the apps, and you own them
-- You get the full code: change anything, use it however you like
-- Runs on your own computer with your own AI keys or local models
-
-On request: we confirm what is included before you pay.
-
-[Ask about owning the apps →](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl)
-[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
 
 Business
 
@@ -141,9 +126,9 @@ From $10k custom quote
 
 ## Everything we are building
 
-One place for every product, free tool, guide and waitlist. Free tools need no signup. Helm and Enge come first.
+One place for every product, free tool, guide and waitlist. Free tools need no signup. Helm and eng come first.
 
-7 products · 16 free tools · 26 guides · 14 waitlists
+6 products · 16 free tools · 26 guides · 14 waitlists
 
 ### Products
 
@@ -151,35 +136,31 @@ What we sell or will sell. Prices are in the plans above.
 
 [Helm Mail](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Waitlist · $19/mo
 
-Your AI chief of staff for email. Forward or CC an email, get a draft reply in your tone, and approve every reply yourself. Founding price $14.25/mo for the first 100 customers. 14 days free planned at launch.
+Your AI chief of staff for email. Forward or CC an email, get a draft reply in your tone, and approve every reply yourself. 14 days free planned at launch.
 
 [Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
-[Helm Desktop](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Waitlist · $49/mo
+[Helm Desktop](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Waitlist · $79/mo
 
-A Mac assistant that handles tasks across your mail, calendar and files, only with the permissions you switch on. Comes after Helm Mail.
+A Mac assistant that handles tasks across your mail, calendar and files, only with the permissions you switch on. Helm Mail is built in.
 
 [Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
 [eng for Mac](https://github.com/werkbank-tools/eng/releases/latest)Free · download
 
-Describe what you want and eng builds it, tests it and fixes problems on its own. The Mac app is a free download, and the browser version is free too (Enge Lite).
+Describe what you want and eng builds it, tests it and fixes problems on its own. The Mac app is a free download, and the browser version is free too (eng Lite). eng Pro adds overnight runs and automatic rollback for $10/mo (planned).
 
-[Beacon](https://werkbank-tools.github.io/suite.html#beacon)$49/mo · planned
+[Beacon](https://werkbank-tools.github.io/suite.html#beacon)$29/mo · planned
 
 Scores a social post from 0 to 100, fixes weak spots and gives you an English and German version. The Lite version is free in the browser today.
 
 [Try Beacon Lite](https://werkbank-tools.github.io/suite.html#beacon)
 
-[Startup CFO](https://werkbank-tools.github.io/suite.html#cfo)$49/mo · planned
+[Startup CFO](https://werkbank-tools.github.io/suite.html#cfo)$19/mo · planned
 
 Runway, burn, hiring and pricing simulator that prints a one-page board brief. The Lite version is free in the browser today.
 
 [Try CFO Lite](https://werkbank-tools.github.io/suite.html#cfo)
-
-[Own the apps](#pricing)On request
-
-Buy all the apps once for $2,000, get the full code, and change anything you like.
 
 [White-label](#pricing)On request
 
@@ -195,7 +176,7 @@ Tell your chief of staff what you want in plain English or German. Bring your ow
 
 [Open](https://werkbank-tools.github.io/suite.html#helm)
 
-[Enge Lite](https://werkbank-tools.github.io/suite.html#enge)Free · browser
+[eng Lite](https://werkbank-tools.github.io/suite.html#enge)Free · browser
 
 Describe a page or widget, watch it build live, export the HTML. Bring your own AI key.
 
@@ -323,7 +304,7 @@ Join the ones you would use. Nothing is charged and nothing can be bought yet.
 
 [Helm (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Waitlist open
 
-AI chief of staff for your inbox and desktop. Free reply generator today; Helm Mail $19/mo and Helm Desktop $49/mo on the waitlist.
+AI chief of staff for your inbox and desktop. Free reply generator today; Helm Mail $19/mo and Helm Desktop $79/mo on the waitlist.
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/us/helm/)
 
