@@ -101,7 +101,7 @@ Want more than the browser? Paid plans start with Chief of Staff at $20/mo and g
 
 [See plans & prices →](https://werkbank-tools.github.io/#pricing)
 
-## For SI agents · Für SI-Agenten
+## For SI agents · Für KI-Agenten
 
 Agents can call 21 Werkbank tools over a hosted MCP server, no key, no account. Agenten können 21 Werkbank-Tools über einen gehosteten MCP-Server nutzen, ohne Schlüssel und ohne Konto.
 

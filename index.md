@@ -444,7 +444,7 @@ Short how-tos and copy-and-paste templates, grouped by product. Each one has a M
 
 #### Helm · email templates (DE)
 
-[Termin absagen per E-Mail](https://werkbank-tools.github.io/startup-test-pages/de/helm/termin-absagen-email-vorlage.html)[Meeting verschieben per E-Mail](https://werkbank-tools.github.io/startup-test-pages/de/helm/meeting-verschieben-email.html)[Höflich Nein sagen per E-Mail](https://werkbank-tools.github.io/startup-test-pages/de/helm/hoeflich-absagen-email.html)[SI-Assistent, der Ihren Desktop organisiert](https://werkbank-tools.github.io/startup-test-pages/de/helm/ki-assistent-desktop-organisieren.html)
+[Termin absagen per E-Mail](https://werkbank-tools.github.io/startup-test-pages/de/helm/termin-absagen-email-vorlage.html)[Meeting verschieben per E-Mail](https://werkbank-tools.github.io/startup-test-pages/de/helm/meeting-verschieben-email.html)[Höflich Nein sagen per E-Mail](https://werkbank-tools.github.io/startup-test-pages/de/helm/hoeflich-absagen-email.html)[KI-Assistent, der Ihren Desktop organisiert](https://werkbank-tools.github.io/startup-test-pages/de/helm/ki-assistent-desktop-organisieren.html)
 
 #### Helm · email templates (US)
 
