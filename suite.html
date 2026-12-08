@@ -123,56 +123,83 @@
   <a href="/#pricing" class="btn-ghost">Local Pro ($499+) →</a>
 </div>
 
-<div class="keybar">
-  <div>
-    <span class="chip-free">✓ Browser-Only · $0 Server Cost</span>
-    <span style="color:var(--zink);margin-left:8px">Keys stay strictly in your browser's <code>localStorage</code>. CFO Lite &amp; Post-Maxer Scorer work with zero key.</span>
+<div class="keybar" style="flex-direction:column;align-items:stretch;gap:12px;padding:14px 20px">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;max-width:1240px;margin:0 auto;width:100%">
+    <div style="background:var(--black);border:1px solid var(--stahl);border-radius:8px;padding:10px 12px;font-size:12.5px">
+      <strong style="color:var(--orange);display:block;margin-bottom:2px">1 · No Download Needed</strong>
+      <span style="color:var(--zink)">Runs right here in your browser. Nothing is stored on Werkbank servers.</span>
+    </div>
+    <div style="background:var(--black);border:1px solid var(--stahl);border-radius:8px;padding:10px 12px;font-size:12.5px">
+      <strong style="color:var(--orange);display:block;margin-bottom:2px">2 · Try Instantly (Zero Key)</strong>
+      <span style="color:var(--zink)">Startup CFO, Beacon Scorer, and all 1-click examples work immediately.</span>
+    </div>
+    <div style="background:var(--black);border:1px solid var(--stahl);border-radius:8px;padding:10px 12px;font-size:12.5px">
+      <strong style="color:var(--orange);display:block;margin-bottom:2px">3 · Plug In Your Own AI</strong>
+      <span style="color:var(--zink)">Paste a Gemini, OpenAI, or local Ollama key below for custom AI runs.</span>
+    </div>
   </div>
-  <div class="keybar-controls">
-    <select id="providerSel" aria-label="AI Provider">
-      <option value="gemini">Gemini API</option>
-      <option value="openai">OpenAI API</option>
-      <option value="ollama">Local Ollama (localhost:11434)</option>
-    </select>
-    <input type="password" id="apiKeyInput" placeholder="Paste your API key (optional for CFO/Scorer)…" style="width:260px" />
-    <button type="button" class="btn" id="saveKeyBtn">Save Locally</button>
-    <span id="keyStatus" style="font-size:12px;color:var(--green)"></span>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:1240px;margin:0 auto;width:100%;padding-top:8px;border-top:1px solid var(--stahl)">
+    <div>
+      <span class="chip-free">✓ 100% Client-Side · $0 Forever</span>
+      <span style="color:var(--zink);margin-left:8px">Optional AI Key (saved only in your browser):</span>
+    </div>
+    <div class="keybar-controls">
+      <select id="providerSel" aria-label="AI Provider">
+        <option value="gemini">Gemini API</option>
+        <option value="openai">OpenAI API</option>
+        <option value="ollama">Local Ollama (localhost:11434)</option>
+      </select>
+      <input type="password" id="apiKeyInput" placeholder="Paste your API key (optional)…" style="width:240px" />
+      <button type="button" class="btn" id="saveKeyBtn">Save Locally</button>
+      <span id="keyStatus" style="font-size:12px;color:var(--green)"></span>
+    </div>
   </div>
 </div>
 
 <main class="main">
   <!-- 1. HELM LITE -->
   <section id="pane-helm" class="pane active">
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-        <div>
-          <h2 style="font-size:19px">Helm Lite — Startup Command Feed</h2>
-          <p style="font-size:13px;color:var(--zink)">Describe a goal in English or German. Helm Lite routes it to Enge, Beacon, or CFO—or answers directly using your connected AI key.</p>
-        </div>
-        <span class="chip-free">BYO Key</span>
+    <div class="card" style="border-left:4px solid var(--orange);margin-bottom:14px">
+      <div>
+        <span class="chip-free">Web Chief of Staff</span>
+        <h2 style="font-size:20px;margin-top:6px">Helm Lite — Tell Your Chief of Staff What You Want</h2>
+        <p style="font-size:13.5px;color:var(--zink);margin-top:4px"><b style="color:var(--orange)">Step 1:</b> Click a 1-click example below or type any startup goal. · <b style="color:var(--orange)">Step 2:</b> Helm plans your steps or opens the right tool (Enge, Beacon, or CFO). · <b style="color:var(--orange)">Step 3:</b> Add your own API key above for custom AI answers.</p>
       </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span style="font-size:12px;color:var(--zink);font-weight:700">1-Click Examples:</span>
+        <button type="button" class="btn-ghost" onclick="document.getElementById('helmInput').value='Plan my startup launch week';document.getElementById('helmSendBtn').click()">Plan my launch week</button>
+        <button type="button" class="btn-ghost" onclick="document.getElementById('helmInput').value='Check my startup runway';document.getElementById('helmSendBtn').click()">Check my runway (CFO)</button>
+        <button type="button" class="btn-ghost" onclick="document.getElementById('helmInput').value='Score my launch post in Beacon';document.getElementById('helmSendBtn').click()">Score a post (Beacon)</button>
+      </div>
+    </div>
+    <div class="card">
       <div class="stream" id="helmStream">
-        <div class="log-line ok">Helm Lite ready · Type a goal or try "build a landing page", "score my post", or "check runway".</div>
+        <div class="log-line ok">Helm Lite ready · Click any 1-click example above or type your own goal below.</div>
       </div>
       <div style="display:flex;gap:8px">
-        <input type="text" id="helmInput" placeholder="Tell Helm Lite what to plan, build, or draft…" style="flex:1" />
-        <button type="button" class="btn" id="helmSendBtn">Send</button>
+        <input type="text" id="helmInput" placeholder="Tell Helm Lite what to plan, build, or check…" style="flex:1" />
+        <button type="button" class="btn" id="helmSendBtn">Ask Helm →</button>
       </div>
     </div>
   </section>
 
   <!-- 2. ENGE LITE -->
   <section id="pane-enge" class="pane">
+    <div class="card" style="border-left:4px solid var(--orange);margin-bottom:14px">
+      <span class="chip-free">Web Code Builder</span>
+      <h2 style="font-size:20px;margin-top:4px">Enge Lite — Build &amp; Preview a Web Page in Seconds</h2>
+      <p style="font-size:13.5px;color:var(--zink)"><b style="color:var(--orange)">Step 1:</b> Describe any page or widget below (with your API key in the top bar). · <b style="color:var(--orange)">Step 2:</b> Watch it render live on the right. · <b style="color:var(--orange)">Step 3:</b> Click <b>Export HTML</b> to download a ready-to-host file.</p>
+    </div>
     <div class="split-2">
       <div class="card">
-        <h2 style="font-size:18px">Enge Lite — Chat &amp; Ops Log</h2>
+        <h3 style="font-size:16px">Enge Lite — Prompt &amp; Ops Log</h3>
         <div class="stream" id="engeStream">
-          <div class="log-line ok">Enge Lite sandbox ready · Generates standalone HTML/CSS/JS with live preview.</div>
+          <div class="log-line ok">Enge Lite sandbox ready · Describe what to build below and click Generate &amp; Preview.</div>
         </div>
         <textarea id="engePrompt" rows="3" placeholder="Example: Build a dark pricing calculator for a B2B SaaS with 3 tiers…"></textarea>
         <div style="display:flex;gap:8px">
-          <button type="button" class="btn" id="engeBuildBtn" style="flex:1">Generate &amp; Preview</button>
-          <button type="button" class="btn-ghost" id="engeExportBtn">Export HTML</button>
+          <button type="button" class="btn" id="engeBuildBtn" style="flex:1">1 · Generate &amp; Preview</button>
+          <button type="button" class="btn-ghost" id="engeExportBtn">2 · Export HTML</button>
         </div>
       </div>
       <div class="card">
@@ -187,14 +214,22 @@
 
   <!-- 3. BEACON / POST-MAXER LITE -->
   <section id="pane-beacon" class="pane">
+    <div class="card" style="border-left:4px solid var(--orange);margin-bottom:14px">
+      <span class="chip-free">Bilingual CMO · Zero Key Needed for Scorer</span>
+      <h2 style="font-size:20px;margin-top:4px">Beacon / Post-Maxer Lite — Fix Weak Posts &amp; Ship in EN + DE</h2>
+      <p style="font-size:13.5px;color:var(--zink)"><b style="color:var(--orange)">Step 1:</b> Click a sample button below or paste your draft. · <b style="color:var(--orange)">Step 2:</b> Click <b>Score Draft</b> for an instant 0–100 anti-slop check (no key required). · <b style="color:var(--orange)">Step 3:</b> Click <b>AI Bilingual EN + DE Rewrite</b> to polish both languages.</p>
+    </div>
     <div class="split-2">
       <div class="card">
-        <h2 style="font-size:18px">Beacon / Post-Maxer Lite</h2>
-        <p style="font-size:13px;color:var(--zink)">Paste any post draft to run instant client-side anti-slop scoring (0–100, zero API key required), or connect a key for a bilingual EN + Sie-first DE rewrite.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <span style="font-size:12px;color:var(--zink);font-weight:700">1-Click Samples:</span>
+          <button type="button" class="btn-ghost" onclick="document.getElementById('beaconDraft').value='In today\'s fast-paced world, we are thrilled to unleash a game-changer that will revolutionize your synergy! #ai #startup #growth #hustle #tech #innovation';document.getElementById('beaconScoreBtn').click()">Weak AI-Slop Post</button>
+          <button type="button" class="btn-ghost" onclick="document.getElementById('beaconDraft').value='Stop paying $200/month to click between 5 AI tabs. We opened all 4 Werkbank startup tools free in your browser—zero signup, zero server lock-in.';document.getElementById('beaconScoreBtn').click()">Strong Founder Post</button>
+        </div>
         <textarea id="beaconDraft" rows="6" placeholder="Paste your X, Instagram, or LinkedIn draft here…"></textarea>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="btn" id="beaconScoreBtn">Score Draft (Free · Instant)</button>
-          <button type="button" class="btn-ghost" id="beaconRewriteBtn">AI Bilingual EN + DE Rewrite</button>
+          <button type="button" class="btn" id="beaconScoreBtn">1 · Score Draft (Free · Instant)</button>
+          <button type="button" class="btn-ghost" id="beaconRewriteBtn">2 · AI Bilingual EN + DE Rewrite</button>
         </div>
       </div>
       <div class="card">
@@ -203,7 +238,7 @@
           <span class="score-badge" id="beaconScoreOut">—/100</span>
         </div>
         <div class="stream" id="beaconFindings">
-          <div class="log-line">Waiting for draft… checks clichés, hype words, length, clarity, and call-to-action.</div>
+          <div class="log-line">Click "Weak AI-Slop Post" or "Strong Founder Post" on the left to test instant 0–100 scoring.</div>
         </div>
       </div>
     </div>
@@ -211,11 +246,18 @@
 
   <!-- 4. STARTUP CFO LITE -->
   <section id="pane-cfo" class="pane">
+    <div class="card no-print" style="border-left:4px solid var(--orange);margin-bottom:14px">
+      <span class="chip-free">100% Free · Zero API Key Needed</span>
+      <h2 style="font-size:20px;margin-top:4px">Startup CFO Lite — Instant Runway &amp; Survival Simulator</h2>
+      <p style="font-size:13.5px;color:var(--zink)"><b style="color:var(--orange)">Step 1:</b> Pick a startup preset or drag the 5 sliders below. · <b style="color:var(--orange)">Step 2:</b> Watch your 24-month cash curve &amp; Default-Alive status update live. · <b style="color:var(--orange)">Step 3:</b> Click <b>Print / Save 1-Page PDF</b> for your board brief.</p>
+    </div>
     <div class="split-2">
       <div class="card no-print">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <h2 style="font-size:18px">Startup CFO Lite</h2>
-          <span class="chip-free">No Key Needed</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <span style="font-size:12px;color:var(--zink);font-weight:700">Presets:</span>
+          <button type="button" class="btn-ghost" onclick="document.getElementById('cfoCash').value=60000;document.getElementById('cfoBurn').value=4000;document.getElementById('cfoRev').value=2000;document.getElementById('cfoHires').value=0;document.getElementById('cfoGrowth').value=12;document.getElementById('cfoCash').dispatchEvent(new Event('input'))">Bootstrapped Solo</button>
+          <button type="button" class="btn-ghost" onclick="document.getElementById('cfoCash').value=450000;document.getElementById('cfoBurn').value=32000;document.getElementById('cfoRev').value=12000;document.getElementById('cfoHires').value=2;document.getElementById('cfoGrowth').value=10;document.getElementById('cfoCash').dispatchEvent(new Event('input'))">Seed Stage</button>
+          <button type="button" class="btn-ghost" onclick="document.getElementById('cfoCash').value=1500000;document.getElementById('cfoBurn').value=95000;document.getElementById('cfoRev').value=65000;document.getElementById('cfoHires').value=4;document.getElementById('cfoGrowth').value=8;document.getElementById('cfoCash').dispatchEvent(new Event('input'))">Scaling Team</button>
         </div>
         <div class="slider-row">
           <label><span>Cash in Bank</span><span id="cfoLblCash">$250,000</span></label>
@@ -348,8 +390,18 @@
     helmInp.value = '';
     helmStream.appendChild(mk('div', 'msg user', q));
     if (/\b(runway|burn|cfo|hiring|mrr)\b/i.test(q)) {
-      helmStream.appendChild(mk('div', 'log-line ok', 'Routed to Startup CFO Lite → opening simulator.'));
+      helmStream.appendChild(mk('div', 'log-line ok', 'Routed to Startup CFO Lite → opening runway simulator.'));
       showPane('cfo');
+      return;
+    }
+    if (/\b(beacon|score|social post|launch post)\b/i.test(q)) {
+      helmStream.appendChild(mk('div', 'log-line ok', 'Routed to Beacon / Post-Maxer → opening instant scorer.'));
+      showPane('beacon');
+      return;
+    }
+    if (!keyInp.value.trim() && provSel.value !== 'ollama') {
+      helmStream.appendChild(mk('div', 'msg', 'Starter Plan for "' + q + '":\n1. Check your 24-month runway in Startup CFO Lite (Tab 4 — no key needed).\n2. Draft & score your EN/DE announcement in Beacon (Tab 3 — instant 0–100 check).\n3. Build & export a single-file launch page in Enge Lite (Tab 2).\n\nTip: Paste your own Gemini or OpenAI API key in the top bar anytime for full custom AI replies.'));
+      helmStream.scrollTop = helmStream.scrollHeight;
       return;
     }
     var wait = mk('div', 'log-line', 'Thinking with your connected model…');
