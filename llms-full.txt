@@ -89,7 +89,7 @@ Each page has a markdown copy: replace .html with .md.
 - Server card: https://werkbank-tools.github.io/.well-known/mcp.json
 - npm (stdio): `npx -y @ksystemnotifications/werkbank-mcp` (https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp); source: https://github.com/werkbank-tools/werkbank-mcp; MCP Registry: io.github.werkbank-tools/werkbank-mcp
 - Full text of every page in one file: https://werkbank-tools.github.io/llms-full.txt
-- Tools (17): `helm_reply`, `eigenbeleg_build`, `missing_receipts_checklist`, `erechnung_2027_check`, `bewirtungsbeleg_build`, `nec_1099_check`, `nec_1099_batch_check`, `w9_request_email`, `food_cost_calc`, `allergen_label_text`, `kfz_kva_build`, `kleinunternehmer_check`, `goae_kuerzung_check`, `goae_faktor_rechner`, `bot_handoff_pack`, `bot_gate_check`, `beacon_preflight`
+- Tools (21): `helm_reply`, `eigenbeleg_build`, `missing_receipts_checklist`, `erechnung_2027_check`, `bewirtungsbeleg_build`, `nec_1099_check`, `nec_1099_batch_check`, `w9_request_email`, `food_cost_calc`, `allergen_label_text`, `kfz_kva_build`, `kleinunternehmer_check`, `goae_kuerzung_check`, `goae_faktor_rechner`, `bot_handoff_pack`, `bot_gate_check`, `beacon_preflight`, `minijob_mindestlohn_check`, `kassen_146a_meldung`, `epa_praxis_checkliste`, `irs_iris_1099_prep`
 
 ## Optional
 
@@ -518,13 +518,13 @@ Use our tools from your own agent or automation.
 
 [Werkbank MCP](https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp)Free · for AI agents
 
-17 offline tools for AI agents: email replies, Eigenbeleg, 1099 checks, E-Rechnung 2027, food cost and allergen labels, Kfz quotes, GOÄ. No account, nothing stored.
+21 offline tools for AI agents: email replies, Eigenbeleg, 1099 checks, E-Rechnung 2027, food cost and allergen labels, Kfz quotes, GOÄ. No account, nothing stored.
 
 [npm](https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp)[GitHub](https://github.com/werkbank-tools/werkbank-mcp)[Official MCP registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.werkbank-tools)
 
 [Werkbank remote tools (no install)](https://werkbank-mcp-remote.ksystemnotifications.workers.dev/tools)Free · for AI agents
 
-The same 17 tools over the web for agents and automations (MCP and plain REST), with an OpenAPI file for Custom GPTs, n8n and Zapier.
+The same 21 tools over the web for agents and automations (MCP and plain REST), with an OpenAPI file for Custom GPTs, n8n and Zapier.
 
 [Tool list](https://werkbank-mcp-remote.ksystemnotifications.workers.dev/tools)[OpenAPI](https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json)
 
@@ -661,7 +661,7 @@ Form 1099-NEC for 2026 payments is due Feb 1, 2027. The $2,000 threshold, what g
 
 ## For AI agents
 
-Assistants and agents can use 17 of our free tools directly: a hosted MCP server, no key, no account. Every page also has a plain-text copy.
+Assistants and agents can use 21 of our free tools directly: a hosted MCP server, no key, no account. Every page also has a plain-text copy.
 
 - MCP`https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp`
 - OpenAPI<https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json>
@@ -1088,13 +1088,13 @@ Nutzen Sie unsere Werkzeuge aus Ihrem eigenen Agenten oder Ihrer Automatisierung
 
 [Werkbank MCP](https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp)Gratis · für KI-Agenten
 
-17 Offline-Werkzeuge für KI-Agenten: E-Mail-Antworten, Eigenbeleg, 1099-Checks, E-Rechnung 2027, Food-Cost und Allergen-Etiketten, Kfz-Kostenvoranschlag, GOÄ. Kein Konto, nichts gespeichert.
+21 Offline-Werkzeuge für KI-Agenten: E-Mail-Antworten, Eigenbeleg, 1099-Checks, E-Rechnung 2027, Food-Cost und Allergen-Etiketten, Kfz-Kostenvoranschlag, GOÄ. Kein Konto, nichts gespeichert.
 
 [npm](https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp)[GitHub](https://github.com/werkbank-tools/werkbank-mcp)[Offizielle MCP-Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.werkbank-tools)
 
 [Werkbank remote tools (no install)](https://werkbank-mcp-remote.ksystemnotifications.workers.dev/tools)Gratis · für KI-Agenten
 
-Dieselben 17 Werkzeuge im Web für Agenten und Automatisierungen (MCP und REST) mit OpenAPI-Datei für Custom GPTs, n8n und Zapier.
+Dieselben 21 Werkzeuge im Web für Agenten und Automatisierungen (MCP und REST) mit OpenAPI-Datei für Custom GPTs, n8n und Zapier.
 
 [Werkzeugliste](https://werkbank-mcp-remote.ksystemnotifications.workers.dev/tools)[OpenAPI](https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json)
 
@@ -1231,7 +1231,7 @@ Formular 1099-NEC für Zahlungen aus 2026 ist am 1. Februar 2027 fällig. Die 2.
 
 ## Für KI-Agenten
 
-Assistenten und Agenten können 17 unserer kostenlosen Tools direkt nutzen: ein gehosteter MCP-Server, ohne Schlüssel, ohne Konto. Jede Seite gibt es auch als Textfassung.
+Assistenten und Agenten können 21 unserer kostenlosen Tools direkt nutzen: ein gehosteter MCP-Server, ohne Schlüssel, ohne Konto. Jede Seite gibt es auch als Textfassung.
 
 - MCP`https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp`
 - OpenAPI<https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json>
@@ -1345,7 +1345,7 @@ Want more than the browser? One app from $19/mo (Helm Mail) up to $79/mo (Helm D
 
 ## For AI agents · Für KI-Agenten
 
-Agents can call 17 Werkbank tools over a hosted MCP server, no key, no account. Agenten können 17 Werkbank-Tools über einen gehosteten MCP-Server nutzen, ohne Schlüssel und ohne Konto.
+Agents can call 21 Werkbank tools over a hosted MCP server, no key, no account. Agenten können 21 Werkbank-Tools über einen gehosteten MCP-Server nutzen, ohne Schlüssel und ohne Konto.
 
 - MCP`https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp`
 - OpenAPI<https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json>

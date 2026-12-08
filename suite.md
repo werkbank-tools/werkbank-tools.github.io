@@ -103,7 +103,7 @@ Want more than the browser? One app from $19/mo (Helm Mail) up to $79/mo (Helm D
 
 ## For AI agents · Für KI-Agenten
 
-Agents can call 17 Werkbank tools over a hosted MCP server, no key, no account. Agenten können 17 Werkbank-Tools über einen gehosteten MCP-Server nutzen, ohne Schlüssel und ohne Konto.
+Agents can call 21 Werkbank tools over a hosted MCP server, no key, no account. Agenten können 21 Werkbank-Tools über einen gehosteten MCP-Server nutzen, ohne Schlüssel und ohne Konto.
 
 - MCP`https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp`
 - OpenAPI<https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json>
