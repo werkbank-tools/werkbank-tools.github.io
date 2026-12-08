@@ -36,9 +36,9 @@ Heute: Die E-Mail-Brücke von eng läuft in der kostenlosen Mac-App. Schicken Si
 
 [Helm Mail ansehen](#app-helm-mail) · [eng kostenlos holen](https://github.com/werkbank-tools/eng/releases/latest)
 
-## Unsere Apps im Bild
+## Unsere Apps im Überblick
 
-Ein Bild pro App, mit dem Monatspreis. Die Bilder zeigen Beispieldaten. Die Abos stehen auf der Warteliste, es wird also noch nichts abgebucht.
+Eine Karte pro App, mit dem Monatspreis. Illustrationen und Bilder zeigen Beispieldaten. Die Abos stehen auf der Warteliste, es wird also noch nichts abgebucht.
 
 ### Helm Mail
 
@@ -46,7 +46,7 @@ Stabschef · 20 €/Monat · Warteliste
 
 Ihr Stabschef fürs Postfach. Er entwirft Antworten in Ihrem Ton, und Sie geben jede frei.
 
-![Helm Mail mit Beispieldaten: ein sortiertes Postfach (Braucht Sie, Kann warten, Werbung, Privat) mit geöffnetem Antwortentwurf.](https://werkbank-tools.github.io/assets/app-pictures/helm-mail-card.webp)
+*Illustration (Beispielverlauf):* Sie: „Antworte Dana auf die Rechnungsfrage.“ Assistent: „Entwurf liegt bereit. Es wird nichts gesendet, bevor Sie freigeben.“ Schaltflächen: Freigeben, Ändern.
 
 - Sortiert Ihr Postfach in Braucht Sie, Kann warten, Werbung und Privat.
 - Schreibt für jede Nachricht, die Sie braucht, einen Antwortentwurf.
@@ -62,7 +62,7 @@ Essential · 79 €/Monat · Warteliste
 
 Ein Mac-Assistent für Mail, Kalender und Dateien, nur mit den Rechten, die Sie freischalten. Helm Mail ist enthalten.
 
-![Helm Desktop mit Beispieldaten: ein Chat, in dem Helm eine Rechnungsfrage eines Kunden beantwortet und einen Termin am Donnerstag vorbereitet, daneben eine Liste der verbundenen Teile.](https://werkbank-tools.github.io/assets/app-pictures/helm-desktop-card.webp)
+*Illustration (Beispielverlauf):* Sie: „Was steht heute an?“ Assistent: „Guten Morgen. 3 E-Mails brauchen Sie, 1 Termin um 14:00 Uhr, und ein Antwortentwurf liegt bereit.“ Aufgaben: Rechnungsfrage beantworten (Entwurf bereit), Termin am Donnerstag bestätigen, Angebot für den Ofen prüfen.
 
 - Ein Chat für alles: Sagen Sie Helm in einfachen Worten, was zu tun ist.
 - Helm Mail hat einen eigenen Reiter im selben Fenster.
@@ -79,7 +79,7 @@ In Essential: 79 €/Monat · Pro 249 €/Monat
 
 Beacon baut kostenlose Tools für Menschen und für KI-Assistenten, hostet sie und hält den ganzen Bestand in Form. Sie geben jeden Schritt frei.
 
-![Beacon mit Beispieldaten: zwei Post-Karten mit Wertung von 100, einer bestandenen und einer nicht bestandenen Prüfung sowie Vorher- und Nachher-Texten auf Englisch und Deutsch.](https://werkbank-tools.github.io/assets/app-pictures/beacon-card.webp)
+*Illustration (Beispielverlauf):* Sie: „Prüfe diesen Beitragsentwurf, bevor ich ihn veröffentliche.“ Assistent: „Wertung: 62 / 100.“ Bestanden: Länge und Link. Zu verbessern: keine klare Handlungsaufforderung, zu viele Hashtags.
 
 - Sagen Sie Ihrem Stabschef, was Sie wollen. Beacon prüft es zuerst.
 - Baut ein Dual-Use-Tool: ein Web-Tool für Menschen plus MCP-Endpunkt und llms.txt-Eintrag für KI-Assistenten.

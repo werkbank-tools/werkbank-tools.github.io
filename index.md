@@ -36,9 +36,9 @@ Today: eng's email bridge works in the free Mac app. Send yourself a task with [
 
 [See Helm Mail](#app-helm-mail) · [Get eng free](https://github.com/werkbank-tools/eng/releases/latest)
 
-## Our apps in pictures
+## Our apps at a glance
 
-One picture per app, with its monthly price. Pictures show example data. Subscriptions are on the waitlist, so nothing is charged yet.
+One card per app, with its monthly price. Illustrations and pictures show example data. Subscriptions are on the waitlist, so nothing is charged yet.
 
 ### Helm Mail
 
@@ -46,7 +46,7 @@ Chief of Staff · $20/mo · waitlist
 
 Your chief of staff for email. It drafts replies in your tone, and you approve each one.
 
-![Helm Mail with example data: an inbox sorted into Needs you, Can wait, Promos and Private, with a drafted reply open.](https://werkbank-tools.github.io/assets/app-pictures/helm-mail-card.webp)
+*Illustration (example exchange):* You: "Reply to Dana about the invoice." Assistant: "Draft ready. Nothing is sent until you approve it." Buttons: Approve, Edit.
 
 - Sorts your inbox into Needs you, Can wait, Promos and Private.
 - Writes a draft reply for every message that needs you.
@@ -62,7 +62,7 @@ Essential · $79/mo · waitlist
 
 A Mac assistant for mail, calendar and files, only with the permissions you switch on. Helm Mail is included.
 
-![Helm Desktop with example data: a chat where Helm answers a customer's invoice question and prepares a Thursday call, next to a list of connected parts.](https://werkbank-tools.github.io/assets/app-pictures/helm-desktop-card.webp)
+*Illustration (example exchange):* You: "What's on today?" Assistant: "Good morning. 3 emails need you, 1 meeting at 2:00 PM, and one reply draft is ready." Tasks: answer the invoice question (draft ready), confirm Thursday's call, review the oven quote.
 
 - One chat for everything: tell Helm what to get done in plain words.
 - Helm Mail has its own tab in the same window.
@@ -79,7 +79,7 @@ In Essential: $79/mo · Pro $249/mo
 
 Beacon builds free tools for people and for SI assistants, hosts them and keeps the whole set in shape. You approve each step.
 
-![Beacon with example data: two post cards with a score out of 100, a passed and a failed check, and before and after captions in English and German.](https://werkbank-tools.github.io/assets/app-pictures/beacon-card.webp)
+*Illustration (example exchange):* You: "Check this post draft before I publish it." Assistant: "Score: 62 / 100." Passed: length and link. To fix: no clear call to action, too many hashtags.
 
 - Tell your chief of staff what you want. Beacon checks it first.
 - Builds a dual-use tool: a web tool for people plus an MCP endpoint and llms.txt entry for SI assistants.
