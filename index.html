@@ -316,6 +316,11 @@
   .hub-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; margin-top: auto; }
   .chip-muted { display: inline-flex; align-items: center; background: var(--black); color: var(--zink); border: 1px solid var(--stahl); padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
   .hub-top .chip-free, .hub-top .chip-orange { white-space: nowrap; }
+  /* phones: let long hub chips wrap instead of pushing the page wider (German home at 390px) */
+  @media (max-width: 480px) {
+    .hub-top { flex-wrap: wrap; }
+    .hub-top .chip-free, .hub-top .chip-orange { white-space: normal; }
+  }
 
   /* Price ladder */
   .app-prices { list-style: none; margin: 4px 0 12px; padding: 0; border-top: 1px solid var(--stahl); }
@@ -422,7 +427,7 @@ code,li{overflow-wrap:anywhere}
 .ladder8 .tier-price > span{white-space:nowrap}
 .ladder8 .tier-price small{font-size:12px;white-space:nowrap}
 @media (max-width:1020px){.ladder8{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media (max-width:760px){.ladder8{grid-template-columns:1fr;}.ladder8 .tier-price{font-size:32px}}
+@media (max-width:760px){.ladder8{grid-template-columns:minmax(0,1fr);}.ladder8 .tier-price{font-size:32px}}
 </style>
 </head>
 <body>
