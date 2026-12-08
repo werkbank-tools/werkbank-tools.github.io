@@ -655,9 +655,9 @@ For Americans: Feierabend, the moment work stops and the evening is yours. Engli
 For Germans: out of office, the auto-reply when you're away.
 The difference: out of office tells your inbox. Feierabend tells you. Today's emails? Tomorrow morning, 20 seconds a reply.
 
-### Thought Leadership Articles & Studio Essays
+### Articles and guides
 
-Deep dives on autonomous workflows, local-first privacy, and dual-national company building.
+Articles and guides on autonomous workflows, local-first privacy, and dual-national company building.
 
 BUILD JOURNAL · JANA, HUGO, BRUNO
 
