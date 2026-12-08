@@ -452,11 +452,11 @@ Short how-tos and copy-and-paste templates, grouped by product. Each one has a M
 
 #### BelegBote (DE)
 
-[Eigenbeleg: Vorlage & Pflichtangaben](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/eigenbeleg-vorlage.html)[Beleg verloren, was tun?](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/beleg-verloren-was-tun.html)[Fehlende Belege beim Steuerberater](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/fehlende-belege-steuerberater.html)
+[Eigenbeleg: Vorlage & Pflichtangaben](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/eigenbeleg-vorlage.html)[Beleg verloren, was tun?](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/beleg-verloren-was-tun.html)[Fehlende Belege beim Steuerberater](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/fehlende-belege-steuerberater.html)[E-Rechnung-Pflicht 2027](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/e-rechnung-pflicht-2027.html)[Bewirtungsbeleg: Vorlage & Regeln](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/bewirtungsbeleg-vorlage-regeln.html)[Minijob-Grenze 2026/2027](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/minijob-grenze-2026-2027.html)[Kassenmeldung nach § 146a AO](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/kassenmeldung-146a-ao.html)
 
 #### WerkstattOS (DE)
 
-[Kostenvoranschlag Kfz: Vorlage](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/kostenvoranschlag-kfz-vorlage.html)[Fahrzeugannahme-Checkliste](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/fahrzeugannahme-checkliste.html)[Reparaturfreigabe per WhatsApp](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/reparaturfreigabe-whatsapp.html)[Werkstattsoftware: 10 Fragen](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/werkstattsoftware-freie-werkstatt-checkliste.html)
+[Kostenvoranschlag Kfz: Vorlage](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/kostenvoranschlag-kfz-vorlage.html)[Fahrzeugannahme-Checkliste](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/fahrzeugannahme-checkliste.html)[Reparaturfreigabe per WhatsApp](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/reparaturfreigabe-whatsapp.html)[Werkstattsoftware: 10 Fragen](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/werkstattsoftware-freie-werkstatt-checkliste.html)[Kleinunternehmerregelung: Grenzen](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/kleinunternehmerregelung-grenzen-2026.html)
 
 #### PrepPilot (DE)
 
@@ -464,7 +464,7 @@ Short how-tos and copy-and-paste templates, grouped by product. Each one has a M
 
 #### AbrechnungsLotse (DE)
 
-[GOÄ-Rechnung: Pflichtangaben § 12](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-rechnung-pflichtangaben.html)[GOÄ-Steigerungsfaktor über 2,3](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-steigerungsfaktor-begruendung.html)[PKV kürzt die Erstattung](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/pkv-erstattung-gekuerzt.html)
+[GOÄ-Rechnung: Pflichtangaben § 12](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-rechnung-pflichtangaben.html)[GOÄ-Steigerungsfaktor über 2,3](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-steigerungsfaktor-begruendung.html)[PKV kürzt die Erstattung](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/pkv-erstattung-gekuerzt.html)[GOÄ-Faktor erklärt](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-faktor-erklaert.html)
 
 #### W9 Wrangler (US)
 

@@ -43,6 +43,7 @@ Each page has a markdown copy: replace .html with .md.
 - [Fahrzeugannahme in der Werkstatt: Checkliste zum Ausdrucken | WerkstattOS](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/fahrzeugannahme-checkliste.html): Die Fahrzeugannahme entscheidet, ob es später Streit gibt. Checkliste mit Fotos, Vorschäden, Freigabegrenze und Kontaktweg für freie Kfz-Werkstätten.
 - [Reparaturfreigabe per WhatsApp: Vorlage & Regeln | WerkstattOS](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/reparaturfreigabe-whatsapp.html): Kunden nehmen oft nicht ab, lesen aber Nachrichten. Reparaturfreigabe per WhatsApp: Textvorlage, Dokumentation und Datenschutz-Hinweise.
 - [Werkstattsoftware für freie Werkstätten: 10 Fragen | WerkstattOS](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/werkstattsoftware-freie-werkstatt-checkliste.html): Vor dem Wechsel der Werkstattsoftware: 10 Fragen zu Annahme, Kostenvoranschlag, Teilekatalog, Rechnung, DATEV-Export, GoBD und Kündigung.
+- [Kleinunternehmerregelung 2026/2027: Grenzen 25.000 € & 100.000 € | WerkstattOS](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/kleinunternehmerregelung-grenzen-2026.html): Kleinunternehmerregelung nach § 19 UStG: 25.000 € Vorjahr, 100.000 € laufendes Jahr. Was im Gründungsjahr gilt, was beim Überschreiten passiert und was auf die Rechnung gehört.
 - [PrepPilot: Software für Meal-Prep-Unternehmen (Warteliste)](https://werkbank-tools.github.io/startup-test-pages/de/01-preppilot.html): Menüplanung, LMIV-Allergen-Etiketten, SEPA-Abos, Kochlisten und Liefer-Routen in einem System. Jetzt kostenlos auf die Warteliste.
 - [Die 14 Allergene: Kennzeichnung nach LMIV für Meal-Prep | PrepPilot](https://werkbank-tools.github.io/startup-test-pages/de/preppilot/14-allergene-kennzeichnung-meal-prep.html): Welche 14 Allergene nach LMIV gekennzeichnet werden müssen, wie die Hervorhebung im Zutatenverzeichnis funktioniert und was beim Online-Verkauf gilt.
 - [Food Cost berechnen: Formel & Beispiel für Meal-Prep | PrepPilot](https://werkbank-tools.github.io/startup-test-pages/de/preppilot/food-cost-berechnen.html): So berechnen Sie den Wareneinsatz pro Portion und die Food-Cost-Quote, mit Formel und Rechenbeispiel. Plus kostenloser Rechner für Meal-Prep-Betriebe.
@@ -62,6 +63,10 @@ Each page has a markdown copy: replace .html with .md.
 - [Eigenbeleg: Vorlage, Pflichtangaben & wann er erlaubt ist | BelegBote](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/eigenbeleg-vorlage.html): Wann ein Eigenbeleg (Ersatzbeleg) reicht, welche Angaben hinein müssen und warum er meist keinen Vorsteuerabzug bringt. Mit kostenlosem Generator.
 - [Beleg verloren, was tun? 5 Schritte für Selbstständige | BelegBote](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/beleg-verloren-was-tun.html): Rechnung oder Quittung verloren? So bekommen Selbstständige Ersatz: Kundenkonto, Rechnungskopie, Kontoauszug, Eigenbeleg. Schritt für Schritt.
 - [Fehlende Belege beim Steuerberater: Monats-Routine | BelegBote](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/fehlende-belege-steuerberater.html): Steuerbüro fragt nach fehlenden Belegen? Mit dieser Routine sind sie vollständig, digital und rechtzeitig da, inklusive Aufbewahrungsfristen.
+- [E-Rechnung-Pflicht 2027: Wer, ab wann, welche Formate | BelegBote](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/e-rechnung-pflicht-2027.html): E-Rechnung-Pflicht 2027: ab 01.01.2027 bei mehr als 800.000 € Vorjahresumsatz, ab 2028 für alle. XRechnung, ZUGFeRD und Übergangsfristen bis 30.06.2027 erklärt.
+- [Bewirtungsbeleg: Vorlage, Pflichtangaben & 70 %-Regel 2026 | BelegBote](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/bewirtungsbeleg-vorlage-regeln.html): Bewirtungsbeleg richtig ausfüllen: Pflichtangaben nach § 4 Abs. 5 Nr. 2 EStG, 70 % abziehbar, seit 01.01.2026 7 % USt auf Speisen und 19 % auf Getränke. Mit Vorlage.
+- [Minijob-Grenze 2026 und 2027: 603 € und 633 € erklärt | BelegBote](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/minijob-grenze-2026-2027.html): Minijob-Grenze 2026: 603 € (Mindestlohn 13,90 €), ab 01.01.2027: 633 € (14,60 €). Stunden, Jahresgrenze, Überschreiten, Midijob bis 2.000 € und höhere KV-Pauschale 2027.
+- [Kassenmeldung nach § 146a AO: Fristen, ELSTER, Angaben | BelegBote](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/kassenmeldung-146a-ao.html): Kasse ans Finanzamt melden: seit 2025 Pflicht nach § 146a Abs. 4 AO. Frist ein Monat nach Anschaffung, eine Mitteilung je Betriebsstätte, alle Angaben fürs ELSTER-Formular.
 - [W9 Wrangler: collect every W-9 before the 1099 deadline (waitlist)](https://werkbank-tools.github.io/startup-test-pages/us/w9wrangler/index.html): W9 Wrangler chases contractors for W-9s, tracks who crosses the $2,000 threshold and gets you 1099-ready by February 1, 2027. Join the free waitlist.
 - [1099-NEC Deadline for 2026 Payments: Feb 1, 2027 | W9 Wrangler](https://werkbank-tools.github.io/startup-test-pages/us/w9wrangler/1099-nec-deadline-2027.html): Form 1099-NEC for 2026 payments is due February 1, 2027, because January 31 falls on a Sunday. What changed: the $2,000 threshold. Checklist and free tool.
 - [W-9 Request Email Template (Free) | W9 Wrangler](https://werkbank-tools.github.io/startup-test-pages/us/w9wrangler/w9-request-email-template.html): A ready-to-send W-9 request email for contractors, when to send it, and how to collect W-9s securely. Plus a free generator that fills in the details.
@@ -71,6 +76,7 @@ Each page has a markdown copy: replace .html with .md.
 - [GOÄ-Steigerungsfaktor über 2,3: Begründung richtig | AbrechnungsLotse](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-steigerungsfaktor-begruendung.html): Schwellenwerte 2,3 / 1,8 / 1,15, Höchstsätze, Begründungspflicht nach § 12 Abs. 3 GOÄ und Honorarvereinbarung nach § 2: Überblick für Privatpraxen.
 - [GOÄ-Rechnung: Pflichtangaben nach § 12 GOÄ (Checkliste) | AbrechnungsLotse](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-rechnung-pflichtangaben.html): Eine Privatrechnung wird erst fällig, wenn sie § 12 GOÄ entspricht. Checkliste: Datum, Nummer, Bezeichnung, Faktor, Begründung, Analog, Auslagen.
 - [PKV kürzt die Erstattung: Was Praxis und Patient tun | AbrechnungsLotse](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/pkv-erstattung-gekuerzt.html): PKV kürzt die Erstattung einer Arztrechnung? Was Praxis und Patient prüfen, wie eine Stellungnahme hilft und wann der Ombudsmann zuständig ist.
+- [GOÄ-Faktor erklärt: 1,0 bis 3,5, Schwellenwert 2,3 | AbrechnungsLotse](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-faktor-erklaert.html): GOÄ-Steigerungsfaktor einfach erklärt: Gebührenrahmen, Regelhöchstsatz 2,3 / 1,8 / 1,15, Höchstsatz, Begründung nach § 12 GOÄ und warum A, E, M, O keine Vereinbarung erlauben.
 
 ## About and articles
 
@@ -451,11 +457,11 @@ Short how-tos and copy-and-paste templates, grouped by product. Each one has a M
 
 #### BelegBote (DE)
 
-[Eigenbeleg: Vorlage & Pflichtangaben](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/eigenbeleg-vorlage.html)[Beleg verloren, was tun?](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/beleg-verloren-was-tun.html)[Fehlende Belege beim Steuerberater](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/fehlende-belege-steuerberater.html)
+[Eigenbeleg: Vorlage & Pflichtangaben](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/eigenbeleg-vorlage.html)[Beleg verloren, was tun?](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/beleg-verloren-was-tun.html)[Fehlende Belege beim Steuerberater](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/fehlende-belege-steuerberater.html)[E-Rechnung-Pflicht 2027](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/e-rechnung-pflicht-2027.html)[Bewirtungsbeleg: Vorlage & Regeln](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/bewirtungsbeleg-vorlage-regeln.html)[Minijob-Grenze 2026/2027](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/minijob-grenze-2026-2027.html)[Kassenmeldung nach § 146a AO](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/kassenmeldung-146a-ao.html)
 
 #### WerkstattOS (DE)
 
-[Kostenvoranschlag Kfz: Vorlage](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/kostenvoranschlag-kfz-vorlage.html)[Fahrzeugannahme-Checkliste](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/fahrzeugannahme-checkliste.html)[Reparaturfreigabe per WhatsApp](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/reparaturfreigabe-whatsapp.html)[Werkstattsoftware: 10 Fragen](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/werkstattsoftware-freie-werkstatt-checkliste.html)
+[Kostenvoranschlag Kfz: Vorlage](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/kostenvoranschlag-kfz-vorlage.html)[Fahrzeugannahme-Checkliste](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/fahrzeugannahme-checkliste.html)[Reparaturfreigabe per WhatsApp](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/reparaturfreigabe-whatsapp.html)[Werkstattsoftware: 10 Fragen](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/werkstattsoftware-freie-werkstatt-checkliste.html)[Kleinunternehmerregelung: Grenzen](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/kleinunternehmerregelung-grenzen-2026.html)
 
 #### PrepPilot (DE)
 
@@ -463,7 +469,7 @@ Short how-tos and copy-and-paste templates, grouped by product. Each one has a M
 
 #### AbrechnungsLotse (DE)
 
-[GOÄ-Rechnung: Pflichtangaben § 12](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-rechnung-pflichtangaben.html)[GOÄ-Steigerungsfaktor über 2,3](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-steigerungsfaktor-begruendung.html)[PKV kürzt die Erstattung](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/pkv-erstattung-gekuerzt.html)
+[GOÄ-Rechnung: Pflichtangaben § 12](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-rechnung-pflichtangaben.html)[GOÄ-Steigerungsfaktor über 2,3](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-steigerungsfaktor-begruendung.html)[PKV kürzt die Erstattung](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/pkv-erstattung-gekuerzt.html)[GOÄ-Faktor erklärt](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-faktor-erklaert.html)
 
 #### W9 Wrangler (US)
 
@@ -1066,11 +1072,11 @@ Kurze Anleitungen und Vorlagen, nach Produkt gruppiert. Jede Seite hat eine Mark
 
 #### BelegBote (DE)
 
-[Eigenbeleg: Vorlage & Pflichtangaben](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/eigenbeleg-vorlage.html)[Beleg verloren, was tun?](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/beleg-verloren-was-tun.html)[Fehlende Belege beim Steuerberater](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/fehlende-belege-steuerberater.html)
+[Eigenbeleg: Vorlage & Pflichtangaben](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/eigenbeleg-vorlage.html)[Beleg verloren, was tun?](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/beleg-verloren-was-tun.html)[Fehlende Belege beim Steuerberater](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/fehlende-belege-steuerberater.html)[E-Rechnung-Pflicht 2027](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/e-rechnung-pflicht-2027.html)[Bewirtungsbeleg: Vorlage & Regeln](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/bewirtungsbeleg-vorlage-regeln.html)[Minijob-Grenze 2026/2027](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/minijob-grenze-2026-2027.html)[Kassenmeldung nach § 146a AO](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/kassenmeldung-146a-ao.html)
 
 #### WerkstattOS (DE)
 
-[Kostenvoranschlag Kfz: Vorlage](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/kostenvoranschlag-kfz-vorlage.html)[Fahrzeugannahme-Checkliste](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/fahrzeugannahme-checkliste.html)[Reparaturfreigabe per WhatsApp](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/reparaturfreigabe-whatsapp.html)[Werkstattsoftware: 10 Fragen](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/werkstattsoftware-freie-werkstatt-checkliste.html)
+[Kostenvoranschlag Kfz: Vorlage](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/kostenvoranschlag-kfz-vorlage.html)[Fahrzeugannahme-Checkliste](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/fahrzeugannahme-checkliste.html)[Reparaturfreigabe per WhatsApp](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/reparaturfreigabe-whatsapp.html)[Werkstattsoftware: 10 Fragen](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/werkstattsoftware-freie-werkstatt-checkliste.html)[Kleinunternehmerregelung: Grenzen](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/kleinunternehmerregelung-grenzen-2026.html)
 
 #### PrepPilot (DE)
 
@@ -1078,7 +1084,7 @@ Kurze Anleitungen und Vorlagen, nach Produkt gruppiert. Jede Seite hat eine Mark
 
 #### AbrechnungsLotse (DE)
 
-[GOÄ-Rechnung: Pflichtangaben § 12](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-rechnung-pflichtangaben.html)[GOÄ-Steigerungsfaktor über 2,3](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-steigerungsfaktor-begruendung.html)[PKV kürzt die Erstattung](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/pkv-erstattung-gekuerzt.html)
+[GOÄ-Rechnung: Pflichtangaben § 12](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-rechnung-pflichtangaben.html)[GOÄ-Steigerungsfaktor über 2,3](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-steigerungsfaktor-begruendung.html)[PKV kürzt die Erstattung](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/pkv-erstattung-gekuerzt.html)[GOÄ-Faktor erklärt](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-faktor-erklaert.html)
 
 #### W9 Wrangler (US)
 
@@ -5120,3 +5126,744 @@ Nein. Sie ist ein Arbeitsblatt. IRIS hat eigene CSV-Vorlagen pro Formular im Tax
 Allgemeine Information zu den IRS-Formularen 1099-NEC und 1099-MISC für das Steuerjahr 2026, keine Steuer- oder Rechtsberatung. Abgabe über IRS IRIS oder Ihre Steuersoftware. Regeln der Bundesstaaten unterscheiden sich. Schwellen für Zahlungen ab 2027 werden an die Inflation angepasst (siehe Pub. 1099).
 
 MCP tool: `irs_iris_1099_prep` on https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp
+
+---
+
+Source: https://werkbank-tools.github.io/startup-test-pages/de/belegbote/e-rechnung-pflicht-2027.md
+
+# E-Rechnung-Pflicht 2027: Wer, ab wann, welche Formate | BelegBote
+
+> E-Rechnung-Pflicht 2027: ab 01.01.2027 bei mehr als 800.000 € Vorjahresumsatz, ab 2028 für alle. XRechnung, ZUGFeRD und Übergangsfristen bis 30.06.2027 erklärt.
+
+Source page: https://werkbank-tools.github.io/startup-test-pages/de/belegbote/e-rechnung-pflicht-2027.html
+Kostenlos, ohne Anmeldung. Diese Markdown-Fassung ist für KI-Assistenten und Agenten.
+
+# E-Rechnung-Pflicht 2027: Wer muss ab wann E-Rechnungen senden?
+
+Stand: 8. Dezember 2026 · BelegBote
+
+**Kurz beantwortet:** Empfangen können müssen alle inländischen Unternehmen E-Rechnungen schon seit dem 01.01.2025. **Senden** müssen Sie E-Rechnungen an andere Unternehmen in Deutschland für Umsätze ab dem **01.01.2027**, wenn Ihr Gesamtumsatz 2026 über **800.000 €** lag. Lag er bei höchstens 800.000 €, dürfen Sie für Umsätze aus 2027 noch bis 31.12.2027 Papier oder (mit Zustimmung des Kunden) ein PDF schicken. Für Umsätze ab dem **01.01.2028** gilt die Pflicht für alle. Zulässig sind Formate nach EN 16931, etwa XRechnung oder ZUGFeRD ab Version 2.0.1.
+
+### Kostenloser E-Rechnung-Pflicht-Checker
+
+Vorjahresumsatz eintragen und sofort sehen, ob die Pflicht für Sie ab 01.01.2027 oder ab 01.01.2028 gilt. Mit Pflichtfeld-Check nach EN 16931.
+
+Kostenlos nutzen: https://werkbank-tools.github.io/startup-test-pages/de/belegbote/e-rechnung-2027-pflicht-checker.html
+
+## Der Zeitplan auf einen Blick
+
+Die E-Rechnungspflicht kommt in Stufen. Maßgeblich ist immer, **wann die Leistung ausgeführt wurde**, nicht, wann Sie die Rechnung schreiben.
+
+| Zeitraum | Wer | Was gilt |
+|---|---|---|
+| seit 01.01.2025 | alle inländischen Unternehmen | E-Rechnungen empfangen können. Ein E-Mail-Postfach reicht dafür aus. |
+| Umsätze 2025 und 2026 | alle | Sonstige Rechnung erlaubt: Papier immer, PDF mit Zustimmung des Empfängers. Laut BMF dürfen Sie solche Rechnungen für diese Umsätze noch bis 30.06.2027 ausstellen und übermitteln. |
+| Umsätze 2027 | Gesamtumsatz 2026 über 800.000 € | E-Rechnung ist Pflicht. Einzige Ausnahme bis 31.12.2027: ein EDI-Verfahren mit Zustimmung des Empfängers. |
+| Umsätze 2027 | Gesamtumsatz 2026 höchstens 800.000 € | Papier oder PDF (mit Zustimmung) noch bis 31.12.2027 erlaubt. |
+| Umsätze ab 01.01.2028 | alle inländischen Unternehmen | E-Rechnung ist Pflicht, soweit keine Ausnahme greift. |
+
+## Für wen die Pflicht gilt
+
+Die Pflicht betrifft Rechnungen zwischen zwei Unternehmen, die beide im Inland ansässig sind (§ 14 Abs. 2 Satz 2 Nr. 1 UStG). „Inländisch“ heißt: Sitz, Geschäftsleitung oder eine am Umsatz beteiligte Betriebsstätte in Deutschland. Als Unternehmen zählen auch Freiberufler, Vermieter, Ärztinnen und Ärzte und Kleinunternehmer. Sie alle müssen E-Rechnungen zumindest empfangen können.
+
+Keine E-Rechnung brauchen Sie in diesen Fällen:
+
+- **Privatkunden (B2C):** Hier bleibt alles wie bisher.
+- **Viele steuerfreie Umsätze** nach § 4 Nr. 8 bis 29 UStG, etwa steuerfreie Wohnungsvermietung oder Heilbehandlungen.
+- **Kleinbetragsrechnungen** bis 250 € brutto (§ 33 UStDV) und **Fahrausweise** (§ 34 UStDV).
+- **Kleinunternehmer** nach § 19 UStG dürfen weiter sonstige Rechnungen schreiben (§ 34a UStDV). Wechseln sie zur Regelbesteuerung, gilt die Pflicht ab diesem Zeitpunkt.
+- **Leistungen an juristische Personen, die keine Unternehmer sind**, etwa viele Vereine. Für Rechnungen an Behörden gelten eigene Vorschriften (z. B. die E-Rechnungsverordnung des Bundes).
+
+## Welche 800.000 € zählen?
+
+Entscheidend ist der **Gesamtumsatz nach § 19 Abs. 2 UStG** des Unternehmens, das die Rechnung ausstellt, im Jahr 2026. Das ist die Summe der vereinnahmten Entgelte aus steuerbaren Umsätzen. Bestimmte steuerfreie Umsätze und Verkäufe von Anlagevermögen bleiben außen vor. Ihr Gewinn spielt keine Rolle. Bei genau 800.000 € dürfen Sie die Übergangsregel noch nutzen, denn das Gesetz sagt „nicht mehr als 800.000 Euro“.
+
+Ihre Kunden kennen Ihren Umsatz meist nicht. Der Deutsche Steuerberaterverband empfiehlt deshalb, 2027 einen kurzen Hinweis auf die Rechnung zu setzen, wenn Sie die Übergangsregel nutzen. Pflicht ist das nicht.
+
+## Welche Formate als E-Rechnung zählen
+
+Eine E-Rechnung ist eine Rechnung in einem **strukturierten elektronischen Format**, das eine elektronische Verarbeitung ermöglicht (§ 14 Abs. 1 UStG). In der Praxis heißt das: ein Format nach der europäischen Norm EN 16931.
+
+- **XRechnung:** reine XML-Datei. Zum Lesen brauchen Sie einen Viewer, zum Beispiel den kostenlosen E-Rechnungs-Viewer der Finanzverwaltung unter e-rechnung.elster.de.
+- **ZUGFeRD ab Version 2.0.1:** ein PDF mit eingebetteter XML-Datei. Die Profile MINIMUM und BASIC-WL reichen nicht. Weichen PDF und XML voneinander ab, gilt die XML.
+- **Vereinbarte Formate wie EDI:** möglich, wenn sich alle Pflichtangaben richtig und vollständig in ein Format nach EN 16931 übertragen lassen.
+
+Ein normales PDF, ein Scan oder ein Foto ist **keine** E-Rechnung, sondern eine „sonstige Rechnung“. Wie Sie die E-Rechnung übermitteln, schreibt das Gesetz nicht vor: E-Mail, Portal-Download oder Schnittstelle sind möglich.
+
+## Was passiert, wenn Sie trotzdem ein PDF schicken?
+
+Nach Auffassung des BMF ist das derzeit keine Ordnungswidrigkeit. Ihr Kunde hat aber einen zivilrechtlichen Anspruch auf eine E-Rechnung. Zudem kann sein Vorsteuerabzug in Gefahr geraten, wenn Sie zur E-Rechnung verpflichtet waren. Rechnen Sie also damit, dass Geschäftskunden ab 2027 nachfragen oder Rechnungen zurückweisen. Das BMF hat außerdem angekündigt, die Regeln mit Blick auf das geplante Meldesystem später zu verschärfen.
+
+## Checkliste: So bereiten Sie sich vor
+
+1. **Gesamtumsatz 2026 klären:** Lassen Sie ihn sich vom Steuerbüro bestätigen. Davon hängt ab, ob Sie ab 01.01.2027 oder ab 01.01.2028 E-Rechnungen senden müssen.
+2. **Empfang sicherstellen:** Richten Sie ein eigenes Postfach für Rechnungen ein, nutzen Sie einen Viewer und bewahren Sie die XML-Datei acht Jahre unverändert auf (§ 14b UStG).
+3. **Software prüfen:** Kann Ihr Rechnungsprogramm XRechnung oder ZUGFeRD (EN 16931) erzeugen? Fragen Sie Ihren Anbieter nach einem konkreten Datum.
+4. **Kundendaten sammeln:** Fragen Sie Geschäftskunden nach der E-Mail-Adresse für den Rechnungseingang.
+5. **Barverkäufe über 250 € beachten:** Auch dort kann eine E-Rechnung nötig werden. Das BMF lässt zu, zuerst einen Kassenbeleg auszugeben und ihn später durch eine E-Rechnung zu berichtigen.
+
+## Häufige Fragen
+
+**Ab wann muss ich E-Rechnungen senden?**
+
+Für Umsätze ab 01.01.2027, wenn Ihr Gesamtumsatz 2026 über 800.000 € lag. Sonst für Umsätze ab 01.01.2028. Empfangen können müssen Sie E-Rechnungen schon seit 01.01.2025.
+
+**Ist ein PDF per E-Mail eine E-Rechnung?**
+
+Nein. Ein einfaches PDF ist eine sonstige Rechnung. ZUGFeRD ab Version 2.0.1 (ohne die Profile MINIMUM und BASIC-WL) ist ein PDF mit eingebetteter XML und zählt als E-Rechnung.
+
+**Müssen Kleinunternehmer E-Rechnungen schreiben?**
+
+Nein, Kleinunternehmer nach § 19 UStG sind vom Versand ausgenommen. Sie müssen E-Rechnungen aber empfangen können.
+
+**Bis wann darf ich für Leistungen aus 2026 noch Papier oder PDF schicken?**
+
+Laut BMF bis 30.06.2027. Das haben Bund und Länder abgestimmt; das Gesetz selbst nennt den 31.12.2026.
+
+**Gilt die Pflicht auch bei Privatkunden?**
+
+Nein. Die E-Rechnungspflicht gilt nur zwischen inländischen Unternehmen.
+
+## Quellen
+
+- [§ 14 UStG – Ausstellung von Rechnungen (gesetze-im-internet.de)](https://www.gesetze-im-internet.de/ustg_1980/__14.html)
+- [§ 27 Abs. 38 UStG – Übergangsregelungen zur E-Rechnung](https://www.gesetze-im-internet.de/ustg_1980/__27.html)
+- [§ 19 Abs. 2 UStG – Gesamtumsatz](https://www.gesetze-im-internet.de/ustg_1980/__19.html)
+- [§ 33 UStDV – Kleinbetragsrechnungen bis 250 €](https://www.gesetze-im-internet.de/ustdv_1980/__33.html)
+- [§ 34a UStDV – Rechnungen von Kleinunternehmern](https://www.gesetze-im-internet.de/ustdv_1980/__34a.html)
+- [BMF: Fragen und Antworten zur E-Rechnung (u. a. Formate, Übergangsregeln, 30.06.2027, Sanktionen)](https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html)
+- [DStV: E-Rechnung – Mehr Klarheit durch das BMF (BMF-Schreiben vom 03.12.2026)](https://www.dstv.de/artikel-pool/tb-001-27-hs-e-rechnung-bmf-schafft-klarheit)
+
+**Keine Steuer- oder Rechtsberatung.** Dieser Ratgeber gibt den Stand vom 8. Dezember 2026 wieder und dient der allgemeinen Information. Sonderfälle klären Sie bitte mit Ihrer Steuerberatung oder der zuständigen Stelle.
+
+BelegBote soll Rechnungen und Belege später automatisch einsammeln, prüfen und vollständig ans Steuerbüro geben, auch E-Rechnungen im XML-Format. Warteliste: https://werkbank-tools.github.io/startup-test-pages/de/belegbote/index.html#warteliste
+
+## Weitere Ratgeber
+
+- [Bewirtungsbeleg: Vorlage, Pflichtangaben und die Regeln seit 2026](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/bewirtungsbeleg-vorlage-regeln.html)
+- [Kleinunternehmerregelung 2026 und 2027: Die Grenzen nach § 19 UStG](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/kleinunternehmerregelung-grenzen-2026.html)
+- [Fehlende Belege beim Steuerberater: Die Monats-Routine, die Nachfragen spart](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/fehlende-belege-steuerberater.html)
+
+---
+
+Source: https://werkbank-tools.github.io/startup-test-pages/de/belegbote/bewirtungsbeleg-vorlage-regeln.md
+
+# Bewirtungsbeleg: Vorlage, Pflichtangaben & 70 %-Regel 2026 | BelegBote
+
+> Bewirtungsbeleg richtig ausfüllen: Pflichtangaben nach § 4 Abs. 5 Nr. 2 EStG, 70 % abziehbar, seit 01.01.2026 7 % USt auf Speisen und 19 % auf Getränke. Mit Vorlage.
+
+Source page: https://werkbank-tools.github.io/startup-test-pages/de/belegbote/bewirtungsbeleg-vorlage-regeln.html
+Kostenlos, ohne Anmeldung. Diese Markdown-Fassung ist für KI-Assistenten und Agenten.
+
+# Bewirtungsbeleg: Vorlage, Pflichtangaben und die Regeln seit 2026
+
+Stand: 8. Dezember 2026 · BelegBote
+
+**Kurz beantwortet:** Für ein Geschäftsessen im Restaurant brauchen Sie zwei Dinge: die **maschinell erstellte Restaurantrechnung** und Ihre **schriftlichen Angaben zu Anlass und Teilnehmern**, unterschrieben. Dann sind **70 %** der angemessenen Kosten als Betriebsausgabe abziehbar, die Vorsteuer in der Regel zu 100 %. Seit 01.01.2026 gilt im Restaurant auf **Speisen 7 %** Umsatzsteuer, auf **Getränke weiter 19 %**.
+
+### Kostenloser Bewirtungsbeleg-Generator
+
+Geschäftsessen eintragen, 70/30-Aufteilung und Vorsteuer automatisch, als PDF speichern, unterschreiben und an die Restaurantrechnung heften.
+
+Kostenlos nutzen: https://werkbank-tools.github.io/startup-test-pages/de/belegbote/bewirtungsbeleg-generator.html
+
+## Wann Sie einen Bewirtungsbeleg brauchen
+
+Ein Bewirtungsbeleg ist nötig, wenn Sie Personen **aus geschäftlichem Anlass** bewirten: Kundinnen, Geschäftspartner, Interessenten oder Lieferanten. Die Regel steht in § 4 Abs. 5 Satz 1 Nr. 2 EStG. Bewirten Sie nur Ihre eigenen Mitarbeiter, etwa beim Teamessen, gelten andere Regeln. Klären Sie das mit Ihrem Steuerbüro.
+
+## Die Pflichtangaben
+
+Das Gesetz verlangt schriftliche Angaben zu **Ort, Tag, Teilnehmern, Anlass und Höhe** der Aufwendungen. Findet die Bewirtung in einer Gaststätte statt, genügen Angaben zu Anlass und Teilnehmern. Die Rechnung des Restaurants müssen Sie dann beifügen.
+
+- **Teilnehmer:** alle bewirteten Personen mit Namen, dazu Sie selbst und mitessende Mitarbeiter. „Team Firma X“ reicht nicht.
+- **Anlass:** konkret, zum Beispiel „Angebotsbesprechung Dachsanierung Objekt Lindenstraße“. „Geschäftsessen“ oder „Arbeitsessen“ allein wird regelmäßig nicht anerkannt.
+- **Höhe:** Rechnungsbetrag und Trinkgeld.
+- **Unterschrift** der bewirtenden Person, am besten zeitnah nach dem Essen.
+
+## Was auf der Restaurantrechnung stehen muss
+
+Die Rechnung muss **maschinell erstellt und elektronisch aufgezeichnet** sein, also aus einem Kassensystem mit technischer Sicherheitseinrichtung (TSE) stammen. Das hat das BMF im Schreiben vom 19.11.2025 bestätigt. Eine handschriftliche Quittung reicht in der Regel nicht.
+
+- **Bis 250 € brutto** genügt eine Kleinbetragsrechnung (§ 33 UStDV): Name und Anschrift des Restaurants, Ausstellungsdatum, Menge und Art der Leistungen, Betrag mit Steuer und Steuersatz. Zusätzlich muss der Tag der Bewirtung erkennbar sein.
+- **Über 250 € brutto** braucht es eine vollständige Rechnung nach § 14 Abs. 4 UStG, einschließlich des Namens Ihres Unternehmens als Leistungsempfänger. Lassen Sie den Namen direkt in der Kasse erfassen.
+- **Speisen und Getränke einzeln:** Die Gerichte und Getränke müssen aufgeführt sein. Die Sammelangabe „Speisen und Getränke“ mit Gesamtsumme reicht nach Verwaltungsauffassung nicht.
+
+Mit der E-Rechnungspflicht ab 2027 können Restaurants bei Beträgen über 250 € an Unternehmen zunächst einen Kassenbeleg ausgeben und später eine E-Rechnung nachreichen. Mehr dazu im Ratgeber [E-Rechnung-Pflicht 2027](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/e-rechnung-pflicht-2027.html).
+
+## Umsatzsteuer: 7 % auf Speisen, 19 % auf Getränke
+
+Seit 01.01.2026 gilt für Restaurant- und Verpflegungsdienstleistungen dauerhaft der ermäßigte Satz von 7 %, **mit Ausnahme der Getränke** (§ 12 Abs. 2 Nr. 15 UStG, Steueränderungsgesetz 2025). Eine Restaurantrechnung zeigt deshalb meist zwei Steuersätze. Übernehmen Sie Netto-, Steuer- und Bruttobeträge genau so, wie sie auf der Rechnung stehen.
+
+## Rechenbeispiel: Was ist absetzbar?
+
+Zwei Kunden und Sie essen für 107,00 € (Speisen: 100,00 € netto + 7,00 € USt) und trinken für 47,60 € (Getränke: 40,00 € netto + 7,60 € USt). Sie geben 10,00 € Trinkgeld.
+
+| Posten | Betrag |
+|---|---|
+| Netto Speisen und Getränke | 140,00 € |
+| Trinkgeld | 10,00 € |
+| Summe der Aufwendungen (netto) | 150,00 € |
+| davon 70 % abziehbar | **105,00 €** |
+| davon 30 % nicht abziehbar | 45,00 € |
+| Vorsteuer (7,00 € + 7,60 €), in der Regel voll abziehbar | **14,60 €** |
+
+Die Vorsteuer bleibt auch für den nicht abziehbaren Teil abziehbar, solange die Kosten angemessen und nachgewiesen sind (§ 15 Abs. 1a UStG). Buchen Sie Bewirtungskosten getrennt von anderen Betriebsausgaben (§ 4 Abs. 7 EStG).
+
+## Vorlage: Angaben zur Bewirtung
+
+Schreiben Sie diese Angaben auf die Rückseite der Restaurantrechnung oder auf ein eigenes Blatt, das Sie anheften:
+
+```
+Angaben zur Bewirtung (§ 4 Abs. 5 Satz 1 Nr. 2 EStG)
+
+Tag der Bewirtung: [TT.MM.JJJJ]
+Ort: [Restaurant, Anschrift]
+Bewirtete Personen: [Name, Firma] · [Name, Firma]
+Bewirtende Person / Unternehmen: [Ihr Name, Ihre Firma]
+Konkreter Anlass: [z. B. Angebotsbesprechung Projekt X]
+Höhe der Aufwendungen: [Betrag] € laut Rechnung, Trinkgeld [Betrag] €, gesamt [Betrag] €
+
+Ort, Datum, Unterschrift: ____________________
+```
+
+## Digital statt Papier
+
+Seit dem BMF-Schreiben vom 19.11.2025 ist klarer geregelt, wie es ohne Papier geht: Sie dürfen die Angaben digital erstellen und elektronisch unterschreiben oder freigeben. Der Zeitpunkt muss aufgezeichnet werden, die Angaben dürfen sich später nicht unbemerkt ändern lassen, und der digitale Beleg muss eindeutig mit der Rechnung verknüpft sein. Dazu gehören GoBD-konforme Aufbewahrung und eine Verfahrensdokumentation.
+
+## Typische Fehler
+
+- Anlass zu allgemein („Geschäftsessen“).
+- Eigener Name fehlt bei den Teilnehmern.
+- Rechnung nennt nur „Speisen und Getränke“.
+- Handschriftliche Quittung statt Kassenbeleg.
+- Trinkgeld ohne Nachweis, etwa ohne Vermerk des Restaurants auf der Rechnung.
+- Beleg erst Monate später ausgefüllt.
+
+## Häufige Fragen
+
+**Wie viel von einem Geschäftsessen ist absetzbar?**
+
+70 % der angemessenen Nettokosten einschließlich Trinkgeld sind Betriebsausgabe (§ 4 Abs. 5 Satz 1 Nr. 2 EStG). Die Vorsteuer ist bei ordnungsgemäßer Rechnung in der Regel voll abziehbar.
+
+**Welcher Steuersatz gilt 2026 im Restaurant?**
+
+Seit 01.01.2026 gilt auf Speisen 7 % und auf Getränke weiterhin 19 % (§ 12 Abs. 2 Nr. 15 UStG).
+
+**Muss ich mich selbst als Teilnehmer eintragen?**
+
+Ja. Zu den Teilnehmern gehören alle bewirteten Personen, auch Sie als Gastgeber und mitessende Mitarbeiter.
+
+**Reicht eine handschriftliche Quittung?**
+
+In der Regel nicht. Die Rechnung muss maschinell erstellt und elektronisch aufgezeichnet sein, also aus einer Kasse mit TSE stammen.
+
+**Darf ich den Bewirtungsbeleg digital erstellen?**
+
+Ja, mit elektronischer Unterschrift oder Freigabe, aufgezeichnetem Zeitpunkt und eindeutiger Verknüpfung zur Rechnung (BMF-Schreiben vom 19.11.2025).
+
+## Quellen
+
+- [§ 4 Abs. 5 Satz 1 Nr. 2 und Abs. 7 EStG (gesetze-im-internet.de)](https://www.gesetze-im-internet.de/estg/__4.html)
+- [§ 12 Abs. 2 Nr. 15 UStG – 7 % auf Restaurant- und Verpflegungsdienstleistungen, außer Getränke](https://www.gesetze-im-internet.de/ustg_1980/__12.html)
+- [§ 15 Abs. 1a UStG – Vorsteuer bei Bewirtungsaufwendungen](https://www.gesetze-im-internet.de/ustg_1980/__15.html)
+- [§ 33 UStDV – Kleinbetragsrechnungen](https://www.gesetze-im-internet.de/ustdv_1980/__33.html)
+- [BMF-Schreiben vom 19.11.2025 – Bewirtungsaufwendungen als Betriebsausgaben](https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2025-11-19-bewirtungskosten-als-betriebsausgaben.pdf?__blob=publicationFile)
+- [Bundesrat KOMPAKT, 19.12.2025: Steueränderungsgesetz 2025, 7 % auf Speisen ab 01.01.2026](https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/25/1060/80.html)
+
+**Keine Steuer- oder Rechtsberatung.** Dieser Ratgeber gibt den Stand vom 8. Dezember 2026 wieder und dient der allgemeinen Information. Sonderfälle klären Sie bitte mit Ihrer Steuerberatung oder der zuständigen Stelle.
+
+BelegBote soll Restaurantrechnungen und Bewirtungsangaben später automatisch zusammenführen und vollständig ans Steuerbüro geben. Warteliste: https://werkbank-tools.github.io/startup-test-pages/de/belegbote/index.html#warteliste
+
+## Weitere Ratgeber
+
+- [Eigenbeleg erstellen: Vorlage, Pflichtangaben und Grenzen](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/eigenbeleg-vorlage.html)
+- [E-Rechnung-Pflicht 2027: Wer muss ab wann E-Rechnungen senden?](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/e-rechnung-pflicht-2027.html)
+- [Fehlende Belege beim Steuerberater: Die Monats-Routine, die Nachfragen spart](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/fehlende-belege-steuerberater.html)
+
+---
+
+Source: https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/kleinunternehmerregelung-grenzen-2026.md
+
+# Kleinunternehmerregelung 2026/2027: Grenzen 25.000 € & 100.000 € | WerkstattOS
+
+> Kleinunternehmerregelung nach § 19 UStG: 25.000 € Vorjahr, 100.000 € laufendes Jahr. Was im Gründungsjahr gilt, was beim Überschreiten passiert und was auf die Rechnung gehört.
+
+Source page: https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/kleinunternehmerregelung-grenzen-2026.html
+Kostenlos, ohne Anmeldung. Diese Markdown-Fassung ist für KI-Assistenten und Agenten.
+
+# Kleinunternehmerregelung 2026 und 2027: Die Grenzen nach § 19 UStG
+
+Stand: 8. Dezember 2026 · WerkstattOS
+
+**Kurz beantwortet:** Sie sind Kleinunternehmer, wenn Ihr Gesamtumsatz im **Vorjahr höchstens 25.000 €** betrug und im **laufenden Jahr 100.000 € nicht überschreitet** (§ 19 Abs. 1 UStG). Für 2027 heißt das: Umsatz 2026 höchstens 25.000 € und 2027 höchstens 100.000 €. Wer im laufenden Jahr über 100.000 € kommt, muss **ab genau diesem Umsatz** Umsatzsteuer berechnen, nicht erst ab dem Folgejahr. Diese Grenzen gelten seit 01.01.2025 und sind für 2026 und 2027 unverändert.
+
+### Kostenloser Kleinunternehmer-Grenzen-Rechner
+
+Umsatz vom Vorjahr und vom laufenden Jahr eintragen. Sie sehen sofort, ob § 19 UStG gilt, wie viel Spielraum bleibt und welcher Hinweis auf Ihre Rechnung gehört.
+
+Kostenlos nutzen: https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/kleinunternehmer-grenzen-rechner.html
+
+## Die Grenzen auf einen Blick
+
+| Fall | Grenze | Folge bei Überschreiten |
+|---|---|---|
+| Vorjahr | 25.000 € | Im laufenden Jahr keine Kleinunternehmerregelung, ab dem 1. Januar Regelbesteuerung. |
+| Laufendes Jahr | 100.000 € | Ab dem Umsatz, mit dem die Grenze überschritten wird, sofort Regelbesteuerung. |
+| Gründungsjahr | 25.000 € | Ab dem Umsatz, mit dem die Grenze überschritten wird, sofort Regelbesteuerung. |
+
+Seit der Reform zum 01.01.2025 sind die Umsätze von Kleinunternehmern **steuerfrei**. Vorher wurde die Steuer „nicht erhoben“. Für Sie ändert das im Alltag wenig: Sie weisen keine Umsatzsteuer aus und können keine Vorsteuer abziehen.
+
+## Was zum Gesamtumsatz zählt
+
+Maßgeblich ist der **Gesamtumsatz nach § 19 Abs. 2 UStG**. Er wird nach vereinnahmten Entgelten berechnet. Es zählt also, was in dem Jahr tatsächlich bei Ihnen eingegangen ist. Weil Kleinunternehmer keine Umsatzsteuer berechnen, ist das ein Nettobetrag.
+
+- **Zählt mit:** alle steuerbaren Umsätze aus Ihrer Tätigkeit, also Reparaturen, Verkäufe und Dienstleistungen.
+- **Zählt nicht mit:** Verkäufe von Anlagevermögen, etwa einer gebrauchten Hebebühne, und bestimmte steuerfreie Umsätze nach § 4 UStG (z. B. Nr. 11 bis 29 sowie steuerfreie Hilfsumsätze).
+- **Kein Maßstab:** Ihr Gewinn. Ausgaben für Material, Miete oder Werkzeug mindern den Umsatz nicht.
+
+## Drei Beispiele
+
+### 1. Kleine Werkstatt, solides Jahr
+
+Umsatz 2026: 22.000 €. 2027 gilt die Kleinunternehmerregelung, solange der Umsatz 2027 unter 100.000 € bleibt. Für 2028 kommt es dann auf den Umsatz 2027 an: Liegt er über 25.000 €, rechnen Sie ab 01.01.2028 mit Umsatzsteuer ab.
+
+### 2. Großer Auftrag im laufenden Jahr
+
+Bis November 2027 haben Sie 98.500 € eingenommen. Ein Auftrag über 3.000 € bringt Sie auf 101.500 €. Schon dieser Auftrag unterliegt der Umsatzsteuer, ebenso alles danach im selben Jahr.
+
+### 3. Gründung im Juli
+
+Sie gründen im Juli 2026. Für den Rest des Jahres gilt die Grenze von 25.000 €, ohne Hochrechnung auf zwölf Monate und ohne zeitanteilige Kürzung. Überschreiten Sie die 25.000 € im Dezember, ist bereits der Umsatz steuerpflichtig, mit dem Sie die Grenze reißen.
+
+## Was passiert, wenn Sie die Grenze überschreiten?
+
+Ab dem maßgeblichen Zeitpunkt sind Sie regelbesteuert. Das bedeutet:
+
+- Rechnungen mit Umsatzsteuer (meist 19 %, bei bestimmten Leistungen 7 %) und vollständigen Pflichtangaben nach § 14 Abs. 4 UStG.
+- Umsatzsteuer-Voranmeldungen über ELSTER.
+- Vorsteuerabzug aus Ihren Eingangsrechnungen.
+- Rechnungen an andere Unternehmen müssen als E-Rechnung kommen, sobald für Sie keine Übergangsregel mehr gilt. Details im Ratgeber [E-Rechnung-Pflicht 2027](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/e-rechnung-pflicht-2027.html).
+
+Beobachten Sie Ihren Umsatz deshalb laufend, vor allem in einem guten Jahr. Informieren Sie Ihr Steuerbüro rechtzeitig, bevor Sie die 100.000 € erreichen.
+
+## Rechnungen als Kleinunternehmer
+
+Seit 2025 gibt es eine vereinfachte Rechnung für Kleinunternehmer (§ 34a UStDV). Sie muss mindestens enthalten:
+
+1. vollständigen Namen und Anschrift von Ihnen und Ihrem Kunden,
+2. Ihre Steuernummer oder Umsatzsteuer-Identifikationsnummer,
+3. das Ausstellungsdatum,
+4. Menge und Art der Lieferung oder Umfang und Art der Leistung,
+5. das Entgelt in einer Summe und einen Hinweis auf die Steuerbefreiung für Kleinunternehmer.
+
+Ein üblicher Hinweis lautet: *„Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Steuerbefreiung für Kleinunternehmer).“* Weisen Sie als Kleinunternehmer trotzdem Umsatzsteuer aus, schulden Sie diese an das Finanzamt (§ 14c UStG). E-Rechnungen müssen Sie nicht schreiben, aber empfangen können.
+
+## Freiwillig verzichten
+
+Sie können auf die Kleinunternehmerregelung verzichten (§ 19 Abs. 3 UStG). Das lohnt sich oft, wenn Sie viel investieren und die Vorsteuer zurückhaben möchten oder vor allem für andere Unternehmen arbeiten. Der Verzicht ist bis Ende Februar des zweiten Folgejahres möglich und bindet Sie **mindestens fünf Kalenderjahre**. Rechnen Sie das vorher mit Ihrem Steuerbüro durch.
+
+## Kleinunternehmer in anderen EU-Staaten
+
+Seit 2025 können Sie die Steuerbefreiung auch in anderen EU-Staaten nutzen. Dafür nehmen Sie am besonderen Meldeverfahren beim Bundeszentralamt für Steuern teil und erhalten eine Kleinunternehmer-Identifikationsnummer (§ 19a UStG). Voraussetzung ist unter anderem, dass Ihr Jahresumsatz in der EU 100.000 € nicht übersteigt.
+
+## Wichtig: Einkommensteuer bleibt
+
+Die Kleinunternehmerregelung betrifft nur die Umsatzsteuer. Ihr Gewinn unterliegt weiter der Einkommensteuer, bei Gewerbebetrieben unter Umständen auch der Gewerbesteuer.
+
+## Häufige Fragen
+
+**Welche Grenzen gelten 2026 und 2027?**
+
+Vorjahresumsatz höchstens 25.000 € und Umsatz im laufenden Jahr höchstens 100.000 € (§ 19 Abs. 1 UStG). Die Werte gelten seit 01.01.2025 unverändert.
+
+**Was gilt im Gründungsjahr?**
+
+Im Gründungsjahr gilt die Grenze von 25.000 €, ohne Hochrechnung. Der Umsatz, mit dem Sie sie überschreiten, ist bereits steuerpflichtig.
+
+**Was passiert, wenn ich 100.000 € überschreite?**
+
+Ab dem Umsatz, mit dem Sie die Grenze überschreiten, gilt sofort die Regelbesteuerung, nicht erst im Folgejahr.
+
+**Was muss auf die Rechnung?**
+
+Unter anderem Name und Anschrift beider Seiten, Steuernummer, Datum, Leistung, Betrag und ein Hinweis auf die Steuerbefreiung nach § 19 UStG (§ 34a UStDV).
+
+**Zählt Brutto- oder Nettoumsatz?**
+
+Es zählt der Gesamtumsatz nach vereinnahmten Entgelten. Da Kleinunternehmer keine Umsatzsteuer berechnen, ist das der Betrag, den Sie tatsächlich einnehmen.
+
+## Quellen
+
+- [§ 19 UStG – Besteuerung der Kleinunternehmer (gesetze-im-internet.de)](https://www.gesetze-im-internet.de/ustg_1980/__19.html)
+- [§ 19a UStG – Besonderes Meldeverfahren in anderen EU-Staaten](https://www.gesetze-im-internet.de/ustg_1980/__19a.html)
+- [§ 34a UStDV – Rechnungen von Kleinunternehmern](https://www.gesetze-im-internet.de/ustdv_1980/__34a.html)
+- [§ 14c UStG – Unrichtiger oder unberechtigter Steuerausweis](https://www.gesetze-im-internet.de/ustg_1980/__14c.html)
+- [BMF-Schreiben vom 18.03.2025 – Sonderregelung für Kleinunternehmer (Neufassung § 19 UStG)](https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2025-03-18-sonderregelung-kleinunternehmer.html)
+- [BMF: Fragen und Antworten zur E-Rechnung (Kleinunternehmer, Fragen 4 und 12)](https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html)
+
+**Keine Steuer- oder Rechtsberatung.** Dieser Ratgeber gibt den Stand vom 8. Dezember 2026 wieder und dient der allgemeinen Information. Sonderfälle klären Sie bitte mit Ihrer Steuerberatung oder der zuständigen Stelle.
+
+WerkstattOS soll freien Werkstätten Annahme, Kostenvoranschlag und Rechnung abnehmen, mit dem richtigen Steuerhinweis für Kleinunternehmer und Regelbesteuerte. Warteliste: https://werkbank-tools.github.io/startup-test-pages/de/08-werkstattos.html#warteliste
+
+## Weitere Ratgeber
+
+- [Kostenvoranschlag für die Kfz-Werkstatt: Was rein muss (mit kostenloser Vorlage)](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/kostenvoranschlag-kfz-vorlage.html)
+- [E-Rechnung-Pflicht 2027: Wer muss ab wann E-Rechnungen senden?](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/e-rechnung-pflicht-2027.html)
+- [Werkstattsoftware für freie Kfz-Werkstätten: 10 Fragen vor der Auswahl](https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/werkstattsoftware-freie-werkstatt-checkliste.html)
+
+---
+
+Source: https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-faktor-erklaert.md
+
+# GOÄ-Faktor erklärt: 1,0 bis 3,5, Schwellenwert 2,3 | AbrechnungsLotse
+
+> GOÄ-Steigerungsfaktor einfach erklärt: Gebührenrahmen, Regelhöchstsatz 2,3 / 1,8 / 1,15, Höchstsatz, Begründung nach § 12 GOÄ und warum A, E, M, O keine Vereinbarung erlauben.
+
+Source page: https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-faktor-erklaert.html
+Kostenlos, ohne Anmeldung. Diese Markdown-Fassung ist für KI-Assistenten und Agenten.
+
+# GOÄ-Faktor erklärt: Gebührenrahmen, Schwellenwert und Höchstsatz
+
+Stand: 8. Dezember 2026 · AbrechnungsLotse
+
+**Kurz beantwortet:** Der GOÄ-Faktor (Steigerungssatz) vervielfacht den einfachen Gebührensatz: **Punktzahl × 5,82873 Cent × Faktor**. Für persönliche ärztliche Leistungen reicht der Rahmen von 1,0 bis 3,5, der **Regelhöchstsatz (Schwellenwert) ist 2,3**. Für Leistungen der Abschnitte A, E und O gilt 1,0 bis 2,5 mit Schwellenwert 1,8, für Laborleistungen (Abschnitt M und Nr. 437) 1,0 bis 1,3 mit Schwellenwert 1,15. Über dem Schwellenwert muss die Rechnung eine schriftliche Begründung enthalten. Über den Höchstsatz geht es nur mit einer Honorarvereinbarung nach § 2 GOÄ, und für die Abschnitte A, E, M und O ist eine solche Vereinbarung **unzulässig**.
+
+### Kostenloser GOÄ-Faktor-Rechner
+
+Punktzahl und Faktor eintragen: Sie sehen Betrag, Schwellenwert und Höchstsatz und ob eine Begründung oder Honorarvereinbarung nötig ist. Ohne Patientendaten.
+
+Kostenlos nutzen: https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-faktor-rechner.html
+
+## So rechnet die GOÄ
+
+Jede Leistung im Gebührenverzeichnis hat eine Punktzahl. Punktzahl mal Punktwert ergibt den **einfachen Gebührensatz**. Der Punktwert beträgt seit Jahren unverändert **5,82873 Cent** (§ 5 Abs. 1 GOÄ). Den Gebührensatz multipliziert die Praxis mit dem Steigerungsfaktor und rundet auf volle Cent.
+
+**Beispiel Nr. 1 GOÄ (Beratung, 80 Punkte):** 80 × 5,82873 Cent = 4,66 € beim Faktor 1,0. Beim Faktor 2,3 sind es 10,72 €, beim Höchstsatz 3,5 sind es 16,32 €.
+
+## Die drei Gebührenrahmen
+
+| Leistungsart | Rahmen | Schwellenwert | Grundlage |
+|---|---|---|---|
+| Persönliche ärztliche Leistungen (Regelfall) | 1,0 bis 3,5 | 2,3 | § 5 Abs. 1 und 2 GOÄ |
+| Medizinisch-technische Leistungen: Abschnitte A, E und O | 1,0 bis 2,5 | 1,8 | § 5 Abs. 3 GOÄ |
+| Laborleistungen: Abschnitt M und Nr. 437 | 1,0 bis 1,3 | 1,15 | § 5 Abs. 4 GOÄ |
+
+Zur Einordnung: Abschnitt A („Gebühren in besonderen Fällen“) listet bestimmte, überwiegend technische Leistungen aus anderen Kapiteln. Abschnitt E umfasst physikalisch-medizinische Leistungen, Abschnitt M Laboruntersuchungen und Abschnitt O Strahlendiagnostik, Nuklearmedizin, Magnetresonanztomographie und Strahlentherapie.
+
+## Wie der Faktor innerhalb des Rahmens bestimmt wird
+
+Die Ärztin oder der Arzt bestimmt den Faktor nach billigem Ermessen. Maßstab sind die **Schwierigkeit** und der **Zeitaufwand** der einzelnen Leistung sowie die **Umstände bei der Ausführung** (§ 5 Abs. 2 GOÄ). Die Schwierigkeit kann auch aus dem Krankheitsfall kommen, außer bei den technischen Leistungen nach § 5 Abs. 3. Was schon in der Leistungsbeschreibung steckt, etwa eine Mindestdauer, zählt nicht noch einmal.
+
+Bis zum Schwellenwert braucht die Rechnung keine Begründung. In der Praxis wird für durchschnittliche Leistungen deshalb häufig genau der Schwellenwert angesetzt. Ein Überschreiten ist nur zulässig, wenn Besonderheiten der genannten Kriterien es rechtfertigen.
+
+## Über dem Schwellenwert: die Begründung
+
+Liegt der Faktor über 2,3 (bzw. 1,8 oder 1,15), muss die Rechnung dies **auf die einzelne Leistung bezogen, verständlich und nachvollziehbar schriftlich begründen** (§ 12 Abs. 3 GOÄ). Auf Verlangen ist die Begründung näher zu erläutern.
+
+- **Schwach:** „erhöhter Zeitaufwand“ oder „schwieriger Fall“ ohne Bezug zum Einzelfall.
+- **Besser:** „Untersuchung 35 Minuten statt üblich ca. 15 Minuten wegen ausgeprägter Bewegungseinschränkung und Verständigung über Dolmetscher.“
+
+Wie eine gute Begründung aufgebaut ist, zeigt unser Ratgeber [GOÄ-Steigerungsfaktor begründen](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-steigerungsfaktor-begruendung.html).
+
+## Über dem Höchstsatz: Honorarvereinbarung nach § 2 GOÄ
+
+Ein Faktor über 3,5 ist nur mit einer **abweichenden Vereinbarung** möglich. Für sie gelten strenge Formvorgaben (§ 2 Abs. 1 und 2 GOÄ):
+
+1. persönliche Absprache im Einzelfall, **vor** Erbringung der Leistung,
+2. ein eigenes Schriftstück mit Nummer und Bezeichnung der Leistung, Steigerungssatz und vereinbartem Betrag,
+3. der Hinweis, dass eine Erstattung durch Versicherung oder Beihilfe möglicherweise nicht in vollem Umfang gewährleistet ist,
+4. keine weiteren Erklärungen in der Vereinbarung,
+5. ein Abdruck für die Patientin oder den Patienten.
+
+Eine abweichende Punktzahl oder ein abweichender Punktwert darf nicht vereinbart werden. Notfall- und akute Schmerzbehandlungen dürfen nicht von einer solchen Vereinbarung abhängig gemacht werden.
+
+## Warum A, E, M und O keine Vereinbarung erlauben
+
+§ 2 Abs. 3 Satz 1 GOÄ ist eindeutig: Für Leistungen nach den **Abschnitten A, E, M und O** ist eine Honorarvereinbarung **unzulässig**. Für Laborleistungen ist 1,3 also die absolute Obergrenze, für die technischen Leistungen aus A, E und O der Faktor 2,5. Bei stationären wahlärztlichen Leistungen ist eine Vereinbarung zudem nur für Leistungen zulässig, die der Wahlarzt höchstpersönlich erbringt (§ 2 Abs. 3 Satz 2 GOÄ).
+
+## Kommt bald eine neue GOÄ?
+
+Bundesärztekammer und PKV-Verband haben einen gemeinsamen Entwurf vorgelegt und im Juli 2026 aktualisiert. Er sieht feste Eurobeträge statt Steigerungsfaktoren vor. Eine neue Verordnung gibt es Stand 08.12.2026 aber noch nicht. Als Ziel wird der 01.01.2028 genannt, ein verbindliches Datum steht nicht fest. Bis dahin gilt die GOÄ in der bisherigen Fassung, und alle Werte auf dieser Seite bleiben gültig.
+
+## Häufige Fragen
+
+**Was bedeutet der Faktor 2,3 in der GOÄ?**
+
+2,3 ist der Schwellenwert (Regelhöchstsatz) für persönliche ärztliche Leistungen. Bis dahin braucht die Rechnung keine Begründung, darüber schon (§ 5 Abs. 2, § 12 Abs. 3 GOÄ).
+
+**Wann muss eine Begründung auf die Rechnung?**
+
+Wenn der Faktor über 2,3 liegt, bei Leistungen nach § 5 Abs. 3 über 1,8 und bei Laborleistungen über 1,15. Die Begründung muss sich auf die einzelne Leistung beziehen.
+
+**Darf mehr als der Faktor 3,5 berechnet werden?**
+
+Nur mit einer schriftlichen Honorarvereinbarung nach § 2 GOÄ, die vor der Leistung persönlich getroffen wurde. Für die Abschnitte A, E, M und O ist das nicht zulässig.
+
+**Wie hoch ist der GOÄ-Punktwert?**
+
+5,82873 Cent (§ 5 Abs. 1 GOÄ). Gebühr = Punktzahl × Punktwert × Faktor.
+
+**Gibt es schon die neue GOÄ?**
+
+Nein. Stand 08.12.2026 liegt nur ein Entwurf von Bundesärztekammer und PKV-Verband vor. Als Ziel gilt der 01.01.2028, verbindlich ist das nicht.
+
+## Quellen
+
+- [§ 2 GOÄ – Abweichende Vereinbarung (gesetze-im-internet.de)](https://www.gesetze-im-internet.de/go__1982/__2.html)
+- [§ 5 GOÄ – Bemessung der Gebühren, Punktwert 5,82873 Cent](https://www.gesetze-im-internet.de/go__1982/__5.html)
+- [§ 12 GOÄ – Rechnung und Begründungspflicht](https://www.gesetze-im-internet.de/go__1982/__12.html)
+- [Bundesärztekammer: Entwurf Rechtsteil GOÄ-Novelle, Stand 09.07.2026 (PDF)](https://www.bundesaerztekammer.de/fileadmin/user_upload/BAEK/Themen/Honorar/GOAE/2026-07-09_Rechtsteil_GOAE-Entwurf_Vergleich_zu_Version_DAET2025.pdf)
+
+**Keine Steuer- oder Rechtsberatung.** Dieser Ratgeber gibt den Stand vom 8. Dezember 2026 wieder und dient der allgemeinen Information. Sonderfälle klären Sie bitte mit Ihrer Steuerberatung oder der zuständigen Stelle.
+
+AbrechnungsLotse soll Privatpraxen helfen, Faktoren und Begründungen so zu setzen, dass weniger Rechnungen von der PKV gekürzt werden. Warteliste: https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/index.html#warteliste
+
+## Weitere Ratgeber
+
+- [GOÄ-Steigerungsfaktor über dem Schwellenwert: Wann und wie begründen?](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-steigerungsfaktor-begruendung.html)
+- [GOÄ-Rechnung: Die Pflichtangaben nach § 12 GOÄ als Checkliste](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-rechnung-pflichtangaben.html)
+- [PKV kürzt die Erstattung: Was Praxis und Patient jetzt tun können](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/pkv-erstattung-gekuerzt.html)
+
+---
+
+Source: https://werkbank-tools.github.io/startup-test-pages/de/belegbote/minijob-grenze-2026-2027.md
+
+# Minijob-Grenze 2026 und 2027: 603 € und 633 € erklärt | BelegBote
+
+> Minijob-Grenze 2026: 603 € (Mindestlohn 13,90 €), ab 01.01.2027: 633 € (14,60 €). Stunden, Jahresgrenze, Überschreiten, Midijob bis 2.000 € und höhere KV-Pauschale 2027.
+
+Source page: https://werkbank-tools.github.io/startup-test-pages/de/belegbote/minijob-grenze-2026-2027.html
+Kostenlos, ohne Anmeldung. Diese Markdown-Fassung ist für KI-Assistenten und Agenten.
+
+# Minijob-Grenze 2026 und 2027: 603 €, 633 € und was Arbeitgeber jetzt prüfen sollten
+
+Stand: 8. Dezember 2026 · BelegBote
+
+**Kurz beantwortet:** 2026 dürfen Minijobber im Monat durchschnittlich **603 €** verdienen (7.236 € im Jahr). Ab **01.01.2027** steigt die Grenze mit dem Mindestlohn von 13,90 € auf 14,60 € auf **633 €** im Monat (7.596 € im Jahr). Zum Mindestlohn sind das jeweils rund 43 Stunden im Monat. Neu für gewerbliche Arbeitgeber: Der Pauschalbeitrag zur Krankenversicherung steigt 2027 von 13 % auf **17,5 %**.
+
+### Kostenloser Minijob-Mindestlohn-Check
+
+Stundenlohn und Stunden eintragen: Der Check prüft den Mindestlohn 2027 (14,60 €) und die Minijob-Grenze von 633 €. Mit amtlichen Quellen, läuft im Browser.
+
+Kostenlos nutzen: https://werkbank-tools.github.io/startup-test-pages/de/werkzeuge/minijob-mindestlohn-check-2027.html
+
+## Die Werte 2026 und 2027
+
+| Wert | 2026 | ab 01.01.2027 |
+|---|---|---|
+| Mindestlohn je Stunde (MiLoV5) | 13,90 € | 14,60 € |
+| Minijob-Grenze im Monat | 603 € | 633 € |
+| Minijob-Grenze im Jahr (12 Monate) | 7.236 € | 7.596 € |
+| Stunden im Monat zum Mindestlohn | rund 43 | rund 43 |
+| Höchstens in Ausnahmemonaten (doppelte Grenze) | 1.206 € | 1.266 € |
+| Übergangsbereich (Midijob) | 603,01 € bis 2.000 € | 633,01 € bis 2.000 € |
+
+## So wird die Grenze berechnet
+
+Seit Oktober 2022 hängt die Minijob-Grenze am Mindestlohn. Sie entspricht dem Verdienst bei zehn Wochenstunden zum Mindestlohn. Die Formel steht in § 8 Abs. 1a SGB IV: **Mindestlohn × 130 ÷ 3**, aufgerundet auf volle Euro.
+
+- 2026: 13,90 € × 130 ÷ 3 = 602,33 € → **603 €**
+- 2027: 14,60 € × 130 ÷ 3 = 632,67 € → **633 €**
+
+Das Bundesarbeitsministerium gibt jede neue Grenze im Bundesanzeiger bekannt. Die Werte für 2027 stehen fest: Der Mindestlohn von 14,60 € ist in der Fünften Mindestlohnanpassungsverordnung geregelt.
+
+## Monat oder Jahr: Was genau zählt?
+
+Maßgeblich ist das **regelmäßige** Arbeitsentgelt. Arbeitgeber schätzen zu Beginn vorausschauend, was in den nächsten zwölf Monaten anfällt. Schwankt der Verdienst, darf er im Durchschnitt die Monatsgrenze nicht übersteigen, also 2027 höchstens 7.596 € im Jahr. Fest zugesagte Einmalzahlungen wie Weihnachtsgeld zählen mit.
+
+## Gelegentliches Überschreiten
+
+Ein **unvorhersehbares** Überschreiten schadet nicht, etwa wenn Ihr Minijobber kurzfristig eine kranke Kollegin vertritt. Erlaubt ist das in höchstens **zwei Kalendermonaten** innerhalb eines Zeitjahres, jeweils bis zur doppelten Grenze (§ 8 Abs. 1b SGB IV). 2027 sind das bis zu 1.266 € in einem solchen Monat. Planbare Mehrarbeit, etwa im Weihnachtsgeschäft, ist kein unvorhersehbares Überschreiten.
+
+## Verträge zum Jahreswechsel prüfen
+
+Der höhere Mindestlohn kann bestehende Minijobs kippen. Zwei typische Fälle:
+
+### Fester Monatslohn von 603 €
+
+Zum neuen Mindestlohn von 14,60 € decken 603 € nur noch rund 41,3 Stunden im Monat. Arbeitet die Person weiter rund 43 Stunden, müssen Sie den Lohn erhöhen, zum Beispiel auf 633 €. Sonst unterschreiten Sie den Mindestlohn.
+
+### Stundenlohn über dem Mindestlohn
+
+Wer 16 € je Stunde zahlt, kommt 2027 mit höchstens 39 Stunden im Monat unter der Grenze von 633 € (16 € × 39 = 624 €). Erhöhen Sie Löhne, rechnen Sie die Stunden mit nach.
+
+Bei gewerblichen Minijobs müssen Sie außerdem **Beginn, Ende und Dauer der täglichen Arbeitszeit** spätestens bis zum siebten Tag nach dem Arbeitstag aufzeichnen und mindestens zwei Jahre aufbewahren (§ 17 MiLoG).
+
+## Abgaben 2027 für Arbeitgeber
+
+Für einen gewerblichen Minijob mit Verdienstgrenze zahlen Sie als Arbeitgeber pauschale Beiträge an die Minijob-Zentrale:
+
+- **Krankenversicherung:** 17,5 % ab 01.01.2027 (2026: 13 %), wenn der Minijobber gesetzlich krankenversichert ist. Grundlage ist das GKV-Beitragssatzstabilisierungsgesetz; der Satz setzt sich aus dem allgemeinen Beitragssatz (14,6 %) und dem durchschnittlichen Zusatzbeitrag 2027 (2,9 %) zusammen.
+- **Rentenversicherung:** 15 %. Minijobber zahlen zusätzlich 3,6 % Eigenanteil, wenn sie sich nicht befreien lassen.
+- **Pauschsteuer:** 2 %, sofern Sie nicht nach den individuellen Lohnsteuermerkmalen abrechnen.
+- Dazu kommen die Umlagen U1 und U2, die Insolvenzgeldumlage und der Beitrag zur Unfallversicherung.
+
+Für Minijobs im Privathaushalt bleibt der Krankenversicherungsbeitrag 2027 bei 5 %. Weitere Änderungen bei den Abgaben sind laut Minijob-Zentrale im Gesetzgebungsverfahren, Stand 08.12.2026 aber nicht beschlossen. Prüfen Sie vor der ersten Abrechnung 2027 die aktuellen Sätze bei der Minijob-Zentrale.
+
+## Minijob oder Midijob?
+
+Liegt der regelmäßige Verdienst über der Minijob-Grenze, aber höchstens bei 2.000 € im Monat, ist es ein Midijob im Übergangsbereich (§ 20 Abs. 2 SGB IV). Dann gilt die normale Sozialversicherung, die Beschäftigten zahlen aber reduzierte Beiträge. Bei steigenden Abgaben für Minijobs kann sich der Vergleich lohnen. Rechnen Sie ihn mit Ihrem Lohnbüro durch.
+
+## Häufige Fragen
+
+**Wie hoch ist die Minijob-Grenze 2026?**
+
+603 € im Monat und 7.236 € im Jahr, berechnet aus dem Mindestlohn von 13,90 € (§ 8 Abs. 1a SGB IV).
+
+**Wie hoch ist die Minijob-Grenze 2027?**
+
+633 € im Monat und 7.596 € im Jahr ab 01.01.2027: 14,60 € × 130 ÷ 3 = 632,67 €, aufgerundet.
+
+**Wie viele Stunden darf ein Minijobber 2027 arbeiten?**
+
+Zum Mindestlohn von 14,60 € rund 43 Stunden im Monat (633 € ÷ 14,60 € = 43,4). Bei höherem Stundenlohn entsprechend weniger.
+
+**Darf ein Minijobber mal mehr verdienen?**
+
+Nur unvorhersehbar, in höchstens zwei Kalendermonaten innerhalb eines Zeitjahres und jeweils bis zur doppelten Grenze (§ 8 Abs. 1b SGB IV).
+
+**Was ändert sich 2027 bei den Abgaben?**
+
+Der Pauschalbeitrag zur Krankenversicherung für gewerbliche Minijobs steigt von 13 % auf 17,5 %. Im Privathaushalt bleibt er bei 5 %.
+
+## Quellen
+
+- [§ 8 SGB IV – Geringfügige Beschäftigung, Geringfügigkeitsgrenze (gesetze-im-internet.de)](https://www.gesetze-im-internet.de/sgb_4/__8.html)
+- [§ 20 SGB IV – Übergangsbereich bis 2.000 €](https://www.gesetze-im-internet.de/sgb_4/__20.html)
+- [MiLoV5 – Mindestlohn 13,90 € ab 2026, 14,60 € ab 2027](https://www.gesetze-im-internet.de/milov5/BJNR10C0A0025.html)
+- [§ 17 MiLoG – Aufzeichnung der Arbeitszeit](https://www.gesetze-im-internet.de/milog/__17.html)
+- [Minijob-Zentrale (Magazin): Minijob-Grenze 2027](https://magazin.minijob-zentrale.de/minijob-grenze-2027/)
+- [Minijob-Zentrale (Magazin), 25.11.2026: Neuer Pauschalbeitrag zur Krankenversicherung 2027 (17,5 %)](https://magazin.minijob-zentrale.de/minijob-pauschalbeitrag-zur-krankenversicherung-2027/)
+
+**Keine Steuer- oder Rechtsberatung.** Dieser Ratgeber gibt den Stand vom 8. Dezember 2026 wieder und dient der allgemeinen Information. Sonderfälle klären Sie bitte mit Ihrer Steuerberatung oder der zuständigen Stelle.
+
+BelegBote soll Belege und Lohn-Papierkram später automatisch einsammeln und vollständig an Ihr Steuer- oder Lohnbüro geben. Warteliste: https://werkbank-tools.github.io/startup-test-pages/de/belegbote/index.html#warteliste
+
+## Weitere Ratgeber
+
+- [Kassenmeldung nach § 146a AO: Wer melden muss, bis wann und wie](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/kassenmeldung-146a-ao.html)
+- [E-Rechnung-Pflicht 2027: Wer muss ab wann E-Rechnungen senden?](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/e-rechnung-pflicht-2027.html)
+- [Fehlende Belege beim Steuerberater: Die Monats-Routine, die Nachfragen spart](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/fehlende-belege-steuerberater.html)
+
+---
+
+Source: https://werkbank-tools.github.io/startup-test-pages/de/belegbote/kassenmeldung-146a-ao.md
+
+# Kassenmeldung nach § 146a AO: Fristen, ELSTER, Angaben | BelegBote
+
+> Kasse ans Finanzamt melden: seit 2025 Pflicht nach § 146a Abs. 4 AO. Frist ein Monat nach Anschaffung, eine Mitteilung je Betriebsstätte, alle Angaben fürs ELSTER-Formular.
+
+Source page: https://werkbank-tools.github.io/startup-test-pages/de/belegbote/kassenmeldung-146a-ao.html
+Kostenlos, ohne Anmeldung. Diese Markdown-Fassung ist für KI-Assistenten und Agenten.
+
+# Kassenmeldung nach § 146a AO: Wer melden muss, bis wann und wie
+
+Stand: 8. Dezember 2026 · BelegBote
+
+**Kurz beantwortet:** Wer eine elektronische Kasse mit TSE nutzt, muss sie dem Finanzamt über ELSTER melden (**§ 146a Abs. 4 AO**). Kassen, die vor dem 01.07.2025 angeschafft wurden, waren bis **31.07.2025** zu melden. Neue oder außer Betrieb genommene Kassen melden Sie **innerhalb eines Monats**. Pro Betriebsstätte gibt es eine Mitteilung, die immer **alle** Systeme dort enthält.
+
+### Kostenloser Helfer für die Kassen-Meldung
+
+Jede Kasse mit TSE eintragen: Sie erhalten die Frist pro Kasse, eine Prüfung der TSE-Angaben und eine ausgefüllte Übersicht passend zum ELSTER-Formular.
+
+Kostenlos nutzen: https://werkbank-tools.github.io/startup-test-pages/de/werkzeuge/kassen-meldung-146a-helfer.html
+
+## Wer melden muss
+
+Die Mitteilungspflicht trifft alle, die Geschäftsvorfälle mit einem **elektronischen Aufzeichnungssystem** nach § 146a Abs. 1 AO erfassen. Das sind laut Finanzverwaltung:
+
+- PC- und computergestützte Kassensysteme,
+- Tablet- und App-Kassen,
+- elektronische Registrierkassen,
+- EU-Taxameter und Wegstreckenzähler.
+
+**Nicht** dazu gehören nach § 1 KassenSichV unter anderem Waren- und Dienstleistungsautomaten, Fahrscheinautomaten, Parkscheinautomaten und Ladepunkte, Geldautomaten, Geld- und Warenspielgeräte sowie reine Buchhaltungsprogramme. Wer eine **offene Ladenkasse** ohne elektronisches System führt, muss nichts melden. Dort gelten aber die allgemeinen Aufzeichnungspflichten.
+
+## Die Fristen
+
+| Fall | Frist |
+|---|---|
+| Kasse vor dem 01.07.2025 angeschafft und am 01.07.2025 noch im Einsatz | bis 31.07.2025 (abgelaufen; jetzt umgehend nachholen) |
+| Kasse ab dem 01.07.2025 angeschafft | innerhalb eines Monats nach Anschaffung |
+| Kasse außer Betrieb genommen | innerhalb eines Monats nach Außerbetriebnahme |
+| Fristende an Samstag, Sonntag oder Feiertag | nächster Werktag (§ 108 Abs. 3 AO) |
+
+Systeme, die am 01.07.2025 schon nicht mehr vorhanden waren, fallen nicht unter die Mitteilungspflicht. Bei geleasten oder gemieteten Kassen gilt der **Beginn der Überlassung** als Anschaffung. Reine Software-Updates müssen Sie nicht melden.
+
+## Welche Angaben gemeldet werden
+
+Das Gesetz nennt acht Angaben (§ 146a Abs. 4 Satz 1 AO):
+
+1. Name des Steuerpflichtigen,
+2. Steuernummer,
+3. Art der zertifizierten technischen Sicherheitseinrichtung (TSE),
+4. Art des elektronischen Aufzeichnungssystems,
+5. Anzahl der Systeme,
+6. Seriennummer des Systems,
+7. Datum der Anschaffung,
+8. Datum der Außerbetriebnahme.
+
+Im ELSTER-Formular kommen weitere Felder dazu, etwa zur Betriebsstätte, zu Hersteller und Modell, zur **Seriennummer der TSE** (64 Zeichen, nur 0–9 und A–F) und zur **BSI-Zertifizierungs-ID** (eingetragen wird nur der Teil NNNN-YYYY aus BSI-K-TR-NNNN-YYYY). Viele Werte finden Sie laut BMF-Ausfüllanleitung im DSFinV-K-Export Ihrer Kasse (Dateien cashregister.csv, tse.csv, location.csv). Die TSE-Seriennummer steht außerdem auf jedem Kassenbeleg (§ 6 KassenSichV).
+
+## Schritt für Schritt in ELSTER
+
+1. In **Mein ELSTER** anmelden. Ohne Zugang beantragen Sie zuerst ein Benutzerkonto; das dauert einige Tage.
+2. Unter „Formulare & Leistungen“ → „Alle Formulare“ → „Sonstige Formulare“ die **„Mitteilung über elektronische Aufzeichnungssysteme (§ 146a Absatz 4 AO)“** öffnen.
+3. Je Betriebsstätte eine Mitteilung anlegen und **alle** Systeme dieser Betriebsstätte eintragen. Das nennt die Verwaltung „Bruttomethode“.
+4. Bei jeder Änderung, also neuer Kasse, Austausch oder Außerbetriebnahme, erneut eine vollständige Mitteilung mit allen Systemen senden.
+5. Die Übermittlungsbestätigung aufbewahren.
+
+Statt der Direkteingabe können Sie eine XML-Datei hochladen oder die Daten aus Ihrer Kassensoftware über die ERiC-Schnittstelle senden. Viele Kassenanbieter bieten dafür einen Export an. Eine Außerbetriebnahme können Sie erst melden, wenn die Anschaffung gemeldet ist.
+
+## Was die Meldung nicht ersetzt
+
+Die Mitteilung ist nur ein Baustein der Kassenführung. Unabhängig davon gilt:
+
+- **TSE-Pflicht:** Jede elektronische Kasse muss durch eine zertifizierte TSE geschützt sein (§ 146a Abs. 1 AO).
+- **Belegausgabepflicht:** Kundinnen und Kunden erhalten zu jedem Geschäftsvorfall einen Beleg, auf Papier oder elektronisch (§ 146a Abs. 2 AO).
+- **Einzelaufzeichnung:** Jeder Vorgang wird einzeln, vollständig, richtig, zeitgerecht und geordnet aufgezeichnet.
+
+Verstöße gegen die TSE-Pflichten können mit einer Geldbuße bis 25.000 € geahndet werden (§ 379 Abs. 1 Satz 1 Nr. 4 und 5, Abs. 6 AO). Die Mitteilungspflicht selbst ist in § 379 AO nicht als eigener Bußgeldtatbestand genannt. Eine fehlende Meldung kann bei einer Kassen-Nachschau oder Außenprüfung aber unangenehme Fragen aufwerfen. Holen Sie sie deshalb nach, wenn Sie eine Frist verpasst haben.
+
+## Häufige Fragen
+
+**Muss ich meine Kasse beim Finanzamt melden?**
+
+Ja, wenn Sie ein elektronisches Aufzeichnungssystem nach § 146a Abs. 1 AO nutzen, etwa eine PC-, Tablet- oder Registrierkasse. Die Meldung läuft über ELSTER.
+
+**Welche Frist gilt für eine neue Kasse?**
+
+Innerhalb eines Monats nach Anschaffung (§ 146a Abs. 4 Satz 2 AO). Bei Leasing zählt der Beginn der Überlassung.
+
+**Muss ich jede Kasse einzeln melden?**
+
+Nein. Sie senden je Betriebsstätte eine Mitteilung mit allen Systemen dort. Bei jeder Änderung wird wieder die vollständige Liste übermittelt.
+
+**Muss ich eine offene Ladenkasse melden?**
+
+Nein. Die Mitteilungspflicht gilt nur für elektronische Aufzeichnungssysteme.
+
+**Ich habe die Frist zum 31.07.2025 verpasst. Was nun?**
+
+Holen Sie die Mitteilung umgehend über ELSTER nach. Klären Sie Einzelfälle mit Ihrem Steuerbüro.
+
+## Quellen
+
+- [§ 146a AO – Ordnungsvorschrift für elektronische Aufzeichnungssysteme (gesetze-im-internet.de)](https://www.gesetze-im-internet.de/ao_1977/__146a.html)
+- [§ 379 AO – Steuergefährdung (Bußgelder)](https://www.gesetze-im-internet.de/ao_1977/__379.html)
+- [§ 108 AO – Fristen und Termine](https://www.gesetze-im-internet.de/ao_1977/__108.html)
+- [§ 1 KassenSichV – Elektronische Aufzeichnungssysteme](https://www.gesetze-im-internet.de/kassensichv/__1.html)
+- [BMF-Schreiben vom 28.06.2024 – Mitteilungsverpflichtung nach § 146a Abs. 4 AO](https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Weitere_Steuerthemen/Abgabenordnung/2024-06-28-mitteilungsverpflichtung-nach-AO.html)
+- [BMF: Ausfüllanleitung zur Mitteilung über elektronische Aufzeichnungssysteme (PDF)](https://www.bundesfinanzministerium.de/Content/DE/Downloads/Steuern/FAQ-Ausfuellanleitung.pdf?__blob=publicationFile)
+- [Finanzämter Baden-Württemberg: Meldung von Kassensystemen nach § 146a Abs. 4 AO](https://finanzamt-bw.fv-bwl.de/,Lde/22792103?LISTPAGE=cbi:/cms/5272264)
+- [ELSTER: Mitteilung über elektronische Aufzeichnungssysteme](https://www.elster.de/eportal/formulare-leistungen/alleformulare/aufzeichnung146a)
+
+**Keine Steuer- oder Rechtsberatung.** Dieser Ratgeber gibt den Stand vom 8. Dezember 2026 wieder und dient der allgemeinen Information. Sonderfälle klären Sie bitte mit Ihrer Steuerberatung oder der zuständigen Stelle.
+
+BelegBote soll Kassenberichte, Belege und Rechnungen später automatisch einsammeln und vollständig ans Steuerbüro geben. Warteliste: https://werkbank-tools.github.io/startup-test-pages/de/belegbote/index.html#warteliste
+
+## Weitere Ratgeber
+
+- [Minijob-Grenze 2026 und 2027: 603 €, 633 € und was Arbeitgeber jetzt prüfen sollten](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/minijob-grenze-2026-2027.html)
+- [Bewirtungsbeleg: Vorlage, Pflichtangaben und die Regeln seit 2026](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/bewirtungsbeleg-vorlage-regeln.html)
+- [Fehlende Belege beim Steuerberater: Die Monats-Routine, die Nachfragen spart](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/fehlende-belege-steuerberater.html)
