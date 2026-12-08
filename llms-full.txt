@@ -1381,7 +1381,7 @@ Nichts. Das Paket zeigt uns nur, was zu Ihrem Betrieb passen würde.
 
 **Was passiert mit meiner E-Mail?**
 
-Sie bekommen zuerst eine Bestätigungs-E-Mail. Danach nur Nachrichten zu PrepPilot, Abmeldung jederzeit.
+Wir schreiben Ihnen einmal, wenn es losgeht. Danach nur Nachrichten zu PrepPilot, Abmeldung jederzeit.
 
 **Was bedeutet der Gründerpreis?**
 
@@ -1444,7 +1444,7 @@ Nichts. Das Paket zeigt uns nur, welche Ausstattung zu Ihrer Werkstatt passen w�
 
 **Was passiert mit meiner E-Mail?**
 
-Sie bekommen zuerst eine Bestätigungs-E-Mail. Danach nur Nachrichten zu WerkstattOS, Abmeldung jederzeit. Details im Datenschutz.
+Wir schreiben Ihnen einmal, wenn es losgeht. Danach nur Nachrichten zu WerkstattOS, Abmeldung jederzeit. Details im Datenschutz.
 
 **Was bedeutet der Gründerpreis?**
 
@@ -1755,7 +1755,7 @@ Nein. Es soll Praxen und Abrechnungsstellen helfen, Kürzungen zu vermeiden, nic
 
 **Was kostet die Warteliste?**
 
-Nichts. Sie bekommen zuerst eine Bestätigungs-E-Mail, danach nur Nachrichten zu AbrechnungsLotse.
+Nichts. Wir schreiben Ihnen einmal, wenn es losgeht, danach nur Nachrichten zu AbrechnungsLotse.
 
 **Was bedeutet der Gründerpreis?**
 
@@ -2225,7 +2225,7 @@ Ziel ist ein Export, den Steuerbüros mit DATEV weiterverarbeiten können. Eine 
 
 **Was kostet die Warteliste?**
 
-Nichts. Sie bekommen zuerst eine Bestätigungs-E-Mail, danach nur Nachrichten zu BelegBote.
+Nichts. Wir schreiben Ihnen einmal, wenn es losgeht, danach nur Nachrichten zu BelegBote.
 
 **Was bedeutet der Gründerpreis?**
 
@@ -4116,7 +4116,7 @@ Only if you explicitly allow it for a specific task. By default you approve ever
 
 **What does the waitlist cost?**
 
-Nothing. You'll get a confirmation email first, then only Helm news. No payment details are collected.
+Nothing. We'll email you once when it opens, then only Helm news. No payment details are collected.
 
 **What is available today?**
 
@@ -4529,7 +4529,7 @@ Taxpayer ID numbers will never travel by plain email. We'll publish exactly how 
 
 **What does the waitlist cost?**
 
-Nothing. You'll get a confirmation email first, then only W9 Wrangler news.
+Nothing. We'll email you once when it opens, then only W9 Wrangler news.
 
 **What is the founding price?**
 
