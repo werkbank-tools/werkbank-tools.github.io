@@ -161,9 +161,9 @@ Ein Mac-Assistent für Mail, Kalender und Dateien – nur mit den Rechten, die S
 
 [Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
-Enge for MacBald
+[eng for Mac](https://github.com/werkbank-tools/eng/releases/latest)Gratis · Download
 
-Beschreiben Sie, was Sie wollen, und Enge baut es, testet es und behebt Probleme selbst. Die Browser-Version ist heute gratis (Enge Lite); die Mac-App ist unterwegs.
+Beschreiben Sie, was Sie wollen, und eng baut es, testet es und behebt Probleme selbst. Die Mac-App ist ein kostenloser Download, und die Browser-Version ist ebenfalls gratis (Enge Lite).
 
 [Beacon](https://werkbank-tools.github.io/suite.html#beacon)49 $/Monat · geplant
 

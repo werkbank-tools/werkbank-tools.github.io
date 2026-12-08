@@ -257,9 +257,9 @@ A Mac assistant that handles tasks across your mail, calendar and files, only wi
 
 [Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
-Enge for MacComing soon
+[eng for Mac](https://github.com/werkbank-tools/eng/releases/latest)Free · download
 
-Describe what you want and Enge builds it, tests it and fixes problems on its own. The browser version is free today (Enge Lite); the Mac app is on the way.
+Describe what you want and eng builds it, tests it and fixes problems on its own. The Mac app is a free download, and the browser version is free too (Enge Lite).
 
 [Beacon](https://werkbank-tools.github.io/suite.html#beacon)$49/mo · planned
 
