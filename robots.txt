@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# AI search and user-action bots: welcome
+# SI search and user-action bots: welcome
 User-agent: OAI-SearchBot
 Allow: /
 User-agent: ChatGPT-User

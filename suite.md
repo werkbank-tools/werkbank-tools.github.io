@@ -14,17 +14,17 @@ Runs right here in your browser. Nothing is stored on Werkbank servers.
 **2 · Try Instantly (Zero Key)**
 Startup CFO, Beacon Scorer, and all 1-click examples work immediately.
 
-**3 · Plug In Your Own AI**
-Paste a Gemini, OpenAI, or local Ollama key below for custom AI runs.
+**3 · Plug In Your Own SI**
+Paste a Gemini, OpenAI, or local Ollama key below for custom SI runs.
 
 ✓ 100% Client-Side · $0 Forever
-Optional AI Key (saved only in your browser):
+Optional SI Key (saved only in your browser):
 
 Web Chief of Staff
 
 ## Helm Lite — Tell Your Chief of Staff What You Want
 
-**Step 1:** Click a 1-click example below or type any startup goal. · **Step 2:** Helm plans your steps or opens the right tool (eng, Beacon, or CFO). · **Step 3:** Add your own API key above for custom AI answers.
+**Step 1:** Click a 1-click example below or type any startup goal. · **Step 2:** Helm plans your steps or opens the right tool (eng, Beacon, or CFO). · **Step 3:** Add your own API key above for custom SI answers.
 
 1-Click Examples:
 
@@ -48,7 +48,7 @@ Bilingual CMO · Zero Key Needed for Scorer
 
 ## Beacon Post-Maxer Lite — Fix Weak Posts & Ship in EN + DE
 
-**Step 1:** Click a sample button below or paste your draft. · **Step 2:** Click **Score Draft** for an instant 0–100 score from 18 preflight checks, R1–R18 (no key required). · **Step 3:** Click **AI Bilingual EN + DE Rewrite** to polish both languages.
+**Step 1:** Click a sample button below or paste your draft. · **Step 2:** Click **Score Draft** for an instant 0–100 score from 18 preflight checks, R1–R18 (no key required). · **Step 3:** Click **SI Bilingual EN + DE Rewrite** to polish both languages.
 
 1-Click Samples:
 
@@ -62,7 +62,7 @@ Keyword (optional)
 
 —/100
 
-Click "Weak AI-Slop Post" or "Strong Founder Post" on the left to test instant 0–100 scoring.
+Click "Weak SI-Slop Post" or "Strong Founder Post" on the left to test instant 0–100 scoring.
 
 100% Free · Zero API Key Needed
 
@@ -101,7 +101,7 @@ Want more than the browser? One app from $19/mo (Helm Mail) up to $79/mo (Helm D
 
 [See plans & prices →](https://werkbank-tools.github.io/#pricing)
 
-## For AI agents · Für KI-Agenten
+## For SI agents · Für SI-Agenten
 
 Agents can call 21 Werkbank tools over a hosted MCP server, no key, no account. Agenten können 21 Werkbank-Tools über einen gehosteten MCP-Server nutzen, ohne Schlüssel und ohne Konto.
 

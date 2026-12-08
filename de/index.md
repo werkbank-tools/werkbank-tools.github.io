@@ -6,11 +6,11 @@ lang: de
 
 # Werkbank: Nutzen Sie alle unsere Werkzeuge kostenlos
 
-✓ 100 % Kostenlose Kern-Suite · Eigener KI-Schlüssel
+✓ 100 % Kostenlose Kern-Suite · Eigener SI-Schlüssel
 
 # Nutzen Sie alle unsere Werkzeuge kostenlos.
 
-Entwickelt in unserem deutsch-amerikanischen Startup-Studio. Nutzen Sie Ihren eigenen KI-Stabschef, autonomen Entwickler, zweisprachigen Marketing-Assistenten und Startup-CFO direkt im Browser: kostenlos, ohne Konto, ohne Bindung. Mehr gewünscht? Holen Sie sich die vollen Apps, wann immer Sie bereit sind.
+Entwickelt in unserem deutsch-amerikanischen Startup-Studio. Nutzen Sie Ihren eigenen SI-Stabschef, autonomen Entwickler, zweisprachigen Marketing-Assistenten und Startup-CFO direkt im Browser: kostenlos, ohne Konto, ohne Bindung. Mehr gewünscht? Holen Sie sich die vollen Apps, wann immer Sie bereit sind.
 
 Die kostenlosen Tools brauchen keine Anmeldung. Sie laufen in Ihrem Browser, und Ihre Eingaben bleiben auf Ihrem Gerät: ein Kfz-Kostenvoranschlag in zwei Minuten, ein Eigenbeleg in einer Minute, ein 1099-NEC-Check in fünf Fragen.
 
@@ -73,7 +73,7 @@ Gratis
 0 € dauerhaft
 
 - Helm, eng, Beacon und CFO Lite im Browser
-- Eigener KI-Schlüssel, ohne Aufschlag
+- Eigener SI-Schlüssel, ohne Aufschlag
 - Alle kostenlosen Werkzeuge und Ratgeber in der Liste unten
 - Ohne Anmeldung sofort nutzbar
 
@@ -136,7 +136,7 @@ Was wir verkaufen oder verkaufen werden. Die Preise stehen oben bei den Tarifen.
 
 [Helm Mail](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Warteliste · 19 €/Monat
 
-Ihr KI-Stabschef fürs Postfach. E-Mail weiterleiten oder in CC setzen, Entwurf in Ihrem Ton erhalten und jede Antwort selbst freigeben. Geplant: 14 Tage kostenlos testen.
+Ihr SI-Stabschef fürs Postfach. E-Mail weiterleiten oder in CC setzen, Entwurf in Ihrem Ton erhalten und jede Antwort selbst freigeben. Geplant: 14 Tage kostenlos testen.
 
 [Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
@@ -172,13 +172,13 @@ Sofort nutzbar. Kein Konto. Die ersten vier sind die kostenlose Web-Suite.
 
 [Helm Lite](https://werkbank-tools.github.io/suite.html#helm)Gratis · Browser
 
-Sagen Sie Ihrem Stabschef auf Deutsch oder Englisch, was Sie wollen. Eigener KI-Schlüssel.
+Sagen Sie Ihrem Stabschef auf Deutsch oder Englisch, was Sie wollen. Eigener SI-Schlüssel.
 
 [Öffnen](https://werkbank-tools.github.io/suite.html#helm)
 
 [eng Lite](https://werkbank-tools.github.io/suite.html#enge)Gratis · Browser
 
-Seite oder Widget beschreiben, live beim Bauen zusehen, HTML exportieren. Eigener KI-Schlüssel.
+Seite oder Widget beschreiben, live beim Bauen zusehen, HTML exportieren. Eigener SI-Schlüssel.
 
 [Öffnen](https://werkbank-tools.github.io/suite.html#enge)
 
@@ -262,7 +262,7 @@ GOÄ-Betrag aus Punktzahl und Faktor, mit Schwellenwert, Höchstsatz und Begrün
 
 [Agent Handoff & Gate Builder](https://werkbank-tools.github.io/startup-test-pages/us/bot-relay/handoff-and-gate-builder.html)Gratis · US
 
-Arbeit von einem KI-Agenten an den nächsten übergeben, ohne Kontext zu verlieren, und prüfen, ob eine Aktion eine Freigabe braucht (englisch).
+Arbeit von einem SI-Agenten an den nächsten übergeben, ohne Kontext zu verlieren, und prüfen, ob eine Aktion eine Freigabe braucht (englisch).
 
 [Öffnen](https://werkbank-tools.github.io/startup-test-pages/us/bot-relay/handoff-and-gate-builder.html)
 
@@ -292,15 +292,15 @@ Wer braucht 2026 ein 1099-NEC oder 1099-MISC, Feld-Checkliste, CSV-Arbeitsblatt 
 
 ### Ratgeber & Vorlagen
 
-Kurze Anleitungen und Vorlagen, nach Produkt gruppiert. Jede Seite hat eine Markdown-Kopie für KI-Agenten.
+Kurze Anleitungen und Vorlagen, nach Produkt gruppiert. Jede Seite hat eine Markdown-Kopie für SI-Agenten.
 
 #### Helm · E-Mail-Vorlagen (DE)
 
-[Termin absagen per E-Mail](https://werkbank-tools.github.io/startup-test-pages/de/helm/termin-absagen-email-vorlage.html)[Meeting verschieben per E-Mail](https://werkbank-tools.github.io/startup-test-pages/de/helm/meeting-verschieben-email.html)[Höflich Nein sagen per E-Mail](https://werkbank-tools.github.io/startup-test-pages/de/helm/hoeflich-absagen-email.html)[KI-Assistent, der Ihren Desktop organisiert](https://werkbank-tools.github.io/startup-test-pages/de/helm/ki-assistent-desktop-organisieren.html)
+[Termin absagen per E-Mail](https://werkbank-tools.github.io/startup-test-pages/de/helm/termin-absagen-email-vorlage.html)[Meeting verschieben per E-Mail](https://werkbank-tools.github.io/startup-test-pages/de/helm/meeting-verschieben-email.html)[Höflich Nein sagen per E-Mail](https://werkbank-tools.github.io/startup-test-pages/de/helm/hoeflich-absagen-email.html)[SI-Assistent, der Ihren Desktop organisiert](https://werkbank-tools.github.io/startup-test-pages/de/helm/ki-assistent-desktop-organisieren.html)
 
 #### Helm · E-Mail-Vorlagen (US)
 
-[Polite decline email templates](https://werkbank-tools.github.io/startup-test-pages/us/helm/polite-decline-email-template.html)[Reschedule a meeting by email](https://werkbank-tools.github.io/startup-test-pages/us/helm/reschedule-meeting-email.html)[Follow-up email after no response](https://werkbank-tools.github.io/startup-test-pages/us/helm/follow-up-email-no-response.html)[AI chief of staff for founders](https://werkbank-tools.github.io/startup-test-pages/us/helm/ai-chief-of-staff-for-founders.html)
+[Polite decline email templates](https://werkbank-tools.github.io/startup-test-pages/us/helm/polite-decline-email-template.html)[Reschedule a meeting by email](https://werkbank-tools.github.io/startup-test-pages/us/helm/reschedule-meeting-email.html)[Follow-up email after no response](https://werkbank-tools.github.io/startup-test-pages/us/helm/follow-up-email-no-response.html)[SI chief of staff for founders](https://werkbank-tools.github.io/startup-test-pages/us/helm/ai-chief-of-staff-for-founders.html)
 
 #### BelegBote (DE)
 
@@ -328,7 +328,7 @@ Tragen Sie sich bei denen ein, die Sie nutzen würden. Es wird nichts abgebucht 
 
 [Helm (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Warteliste offen
 
-KI-Stabschef für Postfach und Desktop (englische Seite). Gratis-Antwortgenerator heute; Helm Mail und Helm Desktop auf der Warteliste.
+SI-Stabschef für Postfach und Desktop (englische Seite). Gratis-Antwortgenerator heute; Helm Mail und Helm Desktop auf der Warteliste.
 
 [Öffnen](https://werkbank-tools.github.io/startup-test-pages/us/helm/)
 
@@ -410,25 +410,25 @@ Website, Buchung, Pakete, Verträge und Zahlungen für Coaches in einem Tool.
 
 [Öffnen](https://werkbank-tools.github.io/startup-test-pages/de/07-coachwerk.html)
 
-### Für KI-Agenten
+### Für SI-Agenten
 
 Nutzen Sie unsere Werkzeuge aus Ihrem eigenen Agenten oder Ihrer Automatisierung.
 
-[Werkbank MCP](https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp)Gratis · für KI-Agenten
+[Werkbank MCP](https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp)Gratis · für SI-Agenten
 
-21 Offline-Werkzeuge für KI-Agenten: E-Mail-Antworten, Eigenbeleg, 1099-Checks, E-Rechnung 2027, Food-Cost und Allergen-Etiketten, Kfz-Kostenvoranschlag, GOÄ. Kein Konto, nichts gespeichert.
+21 Offline-Werkzeuge für SI-Agenten: E-Mail-Antworten, Eigenbeleg, 1099-Checks, E-Rechnung 2027, Food-Cost und Allergen-Etiketten, Kfz-Kostenvoranschlag, GOÄ. Kein Konto, nichts gespeichert.
 
 [npm](https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp)[GitHub](https://github.com/werkbank-tools/werkbank-mcp)[Offizielle MCP-Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.werkbank-tools)
 
-[Werkbank remote tools (no install)](https://werkbank-mcp-remote.ksystemnotifications.workers.dev/tools)Gratis · für KI-Agenten
+[Werkbank remote tools (no install)](https://werkbank-mcp-remote.ksystemnotifications.workers.dev/tools)Gratis · für SI-Agenten
 
 Dieselben 21 Werkzeuge im Web für Agenten und Automatisierungen (MCP und REST) mit OpenAPI-Datei für Custom GPTs, n8n und Zapier.
 
 [Werkzeugliste](https://werkbank-mcp-remote.ksystemnotifications.workers.dev/tools)[OpenAPI](https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json)
 
-[llms.txt](https://werkbank-tools.github.io/llms.txt)Gratis · für KI-Agenten
+[llms.txt](https://werkbank-tools.github.io/llms.txt)Gratis · für SI-Agenten
 
-Eine Textkarte aller Werkbank-Werkzeuge für KI-Suche und Assistenten. Jede Werkzeugseite hat auch eine Markdown-Kopie (.html durch .md ersetzen).
+Eine Textkarte aller Werkbank-Werkzeuge für SI-Suche und Assistenten. Jede Werkzeugseite hat auch eine Markdown-Kopie (.html durch .md ersetzen).
 
 [Öffnen](https://werkbank-tools.github.io/llms.txt)
 
@@ -557,7 +557,7 @@ Formular 1099-NEC für Zahlungen aus 2026 ist am 1. Februar 2027 fällig. Die 2.
 
 [Zum Artikel →](https://werkbank-tools.github.io/startup-test-pages/us/werkbank/who-maintains-that-1099-nec.html)
 
-## Für KI-Agenten
+## Für SI-Agenten
 
 Assistenten und Agenten können 21 unserer kostenlosen Tools direkt nutzen: ein gehosteter MCP-Server, ohne Schlüssel, ohne Konto. Jede Seite gibt es auch als Textfassung.
 

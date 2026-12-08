@@ -6,11 +6,11 @@ lang: en
 
 # Werkbank: use all of our tools for free
 
-✓ 100% Free Core Suite · Bring Your Own AI Key
+✓ 100% Free Core Suite · Bring Your Own SI Key
 
 # Use all of our tools for free.
 
-Built in our German and US startup studio. Run your own AI chief of staff, autonomous engineer, bilingual marketing assistant and startup CFO right in your browser: free, no account, no lock-in. Want more? Get the full apps whenever you are ready.
+Built in our German and US startup studio. Run your own SI chief of staff, autonomous engineer, bilingual marketing assistant and startup CFO right in your browser: free, no account, no lock-in. Want more? Get the full apps whenever you are ready.
 
 No signup for the free tools. They run in your browser, and what you type stays on your device: a repair quote in two minutes, a replacement receipt in one, a 1099-NEC check in five questions.
 
@@ -73,7 +73,7 @@ Free
 $0 forever
 
 - Helm, eng, Beacon and CFO Lite in your browser
-- Bring your own AI key, no markup
+- Bring your own SI key, no markup
 - Every free tool and guide in the list below
 - No account needed to start
 
@@ -136,7 +136,7 @@ What we sell or will sell. Prices are in the plans above.
 
 [Helm Mail](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Waitlist · $19/mo
 
-Your AI chief of staff for email. Forward or CC an email, get a draft reply in your tone, and approve every reply yourself. 14 days free planned at launch.
+Your SI chief of staff for email. Forward or CC an email, get a draft reply in your tone, and approve every reply yourself. 14 days free planned at launch.
 
 [Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
@@ -172,13 +172,13 @@ Open and use. No account. The first four are the Free Web Suite.
 
 [Helm Lite](https://werkbank-tools.github.io/suite.html#helm)Free · browser
 
-Tell your chief of staff what you want in plain English or German. Bring your own AI key.
+Tell your chief of staff what you want in plain English or German. Bring your own SI key.
 
 [Open](https://werkbank-tools.github.io/suite.html#helm)
 
 [eng Lite](https://werkbank-tools.github.io/suite.html#enge)Free · browser
 
-Describe a page or widget, watch it build live, export the HTML. Bring your own AI key.
+Describe a page or widget, watch it build live, export the HTML. Bring your own SI key.
 
 [Open](https://werkbank-tools.github.io/suite.html#enge)
 
@@ -262,7 +262,7 @@ GOÄ fee from points and multiplier, with threshold, maximum and whether a justi
 
 [Agent Handoff & Gate Builder](https://werkbank-tools.github.io/startup-test-pages/us/bot-relay/handoff-and-gate-builder.html)Free · US
 
-Hand work from one AI agent to the next without lost context, and check whether an action needs a human yes.
+Hand work from one SI agent to the next without lost context, and check whether an action needs a human yes.
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/us/bot-relay/handoff-and-gate-builder.html)
 
@@ -292,15 +292,15 @@ Who needs a 1099-NEC or 1099-MISC for 2026, field checklist, CSV worksheet and 2
 
 ### Guides & templates
 
-Short how-tos and copy-and-paste templates, grouped by product. Each one has a Markdown copy for AI agents.
+Short how-tos and copy-and-paste templates, grouped by product. Each one has a Markdown copy for SI agents.
 
 #### Helm · email templates (DE)
 
-[Termin absagen per E-Mail](https://werkbank-tools.github.io/startup-test-pages/de/helm/termin-absagen-email-vorlage.html)[Meeting verschieben per E-Mail](https://werkbank-tools.github.io/startup-test-pages/de/helm/meeting-verschieben-email.html)[Höflich Nein sagen per E-Mail](https://werkbank-tools.github.io/startup-test-pages/de/helm/hoeflich-absagen-email.html)[KI-Assistent, der Ihren Desktop organisiert](https://werkbank-tools.github.io/startup-test-pages/de/helm/ki-assistent-desktop-organisieren.html)
+[Termin absagen per E-Mail](https://werkbank-tools.github.io/startup-test-pages/de/helm/termin-absagen-email-vorlage.html)[Meeting verschieben per E-Mail](https://werkbank-tools.github.io/startup-test-pages/de/helm/meeting-verschieben-email.html)[Höflich Nein sagen per E-Mail](https://werkbank-tools.github.io/startup-test-pages/de/helm/hoeflich-absagen-email.html)[SI-Assistent, der Ihren Desktop organisiert](https://werkbank-tools.github.io/startup-test-pages/de/helm/ki-assistent-desktop-organisieren.html)
 
 #### Helm · email templates (US)
 
-[Polite decline email templates](https://werkbank-tools.github.io/startup-test-pages/us/helm/polite-decline-email-template.html)[Reschedule a meeting by email](https://werkbank-tools.github.io/startup-test-pages/us/helm/reschedule-meeting-email.html)[Follow-up email after no response](https://werkbank-tools.github.io/startup-test-pages/us/helm/follow-up-email-no-response.html)[AI chief of staff for founders](https://werkbank-tools.github.io/startup-test-pages/us/helm/ai-chief-of-staff-for-founders.html)
+[Polite decline email templates](https://werkbank-tools.github.io/startup-test-pages/us/helm/polite-decline-email-template.html)[Reschedule a meeting by email](https://werkbank-tools.github.io/startup-test-pages/us/helm/reschedule-meeting-email.html)[Follow-up email after no response](https://werkbank-tools.github.io/startup-test-pages/us/helm/follow-up-email-no-response.html)[SI chief of staff for founders](https://werkbank-tools.github.io/startup-test-pages/us/helm/ai-chief-of-staff-for-founders.html)
 
 #### BelegBote (DE)
 
@@ -328,7 +328,7 @@ Join the ones you would use. Nothing is charged and nothing can be bought yet.
 
 [Helm (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Waitlist open
 
-AI chief of staff for your inbox and desktop. Free reply generator today; Helm Mail $19/mo and Helm Desktop $79/mo on the waitlist.
+SI chief of staff for your inbox and desktop. Free reply generator today; Helm Mail $19/mo and Helm Desktop $79/mo on the waitlist.
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/us/helm/)
 
@@ -410,25 +410,25 @@ Website, booking, packages, contracts and payments for coaches in one tool.
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/de/07-coachwerk.html)
 
-### For AI agents
+### For SI agents
 
 Use our tools from your own agent or automation.
 
-[Werkbank MCP](https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp)Free · for AI agents
+[Werkbank MCP](https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp)Free · for SI agents
 
-21 offline tools for AI agents: email replies, Eigenbeleg, 1099 checks, E-Rechnung 2027, food cost and allergen labels, Kfz quotes, GOÄ. No account, nothing stored.
+21 offline tools for SI agents: email replies, Eigenbeleg, 1099 checks, E-Rechnung 2027, food cost and allergen labels, Kfz quotes, GOÄ. No account, nothing stored.
 
 [npm](https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp)[GitHub](https://github.com/werkbank-tools/werkbank-mcp)[Official MCP registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.werkbank-tools)
 
-[Werkbank remote tools (no install)](https://werkbank-mcp-remote.ksystemnotifications.workers.dev/tools)Free · for AI agents
+[Werkbank remote tools (no install)](https://werkbank-mcp-remote.ksystemnotifications.workers.dev/tools)Free · for SI agents
 
 The same 21 tools over the web for agents and automations (MCP and plain REST), with an OpenAPI file for Custom GPTs, n8n and Zapier.
 
 [Tool list](https://werkbank-mcp-remote.ksystemnotifications.workers.dev/tools)[OpenAPI](https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json)
 
-[llms.txt](https://werkbank-tools.github.io/llms.txt)Free · for AI agents
+[llms.txt](https://werkbank-tools.github.io/llms.txt)Free · for SI agents
 
-A plain-text map of every Werkbank tool, for AI search and assistants. Every tool page also has a Markdown copy (replace .html with .md).
+A plain-text map of every Werkbank tool, for SI search and assistants. Every tool page also has a Markdown copy (replace .html with .md).
 
 [Open](https://werkbank-tools.github.io/llms.txt)
 
@@ -557,7 +557,7 @@ Form 1099-NEC for 2026 payments is due Feb 1, 2027. The $2,000 threshold, what g
 
 [Read the article →](https://werkbank-tools.github.io/startup-test-pages/us/werkbank/who-maintains-that-1099-nec.html)
 
-## For AI agents
+## For SI agents
 
 Assistants and agents can use 21 of our free tools directly: a hosted MCP server, no key, no account. Every page also has a plain-text copy.
 
