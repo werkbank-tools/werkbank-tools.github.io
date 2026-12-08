@@ -1,0 +1,99 @@
+{
+  "name": "werkbank-mcp-remote",
+  "title": "Werkbank free tools",
+  "version": "0.3.2",
+  "description": "16 free tools for AI agents: German receipts (Eigenbeleg, Bewirtungsbeleg), E-Rechnung 2027 check, Kleinunternehmer (§ 19 UStG), GOÄ, car repair quotes, LMIV allergen labels, US 1099-NEC and W-9, email replies, agent handoff and approval gate. No key, no account, nothing stored.",
+  "website": "https://werkbank-tools.github.io/",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp"
+    }
+  ],
+  "authentication": {
+    "required": false
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@ksystemnotifications/werkbank-mcp",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "repository": "https://github.com/werkbank-tools/werkbank-mcp",
+  "registry_name": "io.github.werkbank-tools/werkbank-mcp",
+  "openapi": "https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json",
+  "llms_txt": "https://werkbank-tools.github.io/llms.txt",
+  "tools": [
+    {
+      "name": "inboxchef_reply",
+      "title": "Helm: Business email reply template (DE & EN)"
+    },
+    {
+      "name": "eigenbeleg_build",
+      "title": "BelegBote: Eigenbeleg (German substitute receipt)"
+    },
+    {
+      "name": "missing_receipts_checklist",
+      "title": "BelegBote: monthly missing-receipts check"
+    },
+    {
+      "name": "erechnung_2027_check",
+      "title": "BelegBote: German E-Rechnung 2027 mandate & EN 16931 validator"
+    },
+    {
+      "name": "bewirtungsbeleg_build",
+      "title": "BelegBote: German Bewirtungsbeleg (70/30 meal receipt)"
+    },
+    {
+      "name": "nec_1099_check",
+      "title": "W9 Wrangler: 2026 1099-NEC checker (US)"
+    },
+    {
+      "name": "nec_1099_batch_check",
+      "title": "W9 Wrangler: Batch 2026 1099-NEC screener & IRS 2027 penalty calculator"
+    },
+    {
+      "name": "w9_request_email",
+      "title": "W9 Wrangler: W-9 request email (US)"
+    },
+    {
+      "name": "food_cost_calc",
+      "title": "PrepPilot: food cost & portion calculator (DE)"
+    },
+    {
+      "name": "allergen_label_text",
+      "title": "PrepPilot: LMIV allergen label text (DE)"
+    },
+    {
+      "name": "kfz_kva_build",
+      "title": "WerkstattOS: Kfz-Kostenvoranschlag builder (DE)"
+    },
+    {
+      "name": "kleinunternehmer_check",
+      "title": "WerkstattOS: German § 19 UStG Kleinunternehmer 2025/2026 checker"
+    },
+    {
+      "name": "goae_kuerzung_check",
+      "title": "AbrechnungsLotse: GOÄ-Kürzung checklist (DE)"
+    },
+    {
+      "name": "goae_faktor_rechner",
+      "title": "AbrechnungsLotse: GOÄ-Schwellenwert & Faktor calculator (DE)"
+    },
+    {
+      "name": "bot_handoff_pack",
+      "title": "Werkbank Bot-Relay: Multi-bot handoff contract builder"
+    },
+    {
+      "name": "bot_gate_check",
+      "title": "Werkbank Bot-Relay: Multi-bot action approval gate"
+    }
+  ]
+}

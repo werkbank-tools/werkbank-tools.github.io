@@ -9,6 +9,13 @@
 <link rel="canonical" href="https://werkbank-tools.github.io/" />
 <meta name="theme-color" content="#121417" />
 <link rel="alternate" type="text/plain" href="https://werkbank-tools.github.io/llms.txt" title="llms.txt" />
+<!-- bd:head -->
+<link rel="alternate" hreflang="en" href="https://werkbank-tools.github.io/" />
+<link rel="alternate" hreflang="de" href="https://werkbank-tools.github.io/de/" />
+<link rel="alternate" hreflang="x-default" href="https://werkbank-tools.github.io/" />
+<link rel="alternate" type="text/markdown" href="https://werkbank-tools.github.io/index.md" title="Markdown" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://werkbank-tools.github.io/#org", "name": "Werkbank", "alternateName": "Werkbank Tools", "url": "https://werkbank-tools.github.io/", "description": "Startup studio building tools for Germany and the US.", "sameAs": ["https://x.com/werkbanktools", "https://github.com/werkbank-tools"]}, {"@type": "WebSite", "@id": "https://werkbank-tools.github.io/#site", "url": "https://werkbank-tools.github.io/", "name": "Werkbank", "inLanguage": ["en", "de"], "publisher": {"@id": "https://werkbank-tools.github.io/#org"}}, {"@type": "WebPage", "url": "https://werkbank-tools.github.io/", "name": "Werkbank: use all of our tools for free", "inLanguage": "en", "isPartOf": {"@id": "https://werkbank-tools.github.io/#site"}}, {"@type": "ItemList", "name": "Werkbank free web suite", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "WebApplication", "name": "Helm Lite", "url": "https://werkbank-tools.github.io/suite.html#helm", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "inLanguage": ["en", "de"], "description": "Command hub: route tasks across engineering, marketing and finance in plain English or German. Bring your own AI key.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://werkbank-tools.github.io/#org"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "WebApplication", "name": "Enge Lite", "url": "https://werkbank-tools.github.io/suite.html#enge", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "inLanguage": ["en", "de"], "description": "Code builder with live HTML/CSS/JS preview and file export, in the browser. Bring your own AI key.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://werkbank-tools.github.io/#org"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "WebApplication", "name": "Beacon / Post-Maxer Lite", "url": "https://werkbank-tools.github.io/suite.html#beacon", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "inLanguage": ["en", "de"], "description": "Bilingual DE/EN post scorer: 18 rules, 0 to 100, no key needed; writes DE + EN pairs with your key.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://werkbank-tools.github.io/#org"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "WebApplication", "name": "Startup CFO Lite", "url": "https://werkbank-tools.github.io/suite.html#cfo", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "inLanguage": ["en", "de"], "description": "Runway, burn, hiring and pricing simulator with a printable one-page PDF. No key, no login.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://werkbank-tools.github.io/#org"}}}]}, {"@type": "SoftwareApplication", "name": "Werkbank MCP server (hosted)", "url": "https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (MCP client)", "isAccessibleForFree": true, "description": "16 free tools for AI agents over MCP (streamable HTTP), no key: German receipts, E-Rechnung 2027, Kleinunternehmer, GOÄ, car repair quotes, US 1099-NEC and W-9, email replies, agent handoffs.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": ["https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp", "https://github.com/werkbank-tools/werkbank-mcp"], "publisher": {"@id": "https://werkbank-tools.github.io/#org"}}]}</script>
+<!-- /bd:head -->
 <style>
   :root {
     --orange: #F28C28;
@@ -759,6 +766,26 @@ The difference: out of office tells your inbox. Feierabend tells you. Today&#x27
         </div>
       </div>
     </section>
+<!-- bd:agents -->
+<style>
+.bd-agents{margin:34px 0 8px;border:2px solid var(--stahl);border-left:6px solid var(--orange);border-radius:10px;background:var(--graphit);padding:18px 20px}
+.bd-agents h2{font-size:19px;margin-bottom:6px;color:var(--kreide)}
+.bd-agents p{color:var(--zink);font-size:14px;margin-bottom:10px;max-width:none}
+.bd-agents ul{list-style:none;display:grid;gap:6px;font-size:13.5px}
+.bd-agents code{background:var(--black);border:1px solid var(--stahl);border-radius:5px;padding:1px 6px;color:var(--kreide);font-size:12.5px;word-break:break-all}
+.bd-agents .k{color:var(--orange);font-weight:800;margin-right:6px}
+</style>
+<section id="ai-agents" class="bd-agents" aria-labelledby="ai-agents-h">
+  <h2 id="ai-agents-h" data-en="For AI agents" data-de="Für KI-Agenten">For AI agents</h2>
+  <p data-en="Assistants and agents can use 16 of our free tools directly: a hosted MCP server, no key, no account. Every page also has a plain-text copy." data-de="Assistenten und Agenten können 16 unserer kostenlosen Tools direkt nutzen: ein gehosteter MCP-Server, ohne Schlüssel, ohne Konto. Jede Seite gibt es auch als Textfassung.">Assistants and agents can use 16 of our free tools directly: a hosted MCP server, no key, no account. Every page also has a plain-text copy.</p>
+  <ul>
+    <li><span class="k">MCP</span><code>https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp</code></li>
+    <li><span class="k">OpenAPI</span><a href="https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json">https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json</a></li>
+    <li><span class="k">npm</span><a href="https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp">@ksystemnotifications/werkbank-mcp</a> · <a href="https://github.com/werkbank-tools/werkbank-mcp">GitHub</a> · <a href="https://registry.modelcontextprotocol.io/v0/servers?search=werkbank">MCP Registry</a></li>
+    <li><span class="k">llms.txt</span><a href="/llms.txt">/llms.txt</a> · <a href="/llms-full.txt">/llms-full.txt</a> · <a href="/.well-known/mcp.json">/.well-known/mcp.json</a></li>
+  </ul>
+</section>
+<!-- /bd:agents -->
   </div>
 </main>
 
@@ -768,6 +795,9 @@ The difference: out of office tells your inbox. Feierabend tells you. Today&#x27
     <div class="foot-links">
       <a href="/suite.html" data-en="Free Web Suite" data-de="Gratis Web-Suite">Free Web Suite</a>
       <a href="/llms.txt">llms.txt</a>
+      <!-- bd:langlink -->
+<a href="/de/" hreflang="de" lang="de">Deutsch</a>
+<!-- /bd:langlink -->
       <a href="/startup-test-pages/de/impressum.html">Impressum</a>
       <a href="/startup-test-pages/us/legal.html">Legal &amp; Datenschutz</a>
     </div>

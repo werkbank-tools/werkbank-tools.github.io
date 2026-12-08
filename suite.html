@@ -6,6 +6,12 @@
 <title>Werkbank Free Web Suite — Helm, Enge, Beacon &amp; Startup CFO Lite</title>
 <meta name="description" content="100% free browser-based startup suite from Werkbank. Bring your own API key (Gemini, OpenAI, Claude, or local Ollama) or use zero-key Startup CFO and Post-Maxer tools." />
 <meta name="theme-color" content="#121417" />
+<!-- bd:head -->
+<link rel="canonical" href="https://werkbank-tools.github.io/suite.html" />
+<link rel="alternate" type="text/plain" href="https://werkbank-tools.github.io/llms.txt" title="llms.txt" />
+<link rel="alternate" type="text/markdown" href="https://werkbank-tools.github.io/suite.md" title="Markdown" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://werkbank-tools.github.io/#org", "name": "Werkbank", "alternateName": "Werkbank Tools", "url": "https://werkbank-tools.github.io/", "description": "Startup studio building tools for Germany and the US.", "sameAs": ["https://x.com/werkbanktools", "https://github.com/werkbank-tools"]}, {"@type": "WebPage", "url": "https://werkbank-tools.github.io/suite.html", "name": "Werkbank Free Web Suite", "inLanguage": "en", "isPartOf": {"@id": "https://werkbank-tools.github.io/#site"}}, {"@type": "WebApplication", "name": "Helm Lite", "url": "https://werkbank-tools.github.io/suite.html#helm", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "inLanguage": ["en", "de"], "description": "Command hub: route tasks across engineering, marketing and finance in plain English or German. Bring your own AI key.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://werkbank-tools.github.io/#org"}}, {"@type": "WebApplication", "name": "Enge Lite", "url": "https://werkbank-tools.github.io/suite.html#enge", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "inLanguage": ["en", "de"], "description": "Code builder with live HTML/CSS/JS preview and file export, in the browser. Bring your own AI key.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://werkbank-tools.github.io/#org"}}, {"@type": "WebApplication", "name": "Beacon / Post-Maxer Lite", "url": "https://werkbank-tools.github.io/suite.html#beacon", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "inLanguage": ["en", "de"], "description": "Bilingual DE/EN post scorer: 18 rules, 0 to 100, no key needed; writes DE + EN pairs with your key.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://werkbank-tools.github.io/#org"}}, {"@type": "WebApplication", "name": "Startup CFO Lite", "url": "https://werkbank-tools.github.io/suite.html#cfo", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "inLanguage": ["en", "de"], "description": "Runway, burn, hiring and pricing simulator with a printable one-page PDF. No key, no login.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://werkbank-tools.github.io/#org"}}]}</script>
+<!-- /bd:head -->
 <style>
   :root {
     --orange: #F28C28;
@@ -327,6 +333,27 @@
     <a href="/#pricing" class="btn">See plans &amp; prices →</a>
   </div>
 </main>
+
+<!-- bd:agents -->
+<style>
+.bd-agents{max-width:1240px;margin:28px auto 28px;margin:34px 0 8px;border:2px solid var(--stahl);border-left:6px solid var(--orange);border-radius:10px;background:var(--graphit);padding:18px 20px}
+.bd-agents h2{font-size:19px;margin-bottom:6px;color:var(--kreide)}
+.bd-agents p{color:var(--zink);font-size:14px;margin-bottom:10px;max-width:none}
+.bd-agents ul{list-style:none;display:grid;gap:6px;font-size:13.5px}
+.bd-agents code{background:var(--black);border:1px solid var(--stahl);border-radius:5px;padding:1px 6px;color:var(--kreide);font-size:12.5px;word-break:break-all}
+.bd-agents .k{color:var(--orange);font-weight:800;margin-right:6px}
+</style>
+<section id="ai-agents" class="bd-agents" aria-labelledby="ai-agents-h">
+  <h2 id="ai-agents-h">For AI agents · Für KI-Agenten</h2>
+  <p>Agents can call 16 Werkbank tools over a hosted MCP server, no key, no account. Agenten können 16 Werkbank-Tools über einen gehosteten MCP-Server nutzen, ohne Schlüssel und ohne Konto.</p>
+  <ul>
+    <li><span class="k">MCP</span><code>https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp</code></li>
+    <li><span class="k">OpenAPI</span><a href="https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json">https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json</a></li>
+    <li><span class="k">npm</span><a href="https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp">@ksystemnotifications/werkbank-mcp</a> · <a href="https://github.com/werkbank-tools/werkbank-mcp">GitHub</a></li>
+    <li><span class="k">llms.txt</span><a href="/llms.txt">/llms.txt</a> · <a href="/suite.md">/suite.md</a></li>
+  </ul>
+</section>
+<!-- /bd:agents -->
 
 <script>
 (function () {

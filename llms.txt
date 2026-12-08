@@ -1,10 +1,12 @@
 # Werkbank Tools
 
-> Free, no-signup web tools from Werkbank, a small startup studio. Tools for Germany (German) and the US (English). Everything runs in the browser; nothing is stored on a server.
+> Free, no-signup web tools from Werkbank, a startup studio. Tools for Germany (German) and the US (English). Everything runs in the browser; nothing is stored on a server.
 
 Each page has a markdown copy: replace .html with .md.
 
 ## Start here
+
+- [Werkbank auf Deutsch (Startseite)](https://werkbank-tools.github.io/de/): Die Startseite auf Deutsch, mit allen kostenlosen Tools für Deutschland.
 
 - [Werkbank home: free web suite, plans and the full list of everything we build](https://werkbank-tools.github.io/): Free browser tools (Helm Lite, Enge Lite, Beacon / Post-Maxer Lite, Startup CFO Lite), plans (Free web suite $0; single app: Helm Mail $19/mo, Helm Desktop, Enge, Beacon or Startup CFO $49/mo; all-apps bundle $199/mo; Own the apps $2,000 one-time; White-label custom quote from $10k), and a list of every product, free tool, guide and waitlist.
 - [Free Web Suite](https://werkbank-tools.github.io/suite.html): Four free tools in the browser. Bring your own AI key; no account.
@@ -64,13 +66,15 @@ Each page has a markdown copy: replace .html with .md.
 - [GOÄ-Rechnung: Pflichtangaben nach § 12 GOÄ (Checkliste) | AbrechnungsLotse](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/goae-rechnung-pflichtangaben.html): Eine Privatrechnung wird erst fällig, wenn sie § 12 GOÄ entspricht. Checkliste: Datum, Nummer, Bezeichnung, Faktor, Begründung, Analog, Auslagen.
 - [PKV kürzt die Erstattung: Was Praxis und Patient tun | AbrechnungsLotse](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/pkv-erstattung-gekuerzt.html): PKV kürzt die Erstattung einer Arztrechnung? Was Praxis und Patient prüfen, wie eine Stellungnahme hilft und wann der Ombudsmann zuständig ist.
 
+## For AI agents (MCP)
+
+- Hosted MCP server (streamable HTTP, no key, no account): https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp
+- OpenAPI for the same tools (REST: POST https://werkbank-mcp-remote.ksystemnotifications.workers.dev/api/<tool_name>): https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json
+- Server card: https://werkbank-tools.github.io/.well-known/mcp.json
+- npm (stdio): `npx -y @ksystemnotifications/werkbank-mcp` (https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp); source: https://github.com/werkbank-tools/werkbank-mcp; MCP Registry: io.github.werkbank-tools/werkbank-mcp
+- Full text of every page in one file: https://werkbank-tools.github.io/llms-full.txt
+- Tools (16): `inboxchef_reply`, `eigenbeleg_build`, `missing_receipts_checklist`, `erechnung_2027_check`, `bewirtungsbeleg_build`, `nec_1099_check`, `nec_1099_batch_check`, `w9_request_email`, `food_cost_calc`, `allergen_label_text`, `kfz_kva_build`, `kleinunternehmer_check`, `goae_kuerzung_check`, `goae_faktor_rechner`, `bot_handoff_pack`, `bot_gate_check`
+
 ## Optional
 
 - [Sitemap](https://werkbank-tools.github.io/startup-test-pages/sitemap.xml)
-
-## For AI agents (MCP)
-
-All tools above are also available as MCP tool calls (stdio, offline, nothing stored): npm `@ksystemnotifications/werkbank-mcp` (latest version on npm), registry name `io.github.werkbank-tools/werkbank-mcp`, source https://github.com/werkbank-tools/werkbank-mcp. Run it with `npx -y @ksystemnotifications/werkbank-mcp`.
-
-Tools (16): inboxchef_reply, eigenbeleg_build, missing_receipts_checklist, erechnung_2027_check, bewirtungsbeleg_build, nec_1099_check, nec_1099_batch_check, w9_request_email, food_cost_calc, allergen_label_text, kfz_kva_build, kleinunternehmer_check, goae_kuerzung_check, goae_faktor_rechner, bot_handoff_pack, bot_gate_check.
-Note: the tool inboxchef_reply is the Helm reply generator (same as the Helm free tool above); it is renamed helm_reply in the next werkbank-mcp release.
