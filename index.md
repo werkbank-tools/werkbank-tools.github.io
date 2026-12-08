@@ -266,6 +266,30 @@ Hand work from one AI agent to the next without lost context, and check whether 
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/us/bot-relay/handoff-and-gate-builder.html)
 
+[Minijob & Minimum Wage Check 2027](https://werkbank-tools.github.io/startup-test-pages/de/werkzeuge/minijob-mindestlohn-check-2027.html)Free · DE
+
+Does a Minijob meet the 2027 minimum wage of €14.60 and stay under the €633 limit? Official figures with sources.
+
+[Open](https://werkbank-tools.github.io/startup-test-pages/de/werkzeuge/minijob-mindestlohn-check-2027.html)
+
+[§ 146a Register Notification Helper](https://werkbank-tools.github.io/startup-test-pages/de/werkzeuge/kassen-meldung-146a-helfer.html)Free · DE
+
+Deadlines, TSE checks and a filled summary for the ELSTER cash-register notification.
+
+[Open](https://werkbank-tools.github.io/startup-test-pages/de/werkzeuge/kassen-meldung-146a-helfer.html)
+
+[ePA Practice Checklist](https://werkbank-tools.github.io/startup-test-pages/de/werkzeuge/epa-praxis-checkliste.html)Free · DE
+
+Electronic patient record duties for practices since Oct 2025, each with its legal basis.
+
+[Open](https://werkbank-tools.github.io/startup-test-pages/de/werkzeuge/epa-praxis-checkliste.html)
+
+[IRS IRIS 1099 Prep](https://werkbank-tools.github.io/startup-test-pages/us/tools/irs-iris-1099-prep.html)Free · US
+
+Who needs a 1099-NEC or 1099-MISC for 2026, field checklist, CSV worksheet and 2027 deadlines. Not tax advice; file via IRS IRIS.
+
+[Open](https://werkbank-tools.github.io/startup-test-pages/us/tools/irs-iris-1099-prep.html)
+
 ### Guides & templates
 
 Short how-tos and copy-and-paste templates, grouped by product. Each one has a Markdown copy for AI agents.

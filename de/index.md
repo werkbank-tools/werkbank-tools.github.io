@@ -266,6 +266,30 @@ Arbeit von einem KI-Agenten an den nächsten übergeben, ohne Kontext zu verlier
 
 [Öffnen](https://werkbank-tools.github.io/startup-test-pages/us/bot-relay/handoff-and-gate-builder.html)
 
+[Minijob-Mindestlohn-Check 2027](https://werkbank-tools.github.io/startup-test-pages/de/werkzeuge/minijob-mindestlohn-check-2027.html?lang=de)Gratis · DE
+
+Erreicht der Minijob den Mindestlohn 2027 von 14,60 € und bleibt unter 633 €? Amtliche Werte mit Quellen.
+
+[Öffnen](https://werkbank-tools.github.io/startup-test-pages/de/werkzeuge/minijob-mindestlohn-check-2027.html?lang=de)
+
+[§ 146a Kassen-Meldung](https://werkbank-tools.github.io/startup-test-pages/de/werkzeuge/kassen-meldung-146a-helfer.html?lang=de)Gratis · DE
+
+Fristen, TSE-Prüfung und ausgefüllte Übersicht für die Kassen-Meldung in ELSTER.
+
+[Öffnen](https://werkbank-tools.github.io/startup-test-pages/de/werkzeuge/kassen-meldung-146a-helfer.html?lang=de)
+
+[ePA-Praxis-Checkliste](https://werkbank-tools.github.io/startup-test-pages/de/werkzeuge/epa-praxis-checkliste.html?lang=de)Gratis · DE
+
+ePA-Pflichten für Praxen seit Oktober 2025, jeweils mit Rechtsgrundlage.
+
+[Öffnen](https://werkbank-tools.github.io/startup-test-pages/de/werkzeuge/epa-praxis-checkliste.html?lang=de)
+
+[IRS-IRIS-1099-Vorbereitung](https://werkbank-tools.github.io/startup-test-pages/us/tools/irs-iris-1099-prep.html?lang=de)Gratis · US
+
+Wer braucht 2026 ein 1099-NEC oder 1099-MISC, Feld-Checkliste, CSV-Arbeitsblatt und Fristen 2027. Keine Steuerberatung.
+
+[Öffnen](https://werkbank-tools.github.io/startup-test-pages/us/tools/irs-iris-1099-prep.html?lang=de)
+
 ### Ratgeber & Vorlagen
 
 Kurze Anleitungen und Vorlagen, nach Produkt gruppiert. Jede Seite hat eine Markdown-Kopie für KI-Agenten.
