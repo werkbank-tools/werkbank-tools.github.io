@@ -143,7 +143,7 @@ From $10k custom quote
 
 One place for every product, free tool, guide and waitlist. Free tools need no signup. Helm and Enge come first.
 
-7 products · 16 free tools · 26 guides · 13 waitlists
+7 products · 16 free tools · 26 guides · 14 waitlists
 
 ### Products
 
@@ -319,83 +319,89 @@ Short how-tos and copy-and-paste templates, grouped by product. Each one has a M
 
 ### Waitlists
 
-Join the ones you would use. Nothing is charged and nothing can be bought yet. Paused ideas stay online but are not being built right now.
+Join the ones you would use. Nothing is charged and nothing can be bought yet.
 
-[Helm (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Waitlist
+[Helm (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Waitlist open
 
 AI chief of staff for your inbox and desktop. Free reply generator today; Helm Mail $19/mo and Helm Desktop $49/mo on the waitlist.
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/us/helm/)
 
-[Helm (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)Warteliste
+[Helm (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)Waitlist open
 
-Helm entwirft Antworten auf weitergeleitete E-Mails in Ihrem Ton, auf Deutsch und in der Sie-Form. Helm Mail 19 €/Monat zzgl. MwSt.
+Helm drafts replies to forwarded emails in your tone, in German and in the formal Sie form. Helm Mail €19/month plus VAT.
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
-[WerkstattOS](https://werkbank-tools.github.io/startup-test-pages/de/08-werkstattos.html)Warteliste
+[WerkstattOS](https://werkbank-tools.github.io/startup-test-pages/de/08-werkstattos.html)Waitlist open
 
-Cloud-System für freie Kfz-Werkstätten: digitale Fahrzeugannahme, Kostenvoranschlag mit Foto per WhatsApp, 1-Klick-Freigabe, DATEV-Export.
+Cloud system for independent car workshops: digital vehicle check-in, cost estimate with photo via WhatsApp, 1-click approval, DATEV export.
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/de/08-werkstattos.html)
 
-[PrepPilot](https://werkbank-tools.github.io/startup-test-pages/de/01-preppilot.html)Warteliste
+[PrepPilot](https://werkbank-tools.github.io/startup-test-pages/de/01-preppilot.html)Waitlist open
 
-Software für Meal-Prep-Unternehmen: Menüplanung, LMIV-Allergen-Etiketten, SEPA-Abos, Kochlisten und Liefer-Routen.
+Software for meal-prep businesses: menu planning, allergen labels (LMIV), SEPA subscriptions, cooking lists and delivery routes.
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/de/01-preppilot.html)
 
-[BelegBote](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/index.html)Warteliste
+[BelegBote](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/index.html)Waitlist open
 
-Erinnert pro fehlendem Beleg, sammelt Rechnungen und liefert alles bereit fürs Steuerbüro und DATEV.
+Reminds you about each missing receipt, collects invoices and gets everything ready for your tax office and DATEV.
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/de/belegbote/index.html)
 
-[AbrechnungsLotse](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/index.html)Warteliste
+[AbrechnungsLotse](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/index.html)Waitlist open
 
-Prüft GOÄ-Rechnungen vor dem Versand auf typische PKV-Kürzungsgründe und bereitet Stellungnahmen vor.
+Checks GOÄ invoices before sending for typical reasons private insurers cut payments, and prepares responses.
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/de/abrechnungslotse/index.html)
 
-[W9 Wrangler](https://werkbank-tools.github.io/startup-test-pages/us/w9wrangler/index.html)Waitlist · US
+[W9 Wrangler](https://werkbank-tools.github.io/startup-test-pages/us/w9wrangler/index.html)Waitlist open · US
 
 Chases contractors for W-9s, tracks who crosses the $2,000 threshold and gets you 1099-ready by Feb 1.
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/us/w9wrangler/index.html)
 
-[PraxisAbo](https://werkbank-tools.github.io/startup-test-pages/de/02-praxisabo.html)Paused
+[Vitruvian](https://vitruvian-7sp.pages.dev/#waitlist)Waitlist open
 
-Eigene Vorsorge-Abos für Zahnarztpraxen, ganz ohne Versicherung.
+Free source search for treatments and supplements. One email, the day the Vitruvian app opens.
+
+[Join the waitlist](https://vitruvian-7sp.pages.dev/#waitlist)
+
+[PraxisAbo](https://werkbank-tools.github.io/startup-test-pages/de/02-praxisabo.html)Waitlist open
+
+Your own preventive-care subscriptions for dental practices, without insurance.
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/de/02-praxisabo.html)
 
-[LagerPilot](https://werkbank-tools.github.io/startup-test-pages/de/03-lagerpilot.html)Paused
+[LagerPilot](https://werkbank-tools.github.io/startup-test-pages/de/03-lagerpilot.html)Waitlist open
 
-Websites, die Lagerboxen vermieten.
+Websites that rent out storage units.
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/de/03-lagerpilot.html)
 
-[KundenStimmen](https://werkbank-tools.github.io/startup-test-pages/de/04-kundenstimmen.html)Paused
+[KundenStimmen](https://werkbank-tools.github.io/startup-test-pages/de/04-kundenstimmen.html)Waitlist open
 
-Video-Testimonials sammeln, so einfach wie ein Link.
+Collect video testimonials, as easy as sharing a link.
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/de/04-kundenstimmen.html)
 
-[PutzPlan](https://werkbank-tools.github.io/startup-test-pages/de/05-putzplan.html)Paused
+[PutzPlan](https://werkbank-tools.github.io/startup-test-pages/de/05-putzplan.html)Waitlist open
 
-Planung und Buchung für Reinigungsfirmen im Privathaushalt.
+Planning and booking for home cleaning companies.
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/de/05-putzplan.html)
 
-[TierPlan](https://werkbank-tools.github.io/startup-test-pages/de/06-tierplan.html)Paused
+[TierPlan](https://werkbank-tools.github.io/startup-test-pages/de/06-tierplan.html)Waitlist open
 
-Verwaltung für Tierpensionen, von der Buchung bis zum Impfpass.
+Management for pet boarding, from booking to vaccination records.
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/de/06-tierplan.html)
 
-[CoachWerk](https://werkbank-tools.github.io/startup-test-pages/de/07-coachwerk.html)Paused
+[CoachWerk](https://werkbank-tools.github.io/startup-test-pages/de/07-coachwerk.html)Waitlist open
 
-Website, Buchung, Pakete, Verträge und Zahlungen für Coaches in einem Tool.
+Website, booking, packages, contracts and payments for coaches in one tool.
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/de/07-coachwerk.html)
 
