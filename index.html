@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Werkbank — Use all of our tools for free (DE / US Startup Studio)</title>
-<meta name="description" content="Use all of Werkbank's startup studio tools for free in your browser: Helm Lite, Enge Lite, Beacon / Post-Maxer Lite, and Startup CFO Lite. Built for Germany and the US." />
+<meta name="description" content="Use all of Werkbank's tools for free in your browser: Helm Lite, Enge Lite, Beacon / Post-Maxer Lite and Startup CFO Lite. Plus every free tool, guide and waitlist in one list. Helm Mail waitlist. Built for Germany and the US." />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://werkbank-tools.github.io/" />
 <meta name="theme-color" content="#121417" />
@@ -292,6 +292,20 @@
   }
   .tier-list li::before { content: "✓ "; color: var(--green); font-weight: 900; }
 
+  /* Hub */
+  .hub-group { margin-top: 34px; }
+  .hub-group > h3 { font-size: 20px; font-weight: 900; letter-spacing: -0.01em; }
+  .hub-group > p { color: var(--zink); font-size: 14px; margin: 4px 0 14px; max-width: 760px; }
+  .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+  .hub-item { background: var(--graphit); border: 2px solid var(--stahl); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .hub-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .hub-name { font-weight: 800; font-size: 15px; color: var(--kreide); }
+  a.hub-name:hover { color: var(--orange); text-decoration: none; }
+  .hub-item p { font-size: 13px; color: var(--zink); }
+  .hub-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; margin-top: auto; }
+  .chip-muted { display: inline-flex; align-items: center; background: var(--black); color: var(--zink); border: 1px solid var(--stahl); padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+  .hub-top .chip-free, .hub-top .chip-orange { white-space: nowrap; }
+
   /* Studio / Dual-National */
   .studio-grid {
     display: grid;
@@ -333,10 +347,11 @@
     </a>
     <nav class="nav-links">
       <a href="#free-suite" data-en="Free Suite" data-de="Gratis-Suite">Free Suite</a>
-      <a href="#studio" data-en="Our Studio &amp; Stories" data-de="Studio &amp; Stories">Our Studio &amp; Stories</a>
+      <a href="#pricing" data-en="Plans" data-de="Tarife">Plans</a>
+      <a href="#everything" data-en="Everything we build" data-de="Alles, was wir bauen">Everything we build</a>
+      <a href="#studio" data-en="Studio &amp; Stories" data-de="Studio &amp; Stories">Studio &amp; Stories</a>
       <a href="#social-feed" data-en="Social Posts" data-de="Social Posts">Social Posts</a>
       <a href="#articles" data-en="Articles" data-de="Artikel">Articles</a>
-      <a href="#pricing" data-en="Local Pro &amp; Licensing" data-de="Local Pro &amp; Lizenzen">Local Pro &amp; Licensing</a>
       <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" class="lang-btn active" id="btnEn">EN</button>
         <button type="button" class="lang-btn" id="btnDe">DE</button>
@@ -350,13 +365,13 @@
     <section class="hero">
       <span class="chip-free" data-en="✓ 100% Free Core Suite · Bring Your Own AI Key" data-de="✓ 100 % Kostenlose Kern-Suite · Eigener KI-Schlüssel">✓ 100% Free Core Suite · Bring Your Own AI Key</span>
       <h1 id="heroHeading">Use all of our tools <span class="accent">for free.</span></h1>
-      <p class="hero-sub" data-en="Built in our dual-national German &amp; US startup studio. Run your own AI Chief of Staff, Autonomous Engineer, Bilingual CMO, and Startup CFO directly in your browser—no subscriptions, no lock-in. Upgrade only when you want the private, offline local powerhouse with lifetime upgrades."
-         data-de="Entwickelt in unserem deutsch-amerikanischen Startup-Studio. Nutzen Sie Ihren eigenen KI-Stabschef, autonomen Entwickler, zweisprachigen CMO und Startup-CFO direkt im Browser – ohne Abo, ohne Bindung. Upgraden Sie erst, wenn Sie die private Offline-Power mit lebenslangen Updates wollen.">
-        Built in our dual-national German &amp; US startup studio. Run your own AI Chief of Staff, Autonomous Engineer, Bilingual CMO, and Startup CFO directly in your browser—no subscriptions, no lock-in. Upgrade only when you want the private, offline local powerhouse with lifetime upgrades.
+      <p class="hero-sub" data-en="Built in our German and US startup studio. Run your own AI chief of staff, autonomous engineer, bilingual marketing assistant and startup CFO right in your browser: free, no account, no lock-in. Want more? Try Helm Mail for your inbox, or buy the apps and own the code." data-de="Entwickelt in unserem deutsch-amerikanischen Startup-Studio. Nutzen Sie Ihren eigenen KI-Stabschef, autonomen Entwickler, zweisprachigen Marketing-Assistenten und Startup-CFO direkt im Browser: kostenlos, ohne Konto, ohne Bindung. Mehr gewünscht? Probieren Sie Helm Mail fürs Postfach oder kaufen Sie die Apps samt Code.">
+        Built in our German and US startup studio. Run your own AI chief of staff, autonomous engineer, bilingual marketing assistant and startup CFO right in your browser: free, no account, no lock-in. Want more? Try Helm Mail for your inbox, or buy the apps and own the code.
       </p>
       <div class="hero-cta">
         <a class="btn" href="/suite.html" data-en="Launch Free Web Suite →" data-de="Kostenlose Web-Suite starten →">Launch Free Web Suite →</a>
-        <a class="btn-ghost" href="#pricing" data-en="Local Pro ($499+) &amp; White-Label ($10k–$50k)" data-de="Local Pro (499 $+) &amp; White-Label (10k–50k $)">Local Pro ($499+) &amp; White-Label ($10k–$50k)</a>
+        <a class="btn-ghost" href="#pricing" data-en="See plans &amp; prices" data-de="Tarife &amp; Preise">See plans &amp; prices</a>
+        <a class="btn-ghost" href="#everything" data-en="See everything we build" data-de="Alles ansehen, was wir bauen">See everything we build</a>
       </div>
     </section>
 
@@ -435,110 +450,149 @@
       </div>
     </section>
 
-    <section id="utilities">
-      <div class="sec-head">
-        <div>
-          <h2 data-en="More Free Business Utilities (Germany &amp; US)" data-de="Weitere kostenlose Werkzeuge (Deutschland &amp; USA)">More Free Business Utilities (Germany &amp; US)</h2>
-          <p data-en="No-signup single-purpose tools built for real operators. Every tool page also has a plain Markdown copy for AI agents (replace .html with .md)."
-             data-de="Sofort nutzbare Werkzeuge ohne Anmeldung für den Betriebsalltag. Jede Seite hat auch eine Markdown-Kopie für KI-Agenten (.html durch .md ersetzen).">
-            No-signup single-purpose tools built for real operators. Every tool page also has a plain Markdown copy for AI agents (replace .html with .md).
-          </p>
-        </div>
-      </div>
-
-      <div class="util-grid">
-        <div class="util-box">
-          <h4>Für Deutschland (DE)</h4>
-          <div class="util-links">
-            <a class="util-pill" href="/startup-test-pages/de/inboxchef/antwort-vorlagen-generator.html">E-Mail-Antwort-Generator</a>
-            <a class="util-pill" href="/startup-test-pages/de/belegbote/eigenbeleg-generator.html">Eigenbeleg-Generator</a>
-            <a class="util-pill" href="/startup-test-pages/de/werkstattos/kostenvoranschlag-generator.html">Kfz-Kostenvoranschlag</a>
-            <a class="util-pill" href="/startup-test-pages/de/preppilot/allergen-etikett-food-cost-rechner.html">Allergen-Etikett &amp; Food-Cost</a>
-            <a class="util-pill" href="/startup-test-pages/de/abrechnungslotse/goae-kuerzung-checkliste.html">GOÄ-Kürzung Checkliste</a>
-          </div>
-        </div>
-        <div class="util-box">
-          <h4>United States (US)</h4>
-          <div class="util-links">
-            <a class="util-pill" href="/startup-test-pages/us/w9wrangler/1099-checker-and-w9-request.html">1099-NEC Checker + W-9 Request</a>
-            <a class="util-pill" href="/startup-test-pages/us/inboxchef/email-reply-generator.html">Email Reply Generator</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section id="pricing">
       <div class="sec-head">
         <div>
-          <h2 data-en="Own Your Autonomous Stack — Local Pro &amp; White-Label Licensing" data-de="Ihr eigenes autonomes System – Local Pro &amp; White-Label-Lizenzen">Own Your Autonomous Stack — Local Pro &amp; White-Label Licensing</h2>
-          <p data-en="Use the web suite free forever. When you want 100% private offline execution on your own machine, 5-Gate Auto-QA, and lifetime upgrades—or want to white-label our entire stack under your own brand—choose your tier."
-             data-de="Nutzen Sie die Web-Suite dauerhaft kostenlos. Wenn Sie 100 % private Offline-Ausführung auf Ihrem eigenen Rechner, 5-Gate-Auto-QA und lebenslange Updates wollen – oder das gesamte System unter eigener Marke lizenzieren möchten – wählen Sie Ihren Tarif.">
-            Use the web suite free forever. When you want 100% private offline execution on your own machine, 5-Gate Auto-QA, and lifetime upgrades—or want to white-label our entire stack under your own brand—choose your tier.
-          </p>
+          <h2 data-en="Plans: start free, pay only if you want more" data-de="Tarife: kostenlos starten, nur zahlen, wenn Sie mehr wollen">Plans: start free, pay only if you want more</h2>
+          <p data-en="The web suite stays free. Helm Mail and Helm Desktop are on the waitlist, so nothing is charged yet. If you would rather own the software, you can buy the apps and change the code yourself, or use the whole stack under your own brand." data-de="Die Web-Suite bleibt kostenlos. Helm Mail und Helm Desktop sind auf der Warteliste, es wird also noch nichts abgebucht. Wenn Sie die Software lieber besitzen möchten, können Sie die Apps kaufen und den Code selbst ändern oder das ganze System unter eigener Marke nutzen.">The web suite stays free. Helm Mail and Helm Desktop are on the waitlist, so nothing is charged yet. If you would rather own the software, you can buy the apps and change the code yourself, or use the whole stack under your own brand.</p>
         </div>
       </div>
 
       <div class="grid-4">
         <div class="tier-card">
           <div>
-            <span class="chip-free">Tier 0 · Web</span>
-            <h3 style="margin-top:10px" data-en="Free Web Suite" data-de="Kostenlose Web-Suite">Free Web Suite</h3>
-            <div class="tier-price">$0 <small data-en="/ forever" data-de="/ dauerhaft">/ forever</small></div>
-            <ul class="tier-list">
-              <li data-en="Helm, Enge, Beacon &amp; CFO Lite in browser" data-de="Helm, Enge, Beacon &amp; CFO Lite im Browser">Helm, Enge, Beacon &amp; CFO Lite in browser</li>
-              <li data-en="Bring your own API key (0% markup)" data-de="Eigener KI-Schlüssel (0 % Aufschlag)">Bring your own API key (0% markup)</li>
-              <li data-en="Live preview, export &amp; R1–R18 scorer" data-de="Live-Vorschau, Export &amp; R1–R18 Scorer">Live preview, export &amp; R1–R18 scorer</li>
-              <li data-en="No account wall to start" data-de="Ohne Anmeldung sofort nutzbar">No account wall to start</li>
-            </ul>
+            <span class="chip-free" data-en="Free" data-de="Gratis">Free</span>
+            <h3 style="margin-top:10px" data-en="Free tools" data-de="Kostenlose Werkzeuge">Free tools</h3>
+            <div class="tier-price"><span data-en="$0" data-de="0 $">$0</span> <small data-en="forever" data-de="dauerhaft">forever</small></div>
+            <ul class="tier-list"><li data-en="Helm, Enge, Beacon and CFO Lite in your browser" data-de="Helm, Enge, Beacon und CFO Lite im Browser">Helm, Enge, Beacon and CFO Lite in your browser</li><li data-en="Bring your own AI key, no markup" data-de="Eigener KI-Schlüssel, ohne Aufschlag">Bring your own AI key, no markup</li><li data-en="Every free tool and guide in the list below" data-de="Alle kostenlosen Werkzeuge und Ratgeber in der Liste unten">Every free tool and guide in the list below</li><li data-en="No account needed to start" data-de="Ohne Anmeldung sofort nutzbar">No account needed to start</li></ul>
           </div>
-          <a class="btn-ghost" href="/suite.html" data-en="Start Free Now" data-de="Jetzt kostenlos starten">Start Free Now</a>
+          <a class="btn-ghost" href="/suite.html" data-en="Start free" data-de="Kostenlos starten">Start free</a>
         </div>
-
         <div class="tier-card">
           <div>
-            <span class="chip-orange">Tier 1 · Single Local App</span>
-            <h3 style="margin-top:10px" data-en="Local Standalone" data-de="Lokale Einzel-App">Local Standalone</h3>
-            <div class="tier-price">$499 <small data-en="one-time · lifetime upgrades" data-de="einmalig · lebenslange Updates">one-time · lifetime upgrades</small></div>
-            <ul class="tier-list">
-              <li data-en="Download Enge Local OR Beacon Local" data-de="Enge Local ODER Beacon Local als Mac-App">Download Enge Local OR Beacon Local</li>
-              <li data-en="Runs 100% locally on your repos &amp; data" data-de="Läuft 100 % lokal auf Ihren Daten &amp; Repos">Runs 100% locally on your repos &amp; data</li>
-              <li data-en="Offline Ollama support — zero cloud leaks" data-de="Offline mit Ollama – voller Datenschutz">Offline Ollama support — zero cloud leaks</li>
-              <li data-en="Pre-step snapshots &amp; 1-click rollback" data-de="Automatische Snapshots &amp; 1-Klick-Undo">Pre-step snapshots &amp; 1-click rollback</li>
-              <li data-en="Lifetime local engine upgrades included" data-de="Lebenslange Updates inklusive">Lifetime local engine upgrades included</li>
-            </ul>
+            <span class="chip-orange" data-en="Waitlist" data-de="Warteliste">Waitlist</span>
+            <h3 style="margin-top:10px" data-en="Helm Mail" data-de="Helm Mail">Helm Mail</h3>
+            <div class="tier-price"><span data-en="$19" data-de="19 $">$19</span> <small data-en="per month" data-de="pro Monat">per month</small></div>
+            <ul class="tier-list"><li data-en="Your AI chief of staff for email" data-de="Ihr KI-Stabschef fürs Postfach">Your AI chief of staff for email</li><li data-en="Forward or CC an email, get a draft reply in your tone" data-de="E-Mail weiterleiten oder in CC setzen, Entwurf in Ihrem Ton erhalten">Forward or CC an email, get a draft reply in your tone</li><li data-en="You approve every reply by default" data-de="Sie geben jede Antwort standardmäßig selbst frei">You approve every reply by default</li><li data-en="Planned: 14 days free at launch, no card" data-de="Geplant: 14 Tage kostenlos testen, ohne Karte">Planned: 14 days free at launch, no card</li><li data-en="Founding price $14.25/mo for the first 12 months (first 100 customers)" data-de="Gründerpreis 14,25 $/Monat für die ersten 12 Monate (erste 100 Kunden)">Founding price $14.25/mo for the first 12 months (first 100 customers)</li></ul><p style="font-size:12px;color:var(--zink);margin-top:12px" data-en="Test price. Nothing is charged and nothing can be bought yet. In Germany: €19 per month plus VAT." data-de="Testpreis. Es wird nichts abgebucht, ein Kauf ist noch nicht möglich. In Deutschland: 19 € pro Monat zzgl. MwSt.">Test price. Nothing is charged and nothing can be bought yet. In Germany: €19 per month plus VAT.</p>
           </div>
-          <a class="btn-ghost" href="mailto:hello@werkbank.tools?subject=Werkbank%20Local%20Standalone%20($499)" data-en="Reserve Local Standalone" data-de="Einzel-App anfragen">Reserve Local Standalone</a>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="/startup-test-pages/us/inboxchef/" data-en="Join the waitlist (US)" data-de="Warteliste (US, Englisch)">Join the waitlist (US)</a><a class="btn-ghost" href="/startup-test-pages/de/helm/" data-en="Warteliste (DE)" data-de="Warteliste (Deutschland)">Warteliste (DE)</a></div>
         </div>
-
+        <div class="tier-card">
+          <div>
+            <span class="chip-orange" data-en="Waitlist" data-de="Warteliste">Waitlist</span>
+            <h3 style="margin-top:10px" data-en="Helm Desktop" data-de="Helm Desktop">Helm Desktop</h3>
+            <div class="tier-price"><span data-en="$49" data-de="49 $">$49</span> <small data-en="per month" data-de="pro Monat">per month</small></div>
+            <ul class="tier-list"><li data-en="Everything in Helm Mail" data-de="Alles aus Helm Mail">Everything in Helm Mail</li><li data-en="A Mac assistant for your calendar, files and apps" data-de="Ein Mac-Assistent für Kalender, Dateien und Apps">A Mac assistant for your calendar, files and apps</li><li data-en="You switch on each permission yourself" data-de="Sie schalten jede Berechtigung selbst frei">You switch on each permission yourself</li><li data-en="It asks before it sends, posts, pays or deletes" data-de="Er fragt, bevor er sendet, postet, zahlt oder löscht">It asks before it sends, posts, pays or deletes</li><li data-en="Founding price $36.75/mo for the first 12 months (first 100 customers)" data-de="Gründerpreis 36,75 $/Monat für die ersten 12 Monate (erste 100 Kunden)">Founding price $36.75/mo for the first 12 months (first 100 customers)</li></ul><p style="font-size:12px;color:var(--zink);margin-top:12px" data-en="Comes after Helm Mail. Test price, nothing can be bought yet. In Germany: €49 per month plus VAT." data-de="Folgt nach Helm Mail. Testpreis, ein Kauf ist noch nicht möglich. In Deutschland: 49 € pro Monat zzgl. MwSt.">Comes after Helm Mail. Test price, nothing can be bought yet. In Germany: €49 per month plus VAT.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="/startup-test-pages/us/inboxchef/" data-en="Join the waitlist (US)" data-de="Warteliste (US, Englisch)">Join the waitlist (US)</a><a class="btn-ghost" href="/startup-test-pages/de/helm/" data-en="Warteliste (DE)" data-de="Warteliste (Deutschland)">Warteliste (DE)</a></div>
+        </div>
         <div class="tier-card featured">
           <div>
-            <span class="chip-orange">Tier 2 · Full Autonomy</span>
-            <h3 style="margin-top:10px" data-en="Full Local Studio Suite" data-de="Komplette lokale Suite">Full Local Studio Suite</h3>
-            <div class="tier-price">$1,999 <small data-en="one-time · lifetime upgrades" data-de="einmalig · lebenslange Updates">one-time · lifetime upgrades</small></div>
-            <ul class="tier-list">
-              <li data-en="Full Helm Hub + Pop-Out Enge &amp; Beacon" data-de="Kompletter Helm Hub + Pop-Out Enge &amp; Beacon">Full Helm Hub + Pop-Out Enge &amp; Beacon</li>
-              <li data-en="5-Gate Headless Browser Auto-QA Loop" data-de="5-Gate Headless-Browser Auto-QA-Schleife">5-Gate Headless Browser Auto-QA Loop</li>
-              <li data-en="Overnight autonomous build schedules" data-de="Autonome Nacht- und Routine-Builds">Overnight autonomous build schedules</li>
-              <li data-en="Multi-model cross-check (worker ≠ reviewer)" data-de="Multi-Modell-Gegenprüfung (Worker ≠ Prüfer)">Multi-model cross-check (worker ≠ reviewer)</li>
-              <li data-en="Lifetime upgrades across all local modules" data-de="Lebenslange Updates für alle Module">Lifetime upgrades across all local modules</li>
-            </ul>
+            <span class="chip-orange" data-en="Own it" data-de="Besitzen">Own it</span>
+            <h3 style="margin-top:10px" data-en="Own the apps" data-de="Die Apps besitzen">Own the apps</h3>
+            <div class="tier-price"><span data-en="$1,999" data-de="1.999 $">$1,999</span> <small data-en="one-time payment" data-de="einmalige Zahlung">one-time payment</small></div>
+            <ul class="tier-list"><li data-en="The Helm hub plus Enge and Beacon as Mac apps" data-de="Der Helm-Hub plus Enge und Beacon als Mac-Apps">The Helm hub plus Enge and Beacon as Mac apps</li><li data-en="You get the full code: change anything, use it however you like" data-de="Sie erhalten den vollen Code: alles ändern, beliebig nutzen">You get the full code: change anything, use it however you like</li><li data-en="Runs on your own computer with your own AI keys or local models" data-de="Läuft auf Ihrem eigenen Rechner mit eigenen KI-Schlüsseln oder lokalen Modellen">Runs on your own computer with your own AI keys or local models</li><li data-en="Enge tests what it builds and fixes problems on its own" data-de="Enge testet, was es baut, und behebt Probleme selbst">Enge tests what it builds and fixes problems on its own</li><li data-en="Overnight builds on a schedule" data-de="Nachtbuilds nach Zeitplan">Overnight builds on a schedule</li></ul><p style="font-size:12px;color:var(--zink);margin-top:12px" data-en="On request: we confirm what is included before you pay." data-de="Auf Anfrage: Wir bestätigen den Umfang, bevor Sie zahlen.">On request: we confirm what is included before you pay.</p>
           </div>
-          <a class="btn" href="mailto:hello@werkbank.tools?subject=Werkbank%20Full%20Local%20Suite%20($1,999)" data-en="Get Full Local Suite →" data-de="Komplette Suite anfragen →">Get Full Local Suite →</a>
+          <a class="btn" href="mailto:hello@werkbank.tools?subject=Werkbank%20Own%20the%20apps%20($1,999)" data-en="Ask about the apps →" data-de="Apps anfragen →">Ask about the apps →</a>
         </div>
-
         <div class="tier-card">
           <div>
-            <span class="chip-orange">Tier 3 · Enterprise &amp; Studio</span>
-            <h3 style="margin-top:10px" data-en="White-Label License" data-de="White-Label-Lizenz">White-Label License</h3>
-            <div class="tier-price">$10k–$50k <small data-en="commercial license" data-de="Kommerzielle Lizenz">commercial license</small></div>
-            <ul class="tier-list">
-              <li data-en="Full local stack under YOUR brand &amp; logo" data-de="Gesamter Stack unter IHRER Marke &amp; Logo">Full local stack under YOUR brand &amp; logo</li>
-              <li data-en="$10k internal · $25k agency · $50k full resale" data-de="10k $ intern · 25k $ Agentur · 50k $ Weiterverkauf">$10k internal · $25k agency · $50k full resale</li>
-              <li data-en="Air-gapped / DSGVO-compliant deployment" data-de="Air-Gapped / DSGVO-konforme Bereitstellung">Air-gapped / DSGVO-compliant deployment</li>
-              <li data-en="Custom spokes, internal APIs &amp; handoff" data-de="Eigene Module, APIs &amp; direkte Übergabe">Custom spokes, internal APIs &amp; handoff</li>
-            </ul>
+            <span class="chip-orange" data-en="Business" data-de="Business">Business</span>
+            <h3 style="margin-top:10px" data-en="White-label" data-de="White-Label">White-label</h3>
+            <div class="tier-price"><span data-en="$10k–$50k" data-de="10.000–50.000 $">$10k–$50k</span> <small data-en="one-time license" data-de="einmalige Lizenz">one-time license</small></div>
+            <ul class="tier-list"><li data-en="The whole stack under your own name and logo" data-de="Das ganze System unter Ihrem Namen und Logo">The whole stack under your own name and logo</li><li data-en="$10k for your own company · $25k for agencies · $50k to resell" data-de="10.000 $ für die eigene Firma · 25.000 $ für Agenturen · 50.000 $ zum Weiterverkauf">$10k for your own company · $25k for agencies · $50k to resell</li><li data-en="Offline or EU-hosted setup that fits German data-protection rules" data-de="Offline- oder EU-Betrieb, der zu den deutschen Datenschutzregeln passt">Offline or EU-hosted setup that fits German data-protection rules</li><li data-en="Custom modules and a hands-on handover" data-de="Eigene Module und persönliche Übergabe">Custom modules and a hands-on handover</li></ul>
           </div>
-          <a class="btn-ghost" href="mailto:hello@werkbank.tools?subject=Werkbank%20White-Label%20License%20($10k-$50k)" data-en="Request License Deck" data-de="Lizenz-Unterlagen anfordern">Request License Deck</a>
+          <a class="btn-ghost" href="mailto:hello@werkbank.tools?subject=Werkbank%20White-Label%20($10k-$50k)" data-en="Ask about white-label" data-de="White-Label anfragen">Ask about white-label</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="everything">
+      <div class="sec-head">
+        <div>
+          <h2 data-en="Everything we are building" data-de="Alles, woran wir bauen">Everything we are building</h2>
+          <p data-en="One place for every product, free tool, guide and waitlist. Free tools need no signup. Helm and Enge come first." data-de="Ein Ort für jedes Produkt, jedes kostenlose Werkzeug, jeden Ratgeber und jede Warteliste. Die kostenlosen Werkzeuge brauchen keine Anmeldung. Helm und Enge stehen vorn.">One place for every product, free tool, guide and waitlist. Free tools need no signup. Helm and Enge come first.</p>
+        </div>
+        <span class="chip-orange" data-en="5 products · 11 free tools · 26 guides · 13 waitlists" data-de="5 Produkte · 11 kostenlose Werkzeuge · 26 Ratgeber · 13 Wartelisten">5 products · 11 free tools · 26 guides · 13 waitlists</span>
+      </div>
+      <div class="hub-group" id="hub-products">
+        <h3 data-en="Products" data-de="Produkte">Products</h3>
+        <p data-en="What we sell or will sell. Prices are in the plans above." data-de="Was wir verkaufen oder verkaufen werden. Die Preise stehen oben bei den Tarifen.">What we sell or will sell. Prices are in the plans above.</p>
+        <div class="hub-grid">
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/us/inboxchef/">Helm Mail</a><span class="chip-orange" data-en="Waitlist · $19/mo" data-de="Warteliste · 19 $/Monat">Waitlist · $19/mo</span></div><p data-en="Your AI chief of staff for email. Forward or CC an email, get a draft reply in your tone, and approve every reply yourself. Founding price $14.25/mo for the first 100 customers. 14 days free planned at launch." data-de="Ihr KI-Stabschef fürs Postfach. E-Mail weiterleiten oder in CC setzen, Entwurf in Ihrem Ton erhalten und jede Antwort selbst freigeben. Gründerpreis 14,25 $/Monat für die ersten 100 Kunden. Geplant: 14 Tage kostenlos testen.">Your AI chief of staff for email. Forward or CC an email, get a draft reply in your tone, and approve every reply yourself. Founding price $14.25/mo for the first 100 customers. 14 days free planned at launch.</p><div class="hub-links"><a href="/startup-test-pages/us/inboxchef/"><span data-en="Join the waitlist (US)" data-de="Warteliste (US, Englisch)">Join the waitlist (US)</span></a><a href="/startup-test-pages/de/helm/"><span data-en="Warteliste (DE)" data-de="Warteliste (Deutschland)">Warteliste (DE)</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/us/inboxchef/">Helm Desktop</a><span class="chip-orange" data-en="Waitlist · $49/mo" data-de="Warteliste · 49 $/Monat">Waitlist · $49/mo</span></div><p data-en="A Mac assistant that handles tasks across your mail, calendar and files, only with the permissions you switch on. Comes after Helm Mail. Founding price $36.75/mo." data-de="Ein Mac-Assistent für Mail, Kalender und Dateien – nur mit den Rechten, die Sie freischalten. Folgt nach Helm Mail. Gründerpreis 36,75 $/Monat.">A Mac assistant that handles tasks across your mail, calendar and files, only with the permissions you switch on. Comes after Helm Mail. Founding price $36.75/mo.</p><div class="hub-links"><a href="/startup-test-pages/us/inboxchef/"><span data-en="Join the waitlist (US)" data-de="Warteliste (US, Englisch)">Join the waitlist (US)</span></a><a href="/startup-test-pages/de/helm/"><span data-en="Warteliste (DE)" data-de="Warteliste (Deutschland)">Warteliste (DE)</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><span class="hub-name">Enge for Mac</span><span class="chip-muted" data-en="Coming soon" data-de="Bald">Coming soon</span></div><p data-en="Describe what you want and Enge builds it, tests it and fixes problems on its own. The browser version is free today (Enge Lite); the Mac app is on the way." data-de="Beschreiben Sie, was Sie wollen, und Enge baut es, testet es und behebt Probleme selbst. Die Browser-Version ist heute gratis (Enge Lite); die Mac-App ist unterwegs.">Describe what you want and Enge builds it, tests it and fixes problems on its own. The browser version is free today (Enge Lite); the Mac app is on the way.</p></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="#pricing">Own the apps</a><span class="chip-orange" data-en="On request" data-de="Auf Anfrage">On request</span></div><p data-en="Buy the Helm hub with Enge and Beacon as Mac apps for a one-time $1,999, get the full code, and change anything you like." data-de="Helm-Hub mit Enge und Beacon als Mac-Apps für einmalig 1.999 $ kaufen, den vollen Code erhalten und alles ändern, was Sie möchten.">Buy the Helm hub with Enge and Beacon as Mac apps for a one-time $1,999, get the full code, and change anything you like.</p></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="#pricing">White-label</a><span class="chip-orange" data-en="On request" data-de="Auf Anfrage">On request</span></div><p data-en="Run the whole stack under your own name and logo. $10k to $50k depending on use." data-de="Das ganze System unter eigenem Namen und Logo betreiben. 10.000 bis 50.000 $ je nach Nutzung.">Run the whole stack under your own name and logo. $10k to $50k depending on use.</p></div>
+        </div>
+      </div>
+      <div class="hub-group" id="hub-free">
+        <h3 data-en="Free tools" data-de="Kostenlose Werkzeuge">Free tools</h3>
+        <p data-en="Open and use. No account. The first four are the Free Web Suite." data-de="Sofort nutzbar. Kein Konto. Die ersten vier sind die kostenlose Web-Suite.">Open and use. No account. The first four are the Free Web Suite.</p>
+        <div class="hub-grid">
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/suite.html#helm">Helm Lite</a><span class="chip-free" data-en="Free · browser" data-de="Gratis · Browser">Free · browser</span></div><p data-en="Tell your chief of staff what you want in plain English or German. Bring your own AI key." data-de="Sagen Sie Ihrem Stabschef auf Deutsch oder Englisch, was Sie wollen. Eigener KI-Schlüssel.">Tell your chief of staff what you want in plain English or German. Bring your own AI key.</p><div class="hub-links"><a href="/suite.html#helm"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/suite.html#enge">Enge Lite</a><span class="chip-free" data-en="Free · browser" data-de="Gratis · Browser">Free · browser</span></div><p data-en="Describe a page or widget, watch it build live, export the HTML. Bring your own AI key." data-de="Seite oder Widget beschreiben, live beim Bauen zusehen, HTML exportieren. Eigener KI-Schlüssel.">Describe a page or widget, watch it build live, export the HTML. Bring your own AI key.</p><div class="hub-links"><a href="/suite.html#enge"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/suite.html#beacon">Beacon / Post-Maxer Lite</a><span class="chip-free" data-en="Free · no key" data-de="Gratis · ohne Schlüssel">Free · no key</span></div><p data-en="Score a social post from 0 to 100 and get an English and German version." data-de="Social-Post von 0 bis 100 bewerten und eine englische und deutsche Fassung erhalten.">Score a social post from 0 to 100 and get an English and German version.</p><div class="hub-links"><a href="/suite.html#beacon"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/suite.html#cfo">Startup CFO Lite</a><span class="chip-free" data-en="Free · no key" data-de="Gratis · ohne Schlüssel">Free · no key</span></div><p data-en="Runway, burn, hiring and pricing simulator. Print a one-page board brief." data-de="Runway-, Burn-, Hiring- und Preis-Simulator. Einseitiger Investorenbericht zum Drucken.">Runway, burn, hiring and pricing simulator. Print a one-page board brief.</p><div class="hub-links"><a href="/suite.html#cfo"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/de/helm/antwort-vorlagen-generator.html">E-Mail-Antwort-Generator</a><span class="chip-free" data-en="Free · DE" data-de="Gratis · DE">Free · DE</span></div><p data-en="Absagen, Verschieben, Nachfassen, Bestätigen in Sekunden. Sie- oder du-Form." data-de="Absagen, Verschieben, Nachfassen, Bestätigen in Sekunden. Sie- oder du-Form.">Absagen, Verschieben, Nachfassen, Bestätigen in Sekunden. Sie- oder du-Form.</p><div class="hub-links"><a href="/startup-test-pages/de/helm/antwort-vorlagen-generator.html"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/de/belegbote/eigenbeleg-generator.html">Eigenbeleg-Generator</a><span class="chip-free" data-en="Free · DE" data-de="Gratis · DE">Free · DE</span></div><p data-en="Eigenbeleg (Ersatzbeleg) mit allen Pflichtangaben in einer Minute, als PDF." data-de="Eigenbeleg (Ersatzbeleg) mit allen Pflichtangaben in einer Minute, als PDF.">Eigenbeleg (Ersatzbeleg) mit allen Pflichtangaben in einer Minute, als PDF.</p><div class="hub-links"><a href="/startup-test-pages/de/belegbote/eigenbeleg-generator.html"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/de/werkstattos/kostenvoranschlag-generator.html">Kfz-Kostenvoranschlag-Generator</a><span class="chip-free" data-en="Free · DE" data-de="Gratis · DE">Free · DE</span></div><p data-en="Kostenvoranschlag für die Werkstatt in 2 Minuten, als PDF oder WhatsApp-Text." data-de="Kostenvoranschlag für die Werkstatt in 2 Minuten, als PDF oder WhatsApp-Text.">Kostenvoranschlag für die Werkstatt in 2 Minuten, als PDF oder WhatsApp-Text.</p><div class="hub-links"><a href="/startup-test-pages/de/werkstattos/kostenvoranschlag-generator.html"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/de/preppilot/allergen-etikett-food-cost-rechner.html">Allergen-Etikett &amp; Food-Cost-Rechner</a><span class="chip-free" data-en="Free · DE" data-de="Gratis · DE">Free · DE</span></div><p data-en="Wareneinsatz pro Portion, Food-Cost-Quote und druckfertiges Etikett mit hervorgehobenen Allergenen." data-de="Wareneinsatz pro Portion, Food-Cost-Quote und druckfertiges Etikett mit hervorgehobenen Allergenen.">Wareneinsatz pro Portion, Food-Cost-Quote und druckfertiges Etikett mit hervorgehobenen Allergenen.</p><div class="hub-links"><a href="/startup-test-pages/de/preppilot/allergen-etikett-food-cost-rechner.html"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/de/abrechnungslotse/goae-kuerzung-checkliste.html">GOÄ-Kürzung: kostenlose Checkliste</a><span class="chip-free" data-en="Free · DE" data-de="Gratis · DE">Free · DE</span></div><p data-en="PKV hat gekürzt? Kürzungsgrund wählen und prüfen: Steigerungsfaktor, Analogbewertung, Ausschlüsse, Formfehler." data-de="PKV hat gekürzt? Kürzungsgrund wählen und prüfen: Steigerungsfaktor, Analogbewertung, Ausschlüsse, Formfehler.">PKV hat gekürzt? Kürzungsgrund wählen und prüfen: Steigerungsfaktor, Analogbewertung, Ausschlüsse, Formfehler.</p><div class="hub-links"><a href="/startup-test-pages/de/abrechnungslotse/goae-kuerzung-checkliste.html"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/us/inboxchef/email-reply-generator.html">Email Reply Generator</a><span class="chip-free" data-en="Free · US" data-de="Gratis · US">Free · US</span></div><p data-en="Decline, reschedule, follow up or confirm by email in seconds. Formal or casual." data-de="Absagen, Verschieben, Nachfassen oder Bestätigen per E-Mail in Sekunden (englisch). Förmlich oder locker.">Decline, reschedule, follow up or confirm by email in seconds. Formal or casual.</p><div class="hub-links"><a href="/startup-test-pages/us/inboxchef/email-reply-generator.html"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/us/w9wrangler/1099-checker-and-w9-request.html">1099-NEC Checker + W-9 Request</a><span class="chip-free" data-en="Free · US" data-de="Gratis · US">Free · US</span></div><p data-en="Does a contractor need a 1099-NEC for 2026? Free checker with the $2,000 threshold and a ready W-9 request email." data-de="Braucht ein Auftragnehmer 2026 ein 1099-NEC? Gratis-Check mit der 2.000-$-Schwelle und fertiger W-9-Anfrage (englisch).">Does a contractor need a 1099-NEC for 2026? Free checker with the $2,000 threshold and a ready W-9 request email.</p><div class="hub-links"><a href="/startup-test-pages/us/w9wrangler/1099-checker-and-w9-request.html"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+        </div>
+      </div>
+      <div class="hub-group" id="hub-guides">
+        <h3 data-en="Guides &amp; templates" data-de="Ratgeber &amp; Vorlagen">Guides &amp; templates</h3>
+        <p data-en="Short how-tos and copy-and-paste templates, grouped by product. Each one has a Markdown copy for AI agents." data-de="Kurze Anleitungen und Vorlagen, nach Produkt gruppiert. Jede Seite hat eine Markdown-Kopie für KI-Agenten.">Short how-tos and copy-and-paste templates, grouped by product. Each one has a Markdown copy for AI agents.</p>
+        <div class="util-grid" style="margin-top:0">
+<div class="util-box"><h4 data-en="Helm · email templates (DE)" data-de="Helm · E-Mail-Vorlagen (DE)">Helm · email templates (DE)</h4><div class="util-links"><a class="util-pill" href="/startup-test-pages/de/helm/termin-absagen-email-vorlage.html">Termin absagen per E-Mail</a><a class="util-pill" href="/startup-test-pages/de/helm/meeting-verschieben-email.html">Meeting verschieben per E-Mail</a><a class="util-pill" href="/startup-test-pages/de/helm/hoeflich-absagen-email.html">Höflich Nein sagen per E-Mail</a><a class="util-pill" href="/startup-test-pages/de/helm/ki-assistent-desktop-organisieren.html">KI-Assistent, der Ihren Desktop organisiert</a></div></div>
+<div class="util-box"><h4 data-en="Helm · email templates (US)" data-de="Helm · E-Mail-Vorlagen (US)">Helm · email templates (US)</h4><div class="util-links"><a class="util-pill" href="/startup-test-pages/us/inboxchef/polite-decline-email-template.html">Polite decline email templates</a><a class="util-pill" href="/startup-test-pages/us/inboxchef/reschedule-meeting-email.html">Reschedule a meeting by email</a><a class="util-pill" href="/startup-test-pages/us/inboxchef/follow-up-email-no-response.html">Follow-up email after no response</a><a class="util-pill" href="/startup-test-pages/us/inboxchef/ai-chief-of-staff-for-founders.html">AI chief of staff for founders</a></div></div>
+<div class="util-box"><h4 data-en="BelegBote (DE)" data-de="BelegBote (DE)">BelegBote (DE)</h4><div class="util-links"><a class="util-pill" href="/startup-test-pages/de/belegbote/eigenbeleg-vorlage.html">Eigenbeleg: Vorlage &amp; Pflichtangaben</a><a class="util-pill" href="/startup-test-pages/de/belegbote/beleg-verloren-was-tun.html">Beleg verloren, was tun?</a><a class="util-pill" href="/startup-test-pages/de/belegbote/fehlende-belege-steuerberater.html">Fehlende Belege beim Steuerberater</a></div></div>
+<div class="util-box"><h4 data-en="WerkstattOS (DE)" data-de="WerkstattOS (DE)">WerkstattOS (DE)</h4><div class="util-links"><a class="util-pill" href="/startup-test-pages/de/werkstattos/kostenvoranschlag-kfz-vorlage.html">Kostenvoranschlag Kfz: Vorlage</a><a class="util-pill" href="/startup-test-pages/de/werkstattos/fahrzeugannahme-checkliste.html">Fahrzeugannahme-Checkliste</a><a class="util-pill" href="/startup-test-pages/de/werkstattos/reparaturfreigabe-whatsapp.html">Reparaturfreigabe per WhatsApp</a><a class="util-pill" href="/startup-test-pages/de/werkstattos/werkstattsoftware-freie-werkstatt-checkliste.html">Werkstattsoftware: 10 Fragen</a></div></div>
+<div class="util-box"><h4 data-en="PrepPilot (DE)" data-de="PrepPilot (DE)">PrepPilot (DE)</h4><div class="util-links"><a class="util-pill" href="/startup-test-pages/de/preppilot/14-allergene-kennzeichnung-meal-prep.html">Die 14 Allergene (LMIV)</a><a class="util-pill" href="/startup-test-pages/de/preppilot/food-cost-berechnen.html">Food Cost berechnen</a><a class="util-pill" href="/startup-test-pages/de/preppilot/meal-prep-abo-sepa-lastschrift.html">Meal-Prep-Abo mit SEPA-Lastschrift</a><a class="util-pill" href="/startup-test-pages/de/preppilot/meal-prep-business-gruenden.html">Meal-Prep-Business gründen</a></div></div>
+<div class="util-box"><h4 data-en="AbrechnungsLotse (DE)" data-de="AbrechnungsLotse (DE)">AbrechnungsLotse (DE)</h4><div class="util-links"><a class="util-pill" href="/startup-test-pages/de/abrechnungslotse/goae-rechnung-pflichtangaben.html">GOÄ-Rechnung: Pflichtangaben § 12</a><a class="util-pill" href="/startup-test-pages/de/abrechnungslotse/goae-steigerungsfaktor-begruendung.html">GOÄ-Steigerungsfaktor über 2,3</a><a class="util-pill" href="/startup-test-pages/de/abrechnungslotse/pkv-erstattung-gekuerzt.html">PKV kürzt die Erstattung</a></div></div>
+<div class="util-box"><h4 data-en="W9 Wrangler (US)" data-de="W9 Wrangler (US)">W9 Wrangler (US)</h4><div class="util-links"><a class="util-pill" href="/startup-test-pages/us/w9wrangler/1099-nec-deadline-2027.html">1099-NEC deadline for 2026 payments</a><a class="util-pill" href="/startup-test-pages/us/w9wrangler/contractor-wont-send-w9.html">Contractor won't send a W-9?</a><a class="util-pill" href="/startup-test-pages/us/w9wrangler/w9-request-email-template.html">W-9 request email template</a><a class="util-pill" href="/startup-test-pages/us/w9wrangler/who-needs-a-1099-nec-2026.html">Who needs a 1099-NEC for 2026?</a></div></div>
+        </div>
+      </div>
+      <div class="hub-group" id="hub-waitlists">
+        <h3 data-en="Waitlists" data-de="Wartelisten">Waitlists</h3>
+        <p data-en="Join the ones you would use. Nothing is charged and nothing can be bought yet. Paused ideas stay online but are not being built right now." data-de="Tragen Sie sich bei denen ein, die Sie nutzen würden. Es wird nichts abgebucht und noch nichts verkauft. Pausierte Ideen bleiben online, werden aber gerade nicht gebaut.">Join the ones you would use. Nothing is charged and nothing can be bought yet. Paused ideas stay online but are not being built right now.</p>
+        <div class="hub-grid">
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/us/inboxchef/">Helm (US)</a><span class="chip-orange" data-en="Waitlist" data-de="Warteliste">Waitlist</span></div><p data-en="AI chief of staff for your inbox and desktop. Free reply generator today; Helm Mail $19/mo and Helm Desktop $49/mo on the waitlist." data-de="KI-Stabschef für Postfach und Desktop (englische Seite). Gratis-Antwortgenerator heute; Helm Mail und Helm Desktop auf der Warteliste.">AI chief of staff for your inbox and desktop. Free reply generator today; Helm Mail $19/mo and Helm Desktop $49/mo on the waitlist.</p><div class="hub-links"><a href="/startup-test-pages/us/inboxchef/"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/de/helm/">Helm (DE)</a><span class="chip-orange" data-en="Warteliste" data-de="Warteliste">Warteliste</span></div><p data-en="Helm entwirft Antworten auf weitergeleitete E-Mails in Ihrem Ton, auf Deutsch und in der Sie-Form. Helm Mail 19 €/Monat zzgl. MwSt." data-de="Helm entwirft Antworten auf weitergeleitete E-Mails in Ihrem Ton, auf Deutsch und in der Sie-Form. Helm Mail 19 €/Monat zzgl. MwSt.">Helm entwirft Antworten auf weitergeleitete E-Mails in Ihrem Ton, auf Deutsch und in der Sie-Form. Helm Mail 19 €/Monat zzgl. MwSt.</p><div class="hub-links"><a href="/startup-test-pages/de/helm/"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/de/08-werkstattos.html">WerkstattOS</a><span class="chip-orange" data-en="Warteliste" data-de="Warteliste">Warteliste</span></div><p data-en="Cloud-System für freie Kfz-Werkstätten: digitale Fahrzeugannahme, Kostenvoranschlag mit Foto per WhatsApp, 1-Klick-Freigabe, DATEV-Export." data-de="Cloud-System für freie Kfz-Werkstätten: digitale Fahrzeugannahme, Kostenvoranschlag mit Foto per WhatsApp, 1-Klick-Freigabe, DATEV-Export.">Cloud-System für freie Kfz-Werkstätten: digitale Fahrzeugannahme, Kostenvoranschlag mit Foto per WhatsApp, 1-Klick-Freigabe, DATEV-Export.</p><div class="hub-links"><a href="/startup-test-pages/de/08-werkstattos.html"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/de/01-preppilot.html">PrepPilot</a><span class="chip-orange" data-en="Warteliste" data-de="Warteliste">Warteliste</span></div><p data-en="Software für Meal-Prep-Unternehmen: Menüplanung, LMIV-Allergen-Etiketten, SEPA-Abos, Kochlisten und Liefer-Routen." data-de="Software für Meal-Prep-Unternehmen: Menüplanung, LMIV-Allergen-Etiketten, SEPA-Abos, Kochlisten und Liefer-Routen.">Software für Meal-Prep-Unternehmen: Menüplanung, LMIV-Allergen-Etiketten, SEPA-Abos, Kochlisten und Liefer-Routen.</p><div class="hub-links"><a href="/startup-test-pages/de/01-preppilot.html"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/de/belegbote/index.html">BelegBote</a><span class="chip-orange" data-en="Warteliste" data-de="Warteliste">Warteliste</span></div><p data-en="Erinnert pro fehlendem Beleg, sammelt Rechnungen und liefert alles bereit fürs Steuerbüro und DATEV." data-de="Erinnert pro fehlendem Beleg, sammelt Rechnungen und liefert alles bereit fürs Steuerbüro und DATEV.">Erinnert pro fehlendem Beleg, sammelt Rechnungen und liefert alles bereit fürs Steuerbüro und DATEV.</p><div class="hub-links"><a href="/startup-test-pages/de/belegbote/index.html"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/de/abrechnungslotse/index.html">AbrechnungsLotse</a><span class="chip-orange" data-en="Warteliste" data-de="Warteliste">Warteliste</span></div><p data-en="Prüft GOÄ-Rechnungen vor dem Versand auf typische PKV-Kürzungsgründe und bereitet Stellungnahmen vor." data-de="Prüft GOÄ-Rechnungen vor dem Versand auf typische PKV-Kürzungsgründe und bereitet Stellungnahmen vor.">Prüft GOÄ-Rechnungen vor dem Versand auf typische PKV-Kürzungsgründe und bereitet Stellungnahmen vor.</p><div class="hub-links"><a href="/startup-test-pages/de/abrechnungslotse/index.html"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/us/w9wrangler/index.html">W9 Wrangler</a><span class="chip-orange" data-en="Waitlist · US" data-de="Warteliste · US">Waitlist · US</span></div><p data-en="Chases contractors for W-9s, tracks who crosses the $2,000 threshold and gets you 1099-ready by Feb 1." data-de="Fordert W-9-Formulare bei Auftragnehmern an, verfolgt die 2.000-$-Schwelle und macht Sie bis 1. Februar 1099-bereit (englische Seite).">Chases contractors for W-9s, tracks who crosses the $2,000 threshold and gets you 1099-ready by Feb 1.</p><div class="hub-links"><a href="/startup-test-pages/us/w9wrangler/index.html"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/de/02-praxisabo.html">PraxisAbo</a><span class="chip-muted" data-en="Paused" data-de="Pausiert">Paused</span></div><p data-en="Eigene Vorsorge-Abos für Zahnarztpraxen, ganz ohne Versicherung." data-de="Eigene Vorsorge-Abos für Zahnarztpraxen, ganz ohne Versicherung.">Eigene Vorsorge-Abos für Zahnarztpraxen, ganz ohne Versicherung.</p><div class="hub-links"><a href="/startup-test-pages/de/02-praxisabo.html"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/de/03-lagerpilot.html">LagerPilot</a><span class="chip-muted" data-en="Paused" data-de="Pausiert">Paused</span></div><p data-en="Websites, die Lagerboxen vermieten." data-de="Websites, die Lagerboxen vermieten.">Websites, die Lagerboxen vermieten.</p><div class="hub-links"><a href="/startup-test-pages/de/03-lagerpilot.html"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/de/04-kundenstimmen.html">KundenStimmen</a><span class="chip-muted" data-en="Paused" data-de="Pausiert">Paused</span></div><p data-en="Video-Testimonials sammeln, so einfach wie ein Link." data-de="Video-Testimonials sammeln, so einfach wie ein Link.">Video-Testimonials sammeln, so einfach wie ein Link.</p><div class="hub-links"><a href="/startup-test-pages/de/04-kundenstimmen.html"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/de/05-putzplan.html">PutzPlan</a><span class="chip-muted" data-en="Paused" data-de="Pausiert">Paused</span></div><p data-en="Planung und Buchung für Reinigungsfirmen im Privathaushalt." data-de="Planung und Buchung für Reinigungsfirmen im Privathaushalt.">Planung und Buchung für Reinigungsfirmen im Privathaushalt.</p><div class="hub-links"><a href="/startup-test-pages/de/05-putzplan.html"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/de/06-tierplan.html">TierPlan</a><span class="chip-muted" data-en="Paused" data-de="Pausiert">Paused</span></div><p data-en="Verwaltung für Tierpensionen, von der Buchung bis zum Impfpass." data-de="Verwaltung für Tierpensionen, von der Buchung bis zum Impfpass.">Verwaltung für Tierpensionen, von der Buchung bis zum Impfpass.</p><div class="hub-links"><a href="/startup-test-pages/de/06-tierplan.html"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/startup-test-pages/de/07-coachwerk.html">CoachWerk</a><span class="chip-muted" data-en="Paused" data-de="Pausiert">Paused</span></div><p data-en="Website, Buchung, Pakete, Verträge und Zahlungen für Coaches in einem Tool." data-de="Website, Buchung, Pakete, Verträge und Zahlungen für Coaches in einem Tool.">Website, Buchung, Pakete, Verträge und Zahlungen für Coaches in einem Tool.</p><div class="hub-links"><a href="/startup-test-pages/de/07-coachwerk.html"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+        </div>
+      </div>
+      <div class="hub-group" id="hub-agents">
+        <h3 data-en="For AI agents" data-de="Für KI-Agenten">For AI agents</h3>
+        <p data-en="Use our tools from your own agent or automation." data-de="Nutzen Sie unsere Werkzeuge aus Ihrem eigenen Agenten oder Ihrer Automatisierung.">Use our tools from your own agent or automation.</p>
+        <div class="hub-grid">
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp">Werkbank MCP</a><span class="chip-free" data-en="Free · for AI agents" data-de="Gratis · für KI-Agenten">Free · for AI agents</span></div><p data-en="16 offline tools for AI agents: email replies, Eigenbeleg, 1099 checks, E-Rechnung 2027, food cost and allergen labels, Kfz quotes, GOÄ. No account, nothing stored." data-de="16 Offline-Werkzeuge für KI-Agenten: E-Mail-Antworten, Eigenbeleg, 1099-Checks, E-Rechnung 2027, Food-Cost und Allergen-Etiketten, Kfz-Kostenvoranschlag, GOÄ. Kein Konto, nichts gespeichert.">16 offline tools for AI agents: email replies, Eigenbeleg, 1099 checks, E-Rechnung 2027, food cost and allergen labels, Kfz quotes, GOÄ. No account, nothing stored.</p><div class="hub-links"><a href="https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp"><span data-en="npm" data-de="npm">npm</span></a><a href="https://github.com/werkbank-tools/werkbank-mcp"><span data-en="GitHub" data-de="GitHub">GitHub</span></a><a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.werkbank-tools"><span data-en="Official MCP registry" data-de="Offizielle MCP-Registry">Official MCP registry</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="https://werkbank-mcp-remote.ksystemnotifications.workers.dev/tools">Werkbank remote tools (no install)</a><span class="chip-free" data-en="Free · for AI agents" data-de="Gratis · für KI-Agenten">Free · for AI agents</span></div><p data-en="The same 16 tools over the web for agents and automations (MCP and plain REST), with an OpenAPI file for Custom GPTs, n8n and Zapier." data-de="Dieselben 16 Werkzeuge im Web für Agenten und Automatisierungen (MCP und REST) mit OpenAPI-Datei für Custom GPTs, n8n und Zapier.">The same 16 tools over the web for agents and automations (MCP and plain REST), with an OpenAPI file for Custom GPTs, n8n and Zapier.</p><div class="hub-links"><a href="https://werkbank-mcp-remote.ksystemnotifications.workers.dev/tools"><span data-en="Tool list" data-de="Werkzeugliste">Tool list</span></a><a href="https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json"><span data-en="OpenAPI" data-de="OpenAPI">OpenAPI</span></a></div></div>
+<div class="hub-item"><div class="hub-top"><a class="hub-name" href="/llms.txt">llms.txt</a><span class="chip-free" data-en="Free · for AI agents" data-de="Gratis · für KI-Agenten">Free · for AI agents</span></div><p data-en="A plain-text map of every Werkbank tool, for AI search and assistants. Every tool page also has a Markdown copy (replace .html with .md)." data-de="Eine Textkarte aller Werkbank-Werkzeuge für KI-Suche und Assistenten. Jede Werkzeugseite hat auch eine Markdown-Kopie (.html durch .md ersetzen).">A plain-text map of every Werkbank tool, for AI search and assistants. Every tool page also has a Markdown copy (replace .html with .md).</p><div class="hub-links"><a href="/llms.txt"><span data-en="Open" data-de="Öffnen">Open</span></a></div></div>
+        </div>
+      </div>
+
+      <div class="hub-group">
+        <h3 data-en="Browse the full index" data-de="Gesamtindex ansehen">Browse the full index</h3>
+        <p data-en="Every page in one list, by country." data-de="Alle Seiten in einer Liste, nach Land.">Every page in one list, by country.</p>
+        <div class="hero-cta">
+          <a class="btn-ghost" href="/startup-test-pages/"><span data-en="All pages" data-de="Alle Seiten">All pages</span></a>
+          <a class="btn-ghost" href="/startup-test-pages/de/"><span data-en="Deutschland (DE)" data-de="Deutschland (DE)">Deutschland (DE)</span></a>
+          <a class="btn-ghost" href="/startup-test-pages/us/"><span data-en="United States (US)" data-de="United States (US)">United States (US)</span></a>
+          <a class="btn-ghost" href="/startup-test-pages/links.html"><span data-en="Links page" data-de="Link-Seite">Links page</span></a>
         </div>
       </div>
     </section>
