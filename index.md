@@ -440,7 +440,7 @@ Narrator
 
 ### Jana
 
-First Instagram post · Dec 10
+On Instagram
 
 Das ist Jana. Sie erzählt, was an unserer Werkbank passiert.
 Wir bauen Tools, für Deutschland und die USA. Ein paar davon kannst du heute kostenlos nutzen.
@@ -454,7 +454,7 @@ Chief Design Officer · der Formwächter
 
 ### Hugo Form
 
-First Instagram post · Dec 13
+On Instagram
 
 Jana stellt vor: Hugo Form, Chief Design Officer.
 Alle nennen ihn den Formwächter, den Wächter der Form. Auf Englisch fast: form vector. Er liebt den Namen, viel zu sehr.
@@ -472,7 +472,7 @@ CTO · der TÜV
 
 ### Bruno Kraft
 
-First Instagram post · Dec 14
+On Instagram
 
 Jana stellt vor: Bruno Kraft, CTO. Spitzname: der TÜV.
 Sein Urteil kommt flach, oft ohne aufzusehen: „Geht nicht.“
