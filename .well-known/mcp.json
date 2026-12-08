@@ -94,6 +94,26 @@
     {
       "name": "bot_gate_check",
       "title": "Werkbank Bot-Relay: Multi-bot action approval gate"
+    },
+    {
+      "name": "beacon_preflight",
+      "title": "Beacon: social post preflight (18 checks, score 0-100)"
+    },
+    {
+      "name": "minijob_mindestlohn_check",
+      "title": "Werkbank: Minijob & minimum wage check 2026/2027 (DE)"
+    },
+    {
+      "name": "kassen_146a_meldung",
+      "title": "Werkbank: § 146a AO cash register (TSE) notification helper (DE)"
+    },
+    {
+      "name": "epa_praxis_checkliste",
+      "title": "Werkbank: ePA duties checklist for German practices (DE)"
+    },
+    {
+      "name": "irs_iris_1099_prep",
+      "title": "Werkbank: IRS IRIS 1099-NEC/MISC prep, tax year 2026 (US)"
     }
   ]
 }
