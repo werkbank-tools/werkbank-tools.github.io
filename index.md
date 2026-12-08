@@ -20,6 +20,124 @@ Two stand at the bench: Hugo Form, Chief Design Officer, known as der Formwächt
 [See plans & prices](#pricing)
 [See everything we build](#everything)
 
+<!-- wbp:md:start -->
+## Helm Mail + eng: Email a job. Get the result back by email.
+
+Helm Mail and eng work as one flow: your chief of staff takes the job, eng builds it and tests it, and the result lands in your inbox.
+
+1. **You send an email**: Tell your chief of staff what you need, in plain words.
+2. **Helm hands it to eng** (Planned): Helm Mail turns the email into a task for eng.
+3. **eng builds and tests it**: eng works on its own git branch, runs your tests and tries once more if they fail.
+4. **The result comes back by email**: You get the result and the test outcome, and you decide what to merge.
+
+![Example: a task is queued in the terminal, the eng window runs it on its own branch and shows PASSED, and the result arrives as an email.](https://werkbank-tools.github.io/assets/app-pictures/eng-big.webp)
+
+Today: eng's email bridge works in the free Mac app. Send yourself a task with [ENG] in the subject. The hand-off from Helm Mail is planned. Pictures show example data.
+
+[See Helm Mail](#app-helm-mail) · [Get eng free](https://github.com/werkbank-tools/eng/releases/tag/v1.0.0)
+
+## Our apps in pictures
+
+One picture per app, with its monthly price. Pictures show example data. Subscriptions are on the waitlist, so nothing is charged yet.
+
+### Helm Mail
+
+Waitlist · $19/mo
+
+Your chief of staff for email. It drafts replies in your tone, and you approve each one.
+
+![Helm Mail with example data: an inbox sorted into Needs you, Can wait, Promos and Private, with a drafted reply open.](https://werkbank-tools.github.io/assets/app-pictures/helm-mail-card.webp)
+
+- Sorts your inbox into Needs you, Can wait, Promos and Private.
+- Writes a draft reply for every message that needs you.
+- You edit, copy and approve each reply yourself.
+- Drafts only: nothing is sent, deleted or marked read.
+- Private mail: Helm reads only sender and subject and never drafts.
+
+[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl) · [Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+
+### Helm Desktop
+
+Waitlist · $79/mo
+
+A Mac assistant for mail, calendar and files, only with the permissions you switch on. Helm Mail is included.
+
+![Helm Desktop with example data: a chat where Helm answers a customer's invoice question and prepares a Thursday call, next to a list of connected parts.](https://werkbank-tools.github.io/assets/app-pictures/helm-desktop-card.webp)
+
+- One chat for everything: tell Helm what to get done in plain words.
+- Helm Mail has its own tab in the same window.
+- Beacon and eng plug into the same window when you add them.
+- A top bar shows what needs you, what is coming up and what is running.
+- You switch on each permission yourself.
+- Helm Mail is included.
+
+[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl) · [Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+
+### Beacon
+
+$29/mo · planned
+
+Scores a post from 0 to 100, fixes weak spots and writes the English and German versions. Beacon Post-Maxer Lite is free in the browser.
+
+![Beacon with example data: two post cards with a score out of 100, a passed and a failed check, and before and after captions in English and German.](https://werkbank-tools.github.io/assets/app-pictures/beacon-card.webp)
+
+- Scores each post from 0 to 100 against 18 rules.
+- Shows Before and After side by side.
+- Writes the English and German version of the caption.
+- Names what fails, for example a missing call to action.
+- You approve each card yourself, and approval locks the text.
+
+[Try Beacon Post-Maxer Lite](https://werkbank-tools.github.io/suite.html#beacon)
+
+### eng
+
+Free · download
+
+Queue a task in plain words. eng builds it on its own git branch, runs your tests and reports the result. Pro is planned at $10/mo.
+
+![The eng Mac app with example data: a log showing a finished task with status PASSED on its own branch, and a terminal where the task was queued.](https://werkbank-tools.github.io/assets/app-pictures/eng-card.webp)
+
+- Queue a task in the app, in the terminal or by email.
+- Works on its own git branch, so your main branch stays untouched.
+- Runs your own test command and tries once more if it fails.
+- Commits locally and never pushes. Nothing is sent to us.
+- Needs a coding agent on your Mac, for example goose or opencode.
+
+[Get eng for Mac](https://github.com/werkbank-tools/eng/releases/tag/v1.0.0) · [Try eng Lite](https://werkbank-tools.github.io/suite.html#enge)
+
+### Startup CFO
+
+$19/mo · planned
+
+Runway, burn, hiring and pricing in one place, with a one-page board brief. The picture shows the free Lite version.
+
+![Startup CFO Lite with example numbers: sliders for cash, burn, revenue, hires and growth, a 24-month cash curve, runway and a Default Alive status.](https://werkbank-tools.github.io/assets/app-pictures/startup-cfo-card.webp)
+
+- Pick a preset or drag five sliders: cash, burn, revenue, hires and growth.
+- The 24-month cash curve and the Default Alive status update live.
+- Prints a one-page PDF brief for your board.
+- The free Lite version runs in your browser today. The paid app is planned.
+
+[Try Startup CFO Lite](https://werkbank-tools.github.io/suite.html#cfo)
+
+### Helm Complete
+
+Waitlist · $129/mo
+
+Helm Desktop with Helm Mail, Beacon, eng Pro and Startup CFO unlocked. One purchase, one price.
+
+![Helm Complete with example data: the Helm chat, Helm Mail, Beacon, the eng window and Startup CFO shown together.](https://werkbank-tools.github.io/assets/app-pictures/helm-complete-card.webp)
+
+- Helm Desktop with Helm Mail built in.
+- Beacon for posts in English and German (planned).
+- eng with eng Pro unlocked (Pro is planned).
+- Startup CFO for runway and board briefs (planned).
+- One purchase opens every part inside Helm.
+
+[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl) · [Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+
+<!-- wbp:md:end -->
+
 ## The free web suite
 
 Four apps in your browser, free with your own Gemini, OpenAI, Claude or local Ollama key. Nothing is stored on Werkbank servers.

@@ -20,6 +20,124 @@ An der Werkbank stehen zwei: Hugo Form, Chief Design Officer, genannt der Formw�
 [Tarife & Preise](#pricing)
 [Alles ansehen, was wir bauen](#everything)
 
+<!-- wbp:md:start -->
+## Helm Mail + eng: Auftrag per E-Mail. Ergebnis per E-Mail zurück.
+
+Helm Mail und eng arbeiten als ein Ablauf: Ihr Stabschef nimmt den Auftrag an, eng baut und testet, und das Ergebnis landet in Ihrem Postfach.
+
+1. **Sie schreiben eine E-Mail**: Sagen Sie Ihrem Stabschef in einfachen Worten, was Sie brauchen.
+2. **Helm gibt es an eng weiter** (Geplant): Helm Mail macht aus der E-Mail eine Aufgabe für eng.
+3. **eng baut und testet es**: eng arbeitet auf einem eigenen Git-Branch, führt Ihre Tests aus und versucht es bei Fehlern einmal erneut.
+4. **Das Ergebnis kommt per E-Mail zurück**: Sie erhalten Ergebnis und Testausgang und entscheiden selbst, was übernommen wird.
+
+![Beispiel: Eine Aufgabe wird im Terminal eingereiht, das eng-Fenster führt sie auf einem eigenen Branch aus und zeigt PASSED, und das Ergebnis kommt als E-Mail an.](https://werkbank-tools.github.io/assets/app-pictures/eng-big.webp)
+
+Heute: Die E-Mail-Brücke von eng läuft in der kostenlosen Mac-App. Schicken Sie sich selbst eine Aufgabe mit [ENG] im Betreff. Die Übergabe aus Helm Mail ist geplant. Die Bilder zeigen Beispieldaten.
+
+[Helm Mail ansehen](#app-helm-mail) · [eng kostenlos holen](https://github.com/werkbank-tools/eng/releases/tag/v1.0.0)
+
+## Unsere Apps im Bild
+
+Ein Bild pro App, mit dem Monatspreis. Die Bilder zeigen Beispieldaten. Die Abos stehen auf der Warteliste, es wird also noch nichts abgebucht.
+
+### Helm Mail
+
+Warteliste · 19 €/Monat
+
+Ihr Stabschef fürs Postfach. Er entwirft Antworten in Ihrem Ton, und Sie geben jede frei.
+
+![Helm Mail mit Beispieldaten: ein sortiertes Postfach (Braucht Sie, Kann warten, Werbung, Privat) mit geöffnetem Antwortentwurf.](https://werkbank-tools.github.io/assets/app-pictures/helm-mail-card.webp)
+
+- Sortiert Ihr Postfach in Braucht Sie, Kann warten, Werbung und Privat.
+- Schreibt für jede Nachricht, die Sie braucht, einen Antwortentwurf.
+- Sie bearbeiten, kopieren und genehmigen jede Antwort selbst.
+- Nur Entwürfe: nichts wird gesendet, gelöscht oder als gelesen markiert.
+- Private Post: Helm liest nur Absender und Betreff und entwirft nie.
+
+[Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl) · [Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+
+### Helm Desktop
+
+Warteliste · 79 €/Monat
+
+Ein Mac-Assistent für Mail, Kalender und Dateien, nur mit den Rechten, die Sie freischalten. Helm Mail ist enthalten.
+
+![Helm Desktop mit Beispieldaten: ein Chat, in dem Helm eine Rechnungsfrage eines Kunden beantwortet und einen Termin am Donnerstag vorbereitet, daneben eine Liste der verbundenen Teile.](https://werkbank-tools.github.io/assets/app-pictures/helm-desktop-card.webp)
+
+- Ein Chat für alles: Sagen Sie Helm in einfachen Worten, was zu tun ist.
+- Helm Mail hat einen eigenen Reiter im selben Fenster.
+- Beacon und eng docken im selben Fenster an, wenn Sie sie dazunehmen.
+- Eine Leiste oben zeigt, was Sie braucht, was ansteht und was läuft.
+- Jede Berechtigung schalten Sie selbst frei.
+- Helm Mail ist enthalten.
+
+[Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl) · [Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+
+### Beacon
+
+29 €/Monat · geplant
+
+Bewertet einen Post von 0 bis 100, verbessert Schwachstellen und schreibt die englische und deutsche Fassung. Beacon Post-Maxer Lite ist kostenlos im Browser.
+
+![Beacon mit Beispieldaten: zwei Post-Karten mit Wertung von 100, einer bestandenen und einer nicht bestandenen Prüfung sowie Vorher- und Nachher-Texten auf Englisch und Deutsch.](https://werkbank-tools.github.io/assets/app-pictures/beacon-card.webp)
+
+- Bewertet jeden Post von 0 bis 100 nach 18 Regeln.
+- Zeigt Vorher und Nachher nebeneinander.
+- Schreibt die englische und deutsche Fassung des Textes.
+- Benennt, was nicht passt, zum Beispiel einen fehlenden Aufruf zum Handeln.
+- Sie geben jede Karte selbst frei, und die Freigabe sperrt den Text.
+
+[Beacon Post-Maxer Lite testen](https://werkbank-tools.github.io/suite.html#beacon)
+
+### eng
+
+Gratis · Download
+
+Reihen Sie eine Aufgabe in einfachen Worten ein. eng baut sie auf einem eigenen Git-Branch, führt Ihre Tests aus und meldet das Ergebnis. Pro ist mit 10 €/Monat geplant.
+
+![Die eng-Mac-App mit Beispieldaten: ein Protokoll mit einer fertigen Aufgabe (Status PASSED) auf eigenem Branch und ein Terminal, in dem die Aufgabe eingereiht wurde.](https://werkbank-tools.github.io/assets/app-pictures/eng-card.webp)
+
+- Aufgaben in der App, im Terminal oder per E-Mail einreihen.
+- Arbeitet auf einem eigenen Git-Branch, Ihr Hauptzweig bleibt unberührt.
+- Führt Ihren eigenen Testbefehl aus und versucht es bei Fehlern einmal erneut.
+- Committet nur lokal und pusht nie. Nichts wird an uns gesendet.
+- Braucht einen Coding-Agenten auf Ihrem Mac, zum Beispiel goose oder opencode.
+
+[eng für Mac holen](https://github.com/werkbank-tools/eng/releases/tag/v1.0.0) · [eng Lite testen](https://werkbank-tools.github.io/suite.html#enge)
+
+### Startup CFO
+
+19 €/Monat · geplant
+
+Runway, Burn, Einstellungen und Preise an einem Ort, mit einseitigem Investorenbericht. Das Bild zeigt die kostenlose Lite-Version.
+
+![Startup CFO Lite mit Beispielzahlen: Regler für Kasse, Burn, Umsatz, Einstellungen und Wachstum, eine 24-Monats-Kurve, Runway und der Status Default Alive.](https://werkbank-tools.github.io/assets/app-pictures/startup-cfo-card.webp)
+
+- Wählen Sie ein Preset oder ziehen Sie fünf Regler: Kasse, Burn, Umsatz, Einstellungen und Wachstum.
+- Die 24-Monats-Kurve und der Status Default Alive aktualisieren sich live.
+- Druckt einen einseitigen PDF-Bericht für Ihr Gremium.
+- Die kostenlose Lite-Version läuft heute im Browser. Die Bezahl-App ist geplant.
+
+[Startup CFO Lite testen](https://werkbank-tools.github.io/suite.html#cfo)
+
+### Helm Complete
+
+Warteliste · 129 €/Monat
+
+Helm Desktop mit Helm Mail, Beacon, eng Pro und Startup CFO freigeschaltet. Ein Kauf, ein Preis.
+
+![Helm Complete mit Beispieldaten: Helm-Chat, Helm Mail, Beacon, das eng-Fenster und Startup CFO gemeinsam.](https://werkbank-tools.github.io/assets/app-pictures/helm-complete-card.webp)
+
+- Helm Desktop mit eingebautem Helm Mail.
+- Beacon für Posts auf Englisch und Deutsch (geplant).
+- eng mit freigeschaltetem eng Pro (Pro ist geplant).
+- Startup CFO für Runway und Investorenberichte (geplant).
+- Ein Kauf schaltet jeden Teil in Helm frei.
+
+[Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/#wl) · [Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/#wl)
+
+<!-- wbp:md:end -->
+
 ## Die kostenlose Web-Suite
 
 Vier Apps im Browser, kostenlos mit Ihrem eigenen Schlüssel für Gemini, OpenAI, Claude oder ein lokales Ollama. Nichts wird auf Werkbank-Servern gespeichert.
