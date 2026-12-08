@@ -519,9 +519,9 @@ Tiefgehende Artikel über autonome Workflows, lokalen Datenschutz und deutsch-am
 
 WERKSTATT-JOURNAL · JANA, HUGO, BRUNO
 
-### Werkstatt-Journal: so entstehen unsere Tools
+### Werkstatt-Journal
 
-Bruno baut die Rechnung, Hugo gestaltet die Seite, Jana testet sie an einem echten Tag. Zuerst: der Kfz-Kostenvoranschlag, der Eigenbeleg und W9 Wrangler.
+Artikel von Jana, Hugo und Bruno.
 
 [Zum Werkstatt-Journal →](https://werkbank-tools.github.io/startup-test-pages/us/werkbank/build-journal.html)
 

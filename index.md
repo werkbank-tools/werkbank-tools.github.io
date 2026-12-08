@@ -519,9 +519,9 @@ Deep dives on autonomous workflows, local-first privacy, and dual-national compa
 
 BUILD JOURNAL · JANA, HUGO, BRUNO
 
-### Build Journal: how our tools are built
+### Build Journal
 
-Bruno builds the maths, Hugo designs the page, Jana tests it on a real day. First up: the car repair quote, the replacement receipt and W9 Wrangler.
+Articles by Jana, Hugo and Bruno.
 
 [Read the Build Journal →](https://werkbank-tools.github.io/startup-test-pages/us/werkbank/build-journal.html)
 

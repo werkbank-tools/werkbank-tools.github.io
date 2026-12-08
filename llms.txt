@@ -73,8 +73,8 @@ Each page has a markdown copy: replace .html with .md.
 
 - [Who's at the bench (About Werkbank)](https://werkbank-tools.github.io/startup-test-pages/us/werkbank/about.html): Werkbank is a startup studio for Germany and the US. Jana, Hugo Form and Bruno Kraft tell you how we build tools.
 - [Wer steht an der Werkbank (Über uns)](https://werkbank-tools.github.io/startup-test-pages/de/werkbank/ueber-uns.html): Werkbank ist ein Startup-Studio für Deutschland und die USA.
-- [Build Journal: how our tools are built](https://werkbank-tools.github.io/startup-test-pages/us/werkbank/build-journal.html): How the free tools are built: Bruno builds the maths, Hugo designs the page, Jana tests it.
-- [Werkstatt-Journal: so entstehen unsere Tools](https://werkbank-tools.github.io/startup-test-pages/de/werkbank/werkstatt-journal.html): Wie die kostenlosen Tools entstehen.
+- [Build Journal](https://werkbank-tools.github.io/startup-test-pages/us/werkbank/build-journal.html): Articles by Jana, Hugo and Bruno.
+- [Werkstatt-Journal](https://werkbank-tools.github.io/startup-test-pages/de/werkbank/werkstatt-journal.html): Artikel von Jana, Hugo und Bruno.
 - [Who maintains that? The 1099-NEC deadline for 2026 payments](https://werkbank-tools.github.io/startup-test-pages/us/werkbank/who-maintains-that-1099-nec.html): Form 1099-NEC for 2026 payments is due Feb 1, 2027. The $2,000 threshold and a five-question check.
 - [Wer wartet das? Die US-Frist für Formular 1099-NEC](https://werkbank-tools.github.io/startup-test-pages/de/werkbank/wer-wartet-das-1099-nec.html): Formular 1099-NEC für US-Zahlungen aus 2026 ist am 1. Februar 2027 fällig.
 - [Impressum](https://werkbank-tools.github.io/startup-test-pages/de/impressum.html), [Datenschutz](https://werkbank-tools.github.io/startup-test-pages/de/datenschutz.html), [Legal notice](https://werkbank-tools.github.io/startup-test-pages/us/legal.html), [Privacy](https://werkbank-tools.github.io/startup-test-pages/us/privacy-waitlist.html)
