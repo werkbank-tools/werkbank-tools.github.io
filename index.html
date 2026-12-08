@@ -355,6 +355,40 @@
     flex-wrap: wrap;
   }
   .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* Design refresh 2026-12-08: pricing ladder + hub */
+  .ladder { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 18px; }
+  .tier-card { border-radius: 12px; transition: border-color .15s ease, transform .15s ease; }
+  .tier-card:hover { border-color: #4A525E; }
+  .tier-card h3 { font-size: 19px; font-weight: 900; letter-spacing: -0.01em; }
+  .tier-price { font-size: 34px; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
+  .tier-price small { white-space: nowrap; }
+  .tier-card.featured { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange), 0 22px 44px -20px rgba(242,140,40,.5); transform: translateY(-6px); }
+  .tier-card.featured:hover { border-color: var(--orange); }
+  .tier-cta { display: flex; flex-direction: column; gap: 8px; }
+  .tier-cta a { display: block; text-align: center; width: 100%; }
+  .tier-card.tier-wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 28px; border-style: dashed; background: linear-gradient(90deg, var(--graphit) 0%, var(--graphit-2) 100%); }
+  .tier-card.tier-wide > div:first-child { flex: 1; display: grid; grid-template-columns: minmax(200px, 0.9fr) 1.6fr; column-gap: 32px; align-items: start; }
+  .tier-card.tier-wide > div:first-child > :not(.tier-list) { grid-column: 1; justify-self: start; }
+  .tier-card.tier-wide .tier-list { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+  .tier-card.tier-wide .tier-cta { min-width: 230px; }
+  @media (max-width: 1020px) { .ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .ladder { grid-template-columns: 1fr; }
+    .tier-card.featured { transform: none; }
+    .tier-card.tier-wide { flex-direction: column; align-items: stretch; }
+    .tier-card.tier-wide > div:first-child { display: block; }
+    .tier-card.tier-wide .tier-list { margin-top: 12px; }
+  }
+  .hub-group > h3 { display: flex; align-items: center; gap: 10px; }
+  .hub-group > h3::before { content: ""; width: 6px; height: 20px; background: var(--orange); border-radius: 2px; flex-shrink: 0; }
+  .hub-grid { grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 14px; }
+  .hub-item { border-radius: 10px; padding: 16px 18px; transition: border-color .15s ease, transform .15s ease; }
+  .hub-item:hover { border-color: var(--orange); transform: translateY(-2px); }
+  .hub-top { flex-direction: column-reverse; align-items: flex-start; gap: 6px; }
+  .hub-name { font-size: 15.5px; line-height: 1.3; }
+  .hub-links a { display: inline-flex; align-items: center; border: 1.5px solid var(--stahl); border-radius: 6px; padding: 4px 12px; color: var(--kreide); }
+  .hub-links a:hover { border-color: var(--orange); color: var(--orange); text-decoration: none; }
 </style>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -500,7 +534,7 @@
 <ul class="tier-list"><li data-en="Helm, Enge, Beacon and CFO Lite in your browser" data-de="Helm, Enge, Beacon und CFO Lite im Browser">Helm, Enge, Beacon and CFO Lite in your browser</li><li data-en="Bring your own AI key, no markup" data-de="Eigener KI-Schlüssel, ohne Aufschlag">Bring your own AI key, no markup</li><li data-en="Every free tool and guide in the list below" data-de="Alle kostenlosen Werkzeuge und Ratgeber in der Liste unten">Every free tool and guide in the list below</li><li data-en="No account needed to start" data-de="Ohne Anmeldung sofort nutzbar">No account needed to start</li></ul>
 
           </div>
-          <a class="btn-ghost" href="/suite.html" data-en="Start free" data-de="Kostenlos starten">Start free</a>
+          <div class="tier-cta"><a class="btn" href="/suite.html" data-en="Start free" data-de="Kostenlos starten">Start free</a></div>
         </div>
         <div class="tier-card">
           <div>
@@ -510,7 +544,7 @@
 <ul class="app-prices"><li><span><span data-en="Helm Mail" data-de="Helm Mail">Helm Mail</span></span><b><span data-en="$19/mo" data-de="19 $/Monat">$19/mo</span></b></li><li><span><span data-en="Helm Desktop" data-de="Helm Desktop">Helm Desktop</span></span><b><span data-en="$49/mo" data-de="49 $/Monat">$49/mo</span></b></li><li><span><span data-en="Enge" data-de="Enge">Enge</span></span><b><span data-en="$49/mo" data-de="49 $/Monat">$49/mo</span></b></li><li><span><span data-en="Beacon" data-de="Beacon">Beacon</span></span><b><span data-en="$49/mo" data-de="49 $/Monat">$49/mo</span></b></li><li><span><span data-en="Startup CFO" data-de="Startup CFO">Startup CFO</span></span><b><span data-en="$49/mo" data-de="49 $/Monat">$49/mo</span></b></li></ul><ul class="tier-list"><li data-en="One app, billed monthly" data-de="Eine App, monatlich abgerechnet">One app, billed monthly</li><li data-en="Helm Mail is the email-only chief of staff, the entry price" data-de="Helm Mail ist der Stabschef nur fürs Postfach, der Einstiegspreis">Helm Mail is the email-only chief of staff, the entry price</li><li data-en="Each full app is $49 a month" data-de="Jede volle App kostet 49 $ im Monat">Each full app is $49 a month</li></ul>
 <p class="tier-note" data-en="Test prices, waitlist only. Nothing is charged yet. Helm Mail founding price: $14.25/mo for the first 12 months, first 100 customers." data-de="Testpreise, nur Warteliste. Es wird noch nichts abgebucht. Helm-Mail-Gründerpreis: 14,25 $/Monat für die ersten 12 Monate, erste 100 Kunden.">Test prices, waitlist only. Nothing is charged yet. Helm Mail founding price: $14.25/mo for the first 12 months, first 100 customers.</p>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="/startup-test-pages/us/inboxchef/#wl" data-en="Join the waitlist (US)" data-de="Warteliste (US, Englisch)">Join the waitlist (US)</a><a class="btn-ghost" href="/startup-test-pages/de/helm/#wl" data-en="Warteliste (DE)" data-de="Warteliste (Deutschland)">Warteliste (DE)</a></div>
+          <div class="tier-cta"><a class="btn" href="/startup-test-pages/us/inboxchef/#wl" data-en="Join the waitlist (US)" data-de="Warteliste (US, Englisch)">Join the waitlist (US)</a><a class="btn-ghost" href="/startup-test-pages/de/helm/#wl" data-en="Warteliste (DE)" data-de="Warteliste (Deutschland)">Warteliste (DE)</a></div>
         </div>
         <div class="tier-card featured">
           <div>
@@ -520,7 +554,7 @@
 <ul class="tier-list"><li data-en="Helm Mail, Helm Desktop, Enge, Beacon and Startup CFO" data-de="Helm Mail, Helm Desktop, Enge, Beacon und Startup CFO">Helm Mail, Helm Desktop, Enge, Beacon and Startup CFO</li><li data-en="Less than buying the apps one by one" data-de="Günstiger, als die Apps einzeln zu kaufen">Less than buying the apps one by one</li><li data-en="Everything runs together under one Helm" data-de="Alles läuft zusammen unter einem Helm">Everything runs together under one Helm</li></ul>
 
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="/startup-test-pages/us/inboxchef/#wl" data-en="Join the waitlist (US)" data-de="Warteliste (US, Englisch)">Join the waitlist (US)</a><a class="btn-ghost" href="/startup-test-pages/de/helm/#wl" data-en="Warteliste (DE)" data-de="Warteliste (Deutschland)">Warteliste (DE)</a></div>
+          <div class="tier-cta"><a class="btn" href="/startup-test-pages/us/inboxchef/#wl" data-en="Join the waitlist (US)" data-de="Warteliste (US, Englisch)">Join the waitlist (US)</a><a class="btn-ghost" href="/startup-test-pages/de/helm/#wl" data-en="Warteliste (DE)" data-de="Warteliste (Deutschland)">Warteliste (DE)</a></div>
         </div>
         <div class="tier-card">
           <div>
@@ -530,10 +564,10 @@
 <ul class="tier-list"><li data-en="All the apps, and you own them" data-de="Alle Apps, und sie gehören Ihnen">All the apps, and you own them</li><li data-en="You get the full code: change anything, use it however you like" data-de="Sie erhalten den vollen Code: alles ändern, beliebig nutzen">You get the full code: change anything, use it however you like</li><li data-en="Runs on your own computer with your own AI keys or local models" data-de="Läuft auf Ihrem eigenen Rechner mit eigenen KI-Schlüsseln oder lokalen Modellen">Runs on your own computer with your own AI keys or local models</li></ul>
 <p class="tier-note" data-en="On request: we confirm what is included before you pay." data-de="Auf Anfrage: Wir bestätigen den Umfang, bevor Sie zahlen.">On request: we confirm what is included before you pay.</p>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn-ghost" href="/startup-test-pages/us/inboxchef/#wl" data-en="Ask about owning the apps →" data-de="Besitzen der Apps anfragen →">Ask about owning the apps →</a>
+          <div class="tier-cta"><a class="btn" href="/startup-test-pages/us/inboxchef/#wl" data-en="Ask about owning →" data-de="Kauf anfragen →">Ask about owning →</a>
           <a class="btn-ghost" href="/startup-test-pages/de/helm/#wl" data-en="Warteliste (DE)" data-de="Warteliste (Deutschland)">Warteliste (DE)</a></div>
         </div>
-        <div class="tier-card">
+        <div class="tier-card tier-wide">
           <div>
             <span class="chip-orange" data-en="Business" data-de="Business">Business</span>
             <h3 style="margin-top:10px" data-en="White-label" data-de="White-Label">White-label</h3>
@@ -541,7 +575,7 @@
 <ul class="tier-list"><li data-en="Run the whole stack under your own name and logo" data-de="Das ganze System unter eigenem Namen und Logo betreiben">Run the whole stack under your own name and logo</li><li data-en="Custom quote for your company, agency or resale" data-de="Individuelles Angebot für Ihre Firma, Agentur oder den Weiterverkauf">Custom quote for your company, agency or resale</li><li data-en="Offline or EU-hosted setup available" data-de="Offline- oder EU-Betrieb möglich">Offline or EU-hosted setup available</li></ul>
 
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn-ghost" href="/startup-test-pages/us/inboxchef/#wl" data-en="Talk to us →" data-de="Sprechen Sie uns an →">Talk to us →</a>
+          <div class="tier-cta"><a class="btn" href="/startup-test-pages/us/inboxchef/#wl" data-en="Talk to us →" data-de="Sprechen Sie uns an →">Talk to us →</a>
           <a class="btn-ghost" href="/startup-test-pages/de/helm/#wl" data-en="Warteliste (DE)" data-de="Warteliste (Deutschland)">Warteliste (DE)</a></div>
         </div>
       </div>
