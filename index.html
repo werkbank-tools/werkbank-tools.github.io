@@ -1,18 +1,629 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Werkbank Tools: free tools for small businesses</title>
-<meta name="description" content="Free, no-signup web tools from Werkbank, a small startup studio. Tools for Germany and the US. Everything runs in your browser.">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://werkbank-tools.github.io/">
-<meta name="theme-color" content="#0B1533">
-<link rel="alternate" type="text/plain" href="https://werkbank-tools.github.io/llms.txt" title="llms.txt">
-<style>html,body{margin:0;background:#0B1533;color:#F0F0F0;font-family:Georgia,'Times New Roman',serif;line-height:1.6}.w{max-width:760px;margin:0 auto;padding:40px 20px}a{color:#E8C66A}h1{color:#E8C66A;font-size:34px;margin:0 0 10px}.c{border:1px solid #2B3D70;border-left:4px solid #C9A227;background:#101E42;border-radius:6px;padding:12px 16px;margin:12px 0}</style>
-</head><body><div class="w">
-<h1>Werkbank Tools</h1>
-<p>Free, no-signup web tools from Werkbank, a small startup studio. Everything runs in your browser; nothing is stored on a server.</p>
-<div class="c"><b>Für Deutschland:</b> <a href="/startup-test-pages/de/inboxchef/antwort-vorlagen-generator.html">E-Mail-Antwort-Generator</a> · <a href="/startup-test-pages/de/belegbote/eigenbeleg-generator.html">Eigenbeleg-Generator</a> · <a href="/startup-test-pages/de/werkstattos/kostenvoranschlag-generator.html">Kfz-Kostenvoranschlag</a> · <a href="/startup-test-pages/de/preppilot/allergen-etikett-food-cost-rechner.html">Allergen-Etikett &amp; Food-Cost</a> · <a href="/startup-test-pages/de/abrechnungslotse/goae-kuerzung-checkliste.html">GOÄ-Kürzung Checkliste</a></div>
-<div class="c"><b>US:</b> <a href="/startup-test-pages/us/w9wrangler/1099-checker-and-w9-request.html">1099-NEC checker + W-9 request</a> · <a href="/startup-test-pages/us/inboxchef/email-reply-generator.html">Email reply generator</a></div>
-<p>For AI assistants and agents: <a href="/llms.txt">llms.txt</a>. Every tool page also has a markdown copy (replace .html with .md).</p>
-<p><a href="/startup-test-pages/de/impressum.html">Impressum</a> · <a href="/startup-test-pages/us/legal.html">Legal</a></p>
-</div><script data-goatcounter="https://bkstartups.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Werkbank — Use all of our tools for free (DE / US Startup Studio)</title>
+<meta name="description" content="Use all of Werkbank's startup studio tools for free in your browser: Helm Lite, Enge Lite, Beacon / Post-Maxer Lite, and Startup CFO Lite. Built for Germany and the US." />
+<meta name="robots" content="index,follow" />
+<link rel="canonical" href="https://werkbank-tools.github.io/" />
+<meta name="theme-color" content="#121417" />
+<link rel="alternate" type="text/plain" href="https://werkbank-tools.github.io/llms.txt" title="llms.txt" />
+<style>
+  :root {
+    --orange: #F28C28;
+    --orange-hi: #ff9f40;
+    --black: #121417;
+    --graphit: #1B1F25;
+    --graphit-2: #222730;
+    --stahl: #333A44;
+    --zink: #A9B1BC;
+    --kreide: #EEF0F3;
+    --rost: #16120D;
+    --green: #4DB87A;
+    --green-deep: #16211B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--black);
+    color: var(--kreide);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--orange); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(18, 20, 23, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--stahl);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 0;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 900;
+    font-size: 17px;
+    letter-spacing: 0.06em;
+    color: var(--kreide);
+  }
+  .brand-stripe {
+    width: 6px;
+    height: 22px;
+    border-radius: 2px;
+    background: var(--orange);
+  }
+  .brand-handle {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--zink);
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .nav-links a { color: var(--zink); }
+  .nav-links a:hover { color: var(--kreide); text-decoration: none; }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--black);
+    border: 2px solid var(--stahl);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .lang-btn {
+    background: transparent;
+    color: var(--zink);
+    border: none;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .lang-btn.active {
+    background: var(--orange);
+    color: var(--rost);
+  }
+
+  /* Badges & Buttons */
+  .chip-free {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--green-deep);
+    color: var(--green);
+    border: 1px solid rgba(77, 184, 122, 0.35);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .chip-orange {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(242, 140, 40, 0.14);
+    color: var(--orange);
+    border: 1px solid rgba(242, 140, 40, 0.45);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--orange);
+    color: var(--rost);
+    border: 2px solid var(--orange);
+    padding: 11px 20px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .btn:hover { background: var(--orange-hi); border-color: var(--orange-hi); text-decoration: none; }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: var(--kreide);
+    border: 2px solid var(--stahl);
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); text-decoration: none; }
+
+  /* Hero */
+  .hero {
+    padding: 64px 0 52px;
+    border-bottom: 2px solid var(--stahl);
+  }
+  .hero h1 {
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 900;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    max-width: 820px;
+    margin: 16px 0 18px;
+  }
+  .hero h1 .accent { color: var(--orange); }
+  .hero-sub {
+    color: var(--zink);
+    font-size: 17px;
+    max-width: 680px;
+    margin-bottom: 28px;
+  }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+  /* Sections */
+  section { padding: 50px 0; border-bottom: 2px solid var(--stahl); }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .sec-head h2 { font-size: 26px; font-weight: 900; letter-spacing: -0.015em; }
+  .sec-head p { color: var(--zink); font-size: 14.5px; margin-top: 5px; max-width: 680px; }
+
+  /* Tool Cards */
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .tool-card {
+    background: var(--graphit);
+    border: 2px solid var(--stahl);
+    border-left: 4px solid var(--orange);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .tool-card h3 { font-size: 18px; font-weight: 800; margin-top: 10px; }
+  .tool-card p { font-size: 13.5px; color: var(--zink); margin-top: 6px; }
+  .tool-foot {
+    border-top: 1px solid var(--stahl);
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--zink);
+  }
+
+  /* Business Utilities Box */
+  .util-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+  }
+  .util-box {
+    background: var(--graphit);
+    border: 2px solid var(--stahl);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .util-box h4 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--orange);
+    margin-bottom: 10px;
+  }
+  .util-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .util-pill {
+    background: var(--black);
+    border: 1px solid var(--stahl);
+    color: var(--kreide);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .util-pill:hover { border-color: var(--orange); color: var(--orange); text-decoration: none; }
+
+  /* Pricing Grid */
+  .tier-card {
+    background: var(--graphit);
+    border: 2px solid var(--stahl);
+    border-radius: 10px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .tier-card.featured {
+    border-color: var(--orange);
+    background: var(--graphit-2);
+  }
+  .tier-price {
+    font-size: 30px;
+    font-weight: 900;
+    margin: 8px 0 2px;
+    letter-spacing: -0.02em;
+  }
+  .tier-price small { font-size: 13px; color: var(--zink); font-weight: 600; }
+  .tier-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13.5px;
+    margin-top: 12px;
+  }
+  .tier-list li::before { content: "✓ "; color: var(--green); font-weight: 900; }
+
+  /* Studio / Dual-National */
+  .studio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .studio-card {
+    background: var(--graphit);
+    border: 2px solid var(--stahl);
+    border-radius: 8px;
+    padding: 18px;
+  }
+  .studio-card h3 { font-size: 16px; font-weight: 800; color: var(--kreide); margin-bottom: 6px; }
+  .studio-card p { font-size: 13.5px; color: var(--zink); }
+
+  footer {
+    padding: 32px 0 48px;
+    font-size: 13px;
+    color: var(--zink);
+  }
+  .foot-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <span class="brand-stripe"></span>
+      <span>WERKBANK</span>
+      <span class="brand-handle">@werkbanktools</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#free-suite" data-en="Free Suite" data-de="Gratis-Suite">Free Suite</a>
+      <a href="#utilities" data-en="DE / US Tools" data-de="DE / US Tools">DE / US Tools</a>
+      <a href="#pricing" data-en="Local Pro &amp; Licensing" data-de="Local Pro &amp; Lizenzen">Local Pro &amp; Licensing</a>
+      <a href="/llms.txt">llms.txt</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" id="btnEn">EN</button>
+        <button type="button" class="lang-btn" id="btnDe">DE</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <span class="chip-free" data-en="✓ 100% Free Core Suite · Bring Your Own AI Key" data-de="✓ 100 % Kostenlose Kern-Suite · Eigener KI-Schlüssel">✓ 100% Free Core Suite · Bring Your Own AI Key</span>
+      <h1 id="heroHeading">Use all of our tools <span class="accent">for free.</span></h1>
+      <p class="hero-sub" data-en="Built in our dual-national German &amp; US startup studio. Run your own AI Chief of Staff, Autonomous Engineer, Bilingual CMO, and Startup CFO directly in your browser—no subscriptions, no lock-in. Upgrade only when you want the private, offline local powerhouse with lifetime upgrades."
+         data-de="Entwickelt in unserem deutsch-amerikanischen Startup-Studio. Nutzen Sie Ihren eigenen KI-Stabschef, autonomen Entwickler, zweisprachigen CMO und Startup-CFO direkt im Browser – ohne Abo, ohne Bindung. Upgraden Sie erst, wenn Sie die private Offline-Power mit lebenslangen Updates wollen.">
+        Built in our dual-national German &amp; US startup studio. Run your own AI Chief of Staff, Autonomous Engineer, Bilingual CMO, and Startup CFO directly in your browser—no subscriptions, no lock-in. Upgrade only when you want the private, offline local powerhouse with lifetime upgrades.
+      </p>
+      <div class="hero-cta">
+        <a class="btn" href="/suite.html" data-en="Launch Free Web Suite →" data-de="Kostenlose Web-Suite starten →">Launch Free Web Suite →</a>
+        <a class="btn-ghost" href="#pricing" data-en="Local Pro ($499+) &amp; White-Label ($10k–$50k)" data-de="Local Pro (499 $+) &amp; White-Label (10k–50k $)">Local Pro ($499+) &amp; White-Label ($10k–$50k)</a>
+      </div>
+    </section>
+
+    <section id="free-suite">
+      <div class="sec-head">
+        <div>
+          <h2 data-en="The Free Startup Suite (Web · $0 Forever)" data-de="Die kostenlose Startup-Suite (Web · 0 € dauerhaft)">The Free Startup Suite (Web · $0 Forever)</h2>
+          <p data-en="Connect your own Gemini, OpenAI, Claude, or local Ollama key in your browser. Zero cloud lock-in—nothing is stored on Werkbank servers."
+             data-de="Verbinden Sie Ihren eigenen Gemini-, OpenAI-, Claude- oder lokalen Ollama-Schlüssel im Browser. Keine Cloud-Bindung – nichts wird auf Werkbank-Servern gespeichert.">
+            Connect your own Gemini, OpenAI, Claude, or local Ollama key in your browser. Zero cloud lock-in—nothing is stored on Werkbank servers.
+          </p>
+        </div>
+        <span class="chip-orange" data-en="4 Free Tools Live" data-de="4 kostenlose Werkzeuge">4 Free Tools Live</span>
+      </div>
+
+      <div class="grid-4">
+        <article class="tool-card">
+          <div>
+            <span class="chip-free" data-en="Free Web" data-de="Gratis Web">Free Web</span>
+            <h3>Helm Lite</h3>
+            <p data-en="Your command hub. Talk in plain English or German to route tasks across Engineering, Marketing, and Finance without clicking through ten tabs."
+               data-de="Ihr Kommando-Hub. Steuern Sie Entwicklung, Marketing und Finanzen per Chat auf Deutsch oder Englisch – ohne zehn offene Tabs.">
+              Your command hub. Talk in plain English or German to route tasks across Engineering, Marketing, and Finance without clicking through ten tabs.
+            </p>
+          </div>
+          <div class="tool-foot">
+            <span>BYO Key · Browser</span>
+            <a class="btn" style="padding:6px 12px;font-size:12px" href="/suite.html#helm" data-en="Launch →" data-de="Starten →">Launch →</a>
+          </div>
+        </article>
+
+        <article class="tool-card">
+          <div>
+            <span class="chip-free" data-en="Free Web" data-de="Gratis Web">Free Web</span>
+            <h3>Enge Lite</h3>
+            <p data-en="Autonomous code builder with live ops log, side-by-side HTML/CSS/JS preview window, and 1-click file export right from your browser."
+               data-de="Autonomer Code-Builder mit Live-Protokoll, direkter HTML/CSS/JS-Vorschau und 1-Klick-Export direkt aus dem Browser.">
+              Autonomous code builder with live ops log, side-by-side HTML/CSS/JS preview window, and 1-click file export right from your browser.
+            </p>
+          </div>
+          <div class="tool-foot">
+            <span>BYO Key · Live Preview</span>
+            <a class="btn" style="padding:6px 12px;font-size:12px" href="/suite.html#enge" data-en="Launch →" data-de="Starten →">Launch →</a>
+          </div>
+        </article>
+
+        <article class="tool-card">
+          <div>
+            <span class="chip-free" data-en="Free Web" data-de="Gratis Web">Free Web</span>
+            <h3>Beacon / Post-Maxer Lite</h3>
+            <p data-en="Bilingual DE/EN CMO engine. Scores drafts 0–100 against 18 anti-slop rules instantly (no key needed) and generates Sie-first DE + EN pairs."
+               data-de="Zweisprachige DE/EN-Marketing-Engine. Bewertet Entwürfe sofort (0–100) nach 18 Qualitätsregeln und erstellt saubere DE + EN Posts.">
+              Bilingual DE/EN CMO engine. Scores drafts 0–100 against 18 anti-slop rules instantly (no key needed) and generates Sie-first DE + EN pairs.
+            </p>
+          </div>
+          <div class="tool-foot">
+            <span>DE + EN · R1–R18 Scorer</span>
+            <a class="btn" style="padding:6px 12px;font-size:12px" href="/suite.html#beacon" data-en="Launch →" data-de="Starten →">Launch →</a>
+          </div>
+        </article>
+
+        <article class="tool-card">
+          <div>
+            <span class="chip-free" data-en="Free Web · No Key Needed" data-de="Gratis Web · Ohne Schlüssel">Free Web · No Key Needed</span>
+            <h3>Startup CFO Lite</h3>
+            <p data-en="Zero-login founder runway, gross burn, hiring, and pricing simulator. Adjust sliders and print a clean 1-page board/investor PDF."
+               data-de="Runway-, Burn-, Einstellungs- und Preis-Simulator ohne Login. Regler anpassen und direkt ein sauberes 1-Seiten-PDF exportieren.">
+              Zero-login founder runway, gross burn, hiring, and pricing simulator. Adjust sliders and print a clean 1-page board/investor PDF.
+            </p>
+          </div>
+          <div class="tool-foot">
+            <span>100% Client-Side</span>
+            <a class="btn" style="padding:6px 12px;font-size:12px" href="/suite.html#cfo" data-en="Launch →" data-de="Starten →">Launch →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="utilities">
+      <div class="sec-head">
+        <div>
+          <h2 data-en="More Free Business Utilities (Germany &amp; US)" data-de="Weitere kostenlose Werkzeuge (Deutschland &amp; USA)">More Free Business Utilities (Germany &amp; US)</h2>
+          <p data-en="No-signup single-purpose tools built for real operators. Every tool page also has a plain Markdown copy for AI agents (replace .html with .md)."
+             data-de="Sofort nutzbare Werkzeuge ohne Anmeldung für den Betriebsalltag. Jede Seite hat auch eine Markdown-Kopie für KI-Agenten (.html durch .md ersetzen).">
+            No-signup single-purpose tools built for real operators. Every tool page also has a plain Markdown copy for AI agents (replace .html with .md).
+          </p>
+        </div>
+      </div>
+
+      <div class="util-grid">
+        <div class="util-box">
+          <h4>Für Deutschland (DE)</h4>
+          <div class="util-links">
+            <a class="util-pill" href="/startup-test-pages/de/inboxchef/antwort-vorlagen-generator.html">E-Mail-Antwort-Generator</a>
+            <a class="util-pill" href="/startup-test-pages/de/belegbote/eigenbeleg-generator.html">Eigenbeleg-Generator</a>
+            <a class="util-pill" href="/startup-test-pages/de/werkstattos/kostenvoranschlag-generator.html">Kfz-Kostenvoranschlag</a>
+            <a class="util-pill" href="/startup-test-pages/de/preppilot/allergen-etikett-food-cost-rechner.html">Allergen-Etikett &amp; Food-Cost</a>
+            <a class="util-pill" href="/startup-test-pages/de/abrechnungslotse/goae-kuerzung-checkliste.html">GOÄ-Kürzung Checkliste</a>
+          </div>
+        </div>
+        <div class="util-box">
+          <h4>United States (US)</h4>
+          <div class="util-links">
+            <a class="util-pill" href="/startup-test-pages/us/w9wrangler/1099-checker-and-w9-request.html">1099-NEC Checker + W-9 Request</a>
+            <a class="util-pill" href="/startup-test-pages/us/inboxchef/email-reply-generator.html">Email Reply Generator</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="sec-head">
+        <div>
+          <h2 data-en="Own Your Autonomous Stack — Local Pro &amp; White-Label Licensing" data-de="Ihr eigenes autonomes System – Local Pro &amp; White-Label-Lizenzen">Own Your Autonomous Stack — Local Pro &amp; White-Label Licensing</h2>
+          <p data-en="Use the web suite free forever. When you want 100% private offline execution on your own machine, 5-Gate Auto-QA, and lifetime upgrades—or want to white-label our entire stack under your own brand—choose your tier."
+             data-de="Nutzen Sie die Web-Suite dauerhaft kostenlos. Wenn Sie 100 % private Offline-Ausführung auf Ihrem eigenen Rechner, 5-Gate-Auto-QA und lebenslange Updates wollen – oder das gesamte System unter eigener Marke lizenzieren möchten – wählen Sie Ihren Tarif.">
+            Use the web suite free forever. When you want 100% private offline execution on your own machine, 5-Gate Auto-QA, and lifetime upgrades—or want to white-label our entire stack under your own brand—choose your tier.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="tier-card">
+          <div>
+            <span class="chip-free">Tier 0 · Web</span>
+            <h3 style="margin-top:10px" data-en="Free Web Suite" data-de="Kostenlose Web-Suite">Free Web Suite</h3>
+            <div class="tier-price">$0 <small data-en="/ forever" data-de="/ dauerhaft">/ forever</small></div>
+            <ul class="tier-list">
+              <li data-en="Helm, Enge, Beacon &amp; CFO Lite in browser" data-de="Helm, Enge, Beacon &amp; CFO Lite im Browser">Helm, Enge, Beacon &amp; CFO Lite in browser</li>
+              <li data-en="Bring your own API key (0% markup)" data-de="Eigener KI-Schlüssel (0 % Aufschlag)">Bring your own API key (0% markup)</li>
+              <li data-en="Live preview, export &amp; R1–R18 scorer" data-de="Live-Vorschau, Export &amp; R1–R18 Scorer">Live preview, export &amp; R1–R18 scorer</li>
+              <li data-en="No account wall to start" data-de="Ohne Anmeldung sofort nutzbar">No account wall to start</li>
+            </ul>
+          </div>
+          <a class="btn-ghost" href="/suite.html" data-en="Start Free Now" data-de="Jetzt kostenlos starten">Start Free Now</a>
+        </div>
+
+        <div class="tier-card">
+          <div>
+            <span class="chip-orange">Tier 1 · Single Local App</span>
+            <h3 style="margin-top:10px" data-en="Local Standalone" data-de="Lokale Einzel-App">Local Standalone</h3>
+            <div class="tier-price">$499 <small data-en="one-time · lifetime upgrades" data-de="einmalig · lebenslange Updates">one-time · lifetime upgrades</small></div>
+            <ul class="tier-list">
+              <li data-en="Download Enge Local OR Beacon Local" data-de="Enge Local ODER Beacon Local als Mac-App">Download Enge Local OR Beacon Local</li>
+              <li data-en="Runs 100% locally on your repos &amp; data" data-de="Läuft 100 % lokal auf Ihren Daten &amp; Repos">Runs 100% locally on your repos &amp; data</li>
+              <li data-en="Offline Ollama support — zero cloud leaks" data-de="Offline mit Ollama – voller Datenschutz">Offline Ollama support — zero cloud leaks</li>
+              <li data-en="Pre-step snapshots &amp; 1-click rollback" data-de="Automatische Snapshots &amp; 1-Klick-Undo">Pre-step snapshots &amp; 1-click rollback</li>
+              <li data-en="Lifetime local engine upgrades included" data-de="Lebenslange Updates inklusive">Lifetime local engine upgrades included</li>
+            </ul>
+          </div>
+          <a class="btn-ghost" href="mailto:hello@werkbank.tools?subject=Werkbank%20Local%20Standalone%20($499)" data-en="Reserve Local Standalone" data-de="Einzel-App anfragen">Reserve Local Standalone</a>
+        </div>
+
+        <div class="tier-card featured">
+          <div>
+            <span class="chip-orange">Tier 2 · Full Autonomy</span>
+            <h3 style="margin-top:10px" data-en="Full Local Studio Suite" data-de="Komplette lokale Suite">Full Local Studio Suite</h3>
+            <div class="tier-price">$1,999 <small data-en="one-time · lifetime upgrades" data-de="einmalig · lebenslange Updates">one-time · lifetime upgrades</small></div>
+            <ul class="tier-list">
+              <li data-en="Full Helm Hub + Pop-Out Enge &amp; Beacon" data-de="Kompletter Helm Hub + Pop-Out Enge &amp; Beacon">Full Helm Hub + Pop-Out Enge &amp; Beacon</li>
+              <li data-en="5-Gate Headless Browser Auto-QA Loop" data-de="5-Gate Headless-Browser Auto-QA-Schleife">5-Gate Headless Browser Auto-QA Loop</li>
+              <li data-en="Overnight autonomous build schedules" data-de="Autonome Nacht- und Routine-Builds">Overnight autonomous build schedules</li>
+              <li data-en="Multi-model cross-check (worker ≠ reviewer)" data-de="Multi-Modell-Gegenprüfung (Worker ≠ Prüfer)">Multi-model cross-check (worker ≠ reviewer)</li>
+              <li data-en="Lifetime upgrades across all local modules" data-de="Lebenslange Updates für alle Module">Lifetime upgrades across all local modules</li>
+            </ul>
+          </div>
+          <a class="btn" href="mailto:hello@werkbank.tools?subject=Werkbank%20Full%20Local%20Suite%20($1,999)" data-en="Get Full Local Suite →" data-de="Komplette Suite anfragen →">Get Full Local Suite →</a>
+        </div>
+
+        <div class="tier-card">
+          <div>
+            <span class="chip-orange">Tier 3 · Enterprise &amp; Studio</span>
+            <h3 style="margin-top:10px" data-en="White-Label License" data-de="White-Label-Lizenz">White-Label License</h3>
+            <div class="tier-price">$10k–$50k <small data-en="commercial license" data-de="Kommerzielle Lizenz">commercial license</small></div>
+            <ul class="tier-list">
+              <li data-en="Full local stack under YOUR brand &amp; logo" data-de="Gesamter Stack unter IHRER Marke &amp; Logo">Full local stack under YOUR brand &amp; logo</li>
+              <li data-en="$10k internal · $25k agency · $50k full resale" data-de="10k $ intern · 25k $ Agentur · 50k $ Weiterverkauf">$10k internal · $25k agency · $50k full resale</li>
+              <li data-en="Air-gapped / DSGVO-compliant deployment" data-de="Air-Gapped / DSGVO-konforme Bereitstellung">Air-gapped / DSGVO-compliant deployment</li>
+              <li data-en="Custom spokes, internal APIs &amp; handoff" data-de="Eigene Module, APIs &amp; direkte Übergabe">Custom spokes, internal APIs &amp; handoff</li>
+            </ul>
+          </div>
+          <a class="btn-ghost" href="mailto:hello@werkbank.tools?subject=Werkbank%20White-Label%20License%20($10k-$50k)" data-en="Request License Deck" data-de="Lizenz-Unterlagen anfordern">Request License Deck</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio">
+      <div class="sec-head">
+        <div>
+          <h2 data-en="Dual-National Studio · Germany &amp; United States" data-de="Deutsch-Amerikanisches Studio · Deutschland &amp; USA">Dual-National Studio · Germany &amp; United States</h2>
+          <p data-en="Follow @werkbanktools on X, Instagram, and Facebook—every post ships in English and German so founders on both sides of the Atlantic get our tools and teardowns first."
+             data-de="Folgen Sie @werkbanktools auf X, Instagram und Facebook – jeder Beitrag erscheint auf Deutsch und Englisch für Gründer auf beiden Seiten des Atlantiks.">
+            Follow @werkbanktools on X, Instagram, and Facebook—every post ships in English and German so founders on both sides of the Atlantic get our tools and teardowns first.
+          </p>
+        </div>
+      </div>
+      <div class="studio-grid">
+        <div class="studio-card">
+          <h3>Lena Weber · Community</h3>
+          <p data-en="Direct replies, founder workflows, and honest zero-fluff updates across Germany and the US."
+             data-de="Direkte Antworten, Gründer-Workflows und ehrliche Updates ohne Marketing-Floskeln.">
+            Direct replies, founder workflows, and honest zero-fluff updates across Germany and the US.
+          </p>
+        </div>
+        <div class="studio-card">
+          <h3>Kaspar · CDO („Der Rote Stift“)</h3>
+          <p data-en="Design clarity, compassionate UX, and cutting bloated interfaces down to what actually works."
+             data-de="Klare Gestaltung, durchdachte Nutzerführung und kompromissloses Streichen von Ballast.">
+            Design clarity, compassionate UX, and cutting bloated interfaces down to what actually works.
+          </p>
+        </div>
+        <div class="studio-card">
+          <h3>Konrad · Chief Engineer</h3>
+          <p data-en="First-principles systems, local-first automation, and tools that verify their own work before shipping."
+             data-de="Systeme nach ersten Prinzipien, lokale Automatisierung und Werkzeuge, die ihre eigene Arbeit prüfen.">
+            First-principles systems, local-first automation, and tools that verify their own work before shipping.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>© 2026 Werkbank Tools (@werkbanktools) · DE / US Startup Studio</div>
+    <div class="foot-links">
+      <a href="/suite.html" data-en="Free Web Suite" data-de="Gratis Web-Suite">Free Web Suite</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/startup-test-pages/de/impressum.html">Impressum</a>
+      <a href="/startup-test-pages/us/legal.html">Legal &amp; Datenschutz</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btnEn = document.getElementById('btnEn');
+  var btnDe = document.getElementById('btnDe');
+  var heroH1 = document.getElementById('heroHeading');
+
+  function applyLang(lang) {
+    var isDe = lang === 'de';
+    document.documentElement.lang = isDe ? 'de' : 'en';
+    btnEn.classList.toggle('active', !isDe);
+    btnDe.classList.toggle('active', isDe);
+    try { localStorage.setItem('werkbankLang', lang); } catch (_) {}
+
+    heroH1.textContent = '';
+    heroH1.appendChild(document.createTextNode(isDe ? 'Nutzen Sie alle unsere Werkzeuge ' : 'Use all of our tools '));
+    var sp = document.createElement('span');
+    sp.className = 'accent';
+    sp.textContent = isDe ? 'kostenlos.' : 'for free.';
+    heroH1.appendChild(sp);
+
+    document.querySelectorAll('[data-en]').forEach(function (el) {
+      el.textContent = el.getAttribute(isDe ? 'data-de' : 'data-en');
+    });
+  }
+
+  btnEn.addEventListener('click', function () { applyLang('en'); });
+  btnDe.addEventListener('click', function () { applyLang('de'); });
+
+  var saved = 'en';
+  try { saved = localStorage.getItem('werkbankLang') || 'en'; } catch (_) {}
+  if (saved === 'de') applyLang('de');
+})();
+</script>
+<script data-goatcounter="https://bkstartups.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

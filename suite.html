@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Werkbank Free Web Suite — Helm, Enge, Beacon &amp; Startup CFO Lite</title>
+<meta name="description" content="100% free browser-based startup suite from Werkbank. Bring your own API key (Gemini, OpenAI, Claude, or local Ollama) or use zero-key Startup CFO and Post-Maxer tools." />
+<meta name="theme-color" content="#121417" />
+<style>
+  :root {
+    --orange: #F28C28;
+    --orange-hi: #ff9f40;
+    --black: #121417;
+    --graphit: #1B1F25;
+    --graphit-2: #222730;
+    --stahl: #333A44;
+    --zink: #A9B1BC;
+    --kreide: #EEF0F3;
+    --rost: #16120D;
+    --green: #4DB87A;
+    --green-deep: #16211B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--black);
+    color: var(--kreide);
+    line-height: 1.5;
+  }
+  a { color: var(--orange); text-decoration: none; }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: #0E1013;
+    border-bottom: 2px solid var(--stahl);
+    padding: 10px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 15px; letter-spacing: 0.05em; color: var(--kreide); }
+  .stripe { width: 5px; height: 20px; background: var(--orange); border-radius: 2px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab {
+    background: var(--graphit); color: var(--zink); border: 1px solid var(--stahl);
+    padding: 7px 13px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .tab.active { background: var(--orange); color: var(--rost); border-color: var(--orange); font-weight: 800; }
+  .keybar {
+    background: var(--graphit);
+    border-bottom: 2px solid var(--stahl);
+    padding: 10px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    font-size: 12.5px;
+  }
+  .keybar-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  select, input[type="password"], input[type="text"], textarea {
+    background: var(--black); color: var(--kreide); border: 1px solid var(--stahl);
+    border-radius: 6px; padding: 7px 10px; font-size: 13px; font-family: inherit;
+  }
+  select:focus, input:focus, textarea:focus { outline: none; border-color: var(--orange); }
+  .btn {
+    background: var(--orange); color: var(--rost); border: none;
+    padding: 8px 14px; border-radius: 6px; font-weight: 800; font-size: 12.5px; cursor: pointer;
+  }
+  .btn:hover { background: var(--orange-hi); }
+  .btn-ghost {
+    background: transparent; color: var(--kreide); border: 1px solid var(--stahl);
+    padding: 7px 12px; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;
+  }
+  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+  .chip-free {
+    display: inline-flex; align-items: center; background: var(--green-deep); color: var(--green);
+    border: 1px solid rgba(77, 184, 122, 0.35); padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; text-transform: uppercase;
+  }
+  .main { max-width: 1280px; margin: 0 auto; padding: 22px 20px 60px; }
+  .pane { display: none; }
+  .pane.active { display: block; }
+  .split-2 { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .split-2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--graphit); border: 2px solid var(--stahl); border-radius: 10px; padding: 18px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .stream {
+    background: var(--black); border: 1px solid var(--stahl); border-radius: 8px;
+    padding: 12px; min-height: 280px; max-height: 440px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 8px; font-size: 13px;
+  }
+  .msg { padding: 9px 11px; border-radius: 8px; background: var(--graphit); border: 1px solid var(--stahl); white-space: pre-wrap; }
+  .msg.user { align-self: flex-end; max-width: 90%; border-color: var(--orange); }
+  .log-line { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--zink); border-left: 2px solid var(--orange); padding-left: 8px; }
+  .log-line.ok { border-left-color: var(--green); color: #b7e4c7; }
+  .preview-frame { width: 100%; height: 420px; border: 1px solid var(--stahl); border-radius: 8px; background: #fff; }
+  .score-badge { font-size: 24px; font-weight: 900; color: var(--orange); }
+  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .kpi-box { background: var(--black); border: 1px solid var(--stahl); border-radius: 8px; padding: 14px; text-align: center; }
+  .kpi-val { font-size: 24px; font-weight: 900; color: var(--orange); }
+  .kpi-lbl { font-size: 11px; color: var(--zink); text-transform: uppercase; margin-top: 3px; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+  .slider-row input[type="range"] { width: 100%; accent-color: var(--orange); }
+  .upgrade-bar {
+    margin-top: 22px; background: var(--graphit-2); border: 2px solid var(--orange); border-radius: 10px;
+    padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  @media print {
+    .topbar, .keybar, .upgrade-bar, .no-print { display: none !important; }
+    body { background: #fff; color: #111; }
+    .card { border: 1px solid #ccc; background: #fff; color: #111; }
+    .kpi-box { background: #f8f8f8; border-color: #ccc; }
+    .kpi-val { color: #b45309; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="/"><span class="stripe"></span><span>WERKBANK FREE SUITE</span></a>
+  <div class="tabs">
+    <button type="button" class="tab active" data-pane="helm">1 · Helm Lite</button>
+    <button type="button" class="tab" data-pane="enge">2 · Enge Lite</button>
+    <button type="button" class="tab" data-pane="beacon">3 · Beacon / Post-Maxer</button>
+    <button type="button" class="tab" data-pane="cfo">4 · Startup CFO Lite</button>
+  </div>
+  <a href="/#pricing" class="btn-ghost">Local Pro ($499+) →</a>
+</div>
+
+<div class="keybar">
+  <div>
+    <span class="chip-free">✓ Browser-Only · $0 Server Cost</span>
+    <span style="color:var(--zink);margin-left:8px">Keys stay strictly in your browser's <code>localStorage</code>. CFO Lite &amp; Post-Maxer Scorer work with zero key.</span>
+  </div>
+  <div class="keybar-controls">
+    <select id="providerSel" aria-label="AI Provider">
+      <option value="gemini">Gemini API</option>
+      <option value="openai">OpenAI API</option>
+      <option value="ollama">Local Ollama (localhost:11434)</option>
+    </select>
+    <input type="password" id="apiKeyInput" placeholder="Paste your API key (optional for CFO/Scorer)…" style="width:260px" />
+    <button type="button" class="btn" id="saveKeyBtn">Save Locally</button>
+    <span id="keyStatus" style="font-size:12px;color:var(--green)"></span>
+  </div>
+</div>
+
+<main class="main">
+  <!-- 1. HELM LITE -->
+  <section id="pane-helm" class="pane active">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div>
+          <h2 style="font-size:19px">Helm Lite — Startup Command Feed</h2>
+          <p style="font-size:13px;color:var(--zink)">Describe a goal in English or German. Helm Lite routes it to Enge, Beacon, or CFO—or answers directly using your connected AI key.</p>
+        </div>
+        <span class="chip-free">BYO Key</span>
+      </div>
+      <div class="stream" id="helmStream">
+        <div class="log-line ok">Helm Lite ready · Type a goal or try "build a landing page", "score my post", or "check runway".</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <input type="text" id="helmInput" placeholder="Tell Helm Lite what to plan, build, or draft…" style="flex:1" />
+        <button type="button" class="btn" id="helmSendBtn">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ENGE LITE -->
+  <section id="pane-enge" class="pane">
+    <div class="split-2">
+      <div class="card">
+        <h2 style="font-size:18px">Enge Lite — Chat &amp; Ops Log</h2>
+        <div class="stream" id="engeStream">
+          <div class="log-line ok">Enge Lite sandbox ready · Generates standalone HTML/CSS/JS with live preview.</div>
+        </div>
+        <textarea id="engePrompt" rows="3" placeholder="Example: Build a dark pricing calculator for a B2B SaaS with 3 tiers…"></textarea>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn" id="engeBuildBtn" style="flex:1">Generate &amp; Preview</button>
+          <button type="button" class="btn-ghost" id="engeExportBtn">Export HTML</button>
+        </div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="font-size:16px">Live Tool Preview Window</h3>
+          <span class="chip-free">Sandboxed</span>
+        </div>
+        <iframe id="engePreview" class="preview-frame" sandbox="allow-scripts" title="Enge Lite Live Preview"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BEACON / POST-MAXER LITE -->
+  <section id="pane-beacon" class="pane">
+    <div class="split-2">
+      <div class="card">
+        <h2 style="font-size:18px">Beacon / Post-Maxer Lite</h2>
+        <p style="font-size:13px;color:var(--zink)">Paste any post draft to run instant client-side anti-slop scoring (0–100, zero API key required), or connect a key for a bilingual EN + Sie-first DE rewrite.</p>
+        <textarea id="beaconDraft" rows="6" placeholder="Paste your X, Instagram, or LinkedIn draft here…"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn" id="beaconScoreBtn">Score Draft (Free · Instant)</button>
+          <button type="button" class="btn-ghost" id="beaconRewriteBtn">AI Bilingual EN + DE Rewrite</button>
+        </div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="font-size:16px">Preflight &amp; Bilingual Output</h3>
+          <span class="score-badge" id="beaconScoreOut">—/100</span>
+        </div>
+        <div class="stream" id="beaconFindings">
+          <div class="log-line">Waiting for draft… checks clichés, hype words, length, clarity, and call-to-action.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. STARTUP CFO LITE -->
+  <section id="pane-cfo" class="pane">
+    <div class="split-2">
+      <div class="card no-print">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2 style="font-size:18px">Startup CFO Lite</h2>
+          <span class="chip-free">No Key Needed</span>
+        </div>
+        <div class="slider-row">
+          <label><span>Cash in Bank</span><span id="cfoLblCash">$250,000</span></label>
+          <input type="range" id="cfoCash" min="10000" max="3000000" step="10000" value="250000" />
+        </div>
+        <div class="slider-row">
+          <label><span>Monthly Gross Burn</span><span id="cfoLblBurn">$28,000/mo</span></label>
+          <input type="range" id="cfoBurn" min="1000" max="200000" step="1000" value="28000" />
+        </div>
+        <div class="slider-row">
+          <label><span>Current Monthly Revenue (MRR)</span><span id="cfoLblRev">$10,000/mo</span></label>
+          <input type="range" id="cfoRev" min="0" max="200000" step="1000" value="10000" />
+        </div>
+        <div class="slider-row">
+          <label><span>Planned New Hires ($8k/mo each)</span><span id="cfoLblHires">1 hire</span></label>
+          <input type="range" id="cfoHires" min="0" max="15" step="1" value="1" />
+        </div>
+        <div class="slider-row">
+          <label><span>Monthly MRR Growth Rate</span><span id="cfoLblGrowth">10%/mo</span></label>
+          <input type="range" id="cfoGrowth" min="0" max="35" step="1" value="10" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <h2 style="font-size:18px">Executive Runway Brief (Werkbank CFO Lite)</h2>
+          <button type="button" class="btn no-print" id="cfoPrintBtn">Print / Save 1-Page PDF</button>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box"><div class="kpi-val" id="cfoOutRunway">9.6 mo</div><div class="kpi-lbl">Runway</div></div>
+          <div class="kpi-box"><div class="kpi-val" id="cfoOutBurn">$26k</div><div class="kpi-lbl">Net Burn / mo</div></div>
+          <div class="kpi-box"><div class="kpi-val" id="cfoOutStatus" style="font-size:18px;padding-top:4px">Raise Soon</div><div class="kpi-lbl">Status</div></div>
+        </div>
+        <div id="cfoChartWrap" style="background:var(--black);border:1px solid var(--stahl);border-radius:8px;padding:12px">
+          <svg id="cfoSvg" viewBox="0 0 520 150" style="width:100%;height:150px;display:block"></svg>
+        </div>
+        <p id="cfoAdvice" style="font-size:13.5px;color:var(--zink);background:var(--black);padding:12px;border-radius:8px;border-left:3px solid var(--orange)"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="upgrade-bar">
+    <div>
+      <strong>Outgrew the browser?</strong>
+      <span style="color:var(--zink);font-size:13px;margin-left:6px">Download the private offline Local Mac Apps ($499 / $1,999 one-time with lifetime upgrades) or license the full stack white-label ($10k–$50k).</span>
+    </div>
+    <a href="/#pricing" class="btn">Compare Local Pro &amp; White-Label →</a>
+  </div>
+</main>
+
+<script>
+(function () {
+  function mk(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  // Tabs & Hash Routing
+  function showPane(name) {
+    var valid = ['helm', 'enge', 'beacon', 'cfo'].includes(name) ? name : 'helm';
+    document.querySelectorAll('.pane').forEach(function (p) { p.classList.toggle('active', p.id === 'pane-' + valid); });
+    document.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('active', b.dataset.pane === valid); });
+    try { history.replaceState(null, '', '#' + valid); } catch (_) {}
+  }
+  document.querySelectorAll('.tab').forEach(function (b) {
+    b.addEventListener('click', function () { showPane(b.dataset.pane); });
+  });
+  showPane((window.location.hash || '#helm').replace('#', ''));
+
+  // BYO API Key Storage (strictly localStorage)
+  var provSel = document.getElementById('providerSel');
+  var keyInp = document.getElementById('apiKeyInput');
+  var keyStat = document.getElementById('keyStatus');
+  try {
+    if (localStorage.getItem('wbProvider')) provSel.value = localStorage.getItem('wbProvider');
+    if (localStorage.getItem('wbApiKey')) {
+      keyInp.value = localStorage.getItem('wbApiKey');
+      keyStat.textContent = 'Key saved in browser';
+    }
+  } catch (_) {}
+  document.getElementById('saveKeyBtn').addEventListener('click', function () {
+    try {
+      localStorage.setItem('wbProvider', provSel.value);
+      localStorage.setItem('wbApiKey', keyInp.value.trim());
+    } catch (_) {}
+    keyStat.textContent = provSel.value === 'ollama' ? 'Using local Ollama' : (keyInp.value.trim() ? 'Saved locally ✓' : 'Key cleared');
+  });
+
+  async function callUserModel(systemPrompt, userPrompt) {
+    var prov = provSel.value;
+    var key = keyInp.value.trim();
+    if (prov === 'ollama') {
+      var r = await fetch('http://localhost:11434/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: 'qwen2.5:3b', stream: false, messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }] })
+      });
+      var d = await r.json();
+      return (d.message && d.message.content) || 'No response from Ollama.';
+    }
+    if (!key) throw new Error('Paste your own Gemini or OpenAI API key in the bar above (or select Local Ollama).');
+    if (prov === 'gemini') {
+      var gr = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(key), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: systemPrompt + '\n\nUser: ' + userPrompt }] }] })
+      });
+      var gd = await gr.json();
+      if (gd.error) throw new Error(gd.error.message || 'Gemini API error');
+      return (((gd.candidates || [])[0] || {}).content || { parts: [{}] }).parts[0].text || 'Empty reply.';
+    }
+    var or = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+      body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }] })
+    });
+    var od = await or.json();
+    if (od.error) throw new Error(od.error.message || 'OpenAI API error');
+    return (((od.choices || [])[0] || {}).message || {}).content || 'Empty reply.';
+  }
+
+  // 1. Helm Lite
+  var helmStream = document.getElementById('helmStream');
+  var helmInp = document.getElementById('helmInput');
+  async function runHelm() {
+    var q = helmInp.value.trim();
+    if (!q) return;
+    helmInp.value = '';
+    helmStream.appendChild(mk('div', 'msg user', q));
+    if (/\b(runway|burn|cfo|hiring|mrr)\b/i.test(q)) {
+      helmStream.appendChild(mk('div', 'log-line ok', 'Routed to Startup CFO Lite → opening simulator.'));
+      showPane('cfo');
+      return;
+    }
+    var wait = mk('div', 'log-line', 'Thinking with your connected model…');
+    helmStream.appendChild(wait);
+    helmStream.scrollTop = helmStream.scrollHeight;
+    try {
+      var ans = await callUserModel('You are Helm Lite, a concise, practical startup chief of staff. Reply in 3-5 crisp sentences in the same language as the user.', q);
+      wait.remove();
+      helmStream.appendChild(mk('div', 'msg', ans));
+    } catch (e) {
+      wait.remove();
+      helmStream.appendChild(mk('div', 'log-line', String(e.message || e)));
+    }
+    helmStream.scrollTop = helmStream.scrollHeight;
+  }
+  document.getElementById('helmSendBtn').addEventListener('click', runHelm);
+  helmInp.addEventListener('keydown', function (e) { if (e.key === 'Enter') runHelm(); });
+
+  // 2. Enge Lite
+  var engeStream = document.getElementById('engeStream');
+  var engePreview = document.getElementById('engePreview');
+  var lastGeneratedHtml = '<!DOCTYPE html><html><body style="font-family:sans-serif;background:#121417;color:#EEF0F3;padding:28px"><h2>Enge Lite Preview</h2><p style="color:#A9B1BC">Describe what you want built on the left and click Generate &amp; Preview.</p></body></html>';
+  engePreview.srcdoc = lastGeneratedHtml;
+
+  document.getElementById('engeBuildBtn').addEventListener('click', async function () {
+    var prompt = document.getElementById('engePrompt').value.trim();
+    if (!prompt) return;
+    engeStream.appendChild(mk('div', 'msg user', prompt));
+    var wait = mk('div', 'log-line', 'Enge Lite generating single-file HTML/CSS/JS…');
+    engeStream.appendChild(wait);
+    engeStream.scrollTop = engeStream.scrollHeight;
+    try {
+      var code = await callUserModel('Return ONLY a complete, clean single-file HTML document (<!DOCTYPE html>...) with inline CSS and JS fulfilling the user request. No markdown fences or commentary.', prompt);
+      code = code.replace(/^```html\s*/i, '').replace(/```\s*$/, '').trim();
+      lastGeneratedHtml = code;
+      engePreview.srcdoc = code;
+      wait.remove();
+      engeStream.appendChild(mk('div', 'log-line ok', 'Rendered live preview (' + code.length + ' chars). Click Export HTML to download.'));
+    } catch (e) {
+      wait.remove();
+      engeStream.appendChild(mk('div', 'log-line', String(e.message || e)));
+    }
+    engeStream.scrollTop = engeStream.scrollHeight;
+  });
+
+  document.getElementById('engeExportBtn').addEventListener('click', function () {
+    var blob = new Blob([lastGeneratedHtml], { type: 'text/html' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'enge-lite-build.html';
+    a.click();
+  });
+
+  // 3. Beacon / Post-Maxer Lite (Zero-Key Local Scorer + AI Bilingual Rewrite)
+  var SLOP_WORDS = ['delve', 'game-changer', 'revolutionize', 'synergy', 'unlock the power', 'in today\'s fast-paced', 'leverage', 'elevate', 'unleash', 'tapestry'];
+  function scoreDraftLocal(txt) {
+    var score = 100;
+    var notes = [];
+    var t = txt.trim();
+    if (t.length < 40) { score -= 25; notes.push('Too short (< 40 chars) — add one concrete proof point.'); }
+    if (t.length > 1200) { score -= 12; notes.push('Long (> 1200 chars) — tighten for social feeds.'); }
+    var low = t.toLowerCase();
+    var hit = SLOP_WORDS.filter(function (w) { return low.indexOf(w) !== -1; });
+    if (hit.length) { score -= hit.length * 12; notes.push('AI slop detected: ' + hit.join(', ') + ' — replace with plain words.'); }
+    var hashCount = (t.match(/#[a-zA-Z0-9_äöüÄÖÜß]+/g) || []).length;
+    if (hashCount > 5) { score -= 10; notes.push('Too many hashtags (' + hashCount + ') — keep to 3 or fewer.'); }
+    if (!/[.!?]$/.test(t)) { score -= 4; notes.push('End with clean punctuation.'); }
+    if (!/\d/.test(t)) { score -= 8; notes.push('Add a concrete number, metric, or timeframe to boost credibility.'); }
+    if (!notes.length) notes.push('All core anti-slop checks passed! Ready to publish.');
+    return { score: Math.max(0, Math.min(100, score)), notes: notes };
+  }
+
+  var beaconFindings = document.getElementById('beaconFindings');
+  var beaconScoreOut = document.getElementById('beaconScoreOut');
+  document.getElementById('beaconScoreBtn').addEventListener('click', function () {
+    var txt = document.getElementById('beaconDraft').value;
+    if (!txt.trim()) return;
+    var res = scoreDraftLocal(txt);
+    beaconScoreOut.textContent = res.score + '/100';
+    beaconFindings.textContent = '';
+    res.notes.forEach(function (n) {
+      beaconFindings.appendChild(mk('div', 'log-line' + (res.score >= 85 ? ' ok' : ''), n));
+    });
+  });
+
+  document.getElementById('beaconRewriteBtn').addEventListener('click', async function () {
+    var txt = document.getElementById('beaconDraft').value.trim();
+    if (!txt) return;
+    var wait = mk('div', 'log-line', 'Generating bilingual EN + Sie-first DE rewrite…');
+    beaconFindings.appendChild(wait);
+    try {
+      var ans = await callUserModel('Rewrite the user post into two crisp, zero-fluff versions: [ENGLISH] and [DEUTSCH (Sie-first)]. No hype, no AI clichés.', txt);
+      wait.remove();
+      beaconFindings.appendChild(mk('div', 'msg', ans));
+    } catch (e) {
+      wait.remove();
+      beaconFindings.appendChild(mk('div', 'log-line', String(e.message || e)));
+    }
+  });
+
+  // 4. Startup CFO Lite (100% Client-Side Runway Simulator + Live SVG Chart)
+  function calcCFO() {
+    var cash = +document.getElementById('cfoCash').value;
+    var burn = +document.getElementById('cfoBurn').value;
+    var rev = +document.getElementById('cfoRev').value;
+    var hires = +document.getElementById('cfoHires').value;
+    var growth = +document.getElementById('cfoGrowth').value / 100;
+
+    document.getElementById('cfoLblCash').textContent = '$' + cash.toLocaleString();
+    document.getElementById('cfoLblBurn').textContent = '$' + burn.toLocaleString() + '/mo';
+    document.getElementById('cfoLblRev').textContent = '$' + rev.toLocaleString() + '/mo';
+    document.getElementById('cfoLblHires').textContent = hires + (hires === 1 ? ' hire' : ' hires');
+    document.getElementById('cfoLblGrowth').textContent = Math.round(growth * 100) + '%/mo';
+
+    var totalBurn = burn + hires * 8000;
+    var netBurnNow = totalBurn - rev;
+    document.getElementById('cfoOutBurn').textContent = netBurnNow <= 0 ? 'Profitable' : '$' + Math.round(netBurnNow / 1000) + 'k';
+
+    // Simulate 24 months with compounding MRR growth
+    var pts = [cash];
+    var curCash = cash;
+    var curRev = rev;
+    var zeroMonth = null;
+    for (var m = 1; m <= 24; m++) {
+      curRev = curRev * (1 + growth);
+      curCash = curCash - (totalBurn - curRev);
+      if (curCash <= 0 && zeroMonth === null) {
+        zeroMonth = m;
+        curCash = 0;
+      }
+      pts.push(Math.max(0, curCash));
+    }
+
+    var runwayEl = document.getElementById('cfoOutRunway');
+    var statusEl = document.getElementById('cfoOutStatus');
+    var adviceEl = document.getElementById('cfoAdvice');
+
+    if (zeroMonth === null) {
+      runwayEl.textContent = '24+ mo';
+      statusEl.textContent = 'Default Alive';
+      statusEl.style.color = '#4DB87A';
+      adviceEl.textContent = 'At ' + Math.round(growth * 100) + '% monthly MRR growth and $' + totalBurn.toLocaleString() + '/mo total burn, you stay cash-positive through the next 24 months.';
+    } else {
+      runwayEl.textContent = zeroMonth + ' mo';
+      statusEl.textContent = zeroMonth < 12 ? 'Danger Zone' : 'Healthy';
+      statusEl.style.color = zeroMonth < 12 ? '#F28C28' : '#4DB87A';
+      adviceEl.textContent = zeroMonth < 12
+        ? 'You hit $0 in month ' + zeroMonth + '. Cut ' + (hires > 0 ? '1 planned hire' : 'burn by 20%') + ' or raise MRR growth to cross 12+ months of runway.'
+        : 'You have ' + zeroMonth + ' months of runway. Plenty of time to hit milestones before raising.';
+    }
+
+    // Draw clean SVG line chart
+    var svg = document.getElementById('cfoSvg');
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var maxVal = Math.max.apply(null, pts.concat([cash, 10000]));
+    var NS = 'http://www.w3.org/2000/svg';
+    var polyPts = pts.map(function (v, i) {
+      var x = 16 + (i / 24) * 488;
+      var y = 132 - (v / maxVal) * 114;
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ');
+    var line = document.createElementNS(NS, 'polyline');
+    line.setAttribute('fill', 'none');
+    line.setAttribute('stroke', '#F28C28');
+    line.setAttribute('stroke-width', '3');
+    line.setAttribute('points', polyPts);
+    svg.appendChild(line);
+
+    var axis = document.createElementNS(NS, 'line');
+    axis.setAttribute('x1', '16'); axis.setAttribute('y1', '132');
+    axis.setAttribute('x2', '504'); axis.setAttribute('y2', '132');
+    axis.setAttribute('stroke', '#333A44'); axis.setAttribute('stroke-width', '1.5');
+    svg.appendChild(axis);
+  }
+
+  ['cfoCash', 'cfoBurn', 'cfoRev', 'cfoHires', 'cfoGrowth'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', calcCFO);
+  });
+  document.getElementById('cfoPrintBtn').addEventListener('click', function () { window.print(); });
+  calcCFO();
+})();
+</script>
+<script data-goatcounter="https://bkstartups.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
