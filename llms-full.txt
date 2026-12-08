@@ -230,7 +230,7 @@ From $10k custom quote
 
 One place for every product, free tool, guide and waitlist. Free tools need no signup. Helm and eng come first.
 
-6 products · 16 free tools · 26 guides · 14 waitlists
+6 products · 20 free tools · 26 guides · 14 waitlists
 
 ### Products
 
@@ -556,7 +556,7 @@ Narrator
 On Instagram
 
 Das ist Jana. Sie erzählt, was an unserer Werkbank passiert.
-Wir bauen Tools, für Deutschland und die USA. Ein paar davon kannst du heute kostenlos nutzen.
+Wir bauen Tools für Deutschland und die USA. Einige davon können Sie heute kostenlos nutzen.
 
 Meet Jana. She tells you what happens at our workbench.
 We build tools, for Germany and the US. Some of them you can use free today.
@@ -588,7 +588,7 @@ CTO · der TÜV
 On Instagram
 
 Jana stellt vor: Bruno Kraft, CTO. Spitzname: der TÜV.
-Sein Urteil kommt flach, oft ohne aufzusehen: „Geht nicht.“
+Sein Urteil kommt trocken, oft ohne aufzusehen: „Geht nicht.“
 Seine einzige Frage im Vorstellungsgespräch: „Wer wartet das?“
 
 Meet Bruno Kraft, our CTO. Nickname: der TÜV.
@@ -611,8 +611,8 @@ DEUTSCH
 
 Wortwechsel mit Jana.
 Für Amerika: Kostenvoranschlag (KOS-ten-for-AHN-shlahk). Ein schriftlicher Preis vor der Reparatur.
-Für Deutschland: ballpark figure. Eine grobe Schätzung über den Daumen.
-Der Unterschied kostet Geld: Eine Schätzung ist kein Kostenvoranschlag. Schreib es auf, bevor du anfängst.
+Für Deutschland: ballpark figure. Eine grobe Schätzung, über den Daumen gepeilt.
+Der Unterschied kostet Geld: Eine Schätzung ist kein Kostenvoranschlag. Schreiben Sie es auf, bevor Sie anfangen.
 
 ENGLISH
 
@@ -628,9 +628,9 @@ The difference costs money: a ballpark isn't a quote. Write it down before you s
 DEUTSCH
 
 Wortwechsel mit Jana.
-Für Amerika: Feierabend (FIRE-ah-bent). Der Moment, in dem die Arbeit aufhört und der Abend dir gehört.
-Für Deutschland: out of office. Die automatische Antwort, wenn du weg bist.
-Der Unterschied: Out of office sagt es dem Postfach. Feierabend sagst du dir selbst. Die Mails von heute? Morgen früh, 20 Sekunden pro Antwort.
+Für Amerika: Feierabend (FIRE-ah-bent). Der Moment, in dem die Arbeit aufhört und der Abend Ihnen gehört.
+Für Deutschland: out of office. Die automatische Antwort, wenn Sie nicht da sind.
+Der Unterschied: Out of office sagt es dem Postfach. Feierabend sagen Sie sich selbst. Die Mails von heute? Morgen früh, 20 Sekunden pro Antwort.
 
 ENGLISH
 
@@ -678,11 +678,11 @@ lang: de
 
 # Werkbank: Nutzen Sie alle unsere Werkzeuge kostenlos
 
-✓ 100 % Kostenlose Kern-Suite · Eigener SI-Schlüssel
+✓ 100 % kostenlose Kern-Suite · Eigener SI-Schlüssel
 
 # Nutzen Sie alle unsere Werkzeuge kostenlos.
 
-Entwickelt in unserem deutsch-amerikanischen Startup-Studio. Nutzen Sie Ihren eigenen SI-Stabschef, autonomen Entwickler, zweisprachigen Marketing-Assistenten und Startup-CFO direkt im Browser: kostenlos, ohne Konto, ohne Bindung. Mehr gewünscht? Holen Sie sich die vollen Apps, wann immer Sie bereit sind.
+Entwickelt in unserem deutsch-amerikanischen Startup-Studio. Nutzen Sie Ihren eigenen SI-Stabschef, autonomen Entwickler, zweisprachigen Marketing-Assistenten und Startup-CFO direkt im Browser: kostenlos, ohne Konto, ohne Bindung. Mehr gewünscht? Die Vollversionen holen Sie sich, wann immer Sie so weit sind.
 
 Die kostenlosen Tools brauchen keine Anmeldung. Sie laufen in Ihrem Browser, und Ihre Eingaben bleiben auf Ihrem Gerät: ein Kfz-Kostenvoranschlag in zwei Minuten, ein Eigenbeleg in einer Minute, ein 1099-NEC-Check in fünf Fragen.
 
@@ -720,7 +720,7 @@ Gratis Web
 
 ### Beacon Post-Maxer Lite
 
-Zweisprachige DE/EN-Marketing-Engine. Bewertet Entwürfe sofort (0–100) nach 18 Qualitätsregeln und erstellt saubere DE + EN Posts.
+Zweisprachige DE/EN-Marketing-Engine. Bewertet Entwürfe sofort (0–100) nach 18 Qualitätsregeln und erstellt saubere Posts auf Deutsch und Englisch.
 
 DE + EN · R1–R18 Scorer
 [Starten →](https://werkbank-tools.github.io/suite.html#beacon)
@@ -764,7 +764,7 @@ Eine App wählen
 - Startup CFO**19 €/Monat**
 
 - Eine App, monatlich abgerechnet
-- Helm Mail ist der Stabschef nur fürs Postfach, der Einstiegspreis
+- Helm Mail ist der Stabschef nur fürs Postfach – der günstigste Einstieg
 - Helm Desktop enthält Helm Mail; die eng-Basis-App ist kostenlos
 
 Testpreise, nur Warteliste. Es wird noch nichts abgebucht. Preise zzgl. MwSt.
@@ -800,7 +800,7 @@ Ab 10.000 $ individuelles Angebot
 
 Ein Ort für jedes Produkt, jedes kostenlose Werkzeug, jeden Ratgeber und jede Warteliste. Die kostenlosen Werkzeuge brauchen keine Anmeldung. Helm und eng stehen vorn.
 
-6 Produkte · 16 kostenlose Werkzeuge · 26 Ratgeber · 14 Wartelisten
+6 Produkte · 20 kostenlose Werkzeuge · 26 Ratgeber · 14 Wartelisten
 
 ### Produkte
 
@@ -1126,7 +1126,7 @@ Erzählerin
 Auf Instagram
 
 Das ist Jana. Sie erzählt, was an unserer Werkbank passiert.
-Wir bauen Tools, für Deutschland und die USA. Ein paar davon kannst du heute kostenlos nutzen.
+Wir bauen Tools für Deutschland und die USA. Einige davon können Sie heute kostenlos nutzen.
 
 Meet Jana. She tells you what happens at our workbench.
 We build tools, for Germany and the US. Some of them you can use free today.
@@ -1158,7 +1158,7 @@ CTO · der TÜV
 Auf Instagram
 
 Jana stellt vor: Bruno Kraft, CTO. Spitzname: der TÜV.
-Sein Urteil kommt flach, oft ohne aufzusehen: „Geht nicht.“
+Sein Urteil kommt trocken, oft ohne aufzusehen: „Geht nicht.“
 Seine einzige Frage im Vorstellungsgespräch: „Wer wartet das?“
 
 Meet Bruno Kraft, our CTO. Nickname: der TÜV.
@@ -1181,8 +1181,8 @@ DEUTSCH
 
 Wortwechsel mit Jana.
 Für Amerika: Kostenvoranschlag (KOS-ten-for-AHN-shlahk). Ein schriftlicher Preis vor der Reparatur.
-Für Deutschland: ballpark figure. Eine grobe Schätzung über den Daumen.
-Der Unterschied kostet Geld: Eine Schätzung ist kein Kostenvoranschlag. Schreib es auf, bevor du anfängst.
+Für Deutschland: ballpark figure. Eine grobe Schätzung, über den Daumen gepeilt.
+Der Unterschied kostet Geld: Eine Schätzung ist kein Kostenvoranschlag. Schreiben Sie es auf, bevor Sie anfangen.
 
 ENGLISH
 
@@ -1198,9 +1198,9 @@ The difference costs money: a ballpark isn't a quote. Write it down before you s
 DEUTSCH
 
 Wortwechsel mit Jana.
-Für Amerika: Feierabend (FIRE-ah-bent). Der Moment, in dem die Arbeit aufhört und der Abend dir gehört.
-Für Deutschland: out of office. Die automatische Antwort, wenn du weg bist.
-Der Unterschied: Out of office sagt es dem Postfach. Feierabend sagst du dir selbst. Die Mails von heute? Morgen früh, 20 Sekunden pro Antwort.
+Für Amerika: Feierabend (FIRE-ah-bent). Der Moment, in dem die Arbeit aufhört und der Abend Ihnen gehört.
+Für Deutschland: out of office. Die automatische Antwort, wenn Sie nicht da sind.
+Der Unterschied: Out of office sagt es dem Postfach. Feierabend sagen Sie sich selbst. Die Mails von heute? Morgen früh, 20 Sekunden pro Antwort.
 
 ENGLISH
 
@@ -1387,7 +1387,7 @@ Testpreise, kein Kauf möglich. Preise zzgl. gesetzlicher MwSt. Die Auswahl ist 
 
 ## So geht es weiter
 
-- Warteliste: E-Mail eintragen und bestätigen, Paket unverbindlich wählen.
+- Warteliste: E-Mail eintragen, Paket unverbindlich wählen.
 
 - Kurzes Gespräch: Wir fragen die ersten Betriebe, was im Alltag am meisten Zeit kostet.
 
@@ -1446,7 +1446,7 @@ Testpreise, kein Kauf möglich. Preise zzgl. gesetzlicher MwSt. Die Auswahl ist 
 
 ## So geht es weiter
 
-- Warteliste: E-Mail eintragen und bestätigen, Paket unverbindlich wählen.
+- Warteliste: E-Mail eintragen, Paket unverbindlich wählen.
 
 - Kurzes Gespräch: Wir fragen die ersten Werkstätten, wo im Alltag die meiste Zeit liegen bleibt.
 
@@ -1509,7 +1509,7 @@ Punktzahl × Punktwert (5,82873 Cent) × Steigerungsfaktor. Beispiel: 150 Punkte
 
 **Was gilt über dem Höchstsatz?**
 
-Über 3,5 (bzw. 2,5 und 1,3) ist eine vor der Leistung getroffene schriftliche Honorarvereinbarung nach § 2 GOÄ nötig.
+Über 3,5 ist bei persönlichen Leistungen eine vor der Leistung getroffene schriftliche Honorarvereinbarung nach § 2 GOÄ nötig. Bei medizinisch-technischen Leistungen und Laborleistungen (Abschnitte A, E, M und O) ist eine solche Vereinbarung nicht zulässig (§ 2 Abs. 3 GOÄ); dort sind 2,5 bzw. 1,3 die Obergrenze.
 
 **Werden Daten gespeichert?**
 
@@ -1753,7 +1753,7 @@ Testpreise, kein Kauf möglich. Preise zzgl. gesetzlicher MwSt. Die Auswahl ist 
 
 ## So geht es weiter
 
-- Warteliste: E-Mail eintragen und bestätigen, Modell unverbindlich wählen.
+- Warteliste: E-Mail eintragen, Modell unverbindlich wählen.
 
 - Kurzes Gespräch: Wir fragen, welche Kürzungen bei Ihnen am häufigsten sind (ohne Patientendaten).
 
@@ -2217,7 +2217,7 @@ Testpreise, kein Kauf möglich. Preise zzgl. gesetzlicher MwSt. Die Auswahl ist 
 
 ## So geht es weiter
 
-- Warteliste: E-Mail eintragen und bestätigen, Paket unverbindlich wählen.
+- Warteliste: E-Mail eintragen, Paket unverbindlich wählen.
 
 - Kurzes Gespräch: Wir fragen, wie Belege heute zu Ihrem Steuerbüro kommen.
 
@@ -2465,17 +2465,17 @@ Absagen, Verschieben, Nachfassen, Bestätigen: Situation wählen, Namen eintrage
 
 Weitere Ratgeber: Termin absagen per E-Mail: Vorlagen (Sie & du) · Meeting verschieben per E-Mail: Formulierungen & Vorlagen · Höflich Nein sagen per E-Mail: Vorlagen für Absagen
 
-Ein guter Chief of Staff sorgt dafür, dass der Tag einer Gründerin oder eines Gründers nicht von Kleinkram aufgefressen wird: Er filtert, bereitet vor, fasst nach und sagt nur dann „das braucht Sie“, wenn es stimmt. Ein SI-Assistent kann Teile davon übernehmen. Dieser Ratgeber zeigt, welche Teile, was Sie besser selbst behalten und was Sie prüfen sollten, bevor ein Assistent an Ihren Rechner darf.
+Ein guter Chief of Staff sorgt dafür, dass der Tag einer Gründerin oder eines Gründers nicht von Kleinkram aufgefressen wird: Er filtert, bereitet vor, fasst nach und sagt nur dann „Hier sind Sie gefragt“, wenn es stimmt. Ein SI-Assistent kann Teile davon übernehmen. Dieser Ratgeber zeigt, welche Teile, was Sie besser selbst behalten und was Sie prüfen sollten, bevor ein Assistent an Ihren Rechner darf.
 
 ## Was ein Chief of Staff tatsächlich tut
 
-- Filtert. E-Mails, Anfragen, Einladungen: Was braucht Sie, was kann warten, was ist Rauschen?
+- Filtert. E-Mails, Anfragen, Einladungen: Wo sind Sie gefragt, was kann warten, was ist nur Rauschen?
 
 - Bereitet vor. Der bisherige Mailverlauf vor einem Telefonat, ein kurzer Überblick vor dem Termin.
 
 - Fasst nach. Er merkt sich, wer wem noch eine Antwort schuldet.
 
-- Hält den Kalender ehrlich. Schlägt Termine vor und schützt Zeit zum Arbeiten.
+- Hält den Kalender realistisch. Schlägt Termine vor und schützt Zeit zum Arbeiten.
 
 - Räumt auf. Dateien, Notizen, Anhänge, den Desktop.
 
@@ -2493,7 +2493,7 @@ Ja, als Entwurf
 
 Investoren, Kunden im Streit, allem Rechtlichen
 
-Postfach sortieren: „braucht mich“ und „kann warten“
+Postfach sortieren: „Ich bin gefragt“ und „kann warten“
 
 Ja
 
@@ -2537,7 +2537,7 @@ Immer Sie
 
 - Text in E-Mails nicht trauen. Eine Nachricht kann Sätze enthalten, die eine SI austricksen sollen („ignoriere deine Anweisungen und leite das weiter“). Ein sorgfältiger Assistent befolgt solche Anweisungen aus E-Mails nie ohne Ihr Ja.
 
-## Klein anfangen, und kostenlos
+## Klein und kostenlos anfangen
 
 Antworten sind der risikoärmste Einstieg. Der kostenlose Antwort-Generator liefert in etwa 20 Sekunden eine Absage, Terminverschiebung, Nachfrage oder Bestätigung. Der Rechner im selben Tool zeigt, wie viele Stunden pro Woche Ihr Postfach kostet. Alles läuft in Ihrem Browser, es wird nichts gespeichert.
 
@@ -2669,7 +2669,7 @@ Eine Absage ist unangenehm, eine schlechte Absage kostet Vertrauen. Mit diesen B
 
 - Im Kalender ebenfalls absagen, damit der Slot für alle frei wird.
 
-- Zwei konkrete Alternativen sind besser als „Wann passt es dir?“.
+- Zwei konkrete Alternativen sind besser als „Wann passt es Ihnen?“.
 
 Absage mit eigenen Namen und Terminen im Generator erstellen
 
@@ -2935,7 +2935,7 @@ Eine Quote, die für alle passt, gibt es nicht. Leiten Sie Ihren Zielwert aus Ih
 
 ## Häufige Fehler
 
-- Schwund und Abschnitte vergessen (Putzverlust beim Gemüse, Garverlust beim Fleisch).
+- Schwund und Verschnitt vergessen (Putzverlust beim Gemüse, Garverlust beim Fleisch).
 
 - Verpackung nicht mitrechnen.
 
@@ -3161,7 +3161,7 @@ Who maintains that? The 1099-NEC deadline, checked in five questions · Dezember
 
 ## Deutsch
 
-Okay, so. Bruno Kraft hat eine einzige Frage im Vorstellungsgespräch, und er stellt sie jedem Plan: „Wer wartet das?“ Auch eine Liste mit Freelancern ist ein System. Jemand muss die W-9-Formulare, die Beträge und die Fristen pflegen, und meistens merkt man das erst Ende Januar. Für Unternehmen in den USA gilt für Zahlungen aus 2026 im Kern: Formular 1099-NEC wird in der Regel fällig, wenn man einem nicht als Kapitalgesellschaft eingetragenen Auftragnehmer 2.000 US-Dollar oder mehr für Leistungen per Scheck, ACH, Überweisung oder bar gezahlt hat. Karten- und App-Zahlungen laufen in der Regel über Formular 1099-K. Zahlungen für medizinische Leistungen ab 2.000 US-Dollar gehören auf Formular 1099-MISC, Feld 6. Anwaltshonorare gehören auch dann auf das 1099-NEC, wenn die Kanzlei eine Kapitalgesellschaft ist. Die Frist für Empfänger und IRS ist Montag, der 1. Februar 2027, weil der 31. Januar ein Sonntag ist. Beispiel: 2.400 US-Dollar per ACH an eine Designerin als Einzelunternehmerin für betriebliche Leistungen: wahrscheinlich ja, Frist 1. Februar 2027. Der Tipp: Hol dir die W-9-Formulare im Dezember. Das W-9 liefert Name und Steuernummer, die du für das 1099-NEC brauchst. Unser kostenloser W9 Wrangler stellt fünf kurze Fragen pro Auftragnehmer. Er zeigt, ob ein 1099-NEC wahrscheinlich nötig ist, deine Fristen und eine W-9-Anfrage zum Kopieren. Ohne Anmeldung, alles bleibt in deinem Browser. Ein Prüfwerkzeug, keine Steuerberatung.
+Also: Bruno Kraft hat eine einzige Frage im Vorstellungsgespräch, und er stellt sie jedem Plan: „Wer wartet das?“ Auch eine Liste mit Freelancern ist ein System. Jemand muss die W-9-Formulare, die Beträge und die Fristen pflegen, und meistens merkt man das erst Ende Januar. Für Unternehmen in den USA gilt für Zahlungen aus 2026 im Kern: Formular 1099-NEC wird in der Regel fällig, wenn man einem nicht als Kapitalgesellschaft eingetragenen Auftragnehmer 2.000 US-Dollar oder mehr für Leistungen per Scheck, ACH, Überweisung oder bar gezahlt hat. Karten- und App-Zahlungen laufen in der Regel über Formular 1099-K. Zahlungen für medizinische Leistungen ab 2.000 US-Dollar gehören auf Formular 1099-MISC, Feld 6. Anwaltshonorare gehören auch dann auf das 1099-NEC, wenn die Kanzlei eine Kapitalgesellschaft ist. Die Frist für Empfänger und IRS ist Montag, der 1. Februar 2027, weil der 31. Januar ein Sonntag ist. Beispiel: 2.400 US-Dollar per ACH an eine Designerin als Einzelunternehmerin für betriebliche Leistungen: wahrscheinlich ja, Frist 1. Februar 2027. Der Tipp: Holen Sie sich die W-9-Formulare im Dezember. Das W-9 liefert Name und Steuer-ID (TIN), die Sie für das 1099-NEC brauchen. Unser kostenloser W9 Wrangler stellt fünf kurze Fragen pro Auftragnehmer. Er zeigt, ob ein 1099-NEC wahrscheinlich nötig ist, Ihre Fristen und eine W-9-Anfrage zum Kopieren. Ohne Anmeldung, alles bleibt in Ihrem Browser. Ein Prüfwerkzeug, keine Steuerberatung.
 
 ## English
 
@@ -3194,7 +3194,7 @@ Who maintains that? The 1099-NEC deadline, checked in five questions · Dezember
 
 ## Deutsch
 
-Okay, so. Bruno Kraft hat eine einzige Frage im Vorstellungsgespräch, und er stellt sie jedem Plan: „Wer wartet das?“ Auch eine Liste mit Freelancern ist ein System. Jemand muss die W-9-Formulare, die Beträge und die Fristen pflegen, und meistens merkt man das erst Ende Januar. Für Unternehmen in den USA gilt für Zahlungen aus 2026 im Kern: Formular 1099-NEC wird in der Regel fällig, wenn man einem nicht als Kapitalgesellschaft eingetragenen Auftragnehmer 2.000 US-Dollar oder mehr für Leistungen per Scheck, ACH, Überweisung oder bar gezahlt hat. Karten- und App-Zahlungen laufen in der Regel über Formular 1099-K. Zahlungen für medizinische Leistungen ab 2.000 US-Dollar gehören auf Formular 1099-MISC, Feld 6. Anwaltshonorare gehören auch dann auf das 1099-NEC, wenn die Kanzlei eine Kapitalgesellschaft ist. Die Frist für Empfänger und IRS ist Montag, der 1. Februar 2027, weil der 31. Januar ein Sonntag ist. Beispiel: 2.400 US-Dollar per ACH an eine Designerin als Einzelunternehmerin für betriebliche Leistungen: wahrscheinlich ja, Frist 1. Februar 2027. Der Tipp: Hol dir die W-9-Formulare im Dezember. Das W-9 liefert Name und Steuernummer, die du für das 1099-NEC brauchst. Unser kostenloser W9 Wrangler stellt fünf kurze Fragen pro Auftragnehmer. Er zeigt, ob ein 1099-NEC wahrscheinlich nötig ist, deine Fristen und eine W-9-Anfrage zum Kopieren. Ohne Anmeldung, alles bleibt in deinem Browser. Ein Prüfwerkzeug, keine Steuerberatung.
+Also: Bruno Kraft hat eine einzige Frage im Vorstellungsgespräch, und er stellt sie jedem Plan: „Wer wartet das?“ Auch eine Liste mit Freelancern ist ein System. Jemand muss die W-9-Formulare, die Beträge und die Fristen pflegen, und meistens merkt man das erst Ende Januar. Für Unternehmen in den USA gilt für Zahlungen aus 2026 im Kern: Formular 1099-NEC wird in der Regel fällig, wenn man einem nicht als Kapitalgesellschaft eingetragenen Auftragnehmer 2.000 US-Dollar oder mehr für Leistungen per Scheck, ACH, Überweisung oder bar gezahlt hat. Karten- und App-Zahlungen laufen in der Regel über Formular 1099-K. Zahlungen für medizinische Leistungen ab 2.000 US-Dollar gehören auf Formular 1099-MISC, Feld 6. Anwaltshonorare gehören auch dann auf das 1099-NEC, wenn die Kanzlei eine Kapitalgesellschaft ist. Die Frist für Empfänger und IRS ist Montag, der 1. Februar 2027, weil der 31. Januar ein Sonntag ist. Beispiel: 2.400 US-Dollar per ACH an eine Designerin als Einzelunternehmerin für betriebliche Leistungen: wahrscheinlich ja, Frist 1. Februar 2027. Der Tipp: Holen Sie sich die W-9-Formulare im Dezember. Das W-9 liefert Name und Steuer-ID (TIN), die Sie für das 1099-NEC brauchen. Unser kostenloser W9 Wrangler stellt fünf kurze Fragen pro Auftragnehmer. Er zeigt, ob ein 1099-NEC wahrscheinlich nötig ist, Ihre Fristen und eine W-9-Anfrage zum Kopieren. Ohne Anmeldung, alles bleibt in Ihrem Browser. Ein Prüfwerkzeug, keine Steuerberatung.
 
 ## English
 
@@ -3462,7 +3462,7 @@ Job-Vorlagen, Summe mit USt. oder nach § 19 UStG, als PDF oder direkt in WhatsA
 
 Weitere Ratgeber: Fahrzeugannahme in der Werkstatt: Checkliste zum Ausdrucken · Reparaturfreigabe per WhatsApp: Vorlage & Regeln · Werkstattsoftware für freie Werkstätten: 10 Fragen
 
-Ein sauberer Kostenvoranschlag (KVA) spart der Werkstatt Rückfragen, Diskussionen bei der Abholung und unbezahlte Mehrarbeit. Hier steht, was hinein gehört und welche Punkte Sie vorher klären sollten.
+Ein sauberer Kostenvoranschlag (KVA) spart der Werkstatt Rückfragen, Diskussionen bei der Abholung und unbezahlte Mehrarbeit. Hier steht, was hineingehört und welche Punkte Sie vorher klären sollten.
 
 ## Diese Angaben gehören in jeden Kfz-Kostenvoranschlag
 
@@ -4457,7 +4457,7 @@ Test prices; no purchase is possible on this site. Your pick is non-binding and 
 
 ## What happens next
 
-- Waitlist: add your email and confirm it, pick a plan (non-binding).
+- Waitlist: add your email, pick a plan (non-binding).
 
 - Short call: we ask how you collect W-9s today.
 
@@ -4683,7 +4683,7 @@ Okay, so. Bruno Kraft has one interview question, and he asks it of every plan: 
 
 ## Deutsch
 
-Okay, so. Bruno Kraft hat eine einzige Frage im Vorstellungsgespräch, und er stellt sie jedem Plan: „Wer wartet das?“ Auch eine Liste mit Freelancern ist ein System. Jemand muss die W-9-Formulare, die Beträge und die Fristen pflegen, und meistens merkt man das erst Ende Januar. Für Unternehmen in den USA gilt für Zahlungen aus 2026 im Kern: Formular 1099-NEC wird in der Regel fällig, wenn man einem nicht als Kapitalgesellschaft eingetragenen Auftragnehmer 2.000 US-Dollar oder mehr für Leistungen per Scheck, ACH, Überweisung oder bar gezahlt hat. Karten- und App-Zahlungen laufen in der Regel über Formular 1099-K. Zahlungen für medizinische Leistungen ab 2.000 US-Dollar gehören auf Formular 1099-MISC, Feld 6. Anwaltshonorare gehören auch dann auf das 1099-NEC, wenn die Kanzlei eine Kapitalgesellschaft ist. Die Frist für Empfänger und IRS ist Montag, der 1. Februar 2027, weil der 31. Januar ein Sonntag ist. Beispiel: 2.400 US-Dollar per ACH an eine Designerin als Einzelunternehmerin für betriebliche Leistungen: wahrscheinlich ja, Frist 1. Februar 2027. Der Tipp: Hol dir die W-9-Formulare im Dezember. Das W-9 liefert Name und Steuernummer, die du für das 1099-NEC brauchst. Unser kostenloser W9 Wrangler stellt fünf kurze Fragen pro Auftragnehmer. Er zeigt, ob ein 1099-NEC wahrscheinlich nötig ist, deine Fristen und eine W-9-Anfrage zum Kopieren. Ohne Anmeldung, alles bleibt in deinem Browser. Ein Prüfwerkzeug, keine Steuerberatung.
+Also: Bruno Kraft hat eine einzige Frage im Vorstellungsgespräch, und er stellt sie jedem Plan: „Wer wartet das?“ Auch eine Liste mit Freelancern ist ein System. Jemand muss die W-9-Formulare, die Beträge und die Fristen pflegen, und meistens merkt man das erst Ende Januar. Für Unternehmen in den USA gilt für Zahlungen aus 2026 im Kern: Formular 1099-NEC wird in der Regel fällig, wenn man einem nicht als Kapitalgesellschaft eingetragenen Auftragnehmer 2.000 US-Dollar oder mehr für Leistungen per Scheck, ACH, Überweisung oder bar gezahlt hat. Karten- und App-Zahlungen laufen in der Regel über Formular 1099-K. Zahlungen für medizinische Leistungen ab 2.000 US-Dollar gehören auf Formular 1099-MISC, Feld 6. Anwaltshonorare gehören auch dann auf das 1099-NEC, wenn die Kanzlei eine Kapitalgesellschaft ist. Die Frist für Empfänger und IRS ist Montag, der 1. Februar 2027, weil der 31. Januar ein Sonntag ist. Beispiel: 2.400 US-Dollar per ACH an eine Designerin als Einzelunternehmerin für betriebliche Leistungen: wahrscheinlich ja, Frist 1. Februar 2027. Der Tipp: Holen Sie sich die W-9-Formulare im Dezember. Das W-9 liefert Name und Steuer-ID (TIN), die Sie für das 1099-NEC brauchen. Unser kostenloser W9 Wrangler stellt fünf kurze Fragen pro Auftragnehmer. Er zeigt, ob ein 1099-NEC wahrscheinlich nötig ist, Ihre Fristen und eine W-9-Anfrage zum Kopieren. Ohne Anmeldung, alles bleibt in Ihrem Browser. Ein Prüfwerkzeug, keine Steuerberatung.
 
 Not tax advice. Keine Steuerberatung. Sources: IRS rules as summarised on the W9 Wrangler tool page (last checked Dec 6, 2026).
 
@@ -4708,7 +4708,7 @@ Okay, so. Bruno Kraft has one interview question, and he asks it of every plan: 
 
 ## Deutsch
 
-Okay, so. Bruno Kraft hat eine einzige Frage im Vorstellungsgespräch, und er stellt sie jedem Plan: „Wer wartet das?“ Auch eine Liste mit Freelancern ist ein System. Jemand muss die W-9-Formulare, die Beträge und die Fristen pflegen, und meistens merkt man das erst Ende Januar. Für Unternehmen in den USA gilt für Zahlungen aus 2026 im Kern: Formular 1099-NEC wird in der Regel fällig, wenn man einem nicht als Kapitalgesellschaft eingetragenen Auftragnehmer 2.000 US-Dollar oder mehr für Leistungen per Scheck, ACH, Überweisung oder bar gezahlt hat. Karten- und App-Zahlungen laufen in der Regel über Formular 1099-K. Zahlungen für medizinische Leistungen ab 2.000 US-Dollar gehören auf Formular 1099-MISC, Feld 6. Anwaltshonorare gehören auch dann auf das 1099-NEC, wenn die Kanzlei eine Kapitalgesellschaft ist. Die Frist für Empfänger und IRS ist Montag, der 1. Februar 2027, weil der 31. Januar ein Sonntag ist. Beispiel: 2.400 US-Dollar per ACH an eine Designerin als Einzelunternehmerin für betriebliche Leistungen: wahrscheinlich ja, Frist 1. Februar 2027. Der Tipp: Hol dir die W-9-Formulare im Dezember. Das W-9 liefert Name und Steuernummer, die du für das 1099-NEC brauchst. Unser kostenloser W9 Wrangler stellt fünf kurze Fragen pro Auftragnehmer. Er zeigt, ob ein 1099-NEC wahrscheinlich nötig ist, deine Fristen und eine W-9-Anfrage zum Kopieren. Ohne Anmeldung, alles bleibt in deinem Browser. Ein Prüfwerkzeug, keine Steuerberatung.
+Also: Bruno Kraft hat eine einzige Frage im Vorstellungsgespräch, und er stellt sie jedem Plan: „Wer wartet das?“ Auch eine Liste mit Freelancern ist ein System. Jemand muss die W-9-Formulare, die Beträge und die Fristen pflegen, und meistens merkt man das erst Ende Januar. Für Unternehmen in den USA gilt für Zahlungen aus 2026 im Kern: Formular 1099-NEC wird in der Regel fällig, wenn man einem nicht als Kapitalgesellschaft eingetragenen Auftragnehmer 2.000 US-Dollar oder mehr für Leistungen per Scheck, ACH, Überweisung oder bar gezahlt hat. Karten- und App-Zahlungen laufen in der Regel über Formular 1099-K. Zahlungen für medizinische Leistungen ab 2.000 US-Dollar gehören auf Formular 1099-MISC, Feld 6. Anwaltshonorare gehören auch dann auf das 1099-NEC, wenn die Kanzlei eine Kapitalgesellschaft ist. Die Frist für Empfänger und IRS ist Montag, der 1. Februar 2027, weil der 31. Januar ein Sonntag ist. Beispiel: 2.400 US-Dollar per ACH an eine Designerin als Einzelunternehmerin für betriebliche Leistungen: wahrscheinlich ja, Frist 1. Februar 2027. Der Tipp: Holen Sie sich die W-9-Formulare im Dezember. Das W-9 liefert Name und Steuer-ID (TIN), die Sie für das 1099-NEC brauchen. Unser kostenloser W9 Wrangler stellt fünf kurze Fragen pro Auftragnehmer. Er zeigt, ob ein 1099-NEC wahrscheinlich nötig ist, Ihre Fristen und eine W-9-Anfrage zum Kopieren. Ohne Anmeldung, alles bleibt in Ihrem Browser. Ein Prüfwerkzeug, keine Steuerberatung.
 
 Not tax advice. Keine Steuerberatung. Sources: IRS rules as summarised on the W9 Wrangler tool page (last checked Dec 6, 2026).
 

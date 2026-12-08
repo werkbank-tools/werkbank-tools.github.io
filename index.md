@@ -128,7 +128,7 @@ From $10k custom quote
 
 One place for every product, free tool, guide and waitlist. Free tools need no signup. Helm and eng come first.
 
-6 products · 16 free tools · 26 guides · 14 waitlists
+6 products · 20 free tools · 26 guides · 14 waitlists
 
 ### Products
 
@@ -454,7 +454,7 @@ Narrator
 On Instagram
 
 Das ist Jana. Sie erzählt, was an unserer Werkbank passiert.
-Wir bauen Tools, für Deutschland und die USA. Ein paar davon kannst du heute kostenlos nutzen.
+Wir bauen Tools für Deutschland und die USA. Einige davon können Sie heute kostenlos nutzen.
 
 Meet Jana. She tells you what happens at our workbench.
 We build tools, for Germany and the US. Some of them you can use free today.
@@ -486,7 +486,7 @@ CTO · der TÜV
 On Instagram
 
 Jana stellt vor: Bruno Kraft, CTO. Spitzname: der TÜV.
-Sein Urteil kommt flach, oft ohne aufzusehen: „Geht nicht.“
+Sein Urteil kommt trocken, oft ohne aufzusehen: „Geht nicht.“
 Seine einzige Frage im Vorstellungsgespräch: „Wer wartet das?“
 
 Meet Bruno Kraft, our CTO. Nickname: der TÜV.
@@ -509,8 +509,8 @@ DEUTSCH
 
 Wortwechsel mit Jana.
 Für Amerika: Kostenvoranschlag (KOS-ten-for-AHN-shlahk). Ein schriftlicher Preis vor der Reparatur.
-Für Deutschland: ballpark figure. Eine grobe Schätzung über den Daumen.
-Der Unterschied kostet Geld: Eine Schätzung ist kein Kostenvoranschlag. Schreib es auf, bevor du anfängst.
+Für Deutschland: ballpark figure. Eine grobe Schätzung, über den Daumen gepeilt.
+Der Unterschied kostet Geld: Eine Schätzung ist kein Kostenvoranschlag. Schreiben Sie es auf, bevor Sie anfangen.
 
 ENGLISH
 
@@ -526,9 +526,9 @@ The difference costs money: a ballpark isn't a quote. Write it down before you s
 DEUTSCH
 
 Wortwechsel mit Jana.
-Für Amerika: Feierabend (FIRE-ah-bent). Der Moment, in dem die Arbeit aufhört und der Abend dir gehört.
-Für Deutschland: out of office. Die automatische Antwort, wenn du weg bist.
-Der Unterschied: Out of office sagt es dem Postfach. Feierabend sagst du dir selbst. Die Mails von heute? Morgen früh, 20 Sekunden pro Antwort.
+Für Amerika: Feierabend (FIRE-ah-bent). Der Moment, in dem die Arbeit aufhört und der Abend Ihnen gehört.
+Für Deutschland: out of office. Die automatische Antwort, wenn Sie nicht da sind.
+Der Unterschied: Out of office sagt es dem Postfach. Feierabend sagen Sie sich selbst. Die Mails von heute? Morgen früh, 20 Sekunden pro Antwort.
 
 ENGLISH
 
