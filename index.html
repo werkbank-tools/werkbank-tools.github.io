@@ -326,6 +326,14 @@
   }
   .studio-card h3 { font-size: 16px; font-weight: 800; color: var(--kreide); margin-bottom: 6px; }
   .studio-card p { font-size: 13.5px; color: var(--zink); }
+  .officer-card { padding: 0; overflow: hidden; }
+  .officer-card img { display: block; width: 100%; height: 260px; object-fit: cover; object-position: top; border-bottom: 3px solid var(--orange); }
+  .officer-card .oc-body { padding: 14px 16px 16px; }
+  .officer-card .oc-role { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--orange); margin-bottom: 2px; }
+  .officer-card .oc-post { background: var(--black); border: 1px solid var(--stahl); border-radius: 7px; padding: 10px 12px; margin-top: 10px; font-size: 13px; color: var(--kreide); white-space: pre-line; }
+  .officer-card .oc-post.en { color: var(--zink); margin-top: 6px; }
+  .officer-card .oc-tag { font-size: 10.5px; font-weight: 800; color: var(--orange); margin-top: 10px; display: block; }
+  .post-img { display: block; width: 100%; max-width: 320px; border-radius: 7px; border: 1px solid var(--stahl); }
 
   footer {
     padding: 32px 0 48px;
@@ -374,6 +382,8 @@
       <p class="hero-sub" data-en="Built in our German and US startup studio. Run your own AI chief of staff, autonomous engineer, bilingual marketing assistant and startup CFO right in your browser: free, no account, no lock-in. Want more? Try Helm Mail for your inbox, or buy the apps and own the code." data-de="Entwickelt in unserem deutsch-amerikanischen Startup-Studio. Nutzen Sie Ihren eigenen KI-Stabschef, autonomen Entwickler, zweisprachigen Marketing-Assistenten und Startup-CFO direkt im Browser: kostenlos, ohne Konto, ohne Bindung. Mehr gewünscht? Probieren Sie Helm Mail fürs Postfach oder kaufen Sie die Apps samt Code.">
         Built in our German and US startup studio. Run your own AI chief of staff, autonomous engineer, bilingual marketing assistant and startup CFO right in your browser: free, no account, no lock-in. Want more? Try Helm Mail for your inbox, or buy the apps and own the code.
       </p>
+      <p class="hero-sub" style="margin-top:10px" data-en="No signup for the free tools. They run in your browser, and what you type stays on your device: a repair quote in two minutes, a replacement receipt in one, a 1099-NEC check in five questions." data-de="Die kostenlosen Tools brauchen keine Anmeldung. Sie laufen in Ihrem Browser, und Ihre Eingaben bleiben auf Ihrem Gerät: ein Kfz-Kostenvoranschlag in zwei Minuten, ein Eigenbeleg in einer Minute, ein 1099-NEC-Check in fünf Fragen.">No signup for the free tools. They run in your browser, and what you type stays on your device: a repair quote in two minutes, a replacement receipt in one, a 1099-NEC check in five questions.</p>
+      <p class="hero-sub" style="margin-top:10px" data-en="Two stand at the bench: Hugo Form, Chief Design Officer, known as der Formwächter, and Bruno Kraft, CTO, known as der TÜV. Jana tells you what they build." data-de="An der Werkbank stehen zwei: Hugo Form, Chief Design Officer, genannt der Formwächter, und Bruno Kraft, CTO, genannt der TÜV. Jana erzählt, was sie bauen.">Two stand at the bench: Hugo Form, Chief Design Officer, known as der Formwächter, and Bruno Kraft, CTO, known as der TÜV. Jana tells you what they build.</p>
       <div class="hero-cta">
         <a class="btn" href="/suite.html" data-en="Launch Free Web Suite →" data-de="Kostenlose Web-Suite starten →">Launch Free Web Suite →</a>
         <a class="btn-ghost" href="#pricing" data-en="See plans &amp; prices" data-de="Tarife &amp; Preise">See plans &amp; prices</a>
@@ -384,11 +394,8 @@
     <section id="free-suite">
       <div class="sec-head">
         <div>
-          <h2 data-en="The Free Startup Suite (Web · $0 Forever)" data-de="Die kostenlose Startup-Suite (Web · 0 € dauerhaft)">The Free Startup Suite (Web · $0 Forever)</h2>
-          <p data-en="Connect your own Gemini, OpenAI, Claude, or local Ollama key in your browser. Zero cloud lock-in—nothing is stored on Werkbank servers."
-             data-de="Verbinden Sie Ihren eigenen Gemini-, OpenAI-, Claude- oder lokalen Ollama-Schlüssel im Browser. Keine Cloud-Bindung – nichts wird auf Werkbank-Servern gespeichert.">
-            Connect your own Gemini, OpenAI, Claude, or local Ollama key in your browser. Zero cloud lock-in—nothing is stored on Werkbank servers.
-          </p>
+          <h2 data-en="The free web suite" data-de="Die kostenlose Web-Suite">The free web suite</h2>
+          <p data-en="Four apps in your browser, free with your own Gemini, OpenAI, Claude or local Ollama key. Nothing is stored on Werkbank servers." data-de="Vier Apps im Browser, kostenlos mit Ihrem eigenen Schlüssel für Gemini, OpenAI, Claude oder ein lokales Ollama. Nichts wird auf Werkbank-Servern gespeichert.">Four apps in your browser, free with your own Gemini, OpenAI, Claude or local Ollama key. Nothing is stored on Werkbank servers.</p>
         </div>
         <span class="chip-orange" data-en="4 Free Tools Live" data-de="4 kostenlose Werkzeuge">4 Free Tools Live</span>
       </div>
@@ -623,28 +630,50 @@
         </div>
       </div>
       <div class="studio-grid">
-        <div class="studio-card">
-          <h3>Lena Weber · Community</h3>
-          <p data-en="Direct replies, founder workflows, and honest zero-fluff updates across Germany and the US."
-             data-de="Direkte Antworten, Gründer-Workflows und ehrliche Updates ohne Marketing-Floskeln.">
-            Direct replies, founder workflows, and honest zero-fluff updates across Germany and the US.
-          </p>
+        <div class="studio-card officer-card">
+          <img src="/startup-test-pages/assets/werkbank/jana.jpg" alt="Illustration: Jana" loading="lazy" width="640" height="853">
+          <div class="oc-body">
+            <div class="oc-role" data-en="Narrator" data-de="Erzählerin">Narrator</div>
+            <h3>Jana</h3>
+            <span class="oc-tag" data-en="First Instagram post · Dec 10" data-de="Erster Instagram-Post · 10. Dez.">First Instagram post · Dec 10</span>
+            <div class="oc-post" lang="de">Das ist Jana. Sie erzählt, was an unserer Werkbank passiert.
+Wir bauen Tools, für Deutschland und die USA. Ein paar davon kannst du heute kostenlos nutzen.</div>
+            <div class="oc-post en" lang="en">Meet Jana. She tells you what happens at our workbench.
+We build tools, for Germany and the US. Some of them you can use free today.</div>
+          </div>
         </div>
-        <div class="studio-card">
-          <h3>Kaspar · CDO („Der Rote Stift“)</h3>
-          <p data-en="Design clarity, compassionate UX, and cutting bloated interfaces down to what actually works."
-             data-de="Klare Gestaltung, durchdachte Nutzerführung und kompromissloses Streichen von Ballast.">
-            Design clarity, compassionate UX, and cutting bloated interfaces down to what actually works.
-          </p>
+        <div class="studio-card officer-card">
+          <img src="/startup-test-pages/assets/werkbank/hugo.jpg" alt="Illustration: Hugo Form" loading="lazy" width="640" height="853">
+          <div class="oc-body">
+            <div class="oc-role" data-en="Chief Design Officer · der Formwächter" data-de="Chief Design Officer · der Formwächter">Chief Design Officer · der Formwächter</div>
+            <h3>Hugo Form</h3>
+            <span class="oc-tag" data-en="First Instagram post · Dec 13" data-de="Erster Instagram-Post · 13. Dez.">First Instagram post · Dec 13</span>
+            <div class="oc-post" lang="de">Jana stellt vor: Hugo Form, Chief Design Officer.
+Alle nennen ihn den Formwächter, den Wächter der Form. Auf Englisch fast: form vector. Er liebt den Namen, viel zu sehr.
+Sein Wort für fast alles: „Nein.“
+Sein Satz für den Rest: „Das Ganze, bitte.“</div>
+            <div class="oc-post en" lang="en">Meet Hugo Form, our Chief Design Officer.
+Everybody calls him der Formwächter, the guardian of the form. Say it FORM-vekh-ter, close to form vector. He loves it, far too much.
+His word for almost everything: No.
+His line for the rest: The whole, please.</div>
+          </div>
         </div>
-        <div class="studio-card">
-          <h3>Konrad · Chief Engineer</h3>
-          <p data-en="First-principles systems, local-first automation, and tools that verify their own work before shipping."
-             data-de="Systeme nach ersten Prinzipien, lokale Automatisierung und Werkzeuge, die ihre eigene Arbeit prüfen.">
-            First-principles systems, local-first automation, and tools that verify their own work before shipping.
-          </p>
+        <div class="studio-card officer-card">
+          <img src="/startup-test-pages/assets/werkbank/bruno.jpg" alt="Illustration: Bruno Kraft" loading="lazy" width="640" height="853">
+          <div class="oc-body">
+            <div class="oc-role" data-en="CTO · der TÜV" data-de="CTO · der TÜV">CTO · der TÜV</div>
+            <h3>Bruno Kraft</h3>
+            <span class="oc-tag" data-en="First Instagram post · Dec 14" data-de="Erster Instagram-Post · 14. Dez.">First Instagram post · Dec 14</span>
+            <div class="oc-post" lang="de">Jana stellt vor: Bruno Kraft, CTO. Spitzname: der TÜV.
+Sein Urteil kommt flach, oft ohne aufzusehen: „Geht nicht.“
+Seine einzige Frage im Vorstellungsgespräch: „Wer wartet das?“</div>
+            <div class="oc-post en" lang="en">Meet Bruno Kraft, our CTO. Nickname: der TÜV.
+His verdict comes flat, often without looking up: Won&#x27;t work.
+His only interview question: Who maintains that?</div>
+          </div>
         </div>
       </div>
+      <p style="margin-top:10px;font-size:13px;color:var(--zink)" data-wb-officers="1"><a href="/startup-test-pages/us/werkbank/about.html" data-en="Jana, Hugo and Bruno are illustrations. The tools are real. More about them →" data-de="Jana, Hugo und Bruno sind Illustrationen. Die Tools sind echt. Mehr über sie →">Jana, Hugo and Bruno are illustrations. The tools are real. More about them →</a></p>
       <div style="margin-top:26px" id="social-feed">
         <div class="sec-head" style="margin-bottom:14px">
           <div>
@@ -656,47 +685,34 @@
         <div style="display:grid;gap:14px">
           <article class="studio-card" style="border-left:4px solid var(--orange)">
             <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-              <strong>#01 · Free Startup Suite Launch · Lena Weber</strong><span class="chip-free">Free Tools · EN + DE</span>
+              <strong data-en="#01 · Wortwechsel with Jana · Kostenvoranschlag" data-de="#01 · Wortwechsel mit Jana · Kostenvoranschlag">#01 · Wortwechsel with Jana · Kostenvoranschlag</strong><span class="chip-free">EN + DE</span>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
-              <div style="background:var(--black);border:1px solid var(--stahl);border-radius:7px;padding:12px;font-size:13px">
-                <div style="font-size:10.5px;font-weight:800;color:var(--orange);margin-bottom:5px">ENGLISH (US / GLOBAL)</div>
-                Stop paying $200/month just to click between five AI tabs. We opened our entire Werkbank startup suite free in your browser—Chief of Staff, Autonomous Engineer, Bilingual CMO Scorer, and Startup CFO Simulator. Zero signup wall.
-              </div>
-              <div style="background:var(--black);border:1px solid var(--stahl);border-radius:7px;padding:12px;font-size:13px">
-                <div style="font-size:10.5px;font-weight:800;color:var(--orange);margin-bottom:5px">DEUTSCH (SIE-FIRST)</div>
-                Schluss mit 200 €/Monat für endloses Klicken zwischen fünf KI-Tabs. Wir haben unsere gesamte Werkbank Startup-Suite kostenlos im Browser freigeschaltet – Stabschef, Entwickler, CMO-Scorer und CFO-Simulator. — Lena Weber, Werkbank
-              </div>
-            </div>
-          </article>
-          <article class="studio-card" style="border-left:4px solid var(--orange)">
-            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-              <strong>#02 · Why Clicking Around Is Over · Konrad (Chief Engineer)</strong><span class="chip-orange">Engineering · EN + DE</span>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
-              <div style="background:var(--black);border:1px solid var(--stahl);border-radius:7px;padding:12px;font-size:13px">
-                <div style="font-size:10.5px;font-weight:800;color:var(--orange);margin-bottom:5px">ENGLISH (US / GLOBAL)</div>
-                Most AI coding tools generate a file, leave two broken buttons, and hand the mess back to you. Our rule at Werkbank: no build is done until it passes 5 automated gates—syntax, live API, headless browser click-test, hygiene, and copy parity.
-              </div>
-              <div style="background:var(--black);border:1px solid var(--stahl);border-radius:7px;padding:12px;font-size:13px">
-                <div style="font-size:10.5px;font-weight:800;color:var(--orange);margin-bottom:5px">DEUTSCH (SIE-FIRST)</div>
-                Die meisten KI-Coding-Tools erzeugen eine Datei, hinterlassen zwei defekte Buttons und überlassen Ihnen die Fehlersuche. Unsere Regel bei Werkbank: Kein Build ist fertig, bevor er 5 automatische Prüfstufen besteht. — Konrad, Werkbank
-              </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+              <img class="post-img" src="/startup-test-pages/assets/werkbank/wortwechsel-1.jpg" alt="Word card on a dark background: Kostenvoranschlag for Americans and ballpark figure for Germans, with a round portrait of Jana in the corner." loading="lazy" width="640" height="800">
+              <div style="background:var(--black);border:1px solid var(--stahl);border-radius:7px;padding:12px;font-size:13px;white-space:pre-line"><div style="font-size:10.5px;font-weight:800;color:var(--orange);margin-bottom:5px">DEUTSCH</div>Wortwechsel mit Jana.
+Für Amerika: Kostenvoranschlag (KOS-ten-for-AHN-shlahk). Ein schriftlicher Preis vor der Reparatur.
+Für Deutschland: ballpark figure. Eine grobe Schätzung über den Daumen.
+Der Unterschied kostet Geld: Eine Schätzung ist kein Kostenvoranschlag. Schreib es auf, bevor du anfängst.</div>
+              <div style="background:var(--black);border:1px solid var(--stahl);border-radius:7px;padding:12px;font-size:13px;white-space:pre-line"><div style="font-size:10.5px;font-weight:800;color:var(--orange);margin-bottom:5px">ENGLISH</div>Word swap with Jana.
+For Americans: Kostenvoranschlag, a written price before the repair.
+For Germans: ballpark figure, a rough guess.
+The difference costs money: a ballpark isn&#x27;t a quote. Write it down before you start.</div>
             </div>
           </article>
           <article class="studio-card" style="border-left:4px solid var(--orange)">
             <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-              <strong>#03 · Der Rote Stift: Cut 80% of Your Dashboard · Kaspar (CDO)</strong><span class="chip-orange">Design · EN + DE</span>
+              <strong data-en="#02 · Wortwechsel with Jana · Feierabend" data-de="#02 · Wortwechsel mit Jana · Feierabend">#02 · Wortwechsel with Jana · Feierabend</strong><span class="chip-free">EN + DE</span>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
-              <div style="background:var(--black);border:1px solid var(--stahl);border-radius:7px;padding:12px;font-size:13px">
-                <div style="font-size:10.5px;font-weight:800;color:var(--orange);margin-bottom:5px">ENGLISH (US / GLOBAL)</div>
-                If a founder opens your tool and does not know what to click in 3 seconds, the design failed. One clear headline. Step 1, Step 2, Step 3. Zero bloated menus. Good software respects your nervous system.
-              </div>
-              <div style="background:var(--black);border:1px solid var(--stahl);border-radius:7px;padding:12px;font-size:13px">
-                <div style="font-size:10.5px;font-weight:800;color:var(--orange);margin-bottom:5px">DEUTSCH (SIE-FIRST)</div>
-                Wenn ein Gründer Ihr Werkzeug öffnet und nach 3 Sekunden nicht weiß, was zu tun ist, hat das Design versagt. Eine klare Überschrift. Schritt 1, Schritt 2, Schritt 3. Gutes Design schont Ihre Nerven. — Kaspar, Werkbank
-              </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+              <img class="post-img" src="/startup-test-pages/assets/werkbank/wortwechsel-2.jpg" alt="Word card on a dark background: Feierabend for Americans and out of office for Germans, with a round portrait of Jana in a black blazer in the corner." loading="lazy" width="640" height="800">
+              <div style="background:var(--black);border:1px solid var(--stahl);border-radius:7px;padding:12px;font-size:13px;white-space:pre-line"><div style="font-size:10.5px;font-weight:800;color:var(--orange);margin-bottom:5px">DEUTSCH</div>Wortwechsel mit Jana.
+Für Amerika: Feierabend (FIRE-ah-bent). Der Moment, in dem die Arbeit aufhört und der Abend dir gehört.
+Für Deutschland: out of office. Die automatische Antwort, wenn du weg bist.
+Der Unterschied: Out of office sagt es dem Postfach. Feierabend sagst du dir selbst. Die Mails von heute? Morgen früh, 20 Sekunden pro Antwort.</div>
+              <div style="background:var(--black);border:1px solid var(--stahl);border-radius:7px;padding:12px;font-size:13px;white-space:pre-line"><div style="font-size:10.5px;font-weight:800;color:var(--orange);margin-bottom:5px">ENGLISH</div>Word swap with Jana.
+For Americans: Feierabend, the moment work stops and the evening is yours. English has no single word for it.
+For Germans: out of office, the auto-reply when you&#x27;re away.
+The difference: out of office tells your inbox. Feierabend tells you. Today&#x27;s emails? Tomorrow morning, 20 seconds a reply.</div>
             </div>
           </article>
         </div>
@@ -711,22 +727,16 @@
         </div>
         <div class="studio-grid">
           <article class="studio-card" style="border-top:4px solid var(--orange)">
-            <div style="font-size:11.5px;color:var(--orange);font-weight:700;margin-bottom:6px">KONRAD · 4 MIN READ</div>
-            <h3 data-en="Why Clicking Around AI Tabs Is Over" data-de="Warum das Klicken in KI-Tabs vorbei ist">Why Clicking Around AI Tabs Is Over</h3>
-            <p style="margin-bottom:10px" data-en="Copying prompts between chat windows, code editors, and social schedulers is busywork. Here is the 2-screen architecture we built to replace it." data-de="Prompts zwischen Chat-Fenstern und Editoren zu kopieren kostet Stunden. So funktioniert unsere 2-Screen-Architektur.">Copying prompts between chat windows, code editors, and social schedulers is busywork. Here is the 2-screen architecture we built to replace it.</p>
-            <details><summary style="cursor:pointer;color:var(--orange);font-weight:800;font-size:12.5px">Read Article ▾</summary><p style="margin-top:8px;color:var(--kreide)">The bottleneck in 2026 is no longer generating text or code—it is verification and orchestration. By giving each agent an isolated Chat/Log pane alongside its live tool window and gating every change with 5-Gate Auto-QA, founders stop babysitting tabs. <a href="/suite.html#enge">Try Enge Lite →</a></p></details>
+            <div style="font-size:11.5px;color:var(--orange);font-weight:700;margin-bottom:6px" data-en="BUILD JOURNAL · JANA, HUGO, BRUNO" data-de="WERKSTATT-JOURNAL · JANA, HUGO, BRUNO">BUILD JOURNAL · JANA, HUGO, BRUNO</div>
+            <h3 data-en="Build Journal: how our tools are built" data-de="Werkstatt-Journal: so entstehen unsere Tools">Build Journal: how our tools are built</h3>
+            <p style="margin-bottom:10px" data-en="Bruno builds the maths, Hugo designs the page, Jana tests it on a real day. First up: the car repair quote, the replacement receipt and W9 Wrangler." data-de="Bruno baut die Rechnung, Hugo gestaltet die Seite, Jana testet sie an einem echten Tag. Zuerst: der Kfz-Kostenvoranschlag, der Eigenbeleg und W9 Wrangler.">Bruno builds the maths, Hugo designs the page, Jana tests it on a real day. First up: the car repair quote, the replacement receipt and W9 Wrangler.</p>
+            <a href="/startup-test-pages/us/werkbank/build-journal.html" style="color:var(--orange);font-weight:800;font-size:12.5px" data-en="Read the Build Journal →" data-de="Zum Werkstatt-Journal →">Read the Build Journal →</a>
           </article>
           <article class="studio-card" style="border-top:4px solid var(--orange)">
-            <div style="font-size:11.5px;color:var(--orange);font-weight:700;margin-bottom:6px">KASPAR · 3 MIN READ</div>
-            <h3 data-en="Compassionate Design: Obvious in 5 Seconds" data-de="Compassionate Design: In 5 Sekunden verständlich">Compassionate Design: Obvious in 5 Seconds</h3>
-            <p style="margin-bottom:10px" data-en="Most startup dashboards look like airplane cockpits. Dieter Rams gave us the blueprint 50 years ago: as little design as possible." data-de="Die meisten Dashboards sehen aus wie Flugzeug-Cockpits. Dieter Rams gab uns die Lösung vor 50 Jahren: So wenig Design wie möglich.">Most startup dashboards look like airplane cockpits. Dieter Rams gave us the blueprint 50 years ago: as little design as possible.</p>
-            <details><summary style="cursor:pointer;color:var(--orange);font-weight:800;font-size:12.5px">Read Article ▾</summary><p style="margin-top:8px;color:var(--kreide)">When a founder opens a tool at 6:00 AM, they want three things: what it does in one sentence, Step 1 → Step 2 → Step 3, and a button that proves it works immediately. <a href="/suite.html#cfo">See it in Startup CFO Lite →</a></p></details>
-          </article>
-          <article class="studio-card" style="border-top:4px solid var(--orange)">
-            <div style="font-size:11.5px;color:var(--orange);font-weight:700;margin-bottom:6px">LENA WEBER · 3 MIN READ</div>
-            <h3 data-en="Why We Give Away Our Entire Core Suite for Free" data-de="Warum wir unsere gesamte Kern-Suite kostenlos verschenken">Why We Give Away Our Entire Core Suite for Free</h3>
-            <p style="margin-bottom:10px" data-en="Free browser tools with zero server overhead are the most honest marketing engine on the internet." data-de="Kostenlose Werkzeuge ohne Server-Ballast sind das ehrlichste Marketing im Internet.">Free browser tools with zero server overhead are the most honest marketing engine on the internet.</p>
-            <details><summary style="cursor:pointer;color:var(--orange);font-weight:800;font-size:12.5px">Read Article ▾</summary><p style="margin-top:8px;color:var(--kreide)">Running our web suite 100% client-side keeps our server cost at $0 and lets founders use our tools for years. When they need offline local execution or white-label licensing, they already trust Werkbank. <a href="/suite.html">Launch Free Suite →</a></p></details>
+            <div style="font-size:11.5px;color:var(--orange);font-weight:700;margin-bottom:6px" data-en="ARTICLE · US · 1099-NEC" data-de="ARTIKEL · USA · 1099-NEC">ARTICLE · US · 1099-NEC</div>
+            <h3 data-en="Who maintains that? The 1099-NEC deadline" data-de="Wer wartet das? Die US-Frist für Formular 1099-NEC">Who maintains that? The 1099-NEC deadline</h3>
+            <p style="margin-bottom:10px" data-en="Form 1099-NEC for 2026 payments is due Feb 1, 2027. The $2,000 threshold, what goes elsewhere, and a five-question check." data-de="Formular 1099-NEC für Zahlungen aus 2026 ist am 1. Februar 2027 fällig. Die 2.000-Dollar-Schwelle, was woanders hingehört, und ein Check in fünf Fragen.">Form 1099-NEC for 2026 payments is due Feb 1, 2027. The $2,000 threshold, what goes elsewhere, and a five-question check.</p>
+            <a href="/startup-test-pages/us/werkbank/who-maintains-that-1099-nec.html" style="color:var(--orange);font-weight:800;font-size:12.5px" data-en="Read the article →" data-de="Zum Artikel →">Read the article →</a>
           </article>
         </div>
       </div>
