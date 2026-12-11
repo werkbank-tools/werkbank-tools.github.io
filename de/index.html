@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="de">
+<html lang="de" data-wb-type-default="fraktur">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
@@ -9,6 +9,7 @@
 <meta content="index,follow" name="robots"/>
 <link href="https://werkbank-tools.github.io/de/" rel="canonical"/>
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-180.png">
 <meta content="#121417" name="theme-color"/>
 <link href="https://werkbank-tools.github.io/llms.txt" rel="alternate" title="llms.txt" type="text/plain"/>
 <!-- bd:head -->
@@ -89,10 +90,7 @@
   .brand-monogram[data-art-ready]::after { border-color:transparent; }
   .brand-monogram[data-mark-color="white"] .brand-monogram-art { filter:grayscale(1) brightness(1.5) contrast(1.06); }
   .brand-home { color:inherit; position:relative; }
-  .brand-wordmark-de { display:none; position:absolute; width:139px; max-width:none; height:auto; top:50%; left:50%; transform:translate(-50%,-50%); filter:grayscale(1) brightness(1.62) contrast(1.06); mask-image:radial-gradient(ellipse 49% 45% at center,#000 76%,transparent 100%); clip-path:inset(34% 0 34%); pointer-events:none; }
-  html[lang="de"] .brand-home[data-wordmark-ready] { color:transparent; }
-  html[lang="de"] .brand-home[data-wordmark-ready] .brand-wordmark-de { display:block; }
-  .brand-monogram i { display:block; position:absolute; width:52px; height:52px; top:50%; left:50%; transform:translate(-50%,-50%); border-radius:50%; background:var(--mark-ink); mask:url(/assets/brand/werkbank-fraktur-full-glyph.png) center/contain no-repeat; pointer-events:none; }
+  .brand-monogram i { display:block; position:absolute; width:52px; height:52px; top:50%; left:50%; transform:translate(-50%,-50%); border-radius:50%; background:var(--mark-ink); mask:url(/assets/brand/schwabacher/werkbank-w-schwabacher-white-mask-384.png) center/contain no-repeat; pointer-events:none; }
   .brand-monogram::after { content:""; position:absolute; width:52px; height:52px; box-sizing:border-box; top:50%; left:50%; transform:translate(-50%,-50%); border:2px solid var(--mark-ink); border-radius:50%; }
   .brand { column-gap: 8px; }
   @media(max-width:700px) {
@@ -412,6 +410,7 @@ code,li{overflow-wrap:anywhere}
 <meta content="https://werkbank-tools.github.io/assets/og/home.png" name="twitter:image"/>
 <script src="/assets/wb-i18n.js"></script>
 <script src="/assets/wb-lang.js"></script>
+<script src="/assets/wb-type/wb-type.js"></script>
 <style id="ladder-grid">
 .ladder8{grid-template-columns:repeat(4,minmax(0,1fr));}
 .ladder8 .tier-wide{grid-column:1 / -1;}
@@ -421,14 +420,37 @@ code,li{overflow-wrap:anywhere}
 @media (max-width:1020px){.ladder8{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (max-width:760px){.ladder8{grid-template-columns:minmax(0,1fr);}.ladder8 .tier-price{font-size:32px}}
 </style>
+<link rel="stylesheet" href="/assets/wb-type/wb-type.css">
+<style>
+/* Werkbank app layer for the type-switch kit (assets/wb-type, see its README.md).
+   The kit owns the font, the text layer, the wordmark and the switch logic; this layer only holds
+   what is specific to this page: switch styling, label sizes and header rows. */
+.wb-preview-toggles { display:inline-flex; flex:none; gap:6px; align-items:center; }
+.wb-preview-toggles .lang-btn { padding-inline:9px }
+.wb-preview-font [data-wb-type-value="fraktur"] { font-size:16px; line-height:1; }
+.wb-preview-font button:focus-visible { outline:2px solid currentColor; outline-offset:-3px; }
+/* Small labels in page content get the kit's Fraktur floor. The header keeps its sizes, so its layout never changes. */
+html[data-wb-type="fraktur"] :is(main, footer) :is(.chip-free, .chip-orange, .chip-muted, .oc-role, .oc-tag, .tier-note, small) { font-size:var(--wb-fraktur-label-size) !important; }
+/* Header rows are decided by width and language, never by the active face. */
+@media (min-width:701px) and (max-width:1199px) { .nav > .nav-links { flex-basis:100%; } }
+/* German labels are too long for one row next to the brand in the sans, so DE always uses two rows. */
+@media (min-width:701px) { html[lang="de"] .nav > .nav-links { flex-basis:100%; } }
+/* On two-row headers pin the switches to the right edge, so the W button never slides away from the pointer. */
+@media (min-width:701px) { .nav > .nav-links > .wb-preview-toggles { margin-left:auto; } }
+@media (max-width:700px) {
+  .nav > .nav-links {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px 8px; width:100%}
+  .nav > .nav-links > a {height:34px; min-height:0; font-size:12px; line-height:1.25; overflow-wrap:anywhere}
+  .nav > .nav-links > .wb-preview-toggles {grid-column:1 / -1; justify-self:start}
+}
+</style>
 </head>
 <body>
 <header>
 <div class="wrap nav">
 <div class="brand">
 <span class="brand-stripe"></span>
-<button class="brand-monogram" type="button" data-mark-color="white" aria-label="Logo-Farbe umschalten" aria-pressed="false"><i aria-hidden="true"></i><img class="brand-monogram-art" src="/assets/brand/werkbank-uploaded-orange-glow.png" alt="" aria-hidden="true" width="77" height="77"></button>
-<a class="brand-home" href="/">WERKBANK<img class="brand-wordmark-de" data-src="/assets/brand/werkbank-fraktur-wordmark.png" alt="" aria-hidden="true" width="139" height="78"></a>
+<button class="brand-monogram" type="button" data-mark-color="white" aria-label="Logo-Farbe umschalten" aria-pressed="false"><i aria-hidden="true"></i><img class="brand-monogram-art" src="/assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-512.png" alt="" aria-hidden="true" width="77" height="77"></button>
+<a class="brand-home wb-wordmark" href="/"><span data-wb-type-show="standard">WERKBANK</span><span data-wb-type-show="fraktur">Werkbank</span></a>
       <span class="brand-slogan" data-de="Nutzen Sie unsere Tools kostenlos" data-en="Use our tools free">Nutzen Sie unsere Tools kostenlos</span>
 <span class="brand-handle">@werkbanktools</span>
 </div>
@@ -439,10 +461,13 @@ code,li{overflow-wrap:anywhere}
 <a data-de="Studio &amp; Stories" data-en="Studio &amp; Stories" href="#studio">Studio &amp; Stories</a>
 <a data-de="Social Posts" data-en="Social Posts" href="#social-feed">Social Posts</a>
 <a data-de="Artikel" data-en="Articles" href="#articles">Artikel</a>
-<div aria-label="Language" class="lang-switch" role="group">
+<div class="wb-preview-toggles" data-wb-type-keep><div aria-label="Language" class="lang-switch" role="group">
 <button class="lang-btn" id="btnEn" type="button">EN</button>
 <button class="lang-btn active" id="btnDe" type="button">DE</button>
-</div>
+</div><div class="lang-switch wb-preview-font" role="group" aria-label="Font style" data-wb-type-switch>
+  <button class="lang-btn" type="button" data-wb-type-value="standard" aria-label="Standard font">W</button>
+  <button class="lang-btn" type="button" data-wb-type-value="fraktur" aria-label="Schwabacher">W</button>
+</div></div>
 </nav>
 </div>
 </header>
@@ -486,7 +511,7 @@ Branch: eng/task-1
           <div class="wbp-step-t"><span class="wbp-num" aria-hidden="true">3</span><h3 data-en="eng builds and tests it" data-de="eng baut und testet es">eng baut und testet es</h3></div>
           <p data-en="eng works on its own git branch, runs your tests and tries once more if they fail." data-de="eng arbeitet auf einem eigenen Git-Branch, führt Ihre Tests aus und versucht es bei Fehlern einmal erneut.">eng arbeitet auf einem eigenen Git-Branch, führt Ihre Tests aus und versucht es bei Fehlern einmal erneut.</p>
         </li>
-        <li class="wbp-step"><div class="wbp-screen wbp-res" aria-hidden="true"><div class="wbp-bar"><i></i><i></i><i></i></div><div class="wbp-pad"><div class="wbp-mrow wbp-b"><span data-en="Re: Price calculator page [PASSED]" data-de="Re: Preisrechner-Seite [PASSED]">Re: Preisrechner-Seite [PASSED]</span></div><div class="wbp-mbody wbp-mono"><span data-en="Status: PASSED · Branch: eng/task-1 · Tests: 5 passed" data-de="Status: PASSED · Branch: eng/task-1 · Tests: 5 passed">Status: PASSED · Branch: eng/task-1 · Tests: 5 passed</span></div><div class="wbp-mrow"><span data-en="Review and merge when you are ready." data-de="Prüfen und übernehmen, wenn Sie bereit sind.">Prüfen und übernehmen, wenn Sie bereit sind.</span></div></div></div>
+        <li class="wbp-step"><div class="wbp-screen wbp-res" aria-hidden="true"><div class="wbp-bar"><i></i><i></i><i></i></div><div class="wbp-pad"><div class="wbp-mrow wbp-b"><span data-en="Re: Price calculator page [PASSED]" data-de="Re: Preisrechner-Seite [PASSED]">Re: Preisrechner-Seite [PASSED]</span></div><div class="wbp-mbody wbp-mono" data-wb-type-keep><span data-en="Status: PASSED · Branch: eng/task-1 · Tests: 5 passed" data-de="Status: PASSED · Branch: eng/task-1 · Tests: 5 passed">Status: PASSED · Branch: eng/task-1 · Tests: 5 passed</span></div><div class="wbp-mrow"><span data-en="Review and merge when you are ready." data-de="Prüfen und übernehmen, wenn Sie bereit sind.">Prüfen und übernehmen, wenn Sie bereit sind.</span></div></div></div>
           <div class="wbp-step-t"><span class="wbp-num" aria-hidden="true">4</span><h3 data-en="The result comes back by email" data-de="Das Ergebnis kommt per E-Mail zurück">Das Ergebnis kommt per E-Mail zurück</h3></div>
           <p data-en="You get the result and the test outcome, and you decide what to merge." data-de="Sie erhalten Ergebnis und Testausgang und entscheiden selbst, was übernommen wird.">Sie erhalten Ergebnis und Testausgang und entscheiden selbst, was übernommen wird.</p>
         </li>
@@ -1232,16 +1257,6 @@ The difference: out of office tells your inbox. Feierabend tells you. Today's em
 <!-- wbp:js:end -->
 <script>
   (() => {
-    // Follow the shared language control, not the current URL path.
-    const wordmark = document.querySelector('.brand-wordmark-de');
-    const showGermanWordmark = () => {
-      if (document.documentElement.lang === 'de' && !wordmark.hasAttribute('src')) wordmark.src = wordmark.dataset.src;
-    };
-    wordmark.addEventListener('load', () => {
-      if (wordmark.naturalWidth) wordmark.closest('.brand-home').setAttribute('data-wordmark-ready', '');
-    }, { once:true });
-    new MutationObserver(showGermanWordmark).observe(document.documentElement, { attributes:true, attributeFilter:['lang'] });
-    showGermanWordmark();
     const mark = document.querySelector('.brand-monogram');
     const art = mark.querySelector('.brand-monogram-art');
     const reveal = () => { if (art.naturalWidth) mark.setAttribute('data-art-ready', ''); };

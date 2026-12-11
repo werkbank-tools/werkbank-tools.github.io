@@ -1,0 +1,105 @@
+/* Werkbank type switch kit · v2 (2026-12-11)
+   Standard sans  <->  Schwabacher: "Moderne Fette Schwabacher UNZ1A" by Peter Wiegel (2009), after Otto
+   Weisert's Moderne Schwabacher (Stuttgart, c. 1900). SIL OFL 1.1, Reserved Font Name "Moderne Schwabacher".
+   The "fraktur" value and "WB Fraktur" name are kept as the kit's generic name for its blackletter face.
+   Pair with wb-type.js. Read README.md for the markup. App-specific rules (header rows, label sizes,
+   wordmark size) belong in the app's own CSS, not here.
+
+   The one state:  <html data-wb-type="standard|fraktur">  (set by wb-type.js before first paint). */
+
+@font-face {
+  font-family: "WB Fraktur";
+  src: url("ModerneFetteSchwabacher-UNZ1A.ttf") format("truetype"); /* Wiegel's original file, unconverted
+     (only renamed), so the Reserved Font Name rule is not triggered: see OFL.txt */
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  /* 91.5%: measured in Chrome on 130 header/nav/button/label texts. Lowercase matches the sans
+     x-height (91.7%) and no text sets wider than in the sans (tightest 93.1%), so switching never
+     re-wraps navigation, buttons or headings. */
+  size-adjust: 91.5%;
+}
+
+:root {
+  --wb-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --wb-fraktur: "WB Fraktur", Georgia, serif;
+  /* Wordmark. wb-type.js sizes the Fraktur word from the standard word as it renders in each app
+     (same ink width, lowercase centred on the standard body), so no size needs tuning per app.
+     --wb-wordmark-fraktur-size is only the starting size until the script has measured. */
+  --wb-wordmark-height: 26.35px;
+  --wb-wordmark-fraktur-size: 26px;
+  --wb-wordmark-fraktur-fit: 1;            /* 1 = Fraktur ink exactly as wide as the standard ink */
+  --wb-wordmark-fraktur-align: center;     /* center (on the standard body) | baseline */
+  --wb-wordmark-fraktur-stroke: 0px;       /* the Schwabacher is already bold; raise only for a light face */
+  /* Floor for small labels in the blackletter (12.4px rendered). Apps opt elements in, see README. */
+  --wb-fraktur-label-size: 13.5px;
+}
+
+/* ---- Text layer -------------------------------------------------------------------------
+   Everything turns Fraktur except code, icons, switches, wordmarks and anything marked
+   data-wb-type-keep. Blackletter capitals are never set in all-caps, and tracking breaks
+   Fraktur joins and ligatures (ch, ck, tz), so both are reset. */
+html[data-wb-type="fraktur"] body,
+html[data-wb-type="fraktur"] body :where(*):not(code, pre, kbd, samp, code *, pre *, kbd *, samp *, svg, svg *, [data-wb-type-keep], [data-wb-type-keep] *, [data-wb-type-switch], [data-wb-type-switch] *, .wb-wordmark, .wb-wordmark *) {
+  font-family: var(--wb-fraktur) !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+/* Excluded elements simply keep their own font: code stays monospace, a kept label stays sans. */
+/* Opt-in floor for small UI labels: add .wb-type-label, or list your own classes in the app CSS. */
+html[data-wb-type="fraktur"] .wb-type-label { font-size: var(--wb-fraktur-label-size) !important; }
+
+/* ---- Show / hide by face ----------------------------------------------------------------
+   data-wb-type-show="standard" | "fraktur" on any element (text, img, svg, whole lockups).
+   Uses display:none, so the element's own display value is kept when it is shown. */
+html:not([data-wb-type="fraktur"]) [data-wb-type-show="fraktur"],
+html[data-wb-type="fraktur"] [data-wb-type-show="standard"] { display: none !important; }
+
+/* ---- Same-footprint swap ----------------------------------------------------------------
+   .wb-type-swap stacks its two children in one cell; the box is always as big as the larger
+   one, so swapping a logo mark never moves anything around it. */
+.wb-type-swap { display: inline-grid; }
+.wb-type-swap > * { grid-area: 1 / 1; }
+html:not([data-wb-type="fraktur"]) .wb-type-swap > [data-wb-type-show="fraktur"],
+html[data-wb-type="fraktur"] .wb-type-swap > [data-wb-type-show="standard"] { display: revert !important; visibility: hidden; }
+
+/* ---- Wordmark ---------------------------------------------------------------------------
+   <a class="wb-wordmark"><span data-wb-type-show="standard">WERKBANK</span><span data-wb-type-show="fraktur">Werkbank</span></a>
+   Both versions sit on one line box whose strut is always the sans, so the box height never changes.
+   wb-type.js then matches the Fraktur to the standard word: same ink width, lowercase body centred on
+   the standard body. Never stretch blackletter with scaleX. */
+.wb-wordmark {
+  display: inline-block;
+  flex: none;
+  white-space: nowrap;
+  height: var(--wb-wordmark-height);
+  line-height: var(--wb-wordmark-height);
+  font-family: var(--wb-sans) !important;
+}
+.wb-wordmark > [data-wb-type-show="standard"] { font-family: var(--wb-sans) !important; }
+/* Artwork version: <span data-wb-type-show="fraktur" class="wb-wordmark-art" data-wb-art="werkbank-wordmark-blackletter.png"
+   role="img" aria-label="Werkbank"></span>. The exact approved lettering as a transparent image, painted in the
+   wordmark's text colour (white in a dark header). wb-type.js sizes and places it from the image itself. */
+.wb-wordmark { position: relative; }
+.wb-wordmark > .wb-wordmark-art {
+  display: block;
+  position: absolute;
+  left: 0; top: 0; width: 0; height: 0;          /* set by wb-type.js once measured */
+  background-color: currentColor;
+  -webkit-mask: no-repeat 0 0 / 100% 100%;
+  mask: no-repeat 0 0 / 100% 100%;
+  pointer-events: none;
+}
+.wb-wordmark > [data-wb-type-show="fraktur"] {
+  font-family: var(--wb-fraktur) !important;
+  font-weight: 400;
+  font-size: var(--wb-wordmark-fraktur-size);
+  letter-spacing: .01em;
+  line-height: 0;
+  -webkit-text-stroke: var(--wb-wordmark-fraktur-stroke) currentColor;
+}
+
+/* ---- The switch -------------------------------------------------------------------------
+   Unstyled apart from the Fraktur glyph on its own button; apps style it like their other toggles.
+   The button shows a real "W" in the kit font, not U+1D51A, which many systems lack. */
+[data-wb-type-switch] [data-wb-type-value="fraktur"] { font-family: var(--wb-fraktur) !important; font-weight: 400; }
