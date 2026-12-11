@@ -83,6 +83,11 @@
   .brand-monogram[data-mark-color="orange"] { --mark-ink:var(--orange); }
   .brand-monogram:focus-visible { outline:none; }
   .brand-monogram:focus-visible::after { outline:2px dashed var(--mark-ink); outline-offset:2px; }
+  .brand-monogram-art { display:none; pointer-events:none; position:absolute; z-index:1; width:77px; max-width:none; height:77px; top:50%; left:50%; transform:translate(-50%,-50%); mask-image:radial-gradient(circle closest-side,#000 75%,transparent 100%); }
+  .brand-monogram[data-art-ready] .brand-monogram-art { display:block; }
+  .brand-monogram[data-art-ready] i { visibility:hidden; }
+  .brand-monogram[data-art-ready]::after { border-color:transparent; }
+  .brand-monogram[data-mark-color="white"] .brand-monogram-art { filter:grayscale(1) brightness(1.5) contrast(1.06); }
   .brand-home { color:inherit; }
   .brand-monogram i { display:block; position:absolute; width:52px; height:52px; top:50%; left:50%; transform:translate(-50%,-50%); border-radius:50%; background:var(--mark-ink); mask:url(/assets/brand/werkbank-fraktur-full-glyph.png) center/contain no-repeat; pointer-events:none; }
   .brand-monogram::after { content:""; position:absolute; width:52px; height:52px; box-sizing:border-box; top:50%; left:50%; transform:translate(-50%,-50%); border:2px solid var(--mark-ink); border-radius:50%; }
@@ -419,7 +424,7 @@ code,li{overflow-wrap:anywhere}
 <div class="wrap nav">
 <div class="brand">
 <span class="brand-stripe"></span>
-<button class="brand-monogram" type="button" data-mark-color="white" aria-label="Logo-Farbe umschalten" aria-pressed="false"><i aria-hidden="true"></i></button>
+<button class="brand-monogram" type="button" data-mark-color="white" aria-label="Logo-Farbe umschalten" aria-pressed="false"><i aria-hidden="true"></i><img class="brand-monogram-art" src="/assets/brand/werkbank-uploaded-orange-glow.png" alt="" aria-hidden="true" width="77" height="77"></button>
 <a class="brand-home" href="/">WERKBANK</a>
       <span class="brand-slogan" data-de="Nutzen Sie unsere Tools kostenlos" data-en="Use our tools free">Nutzen Sie unsere Tools kostenlos</span>
 <span class="brand-handle">@werkbanktools</span>
@@ -1225,6 +1230,10 @@ The difference: out of office tells your inbox. Feierabend tells you. Today's em
 <script>
   (() => {
     const mark = document.querySelector('.brand-monogram');
+    const art = mark.querySelector('.brand-monogram-art');
+    const reveal = () => { if (art.naturalWidth) mark.setAttribute('data-art-ready', ''); };
+    art.addEventListener('load', reveal, { once: true });
+    if (art.complete) reveal();
     mark.addEventListener('click', () => {
       const orange = mark.dataset.markColor !== 'orange';
       mark.dataset.markColor = orange ? 'orange' : 'white';
