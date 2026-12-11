@@ -79,6 +79,9 @@
     border-radius: 2px;
     background: var(--orange);
   }
+  .brand-monogram { width:44px; height:44px; border-radius:50%; overflow:hidden; display:inline-grid; place-items:center; flex:none; }
+  .brand-monogram img { display:block; width:100%; height:100%; transform:scale(1.15); }
+  @media(max-width:640px) { .brand-monogram { width:38px; height:38px; } }
   .brand-handle {
     font-size: 12px;
     font-weight: 600;
@@ -402,6 +405,7 @@ code,li{overflow-wrap:anywhere}
 <div class="wrap nav">
 <a class="brand" href="/">
 <span class="brand-stripe"></span>
+<span class="brand-monogram" aria-hidden="true"><img src="/assets/brand/werkbank-fraktur-white.png" width="44" height="44" alt=""></span>
 <span>WERKBANK</span>
       <span class="brand-slogan" data-de="Nutzen Sie unsere Tools kostenlos" data-en="Use our tools free">Nutzen Sie unsere Tools kostenlos</span>
 <span class="brand-handle">@werkbanktools</span>
