@@ -78,9 +78,13 @@
     border-radius: 2px;
     background: var(--orange);
   }
-  .brand-monogram { width:52px; height:22px; position:relative; display:block; flex:none; }
-  .brand-monogram i { display:block; position:absolute; width:52px; height:52px; top:50%; left:50%; transform:translate(-50%,-50%); border-radius:50%; background:#fff; mask:url(/assets/brand/werkbank-fraktur-full-glyph.png) center/contain no-repeat; }
-  .brand-monogram::after { content:""; position:absolute; width:52px; height:52px; box-sizing:border-box; top:50%; left:50%; transform:translate(-50%,-50%); border:2px solid #fff; border-radius:50%; pointer-events:none; }
+  .brand-monogram { width:52px; height:22px; position:relative; display:block; flex:none; border:0; padding:0; background:none; appearance:none; overflow:visible; cursor:pointer; --mark-ink:#fff; }
+  .brand-monogram[data-mark-color="orange"] { --mark-ink:var(--orange); }
+  .brand-monogram:focus-visible { outline:none; }
+  .brand-monogram:focus-visible::after { outline:2px dashed var(--mark-ink); outline-offset:2px; }
+  .brand-home { color:inherit; }
+  .brand-monogram i { display:block; position:absolute; width:52px; height:52px; top:50%; left:50%; transform:translate(-50%,-50%); border-radius:50%; background:var(--mark-ink); mask:url(/assets/brand/werkbank-fraktur-full-glyph.png) center/contain no-repeat; pointer-events:none; }
+  .brand-monogram::after { content:""; position:absolute; width:52px; height:52px; box-sizing:border-box; top:50%; left:50%; transform:translate(-50%,-50%); border:2px solid var(--mark-ink); border-radius:50%; }
   .brand { column-gap: 8px; }
   @media(max-width:700px) {
     .brand { position:relative; padding-left:66px; }
@@ -447,13 +451,13 @@ code,li{overflow-wrap:anywhere}
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="/">
+    <div class="brand">
       <span class="brand-stripe"></span>
-      <span class="brand-monogram" aria-hidden="true"><i></i></span>
-      <span>WERKBANK</span>
+      <button class="brand-monogram" type="button" data-mark-color="white" aria-label="Toggle logo color" aria-pressed="false"><i aria-hidden="true"></i></button>
+      <a class="brand-home" href="/">WERKBANK</a>
       <span class="brand-slogan" data-en="Use our tools free" data-de="Nutzen Sie unsere Tools kostenlos">Use our tools free</span>
       <span class="brand-handle">@werkbanktools</span>
-    </a>
+    </div>
     <nav class="nav-links">
       <a href="#free-suite" data-en="Free Suite" data-de="Gratis-Suite">Free Suite</a>
       <a href="#pricing" data-en="Plans" data-de="Tarife">Plans</a>
@@ -1284,5 +1288,15 @@ The difference: out of office tells your inbox. Feierabend tells you. Today&#x27
 </script>
 <!-- wbp:js:end -->
 <script data-goatcounter="https://bkstartups.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  (() => {
+    const mark = document.querySelector('.brand-monogram');
+    mark.addEventListener('click', () => {
+      const orange = mark.dataset.markColor !== 'orange';
+      mark.dataset.markColor = orange ? 'orange' : 'white';
+      mark.setAttribute('aria-pressed', String(orange));
+    });
+  })();
+</script>
 </body>
 </html>
