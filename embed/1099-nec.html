@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>1099-NEC checker for 2026 payments · Werkbank</title>
+<meta name="robots" content="noindex,follow" />
+<link rel="canonical" href="https://werkbank-tools.github.io/tools/nec-1099-check.html" />
+<style>
+  :root { --orange:#F28C28; --orange-hi:#ff9f40; --bg:#000000; --card:#0A0B0D; --card2:#111317; --line:#22262E; --muted:#A8B0BC; --text:#F5F7FA; --ok:#4DB87A; --okbg:#0E1B14; --warn:#F28C28; --warnbg:#120D08; color-scheme: dark; }
+  html[data-theme="light"] { --bg:#ffffff; --card:#ffffff; --card2:#f5f6f8; --line:#d9dde3; --muted:#4b5563; --text:#111317; --okbg:#e9f7ef; --ok:#1f7a45; --warnbg:#fff4e8; --warn:#b45309; color-scheme: light; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; font-size:15px; }
+  .w { border:2px solid var(--line); border-radius:14px; background:var(--card); padding:18px; max-width:640px; }
+  h1 { font-size:19px; font-weight:900; letter-spacing:-0.01em; }
+  .sub { color:var(--muted); font-size:13.5px; margin:4px 0 14px; }
+  form { display:grid; gap:8px; }
+  label { font-size:13px; font-weight:700; color:var(--text); }
+  input[type=number], select { width:100%; font:600 15px/1.2 inherit; color:var(--text); background:var(--card2); border:2px solid var(--line); border-radius:9px; padding:10px 12px; }
+  input:focus, select:focus { outline:none; border-color:var(--orange); }
+  .chk { display:flex; gap:8px; align-items:center; font-weight:600; }
+  .chk input { width:18px; height:18px; accent-color:var(--orange); }
+  button { margin-top:6px; background:var(--orange); color:#120D08; border:0; border-radius:10px; padding:11px 16px; font:900 15px/1.2 inherit; cursor:pointer; }
+  button:hover { background:var(--orange-hi); }
+  button:disabled { opacity:.6; cursor:wait; }
+  .res { margin-top:14px; border-radius:10px; padding:14px; border:2px solid var(--line); background:var(--card2); }
+  .res[hidden] { display:none; }
+  .res.ok { border-color:var(--ok); background:var(--okbg); }
+  .res.warn { border-color:var(--warn); background:var(--warnbg); }
+  .res h2 { font-size:16px; font-weight:900; margin-bottom:6px; }
+  .res .big { font-size:24px; font-weight:900; color:var(--orange); }
+  .res p { font-size:14px; margin-top:6px; }
+  .res ul { margin:8px 0 0 18px; font-size:13.5px; }
+  .res .fine { color:var(--muted); font-size:12px; }
+  .foot { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px; padding-top:10px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); }
+  .foot a { color:var(--orange); font-weight:800; text-decoration:none; }
+  .brand { display:inline-flex; align-items:center; gap:6px; color:var(--text) !important; }
+  .brand img { width:22px; height:22px; border-radius:50%; }
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>1099-NEC checker for 2026 payments</h1>
+  <p class="sub">Do you need to file a 1099-NEC? The threshold is $2,000 for 2026 payments, due Feb 1, 2027.</p>
+  <form id="f" novalidate>
+    <label for="f-amount_usd">Total paid to this payee in 2026 ($) <span aria-hidden="true">*</span></label><input id="f-amount_usd" name="amount_usd" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 2400" required>
+    <label for="f-payee_type">Payee is</label><select id="f-payee_type" name="payee_type"><option value="ind">Individual / sole proprietor</option><option value="part">Partnership or LLC</option><option value="corp">Corporation</option></select>
+    <label for="f-paid_for">Paid for</label><select id="f-paid_for" name="paid_for"><option value="svc">Services</option><option value="legal">Legal services (attorney)</option><option value="med">Medical / health care</option><option value="goods">Goods only</option></select>
+    <label for="f-payment_method">Paid by</label><select id="f-payment_method" name="payment_method"><option value="direct">Check, ACH or bank transfer</option><option value="card">Card or payment app (PayPal, Stripe…)</option></select>
+    <button type="submit" id="go">Check</button>
+  </form>
+  <div class="res" id="res" hidden aria-live="polite"></div>
+  <div class="foot">
+    <span>Free from <a class="brand" href="https://werkbank-tools.github.io/?utm_source=embed&amp;utm_medium=widget&amp;utm_campaign=1099-nec" target="_blank" rel="noopener"><img src="https://werkbank-tools.github.io/assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-64.png" alt="" width="22" height="22">Werkbank</a></span>
+    <a href="https://werkbank-tools.github.io/tools/nec-1099-check.html?utm_source=embed&amp;utm_medium=widget&amp;utm_campaign=1099-nec" target="_blank" rel="noopener">Open the full version ↗</a>
+  </div>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  var UI = {"loading": "Checking…", "error": "That did not work. Please try again later.", "by": "Free from", "open": "Open the full version ↗", "missing": "Please fill in the required fields."};
+  var KIND = 'nec';
+  var f = document.getElementById('f'), res = document.getElementById('res'), go = document.getElementById('go');
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function show(cls, nodes) { res.className = 'res' + (cls ? ' ' + cls : ''); res.replaceChildren.apply(res, nodes); res.hidden = false; post(); }
+  function post() { try { parent.postMessage({ type: 'werkbank-embed-height', widget: '1099-nec', height: document.documentElement.scrollHeight }, '*'); } catch (e) {} }
+  function body() {
+    var b = {}, ok = true;
+    f.querySelectorAll('input,select').forEach(function (i) {
+      if (i.type === 'checkbox') { b[i.name] = i.checked; return; }
+      if (i.value === '') { if (i.required) ok = false; return; }
+      b[i.name] = i.type === 'number' ? Number(i.value) : i.value;
+    });
+    return ok ? b : null;
+  }
+  function render(d) {
+    if (KIND === 'ku') {
+      var n = [el('h2', null, d.status), el('p', null, d.reason)];
+      if (d.eligible && d.invoice_note) n.push(el('p', null, d.invoice_note));
+      n.push(el('p', 'fine', d.note));
+      return show(d.eligible ? 'ok' : 'warn', n);
+    }
+    if (KIND === 'er') {
+      return show('warn', [el('h2', null, d.send_status), el('div', 'big', d.send_deadline), el('p', null, d.reason), el('p', 'fine', d.note)]);
+    }
+    var ul = el('ul');
+    (d.deadlines || []).forEach(function (x) { ul.appendChild(el('li', null, x.what + ': ' + x.due)); });
+    return show(/^likely yes/i.test(d.verdict || '') ? 'warn' : 'ok', [el('h2', null, d.verdict + ' · Form ' + d.form), el('p', null, d.reason), ul, el('p', 'fine', d.note)]);
+  }
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var b = body();
+    if (!b) return show('warn', [el('p', null, UI.missing)]);
+    go.disabled = true; show('', [el('p', null, UI.loading)]);
+    fetch('https://werkbank-mcp-remote.ksystemnotifications.workers.dev/api/nec_1099_check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(render)
+      .catch(function () { show('warn', [el('p', null, UI.error)]); })
+      .then(function () { go.disabled = false; });
+  });
+  window.addEventListener('load', post);
+})();
+</script>
+<script data-goatcounter="https://bkstartups.goatcounter.com/count" data-goatcounter-settings='{"path": "/embed/1099-nec.html"}' async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

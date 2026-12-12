@@ -92,7 +92,9 @@ Each page has a markdown copy: replace .html with .md.
 ## For AI / SI agents (MCP, A2A, OpenAPI)
 
 - [Agent & MCP Registry Hub](https://werkbank-tools.github.io/agents.html): Copy-paste MCP, A2A and OpenAPI setup, a filterable directory of all 21 DE/US tools, and every registry where Werkbank is listed.
+- [Agenten- & MCP-Verzeichnis (Deutsch)](https://werkbank-tools.github.io/de/agents.html): Dieselbe Seite auf Deutsch.
 - A2A agent card: https://werkbank-tools.github.io/.well-known/agent-card.json
+- [Embeddable calculators for your website](https://werkbank-tools.github.io/embed/): Kleinunternehmer (§ 19 UStG), E-Rechnung 2027 and 1099-NEC widgets, free, copy-paste iframe.
 - Hosted MCP server (streamable HTTP, no key, no account): https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp
 - OpenAPI for the same tools (REST: POST https://werkbank-mcp-remote.ksystemnotifications.workers.dev/api/<tool_name>): https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json
 - Server card: https://werkbank-tools.github.io/.well-known/mcp.json
