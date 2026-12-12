@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Werkbank Free Web Suite — Helm, eng, Beacon &amp; Startup CFO Lite</title>
 <meta name="description" content="100% free browser-based startup suite from Werkbank. Bring your own API key (Gemini, OpenAI, Claude, or local Ollama) or use zero-key Startup CFO and Post-Maxer tools." />
-<meta name="theme-color" content="#121417" />
+<meta name="theme-color" content="#000000" />
 <!-- bd:head -->
 <link rel="canonical" href="https://werkbank-tools.github.io/suite.html" />
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -17,15 +17,15 @@
   :root {
     --orange: #F28C28;
     --orange-hi: #ff9f40;
-    --black: #121417;
-    --graphit: #1B1F25;
-    --graphit-2: #222730;
-    --stahl: #333A44;
-    --zink: #A9B1BC;
-    --kreide: #EEF0F3;
-    --rost: #16120D;
+    --black: #000000;
+    --graphit: #0A0B0D;
+    --graphit-2: #111317;
+    --stahl: #22262E;
+    --zink: #A8B0BC;
+    --kreide: #F5F7FA;
+    --rost: #120D08;
     --green: #4DB87A;
-    --green-deep: #16211B;
+    --green-deep: #0E1B14;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -37,7 +37,7 @@
   a { color: var(--orange); text-decoration: none; }
   .topbar {
     position: sticky; top: 0; z-index: 40;
-    background: #0E1013;
+    background: #050608;
     border-bottom: 2px solid var(--stahl);
     padding: 10px 20px;
     display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
@@ -475,7 +475,7 @@
   // 2. eng Lite
   var engeStream = document.getElementById('engeStream');
   var engePreview = document.getElementById('engePreview');
-  var lastGeneratedHtml = '<!DOCTYPE html><html><body style="font-family:sans-serif;background:#121417;color:#EEF0F3;padding:28px"><h2>eng Lite Preview</h2><p style="color:#A9B1BC">Describe what you want built on the left and click Generate &amp; Preview.</p></body></html>';
+  var lastGeneratedHtml = '<!DOCTYPE html><html><body style="font-family:sans-serif;background:#000000;color:#F5F7FA;padding:28px"><h2>eng Lite Preview</h2><p style="color:#A8B0BC">Describe what you want built on the left and click Generate &amp; Preview.</p></body></html>';
   engePreview.srcdoc = lastGeneratedHtml;
 
   document.getElementById('engeBuildBtn').addEventListener('click', async function () {
@@ -687,7 +687,7 @@
     var axis = document.createElementNS(NS, 'line');
     axis.setAttribute('x1', '16'); axis.setAttribute('y1', '132');
     axis.setAttribute('x2', '504'); axis.setAttribute('y2', '132');
-    axis.setAttribute('stroke', '#333A44'); axis.setAttribute('stroke-width', '1.5');
+    axis.setAttribute('stroke', '#22262E'); axis.setAttribute('stroke-width', '1.5');
     svg.appendChild(axis);
   }
 

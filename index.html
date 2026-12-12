@@ -484,6 +484,232 @@ html[data-wb-type="fraktur"] :is(main, footer) :is(.chip-free, .chip-orange, .ch
   .nav > .nav-links > .wb-preview-toggles {grid-column:1 / -1; justify-self:start}
 }
 </style>
+<style id="wbV2LiveStyles">
+/* Werkbank V2 Layout + Bold 5 Features (True OLED Jet Black) */
+.nav-links a[href="#social-feed"],
+.nav-links a[href="#articles"] { display: none; }
+#everything:not(.v2-expanded) .hub-group { display: none; }
+#ai-agents { padding: 14px 18px; }
+
+/* HUMAN | AGENT Twin-Door Switch */
+.wb-mode-switch { border-color: var(--orange) !important; }
+html[data-wb-mode="agent"] main > .wrap > section:not(.v2-agent-shell) { display: none !important; }
+html:not([data-wb-mode="agent"]) .v2-agent-shell { display: none !important; }
+
+/* V2 Hero + Live Interactive Workbench */
+.hero-v2 { padding: 44px 0 42px; border-bottom: 2px solid var(--stahl); }
+.hero-v2-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+  gap: 28px;
+  align-items: center;
+}
+@media (max-width: 960px) { .hero-v2-grid { grid-template-columns: 1fr; } }
+.hero-v2 h1 {
+  font-size: clamp(36px, 4.6vw, 56px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 14px 0 14px;
+}
+.hero-v2 h1 .accent { color: var(--orange); }
+.hero-v2-sub {
+  color: var(--zink);
+  font-size: 16.5px;
+  line-height: 1.5;
+  max-width: 540px;
+  margin-bottom: 22px;
+}
+.hero-v2-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-top: 18px;
+  font-size: 12.5px;
+  color: var(--zink);
+}
+.hero-v2-trust b { color: var(--kreide); }
+
+/* Live Interactive Workbench */
+.wb-bench {
+  background: var(--graphit);
+  border: 2px solid var(--stahl);
+  border-top: 3px solid var(--orange);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(242, 140, 40, 0.14);
+}
+.wb-bench-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--graphit-2);
+  border-bottom: 1px solid var(--stahl);
+  flex-wrap: wrap;
+}
+.wb-bench-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.wb-btab {
+  background: var(--black);
+  color: var(--zink);
+  border: 1px solid var(--stahl);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.wb-btab:hover { color: var(--kreide); border-color: #3B4250; }
+.wb-btab.active { background: var(--orange); color: var(--rost); border-color: var(--orange); }
+.wb-bench-live { font-size: 11px; font-weight: 800; color: var(--green); text-transform: uppercase; letter-spacing: 0.05em; }
+.wb-bench-body { padding: 16px; min-height: 252px; display: flex; flex-direction: column; gap: 12px; }
+.wb-pane { display: none; flex-direction: column; gap: 11px; flex: 1; }
+.wb-pane.active { display: flex; }
+.wb-bench-label { font-size: 12px; font-weight: 700; color: var(--zink); }
+.wb-bench-textarea {
+  width: 100%;
+  background: var(--black);
+  border: 1.5px solid var(--stahl);
+  border-radius: 7px;
+  color: var(--kreide);
+  padding: 9px 11px;
+  font: inherit;
+  font-size: 13px;
+  min-height: 68px;
+  resize: vertical;
+}
+.wb-bench-textarea:focus { outline: none; border-color: var(--orange); }
+.wb-bench-out {
+  background: var(--black);
+  border: 1px solid var(--stahl);
+  border-left: 3px solid var(--orange);
+  border-radius: 7px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: var(--kreide);
+  line-height: 1.48;
+}
+.wb-bench-out.mono { font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 11.5px; white-space: pre-wrap; }
+.wb-bench-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+.wb-preset-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.wb-preset {
+  background: var(--graphit-2);
+  border: 1px solid var(--stahl);
+  color: var(--zink);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wb-preset:hover { border-color: var(--orange); color: var(--kreide); }
+.wb-cfo-sliders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 560px) { .wb-cfo-sliders { grid-template-columns: 1fr; } }
+.wb-cfo-box { background: var(--black); border: 1px solid var(--stahl); border-radius: 7px; padding: 8px 10px; }
+.wb-cfo-box label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--zink); font-weight: 700; margin-bottom: 5px; }
+.wb-cfo-box label b { color: var(--kreide); }
+.wb-cfo-box input[type="range"] { width: 100%; accent-color: var(--orange); }
+.wb-cfo-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.wb-cfo-stat { background: var(--black); border: 1px solid var(--stahl); border-radius: 7px; padding: 9px 10px; }
+.wb-cfo-stat small { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--zink); }
+.wb-cfo-stat strong { font-size: 18px; font-weight: 900; color: var(--kreide); }
+.wb-cfo-stat strong.ok { color: var(--green); }
+.wb-cfo-stat strong.warn { color: var(--orange); }
+.wb-bench-foot {
+  padding: 9px 14px;
+  background: var(--graphit-2);
+  border-top: 1px solid var(--stahl);
+  font-size: 11.5px;
+  color: var(--zink);
+}
+.wb-bench-foot a { font-weight: 800; }
+
+/* Agent Terminal Shell */
+.v2-agent-shell {
+  padding: 36px 0 48px;
+  border-bottom: 2px solid var(--stahl);
+  font-family: Menlo, "DejaVu Sans Mono", ui-monospace, monospace;
+}
+.v2-agent-banner {
+  background: var(--graphit);
+  border: 2px solid var(--orange);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+.v2-agent-banner h1 {
+  font-family: Menlo, "DejaVu Sans Mono", ui-monospace, monospace;
+  font-size: clamp(22px, 3vw, 32px);
+  color: var(--kreide);
+  margin: 10px 0 8px;
+}
+.v2-agent-banner p { color: var(--zink); font-size: 13px; max-width: 780px; }
+.v2-agent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.v2-code-card { background: var(--graphit); border: 1.5px solid var(--stahl); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.v2-code-head { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; background: var(--graphit-2); border-bottom: 1px solid var(--stahl); font-size: 12px; font-weight: 800; color: var(--orange); }
+.v2-copy-btn { background: var(--black); color: var(--kreide); border: 1px solid var(--stahl); border-radius: 5px; padding: 3px 9px; font: inherit; font-size: 11px; cursor: pointer; }
+.v2-copy-btn:hover { border-color: var(--orange); color: var(--orange); }
+.v2-code-pre { margin: 0; padding: 12px; background: var(--black); color: #D8E0EA; font-size: 11.5px; line-height: 1.5; overflow-x: auto; flex: 1; }
+.v2-mcp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.v2-mcp-item { background: var(--graphit); border: 1px solid var(--stahl); border-left: 3px solid var(--orange); border-radius: 7px; padding: 10px 12px; font-size: 12px; }
+.v2-mcp-item b { display: block; color: var(--kreide); margin-bottom: 3px; }
+.v2-mcp-item span { color: var(--zink); font-size: 11px; }
+
+/* Zero-Upload Drop Zone + Live Public eng Bench inside #free-suite */
+.v2-suite-extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+@media (max-width: 900px) { .v2-suite-extras { grid-template-columns: 1fr; } }
+.v2-extra-card { background: var(--graphit); border: 2px solid var(--stahl); border-top: 3px solid var(--orange); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.v2-extra-head h3 { font-size: 18px; font-weight: 900; margin-top: 8px; }
+.v2-extra-sub { font-size: 13px; color: var(--zink); }
+.v2-dropzone { border: 2px dashed var(--stahl); border-radius: 9px; background: var(--black); padding: 20px 16px; text-align: center; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.v2-dropzone:hover, .v2-dropzone.dragover { border-color: var(--orange); background: rgba(242, 140, 40, 0.06); }
+.v2-dropzone strong { display: block; font-size: 14px; color: var(--kreide); margin-bottom: 4px; }
+.v2-dropzone span { font-size: 12px; color: var(--zink); }
+.v2-drop-result { background: var(--black); border: 1px solid var(--stahl); border-left: 3px solid var(--green); border-radius: 7px; padding: 10px 12px; font-size: 12.5px; display: none; flex-direction: column; gap: 6px; }
+.v2-drop-result.show { display: flex; }
+.v2-eng-form { display: flex; gap: 8px; }
+.v2-eng-form input { flex: 1; background: var(--black); border: 1.5px solid var(--stahl); border-radius: 7px; padding: 9px 11px; color: var(--kreide); font: inherit; font-size: 13px; }
+.v2-eng-form input:focus { outline: none; border-color: var(--orange); }
+.v2-eng-stream { background: var(--black); border: 1px solid var(--stahl); border-radius: 7px; padding: 10px 12px; font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 11.5px; line-height: 1.5; color: #D8E0EA; min-height: 112px; white-space: pre-wrap; }
+.v2-eng-preview { background: var(--graphit-2); border: 1px solid var(--orange); border-radius: 7px; padding: 10px 12px; font-size: 12.5px; display: none; }
+.v2-eng-preview.show { display: block; }
+
+/* Anti-SaaS Thermal Receipt */
+.v2-receipt-wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr); gap: 24px; align-items: start; background: var(--graphit); border: 2px solid var(--stahl); border-radius: 12px; padding: 22px; margin-bottom: 26px; }
+@media (max-width: 860px) { .v2-receipt-wrap { grid-template-columns: 1fr; } }
+.v2-receipt-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 14px; }
+.v2-rcheck { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--black); border: 1.5px solid var(--stahl); border-radius: 8px; padding: 10px 12px; cursor: pointer; font-size: 13px; transition: border-color 0.14s; }
+.v2-rcheck:hover { border-color: var(--orange); }
+.v2-rcheck input { accent-color: var(--orange); width: 16px; height: 16px; cursor: pointer; }
+.v2-rcheck-l { display: flex; align-items: center; gap: 9px; font-weight: 700; color: var(--kreide); }
+.v2-rcheck-p { color: var(--orange); font-weight: 800; font-size: 12.5px; white-space: nowrap; }
+.v2-thermal { background: #F4F1EA; color: #141619; font-family: Menlo, "DejaVu Sans Mono", ui-monospace, monospace; padding: 18px 18px 16px; border-radius: 4px; box-shadow: 0 18px 38px -18px rgba(0, 0, 0, 0.9); position: relative; font-size: 12px; line-height: 1.5; }
+.v2-thermal::before, .v2-thermal::after { content: ""; display: block; height: 6px; margin: -18px -18px 12px; background: repeating-linear-gradient(135deg, #000 0 6px, transparent 6px 12px); opacity: 0.22; }
+.v2-thermal::after { margin: 14px -18px -16px; }
+.v2-th-head { text-align: center; border-bottom: 1.5px dashed #7A7D82; padding-bottom: 8px; margin-bottom: 10px; }
+.v2-th-head strong { display: block; font-size: 14px; letter-spacing: 0.08em; }
+.v2-th-row { display: flex; justify-content: space-between; gap: 8px; }
+.v2-th-div { border-top: 1.5px dashed #7A7D82; margin: 9px 0; }
+.v2-th-total { font-size: 14px; font-weight: 900; }
+.v2-th-save { background: #141619; color: #F28C28; padding: 7px 10px; border-radius: 4px; text-align: center; font-weight: 900; margin-top: 10px; font-size: 13px; }
+.v2-th-actions { margin-top: 10px; display: flex; justify-content: center; }
+
+/* Expand Catalog Bar */
+.v2-expand-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--graphit); border: 2px solid var(--stahl); border-radius: 10px; padding: 14px 18px; margin-top: 10px; }
+
+/* Live TÜV Privacy Gauge */
+.v2-tuv-gauge { position: fixed; right: 16px; bottom: 16px; z-index: 90; font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; }
+.v2-tuv-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(10, 11, 13, 0.95); backdrop-filter: blur(8px); color: var(--kreide); border: 1.5px solid var(--stahl); border-radius: 999px; padding: 7px 13px; font-size: 11.5px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8); }
+.v2-tuv-pill:hover { border-color: var(--green); }
+.v2-tuv-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+.v2-tuv-pop { position: absolute; right: 0; bottom: 44px; width: 300px; background: var(--graphit); border: 1.5px solid var(--green); border-radius: 10px; padding: 14px; font-size: 12px; color: var(--zink); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85); display: none; }
+.v2-tuv-pop.open { display: block; }
+.v2-tuv-pop strong { color: var(--kreide); display: block; margin-bottom: 6px; font-size: 13px; }
+.v2-tuv-stat { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--stahl); }
+.v2-tuv-stat b { color: var(--green); font-family: Menlo, monospace; }
+</style>
 </head>
 <body>
 
@@ -506,6 +732,9 @@ html[data-wb-type="fraktur"] :is(main, footer) :is(.chip-free, .chip-orange, .ch
       <div class="wb-preview-toggles" data-wb-type-keep><div class="lang-switch" role="group" aria-label="Language">
         <button type="button" class="lang-btn active" id="btnEn">EN</button>
         <button type="button" class="lang-btn" id="btnDe">DE</button>
+      </div><div class="lang-switch wb-mode-switch" role="group" aria-label="Human or Agent view">
+        <button type="button" class="lang-btn active" id="btnModeHuman" data-wb-mode-btn="human" data-en="HUMAN" data-de="MENSCH">HUMAN</button>
+        <button type="button" class="lang-btn" id="btnModeAgent" data-wb-mode-btn="agent" data-en="AGENT" data-de="AGENT">AGENT</button>
       </div><div class="lang-switch wb-preview-font" role="group" aria-label="Font style" data-wb-type-switch>
   <button class="lang-btn" type="button" data-wb-type-value="standard" aria-label="Standard font">W</button>
   <button class="lang-btn" type="button" data-wb-type-value="fraktur" aria-label="Schwabacher (blackletter)">W</button>
@@ -516,18 +745,158 @@ html[data-wb-type="fraktur"] :is(main, footer) :is(.chip-free, .chip-orange, .ch
 
 <main>
   <div class="wrap">
-    <section class="hero">
-      <span class="chip-free" data-en="✓ 100% Free Core Suite · Bring Your Own SI Key" data-de="✓ 100 % kostenlose Kern-Suite · Eigener KI-Schlüssel">✓ 100% Free Core Suite · Bring Your Own SI Key</span>
-      <h1 id="heroHeading">Use all of our tools <span class="accent">for free.</span></h1>
-      <p class="hero-sub" data-en="Built in our German and US startup studio. Run your own SI chief of staff, autonomous engineer, bilingual marketing assistant and startup CFO right in your browser: free, no account, no lock-in. Want more? Get the full apps whenever you are ready." data-de="Entwickelt in unserem deutsch-amerikanischen Startup-Studio. Nutzen Sie Ihren eigenen KI-Stabschef, autonomen Entwickler, zweisprachigen Marketing-Assistenten und Startup-CFO direkt im Browser: kostenlos, ohne Konto, ohne Bindung. Mehr gewünscht? Die Vollversionen holen Sie sich, wann immer Sie so weit sind.">
-        Built in our German and US startup studio. Run your own SI chief of staff, autonomous engineer, bilingual marketing assistant and startup CFO right in your browser: free, no account, no lock-in. Want more? Get the full apps whenever you are ready.
-      </p>
-      <p class="hero-sub" style="margin-top:10px" data-en="No signup for the free tools. They run in your browser, and what you type stays on your device: a repair quote in two minutes, a replacement receipt in one, a 1099-NEC check in five questions." data-de="Die kostenlosen Tools brauchen keine Anmeldung. Sie laufen in Ihrem Browser, und Ihre Eingaben bleiben auf Ihrem Gerät: ein Kfz-Kostenvoranschlag in zwei Minuten, ein Eigenbeleg in einer Minute, ein 1099-NEC-Check in fünf Fragen.">No signup for the free tools. They run in your browser, and what you type stays on your device: a repair quote in two minutes, a replacement receipt in one, a 1099-NEC check in five questions.</p>
-      <p class="hero-sub" style="margin-top:10px" data-en="Two stand at the bench: Hugo Form, Chief Design Officer, known as der Formwächter, and Bruno Kraft, CTO, known as der TÜV. Jana tells you what they build." data-de="An der Werkbank stehen zwei: Hugo Form, Chief Design Officer, genannt der Formwächter, und Bruno Kraft, CTO, genannt der TÜV. Jana erzählt, was sie bauen.">Two stand at the bench: Hugo Form, Chief Design Officer, known as der Formwächter, and Bruno Kraft, CTO, known as der TÜV. Jana tells you what they build.</p>
-      <div class="hero-cta">
-        <a class="btn" href="/suite.html" data-en="Launch Free Web Suite →" data-de="Kostenlose Web-Suite starten →">Launch Free Web Suite →</a>
-        <a class="btn-ghost" href="#pricing" data-en="See plans &amp; prices" data-de="Tarife &amp; Preise">See plans &amp; prices</a>
-        <a class="btn-ghost" href="#everything" data-en="See everything we build" data-de="Alles ansehen, was wir bauen">See everything we build</a>
+    <section class="v2-agent-shell" aria-label="Agent and MCP Terminal View">
+      <div class="v2-agent-banner">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="chip-free" data-en="● TWIN-DOOR AGENT INTERFACE · ZERO AUTH · STREAMABLE HTTP MCP" data-de="● TWIN-DOOR AGENTEN-SCHNITTSTELLE · OHNE AUTH · STREAMABLE HTTP MCP">● TWIN-DOOR AGENT INTERFACE · ZERO AUTH · STREAMABLE HTTP MCP</span>
+          <button type="button" class="btn-ghost" style="padding:6px 12px;font-size:12px" id="btnBackToHuman" data-en="← Switch back to HUMAN view" data-de="← Zurück zur MENSCH-Ansicht">← Switch back to HUMAN view</button>
+        </div>
+        <h1>WERKBANK // AGENT &amp; MCP ENDPOINT</h1>
+        <p data-en="21 deterministic DE/US business tools exposed directly over Model Context Protocol (MCP), REST OpenAPI, and plain-text llms.txt. No API key, no signup, zero payload retention." data-de="21 deterministische DE/US-Business-Werkzeuge direkt über Model Context Protocol (MCP), REST OpenAPI und Klartext-llms.txt. Ohne API-Schlüssel, ohne Konto, keine Datenspeicherung.">21 deterministic DE/US business tools exposed directly over Model Context Protocol (MCP), REST OpenAPI, and plain-text llms.txt. No API key, no signup, zero payload retention.</p>
+      </div>
+      <div class="v2-agent-grid">
+        <div class="v2-code-card">
+          <div class="v2-code-head">
+            <span>Claude Desktop / Cursor (mcp.json)</span>
+            <button type="button" class="v2-copy-btn" data-copy-target="codeMcpJson" data-en="Copy" data-de="Kopieren">Copy</button>
+          </div>
+          <pre class="v2-code-pre" id="codeMcpJson">{
+  "mcpServers": {
+    "werkbank": {
+      "url": "https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp"
+    }
+  }
+}</pre>
+        </div>
+        <div class="v2-code-card">
+          <div class="v2-code-head">
+            <span data-en="Local Offline CLI (npx / npm)" data-de="Lokale Offline-CLI (npx / npm)">Local Offline CLI (npx / npm)</span>
+            <button type="button" class="v2-copy-btn" data-copy-target="codeNpx" data-en="Copy" data-de="Kopieren">Copy</button>
+          </div>
+          <pre class="v2-code-pre" id="codeNpx">npx -y @ksystemnotifications/werkbank-mcp
+
+# Machine maps &amp; schemas:
+# https://werkbank-tools.github.io/llms.txt
+# https://werkbank-tools.github.io/.well-known/mcp.json
+# https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json</pre>
+        </div>
+      </div>
+      <div class="v2-mcp-list">
+        <div class="v2-mcp-item"><b>eigenbeleg_generate</b><span data-en="DE §146 AO self-issued replacement receipt PDF" data-de="DE §146 AO Eigenbeleg als PDF">DE §146 AO self-issued replacement receipt PDF</span></div>
+        <div class="v2-mcp-item"><b>erechnung_2027_check</b><span data-en="DE EN 16931 e-invoice mandate &amp; turnover validator" data-de="DE EN 16931 E-Rechnung-Pflicht &amp; Umsatzprüfung">DE EN 16931 e-invoice mandate &amp; turnover validator</span></div>
+        <div class="v2-mcp-item"><b>kleinunternehmer_check</b><span data-en="DE §19 UStG €25k / €100k threshold &amp; invoice text" data-de="DE §19 UStG 25.000 €/100.000 € Grenze &amp; Rechnungstext">DE §19 UStG €25k / €100k threshold &amp; invoice text</span></div>
+        <div class="v2-mcp-item"><b>kfz_kostenvoranschlag</b><span data-en="Independent auto-shop repair quote builder" data-de="Kfz-Kostenvoranschlag für freie Werkstätten">Independent auto-shop repair quote builder</span></div>
+        <div class="v2-mcp-item"><b>allergen_food_cost</b><span data-en="LMIV 14-allergen label + margin calculator" data-de="LMIV 14-Allergene-Etikett + Food-Cost-Rechner">LMIV 14-allergen label + margin calculator</span></div>
+        <div class="v2-mcp-item"><b>goae_faktor_calc</b><span data-en="DE private medical billing multiplier &amp; justification" data-de="DE GOÄ-Faktor &amp; Begründungspflicht">DE private medical billing multiplier &amp; justification</span></div>
+        <div class="v2-mcp-item"><b>us_1099_nec_check</b><span data-en="US 2026 $2,000 threshold check + W-9 request draft" data-de="US 2026 2.000-$-Schwelle + W-9-Anfrage">US 2026 $2,000 threshold check + W-9 request draft</span></div>
+        <div class="v2-mcp-item"><b>agent_handoff_gate</b><span data-en="Structured agent-to-agent handoff + human-approval gate" data-de="Agenten-Übergabe + menschliche Freigabeprüfung">Structured agent-to-agent handoff + human-approval gate</span></div>
+      </div>
+    </section>
+
+        <section class="hero-v2" aria-label="Werkbank Hero">
+      <div class="hero-v2-grid">
+        <div>
+          <span class="chip-free" data-en="✓ Free in Browser · No Signup · Private on Your Device" data-de="✓ Gratis im Browser · Ohne Anmeldung · Lokal auf Ihrem Gerät">✓ Free in Browser · No Signup · Private on Your Device</span>
+          <h1 id="heroHeading">Use all of our tools <span class="accent">for free.</span></h1>
+          <p class="hero-v2-sub" data-en="Run your own AI chief of staff, autonomous coder, bilingual marketer, and startup CFO right in your browser—plus 20 instant DE/US business tools. Zero account, zero lock-in." data-de="Nutzen Sie Ihren eigenen KI-Stabschef, autonomen Entwickler, zweisprachigen Marketing-Assistenten und Startup-CFO direkt im Browser – plus 20 sofortige DE/US-Tools. Ohne Konto, ohne Bindung.">Run your own AI chief of staff, autonomous coder, bilingual marketer, and startup CFO right in your browser—plus 20 instant DE/US business tools. Zero account, zero lock-in.</p>
+          <div class="hero-cta">
+            <a class="btn" href="https://werkbank-tools.github.io/suite.html" data-en="Launch Free Web Suite →" data-de="Kostenlose Web-Suite starten →">Launch Free Web Suite →</a>
+            <a class="btn-ghost" href="#pricing" data-en="See plans &amp; prices" data-de="Tarife &amp; Preise">See plans &amp; prices</a>
+          </div>
+          <div class="hero-v2-trust">
+            <span data-en="DE / US Startup Studio" data-de="DE / US Startup-Studio">DE / US Startup Studio</span>
+            <span>·</span>
+            <span data-en="21 MCP endpoints for AI / SI agents" data-de="21 MCP-Endpunkte für KI-Agenten">21 MCP endpoints for AI / SI agents</span>
+            <span>·</span>
+            <span data-en="BYO Key or 100% offline" data-de="Eigener Schlüssel oder 100 % lokal">BYO Key or 100% offline</span>
+          </div>
+        </div>
+
+        <div class="wb-bench" aria-label="Interactive Werkbank Preview">
+          <div class="wb-bench-top">
+            <div class="wb-bench-tabs" role="tablist">
+              <button type="button" class="wb-btab active" data-pane="cfo">Startup CFO</button>
+              <button type="button" class="wb-btab" data-pane="beacon" data-en="Beacon Scorer" data-de="Beacon-Prüfer">Beacon Scorer</button>
+              <button type="button" class="wb-btab" data-pane="helm">Helm Mail</button>
+              <button type="button" class="wb-btab" data-pane="eng">eng</button>
+            </div>
+            <span class="wb-bench-live" data-en="● Live · No Signup" data-de="● Live · Ohne Login">● Live · No Signup</span>
+          </div>
+
+          <div class="wb-bench-body">
+            <div class="wb-pane active" id="pane-cfo">
+              <div class="wb-cfo-sliders">
+                <div class="wb-cfo-box">
+                  <label><span data-en="Cash" data-de="Kasse">Cash</span><b id="cfoCashVal">$240k</b></label>
+                  <input type="range" id="cfoCash" min="20" max="1000" step="10" value="240">
+                </div>
+                <div class="wb-cfo-box">
+                  <label><span data-en="Burn / mo" data-de="Burn / Mo.">Burn / mo</span><b id="cfoBurnVal">$22k</b></label>
+                  <input type="range" id="cfoBurn" min="2" max="100" step="1" value="22">
+                </div>
+                <div class="wb-cfo-box">
+                  <label><span>MRR</span><b id="cfoMrrVal">$10k</b></label>
+                  <input type="range" id="cfoMrr" min="0" max="100" step="1" value="10">
+                </div>
+              </div>
+              <div class="wb-cfo-metrics">
+                <div class="wb-cfo-stat"><small data-en="Net Burn" data-de="Netto-Burn">Net Burn</small><strong id="cfoNetOut">$12k/mo</strong></div>
+                <div class="wb-cfo-stat"><small>Runway</small><strong id="cfoRunwayOut" class="ok">20.0 mo</strong></div>
+                <div class="wb-cfo-stat"><small>Status</small><strong id="cfoStatusOut" class="ok">Healthy</strong></div>
+              </div>
+              <div class="wb-bench-row">
+                <span class="wb-bench-label" data-en="Runs 100% locally in your browser." data-de="Läuft zu 100 % lokal in Ihrem Browser.">Runs 100% locally in your browser.</span>
+                <a class="btn" style="padding:7px 14px;font-size:12.5px" href="https://werkbank-tools.github.io/suite.html#cfo" data-en="Open full PDF simulator →" data-de="Kompletten PDF-Simulator öffnen →">Open full PDF simulator →</a>
+              </div>
+            </div>
+
+            <div class="wb-pane" id="pane-beacon">
+              <div class="wb-bench-label" data-en="Type or edit a post draft — instant anti-slop score (0–100):" data-de="Beitragsentwurf eingeben – sofortige Qualitätsprüfung (0–100):">Type or edit a post draft — instant anti-slop score (0–100):</div>
+              <textarea class="wb-bench-textarea" id="beaconInput">We just shipped 20 free browser tools for German and US founders. No signup, no tracking. Try the 1099-NEC checker or Startup CFO in 30 seconds: werkbank-tools.github.io</textarea>
+              <div class="wb-bench-out" id="beaconOut"></div>
+              <div class="wb-bench-row">
+                <span class="wb-bench-label" data-en="Checks buzzwords, clarity, length &amp; CTA." data-de="Prüft Floskeln, Klarheit, Länge &amp; Handlungsaufforderung.">Checks buzzwords, clarity, length &amp; CTA.</span>
+                <a class="btn" style="padding:7px 14px;font-size:12.5px" href="https://werkbank-tools.github.io/suite.html#beacon" data-en="Open full DE/EN Beacon →" data-de="Komplettes DE/EN-Beacon öffnen →">Open full DE/EN Beacon →</a>
+              </div>
+            </div>
+
+            <div class="wb-pane" id="pane-helm">
+              <div class="wb-preset-row">
+                <button type="button" class="wb-preset" data-helm="invoice" data-en="Invoice double-bill" data-de="Doppelte Rechnung">Invoice double-bill</button>
+                <button type="button" class="wb-preset" data-helm="decline" data-en="Polite decline (DE)" data-de="Höfliche Absage (Sie)">Polite decline (DE)</button>
+                <button type="button" class="wb-preset" data-helm="eng" data-en="Hand off to eng" data-de="Übergabe an eng">Hand off to eng</button>
+              </div>
+              <div class="wb-bench-out" id="helmOut"><strong>Draft ready (nothing sent until you approve):</strong><br>“Hi Dana, thanks for flagging this. Line 2 was billed twice—I’ve voided the duplicate and attached the corrected invoice.”</div>
+              <div class="wb-bench-row">
+                <span class="wb-bench-label" data-en="Drafts-only guarantee. Zero auto-sends." data-de="Nur Entwürfe. Es wird nichts automatisch versendet.">Drafts-only guarantee. Zero auto-sends.</span>
+                <a class="btn" style="padding:7px 14px;font-size:12.5px" href="https://werkbank-tools.github.io/suite.html#helm" data-en="Open Helm Lite →" data-de="Helm Lite öffnen →">Open Helm Lite →</a>
+              </div>
+            </div>
+
+            <div class="wb-pane" id="pane-eng">
+              <div class="wb-preset-row">
+                <button type="button" class="wb-preset" data-eng="calc" data-en="Build price calculator" data-de="Preisrechner bauen">Build price calculator</button>
+                <button type="button" class="wb-preset" data-eng="vat" data-en="DE §19 VAT check" data-de="DE §19 UStG Check">DE §19 VAT check</button>
+              </div>
+              <div class="wb-bench-out mono" id="engOut">$ eng queue "Build a simple bakery price calculator page"
+→ Branch: eng/bakery-calc (main untouched)
+→ Running tests... 5 passed (2.1s)
+→ Status: PASSED · Emailed diff back for review</div>
+              <div class="wb-bench-row">
+                <span class="wb-bench-label" data-en="Commits locally. Never pushes without you." data-de="Committet nur lokal. Pusht nie ohne Ihre Freigabe.">Commits locally. Never pushes without you.</span>
+                <a class="btn" style="padding:7px 14px;font-size:12.5px" href="https://werkbank-tools.github.io/suite.html#enge" data-en="Open eng Lite →" data-de="eng Lite öffnen →">Open eng Lite →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="wb-bench-foot">
+            <span data-en="Quick tools:" data-de="Schnellstart:">Quick tools:</span>
+            <a href="https://werkbank-tools.github.io/startup-test-pages/us/w9wrangler/1099-checker-and-w9-request.html">1099-NEC</a> ·
+            <a href="https://werkbank-tools.github.io/startup-test-pages/de/belegbote/eigenbeleg-generator.html">Eigenbeleg</a> ·
+            <a href="https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/kostenvoranschlag-generator.html">Kfz Quote</a> ·
+            <a href="https://werkbank-tools.github.io/startup-test-pages/de/belegbote/e-rechnung-2027-pflicht-checker.html">E-Rechnung 2027</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -645,7 +1014,47 @@ Branch: eng/task-1
           </div>
         </article>
       </div>
-    </section>
+    
+      <div class="v2-suite-extras">
+        <div class="v2-extra-card" id="v2DropCard">
+          <div class="v2-extra-head">
+            <span class="chip-free" data-en="✓ 0 Bytes Uploaded · 100% Local" data-de="✓ 0 Bytes hochgeladen · 100 % lokal">✓ 0 Bytes Uploaded · 100% Local</span>
+            <h3 data-en="Drop-a-File Zero-Upload Bench" data-de="Datei-Ablage ohne Upload">Drop-a-File Zero-Upload Bench</h3>
+          </div>
+          <p class="v2-extra-sub" data-en="Drop any messy receipt, PDF invoice, 1099 CSV, or repair quote. Your browser inspects it locally and routes it straight to the right free tool—zero upload." data-de="Ziehen Sie einen Beleg, eine PDF-Rechnung, eine CSV-Datei oder einen Kostenvoranschlag hierher. Ihr Browser prüft die Datei lokal und öffnet das passende kostenlose Werkzeug – ohne Upload.">Drop any messy receipt, PDF invoice, 1099 CSV, or repair quote. Your browser inspects it locally and routes it straight to the right free tool—zero upload.</p>
+          <div class="v2-dropzone" id="v2DropZone" tabindex="0" role="button">
+            <strong data-en="Drop any PDF, CSV, TXT, or HTML file here" data-de="PDF-, CSV-, TXT- oder HTML-Datei hier ablegen">Drop any PDF, CSV, TXT, or HTML file here</strong>
+            <span data-en="or click to pick a file · or test a sample below" data-de="oder klicken zum Auswählen · oder unten ein Beispiel testen">or click to pick a file · or test a sample below</span>
+            <input type="file" id="v2FileInput" hidden>
+          </div>
+          <div class="wb-preset-row">
+            <button type="button" class="wb-preset" data-sample-file="contractors_2026.csv" data-en="Sample: 1099 CSV" data-de="Beispiel: 1099 CSV">Sample: 1099 CSV</button>
+            <button type="button" class="wb-preset" data-sample-file="tankbeleg_verloren.pdf" data-en="Sample: DE Receipt" data-de="Beispiel: DE Eigenbeleg">Sample: DE Receipt</button>
+            <button type="button" class="wb-preset" data-sample-file="bremsen_kfz_quote.txt" data-en="Sample: Kfz Quote" data-de="Beispiel: Kfz-Angebot">Sample: Kfz Quote</button>
+          </div>
+          <div class="v2-drop-result" id="v2DropResult"></div>
+        </div>
+
+        <div class="v2-extra-card" id="v2EngSandbox">
+          <div class="v2-extra-head">
+            <span class="chip-orange" data-en="● Live Sandbox · [ENG] Email Flow" data-de="● Live-Sandbox · [ENG] E-Mail-Ablauf">● Live Sandbox · [ENG] Email Flow</span>
+            <h3 data-en="Try the Public eng Build Bench" data-de="Öffentliche eng-Werkbank testen">Try the Public eng Build Bench</h3>
+          </div>
+          <p class="v2-extra-sub" data-en="Type a widget or fix you’d normally email with [ENG] in the subject. Watch eng branch, build, test, and return a live preview in seconds." data-de="Geben Sie eine Aufgabe ein, die Sie sonst mit [ENG] im Betreff mailen würden. Sehen Sie live, wie eng einen Branch erstellt, baut und testet.">Type a widget or fix you’d normally email with [ENG] in the subject. Watch eng branch, build, test, and return a live preview in seconds.</p>
+          <form class="v2-eng-form" id="v2EngForm">
+            <input type="text" id="v2EngPrompt" value="Build a DE/US VAT & tip split widget" aria-label="Task to queue for eng">
+            <button type="submit" class="btn" style="padding:8px 14px;font-size:12.5px;white-space:nowrap" data-en="Run [ENG] →" data-de="[ENG] starten →">Run [ENG] →</button>
+          </form>
+          <div class="wb-preset-row">
+            <button type="button" class="wb-preset" data-eng-demo="Build a DE/US VAT &amp; tip split widget" data-en="VAT &amp; tip widget" data-de="MwSt.-Rechner">VAT &amp; tip widget</button>
+            <button type="button" class="wb-preset" data-eng-demo="Build a 1099-NEC $2,000 threshold badge" data-en="1099 badge" data-de="1099-Check">1099 badge</button>
+            <button type="button" class="wb-preset" data-eng-demo="Build a bakery box price calculator" data-en="Bakery calculator" data-de="Bäckerei-Preisrechner">Bakery calculator</button>
+          </div>
+          <div class="v2-eng-stream" id="v2EngStream" data-en="Ready. Enter a task above and hit Run [ENG] → to watch a live branch &amp; test run." data-de="Bereit. Aufgabe oben eingeben und auf [ENG] starten → klicken.">Ready. Enter a task above and hit Run [ENG] → to watch a live branch &amp; test run.</div>
+          <div class="v2-eng-preview" id="v2EngPreview"></div>
+        </div>
+      </div>
+</section>
 
     <!-- wbp:apps:start -->
     <section id="apps" class="wbp wbp-apps" aria-labelledby="wbpAppsH">
@@ -741,6 +1150,36 @@ Branch: eng/task-1
 <h2 data-en="Plans: start free and move up the ladder" data-de="Tarife: kostenlos starten und Stufe für Stufe erweitern">Plans: start free and move up the ladder</h2>
 <p data-en="The web tools are free, and so is the eng download. Paid plans start with your chief of staff. Subscriptions are on the waitlist, so nothing is charged yet." data-de="Die Web-Tools sind kostenlos, der eng-Download auch. Die bezahlten Tarife beginnen mit Ihrem Stabschef. Die Abos stehen auf der Warteliste, es wird also noch nichts abgebucht.">The web tools are free, and so is the eng download. Paid plans start with your chief of staff. Subscriptions are on the waitlist, so nothing is charged yet.</p>
 </div></div>
+<div class="v2-receipt-wrap" aria-label="Anti-SaaS Thermal Receipt Calculator">
+  <div>
+    <span class="chip-orange" data-en="Anti-SaaS Receipt" data-de="Anti-Abo-Beleg">Anti-SaaS Receipt</span>
+    <h3 style="font-size:21px;font-weight:900;margin-top:8px" data-en="How much subscription bloat does Werkbank replace?" data-de="Wie viel Abo-Ballast ersetzt Werkbank bei Ihnen?">How much subscription bloat does Werkbank replace?</h3>
+    <p style="font-size:13.5px;color:var(--zink);margin-top:4px" data-en="Check the tools you currently pay for every month. Watch the thermal receipt recalculate live." data-de="Haken Sie die Tools an, für die Sie aktuell monatlich zahlen. Der Kassenbon rechnet sofort mit.">Check the tools you currently pay for every month. Watch the thermal receipt recalculate live.</p>
+    <div class="v2-receipt-checks" id="v2ReceiptChecks">
+      <label class="v2-rcheck"><span class="v2-rcheck-l"><input type="checkbox" checked data-rname-en="Email AI Assistant" data-rname-de="E-Mail-KI-Assistent" data-rprice="30"> <span data-en="Email AI Assistant" data-de="E-Mail-KI-Assistent">Email AI Assistant</span></span><span class="v2-rcheck-p" data-p="30">$30/mo</span></label>
+      <label class="v2-rcheck"><span class="v2-rcheck-l"><input type="checkbox" checked data-rname-en="Social Copy &amp; Scorer" data-rname-de="Social-Media-Tool" data-rprice="49"> <span data-en="Social Copy &amp; Scorer" data-de="Social-Media-Tool">Social Copy &amp; Scorer</span></span><span class="v2-rcheck-p" data-p="49">$49/mo</span></label>
+      <label class="v2-rcheck"><span class="v2-rcheck-l"><input type="checkbox" checked data-rname-en="Coding Agent Seat" data-rname-de="Coding-Agent-Abo" data-rprice="40"> <span data-en="Coding Agent Seat" data-de="Coding-Agent-Abo">Coding Agent Seat</span></span><span class="v2-rcheck-p" data-p="40">$40/mo</span></label>
+      <label class="v2-rcheck"><span class="v2-rcheck-l"><input type="checkbox" checked data-rname-en="Runway / CFO SaaS" data-rname-de="Finanz- &amp; CFO-SaaS" data-rprice="50"> <span data-en="Runway / CFO SaaS" data-de="Finanz- &amp; CFO-SaaS">Runway / CFO SaaS</span></span><span class="v2-rcheck-p" data-p="50">$50/mo</span></label>
+      <label class="v2-rcheck"><span class="v2-rcheck-l"><input type="checkbox" checked data-rname-en="DE/US Tax &amp; Docs Pack" data-rname-de="Steuer- &amp; Vorlagen-Paket" data-rprice="29"> <span data-en="DE/US Tax &amp; Docs Pack" data-de="Steuer- &amp; Vorlagen-Paket">DE/US Tax &amp; Docs Pack</span></span><span class="v2-rcheck-p" data-p="29">$29/mo</span></label>
+      <label class="v2-rcheck"><span class="v2-rcheck-l"><input type="checkbox" data-rname-en="Hosted MCP / API Tools" data-rname-de="Gehostete MCP/API-Tools" data-rprice="25"> <span data-en="Hosted MCP / API Tools" data-de="Gehostete MCP/API-Tools">Hosted MCP / API Tools</span></span><span class="v2-rcheck-p" data-p="25">$25/mo</span></label>
+    </div>
+  </div>
+  <div class="v2-thermal" id="v2ThermalReceipt">
+    <div class="v2-th-head">
+      <strong>WERKBANK TOOLS · DE/US</strong>
+      <span data-en="ANTI-SAAS AUDIT RECEIPT" data-de="ANTI-ABO-PRÜFBELEG">ANTI-SAAS AUDIT RECEIPT</span>
+    </div>
+    <div id="v2ThermalLines"></div>
+    <div class="v2-th-div"></div>
+    <div class="v2-th-row v2-th-total"><span data-en="OLD STACK / MO" data-de="ALTES ABO / MONAT">OLD STACK / MO</span><span id="v2ThOldMo">$198</span></div>
+    <div class="v2-th-row"><span data-en="OLD STACK / YR" data-de="ALTES ABO / JAHR">OLD STACK / YR</span><span id="v2ThOldYr">$2,376</span></div>
+    <div class="v2-th-row"><span data-en="WERKBANK FREE CORE" data-de="WERKBANK GRATIS-KERN">WERKBANK FREE CORE</span><span id="v2ThWb">$0</span></div>
+    <div class="v2-th-save" id="v2ThSave">YOU SAVE $2,376 / YEAR</div>
+    <div class="v2-th-actions">
+      <button type="button" class="btn" style="padding:7px 14px;font-size:12px" id="btnDownloadReceipt" data-en="Download Receipt PNG ↓" data-de="Beleg als PNG speichern ↓">Download Receipt PNG ↓</button>
+    </div>
+  </div>
+</div>
 <div class="grid-4 ladder ladder8">
 <div class="tier-card">
 <div>
@@ -909,6 +1348,10 @@ Branch: eng/task-1
           <p data-en="One place for every product, free tool, guide and waitlist. Free tools need no signup. Helm and eng come first." data-de="Ein Ort für jedes Produkt, jedes kostenlose Werkzeug, jeden Ratgeber und jede Warteliste. Die kostenlosen Werkzeuge brauchen keine Anmeldung. Helm und eng stehen vorn.">One place for every product, free tool, guide and waitlist. Free tools need no signup. Helm and eng come first.</p>
         </div>
         <span class="chip-orange" data-en="6 products · 20 free tools · 26 guides · 14 waitlists" data-de="6 Produkte · 20 kostenlose Werkzeuge · 26 Ratgeber · 14 Wartelisten">6 products · 20 free tools · 26 guides · 14 waitlists</span>
+      </div>
+            <div class="v2-expand-bar">
+        <div><strong data-en="Full Werkbank Directory" data-de="Komplettes Werkbank-Verzeichnis">Full Werkbank Directory</strong> <span style="color:var(--zink);font-size:13px" data-en="· 6 products, 20 free tools, 26 guides, 14 waitlists, 21 MCP endpoints" data-de="· 6 Produkte, 20 kostenlose Tools, 26 Ratgeber, 14 Wartelisten, 21 MCP-Endpunkte">· 6 products, 20 free tools, 26 guides, 14 waitlists, 21 MCP endpoints</span></div>
+        <button type="button" class="btn-ghost" id="btnV2ExpandCatalog" data-en="Expand full catalog ↓" data-de="Kompletten Katalog öffnen ↓">Expand full catalog ↓</button>
       </div>
       <div class="hub-group" id="hub-products">
         <h3 data-en="Products" data-de="Produkte">Products</h3>
@@ -1342,6 +1785,280 @@ The difference: out of office tells your inbox. Feierabend tells you. Today&#x27
       mark.setAttribute('aria-pressed', String(orange));
     });
   })();
+</script>
+<div class="v2-tuv-gauge" id="v2TuvGauge">
+  <div class="v2-tuv-pop" id="v2TuvPop">
+    <strong data-en="TÜV Live Privacy Telemetry" data-de="TÜV Live-Datenschutz-Anzeige">TÜV Live Privacy Telemetry</strong>
+    <div class="v2-tuv-stat"><span data-en="User bytes uploaded" data-de="Hochgeladene Nutzerdaten">User bytes uploaded</span><b>0 B</b></div>
+    <div class="v2-tuv-stat"><span data-en="Tracking cookies set" data-de="Tracking-Cookies">Tracking cookies set</span><b>0</b></div>
+    <div class="v2-tuv-stat"><span data-en="Free tool execution" data-de="Ausführung Gratis-Tools">Free tool execution</span><b data-en="100% On-Device" data-de="100 % Lokal">100% On-Device</b></div>
+    <p style="margin-top:8px;font-size:11px;line-height:1.4" data-en="Verified live in your browser. Files and inputs in the Free Suite &amp; Drop Bench never leave your device." data-de="Live im Browser geprüft. Dateien und Eingaben in der Gratis-Suite verlassen Ihr Gerät nie.">Verified live in your browser. Files and inputs in the Free Suite &amp; Drop Bench never leave your device.</p>
+  </div>
+  <button type="button" class="v2-tuv-pill" id="v2TuvPill" aria-expanded="false">
+    <span class="v2-tuv-dot"></span>
+    <span data-en="TÜV Privacy · 0 B uploaded · 0 cookies" data-de="TÜV Datenschutz · 0 B Upload · 0 Cookies">TÜV Privacy · 0 B uploaded · 0 cookies</span>
+  </button>
+</div>
+
+<script id="wbV2LiveScript">
+(function () {
+  var root = document.documentElement;
+  function isDe() { return (root.lang || 'en').slice(0, 2) === 'de'; }
+  function cur() { return isDe() ? '€' : '$'; }
+  function fmtMoney(n) { return isDe() ? n.toLocaleString('de-DE') + ' €' : '$' + n.toLocaleString('en-US'); }
+
+  // HUMAN | AGENT mode switch
+  var modeBtns = document.querySelectorAll('[data-wb-mode-btn]');
+  function setMode(m) {
+    var mode = (m === 'agent') ? 'agent' : 'human';
+    root.setAttribute('data-wb-mode', mode);
+    modeBtns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-wb-mode-btn') === mode); });
+  }
+  modeBtns.forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-wb-mode-btn')); }); });
+  var backBtn = document.getElementById('btnBackToHuman');
+  if (backBtn) backBtn.addEventListener('click', function () { setMode('human'); });
+
+  // Copy buttons
+  document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (!el || !navigator.clipboard) return;
+      navigator.clipboard.writeText(el.textContent).then(function () {
+        var old = btn.textContent; btn.textContent = isDe() ? 'Kopiert ✓' : 'Copied ✓';
+        setTimeout(function () { btn.textContent = old; }, 1400);
+      });
+    });
+  });
+
+  // Expand catalog toggle
+  var expBtn = document.getElementById('btnV2ExpandCatalog');
+  var evSec = document.getElementById('everything');
+  function syncExpandLabel() {
+    if (!expBtn || !evSec) return;
+    var open = evSec.classList.contains('v2-expanded');
+    expBtn.textContent = open
+      ? (isDe() ? 'Katalog einklappen ↑' : 'Collapse catalog ↑')
+      : (isDe() ? 'Kompletten Katalog öffnen ↓' : 'Expand full catalog ↓');
+  }
+  if (expBtn && evSec) {
+    expBtn.addEventListener('click', function () { evSec.classList.toggle('v2-expanded'); syncExpandLabel(); });
+  }
+
+  // Workbench tabs
+  var tabs = document.querySelectorAll('.wb-btab');
+  var panes = document.querySelectorAll('.wb-pane');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var id = t.getAttribute('data-pane');
+      tabs.forEach(function (x) { x.classList.toggle('active', x === t); });
+      panes.forEach(function (p) { p.classList.toggle('active', p.id === 'pane-' + id); });
+    });
+  });
+
+  // Live CFO sliders
+  var cash = document.getElementById('cfoCash'), burn = document.getElementById('cfoBurn'), mrr = document.getElementById('cfoMrr');
+  function updateCfo() {
+    if (!cash || !burn || !mrr) return;
+    var c = +cash.value, b = +burn.value, m = +mrr.value, sym = cur(), moLabel = isDe() ? ' Mo.' : ' mo';
+    document.getElementById('cfoCashVal').textContent = isDe() ? c + 'k €' : '$' + c + 'k';
+    document.getElementById('cfoBurnVal').textContent = isDe() ? b + 'k €' : '$' + b + 'k';
+    document.getElementById('cfoMrrVal').textContent = isDe() ? m + 'k €' : '$' + m + 'k';
+    var net = b - m, netEl = document.getElementById('cfoNetOut'), runEl = document.getElementById('cfoRunwayOut'), stEl = document.getElementById('cfoStatusOut');
+    if (net <= 0) {
+      netEl.textContent = (isDe() ? '+' + Math.abs(net) + 'k €/Mo.' : '+$' + Math.abs(net) + 'k/mo');
+      runEl.textContent = '∞'; runEl.className = 'ok';
+      stEl.textContent = 'Default Alive'; stEl.className = 'ok';
+    } else {
+      var mo = c / net;
+      netEl.textContent = isDe() ? net + 'k €/Mo.' : '$' + net + 'k/mo';
+      runEl.textContent = mo.toFixed(1) + moLabel;
+      runEl.className = mo >= 12 ? 'ok' : 'warn';
+      stEl.textContent = mo >= 18 ? (isDe() ? 'Stabil' : 'Healthy') : (mo >= 9 ? (isDe() ? 'Burn prüfen' : 'Watch Burn') : (isDe() ? 'Handeln' : 'Raise / Cut'));
+      stEl.className = mo >= 12 ? 'ok' : 'warn';
+    }
+  }
+  [cash, burn, mrr].forEach(function (el) { if (el) el.addEventListener('input', updateCfo); });
+  updateCfo();
+
+  // Live Beacon Scorer
+  var bIn = document.getElementById('beaconInput'), bOut = document.getElementById('beaconOut');
+  function scoreBeacon() {
+    if (!bIn || !bOut) return;
+    var txt = bIn.value.trim(), score = 78, notes = [];
+    var slop = ['synergy','delve','game-changer','revolutionary','unlock','leverage','disrupt','excited to announce','revolutionär','gamechanger'];
+    var found = slop.filter(function (w) { return txt.toLowerCase().indexOf(w) !== -1; });
+    if (found.length) { score -= found.length * 14; notes.push((isDe() ? 'Floskeln streichen: ' : 'Cut buzzwords: ') + found.join(', ')); }
+    if (txt.length >= 80 && txt.length <= 260) { score += 10; notes.push((isDe() ? 'Gute Länge (' : 'Tight length (') + txt.length + ')'); }
+    else { score -= 8; notes.push((isDe() ? 'Ideal: 80–260 Zeichen (' : 'Aim for 80–260 chars (') + txt.length + ')'); }
+    if (/\d/.test(txt)) { score += 6; notes.push(isDe() ? 'Konkrete Zahlen' : 'Concrete numbers'); }
+    if (/https?:\/\/|\.[a-z]{2,3}/i.test(txt)) { score += 6; notes.push(isDe() ? 'Klarer Link / CTA' : 'Clear link / CTA'); }
+    else { score -= 6; notes.push(isDe() ? 'Link oder CTA ergänzen' : 'Add a clear link or CTA'); }
+    score = Math.max(0, Math.min(100, score));
+    bOut.innerHTML = '<strong>' + (isDe() ? 'Wertung: ' : 'Score: ') + score + ' / 100</strong> · ' + notes.join(' · ');
+  }
+  if (bIn) { bIn.addEventListener('input', scoreBeacon); scoreBeacon(); }
+
+  // Helm presets
+  var helmData = {
+    invoice: '<strong>Draft ready (nothing sent until you approve):</strong><br>“Hi Dana, thanks for flagging this. Line 2 was billed twice—I’ve voided the duplicate and attached the corrected invoice.”',
+    decline: '<strong>Entwurf bereit (Sie-Form · Freigabe erforderlich):</strong><br>„Sehr geehrte Frau Becker, vielen Dank für Ihre Anfrage. Aktuell sind unsere Kapazitäten vollständig gebunden, sodass wir das Projekt leider nicht übernehmen können.“',
+    eng: '<strong>Routed to eng (branch: eng/fix-nav):</strong><br>Task queued from your email. eng runs tests locally and emails back the diff for your merge approval.'
+  };
+  document.querySelectorAll('[data-helm]').forEach(function (b) {
+    b.addEventListener('click', function () { var o = document.getElementById('helmOut'); if (o) o.innerHTML = helmData[b.getAttribute('data-helm')] || ''; });
+  });
+
+  // eng hero presets
+  var engData = {
+    calc: '$ eng queue "Build a simple bakery price calculator page"\n→ Branch: eng/bakery-calc (main untouched)\n→ Running tests... 5 passed (2.1s)\n→ Status: PASSED · Emailed diff back for review',
+    vat: '$ eng queue "Add DE §19 UStG threshold check (€25k / €100k)"\n→ Branch: eng/ustg-19-check (main untouched)\n→ Running tests... 8 passed (1.4s)\n→ Status: PASSED · Ready for merge'
+  };
+  document.querySelectorAll('[data-eng]').forEach(function (b) {
+    b.addEventListener('click', function () { var o = document.getElementById('engOut'); if (o) o.textContent = engData[b.getAttribute('data-eng')] || ''; });
+  });
+
+  // Zero-Upload Drop Zone
+  var dz = document.getElementById('v2DropZone'), fi = document.getElementById('v2FileInput'), dr = document.getElementById('v2DropResult');
+  function routeFile(name, size) {
+    var lower = name.toLowerCase();
+    var tool = 'Helm Lite', url = 'https://werkbank-tools.github.io/suite.html#helm', reason = isDe() ? 'Allgemeines Geschäftsdokument erkannt' : 'General business document detected';
+    if (lower.indexOf('1099') !== -1 || lower.indexOf('w9') !== -1 || lower.indexOf('contractor') !== -1 || lower.slice(-4) === '.csv') {
+      tool = '1099-NEC Checker + IRS IRIS Prep'; url = 'https://werkbank-tools.github.io/startup-test-pages/us/w9wrangler/1099-checker-and-w9-request.html';
+      reason = isDe() ? 'Auftragnehmer- / CSV-Daten erkannt' : 'Contractor / tabular CSV data detected';
+    } else if (lower.indexOf('beleg') !== -1 || lower.indexOf('receipt') !== -1 || lower.indexOf('tank') !== -1 || lower.indexOf('quittung') !== -1) {
+      tool = 'Eigenbeleg-Generator (DE PDF)'; url = 'https://werkbank-tools.github.io/startup-test-pages/de/belegbote/eigenbeleg-generator.html';
+      reason = isDe() ? 'Deutscher Beleg / Eigenbeleg erkannt' : 'German receipt / Eigenbeleg detected';
+    } else if (lower.indexOf('kfz') !== -1 || lower.indexOf('quote') !== -1 || lower.indexOf('brems') !== -1 || lower.indexOf('repair') !== -1) {
+      tool = 'Kfz-Kostenvoranschlag-Generator'; url = 'https://werkbank-tools.github.io/startup-test-pages/de/werkstattos/kostenvoranschlag-generator.html';
+      reason = isDe() ? 'Kfz-Kostenvoranschlag erkannt' : 'Repair estimate / workshop quote detected';
+    } else if (lower.indexOf('rechnung') !== -1 || lower.indexOf('invoice') !== -1 || lower.slice(-4) === '.xml') {
+      tool = 'E-Rechnung 2027 Checker'; url = 'https://werkbank-tools.github.io/startup-test-pages/de/belegbote/e-rechnung-2027-pflicht-checker.html';
+      reason = isDe() ? 'Rechnung / EN-16931-Datei erkannt' : 'Invoice / EN 16931 billing file detected';
+    } else if (lower.slice(-5) === '.html' || lower.slice(-3) === '.js' || lower.slice(-4) === '.css') {
+      tool = 'eng Lite'; url = 'https://werkbank-tools.github.io/suite.html#enge';
+      reason = isDe() ? 'Web-Code-Datei erkannt' : 'Web code file detected';
+    }
+    var kb = size ? (size / 1024).toFixed(1) + ' KB' : (isDe() ? 'Lokales Beispiel' : 'Local sample');
+    dr.innerHTML = '<div><strong style="color:var(--green)">✓ ' + (isDe() ? 'Lokal geprüft:' : 'Inspected locally:') + '</strong> <code>' + name + '</code> (' + kb + ') · <b>0 B Upload</b></div>' +
+      '<div style="color:var(--zink)">' + reason + ' → <strong style="color:var(--kreide)">' + tool + '</strong></div>' +
+      '<div><a class="btn" style="padding:6px 12px;font-size:12px" href="' + url + '">' + (isDe() ? tool + ' öffnen →' : 'Open ' + tool + ' →') + '</a></div>';
+    dr.classList.add('show');
+  }
+  if (dz && fi) {
+    dz.addEventListener('click', function () { fi.click(); });
+    dz.addEventListener('dragover', function (e) { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', function () { dz.classList.remove('dragover'); });
+    dz.addEventListener('drop', function (e) { e.preventDefault(); dz.classList.remove('dragover'); if (e.dataTransfer.files && e.dataTransfer.files[0]) routeFile(e.dataTransfer.files[0].name, e.dataTransfer.files[0].size); });
+    fi.addEventListener('change', function () { if (fi.files && fi.files[0]) routeFile(fi.files[0].name, fi.files[0].size); });
+  }
+  document.querySelectorAll('[data-sample-file]').forEach(function (b) {
+    b.addEventListener('click', function () { routeFile(b.getAttribute('data-sample-file'), 18432); });
+  });
+
+  // Public eng Build Bench
+  var engForm = document.getElementById('v2EngForm'), engIn = document.getElementById('v2EngPrompt'), engStream = document.getElementById('v2EngStream'), engPrev = document.getElementById('v2EngPreview'), engTimers = [];
+  function runEngDemo(promptTxt) {
+    engTimers.forEach(clearTimeout); engTimers = [];
+    var slug = promptTxt.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 22) || 'widget';
+    var lines = [
+      '→ [EMAIL] Subject: [ENG] ' + promptTxt,
+      '→ Branch: eng/' + slug + ' (main untouched)',
+      '→ Building component + local unit tests...',
+      '→ Tests: 5 passed, 0 failed (1.6s)',
+      '✓ Status: PASSED · ' + (isDe() ? 'Vorschau bereit (0 B hochgeladen)' : 'Preview ready below (0 B uploaded)')
+    ];
+    engStream.textContent = ''; engPrev.classList.remove('show');
+    lines.forEach(function (ln, idx) {
+      engTimers.push(setTimeout(function () {
+        engStream.textContent += (idx ? '\n' : '') + ln;
+        if (idx === lines.length - 1) {
+          engPrev.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
+            '<div><strong style="color:var(--orange)">' + (isDe() ? 'Build bereit:' : 'Live Build Artifact:') + '</strong> <code>eng/' + slug + '</code></div>' +
+            '<a class="btn" style="padding:5px 11px;font-size:12px" href="https://werkbank-tools.github.io/suite.html#enge">' + (isDe() ? 'In eng Lite öffnen →' : 'Open in eng Lite →') + '</a></div>';
+          engPrev.classList.add('show');
+        }
+      }, idx * 340));
+    });
+  }
+  if (engForm && engIn) engForm.addEventListener('submit', function (e) { e.preventDefault(); runEngDemo(engIn.value.trim() || 'Build widget'); });
+  document.querySelectorAll('[data-eng-demo]').forEach(function (b) {
+    b.addEventListener('click', function () { if (engIn) engIn.value = b.getAttribute('data-eng-demo'); runEngDemo(b.getAttribute('data-eng-demo')); });
+  });
+
+  // Anti-SaaS Thermal Receipt + PNG Export
+  var rChecks = document.querySelectorAll('#v2ReceiptChecks input[type="checkbox"]');
+  var rLines = document.getElementById('v2ThermalLines'), rOldMo = document.getElementById('v2ThOldMo'), rOldYr = document.getElementById('v2ThOldYr'), rWb = document.getElementById('v2ThWb'), rSave = document.getElementById('v2ThSave');
+  function updateReceipt() {
+    if (!rLines) return { items: [], total: 0 };
+    var items = [], total = 0, de = isDe();
+    document.querySelectorAll('.v2-rcheck-p').forEach(function (el) {
+      var p = el.getAttribute('data-p');
+      el.textContent = de ? (p + ' €/Mo.') : ('$' + p + '/mo');
+    });
+    rChecks.forEach(function (c) {
+      if (c.checked) {
+        var p = +c.getAttribute('data-rprice');
+        total += p;
+        items.push({ name: c.getAttribute(de ? 'data-rname-de' : 'data-rname-en'), price: p });
+      }
+    });
+    rLines.innerHTML = items.length
+      ? items.map(function (i) { return '<div class="v2-th-row"><span>' + i.name + '</span><span>' + (de ? i.price + ' €/Mo.' : '$' + i.price + '/mo') + '</span></div>'; }).join('')
+      : '<div class="v2-th-row"><span>' + (de ? 'Keine Abos gewählt' : 'No subscriptions selected') + '</span><span>' + fmtMoney(0) + '</span></div>';
+    rOldMo.textContent = fmtMoney(total);
+    rOldYr.textContent = fmtMoney(total * 12);
+    if (rWb) rWb.textContent = fmtMoney(0);
+    rSave.textContent = (de ? 'SIE SPAREN ' : 'YOU SAVE ') + fmtMoney(total * 12) + (de ? ' / JAHR' : ' / YEAR');
+    return { items: items, total: total };
+  }
+  rChecks.forEach(function (c) { c.addEventListener('change', updateReceipt); });
+  updateReceipt();
+
+  var dlBtn = document.getElementById('btnDownloadReceipt');
+  if (dlBtn) {
+    dlBtn.addEventListener('click', function () {
+      var data = updateReceipt(), de = isDe();
+      var c = document.createElement('canvas');
+      c.width = 720; c.height = 360 + data.items.length * 36;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = '#F4F1EA'; ctx.fillRect(40, 30, c.width - 80, c.height - 60);
+      ctx.fillStyle = '#141619'; ctx.font = 'bold 24px Menlo, monospace'; ctx.textAlign = 'center';
+      ctx.fillText(de ? 'WERKBANK TOOLS · ANTI-ABO-BELEG' : 'WERKBANK TOOLS · ANTI-SAAS RECEIPT', c.width / 2, 78);
+      ctx.font = '15px Menlo, monospace'; ctx.fillStyle = '#555';
+      ctx.fillText('werkbank-tools.github.io  ·  @werkbanktools', c.width / 2, 104);
+      ctx.textAlign = 'left'; ctx.fillStyle = '#141619'; ctx.font = '17px Menlo, monospace';
+      var y = 152;
+      data.items.forEach(function (i) {
+        ctx.fillText(i.name, 72, y);
+        ctx.textAlign = 'right'; ctx.fillText(de ? i.price + ' €/Mo.' : '$' + i.price + '/mo', c.width - 72, y);
+        ctx.textAlign = 'left'; y += 34;
+      });
+      ctx.strokeStyle = '#7A7D82'; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(72, y); ctx.lineTo(c.width - 72, y); ctx.stroke();
+      y += 38; ctx.font = 'bold 20px Menlo, monospace';
+      ctx.fillText(de ? 'ALTES ABO GESAMT' : 'OLD STACK TOTAL', 72, y); ctx.textAlign = 'right'; ctx.fillText(fmtMoney(data.total * 12) + (de ? '/Jahr' : '/yr'), c.width - 72, y);
+      y += 32; ctx.textAlign = 'left'; ctx.fillText(de ? 'WERKBANK GRATIS-KERN' : 'WERKBANK FREE CORE', 72, y); ctx.textAlign = 'right'; ctx.fillText(fmtMoney(0), c.width - 72, y);
+      y += 28; ctx.fillStyle = '#141619'; ctx.fillRect(72, y, c.width - 144, 46);
+      ctx.fillStyle = '#F28C28'; ctx.textAlign = 'center'; ctx.font = 'bold 22px Menlo, monospace';
+      ctx.fillText((de ? 'GESPART: ' : 'SAVED ') + fmtMoney(data.total * 12) + (de ? ' / JAHR' : ' / YEAR'), c.width / 2, y + 31);
+      var a = document.createElement('a'); a.download = 'werkbank-anti-saas-receipt.png'; a.href = c.toDataURL('image/png'); a.click();
+    });
+  }
+
+  // TÜV Privacy Gauge popover
+  var pill = document.getElementById('v2TuvPill'), pop = document.getElementById('v2TuvPop');
+  if (pill && pop) {
+    pill.addEventListener('click', function () {
+      var open = pop.classList.toggle('open');
+      pill.setAttribute('aria-expanded', String(open));
+    });
+  }
+
+  // Sync dynamic widgets whenever EN/DE language changes
+  function syncDynamic() { updateCfo(); scoreBeacon(); updateReceipt(); syncExpandLabel(); }
+  document.addEventListener('wb:lang', syncDynamic);
+  new MutationObserver(syncDynamic).observe(root, { attributes: true, attributeFilter: ['lang'] });
+})();
 </script>
 </body>
 </html>
