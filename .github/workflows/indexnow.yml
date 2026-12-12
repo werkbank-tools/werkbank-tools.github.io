@@ -1,0 +1,72 @@
+name: IndexNow ping
+
+# Tells Bing, Yandex, Seznam, Naver and other IndexNow engines which pages changed on each push to main.
+# Key file: https://werkbank-tools.github.io/8f4a1621803c4f30a16c9faee005e5cf.txt
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    env:
+      SITE: https://werkbank-tools.github.io
+      HOST: werkbank-tools.github.io
+      KEY: 8f4a1621803c4f30a16c9faee005e5cf
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Collect changed URLs
+        id: urls
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(tr -d '[:space:]' < "$KEY.txt")" = "$KEY"
+          if [ -n "${BEFORE:-}" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git diff --name-only --diff-filter=AMR "$BEFORE" "$AFTER" > changed.txt
+          else
+            printf '%s\n' index.html de/index.html agents.html suite.html llms.txt > changed.txt
+          fi
+          : > urls.txt
+          while IFS= read -r f; do
+            case "$f" in
+              .github/*|*.md|"$KEY.txt"|google*.html|BingSiteAuth.xml|assets/*|404.html) continue ;;
+              index.html) echo "$SITE/" ;;
+              */index.html) echo "$SITE/${f%index.html}" ;;
+              *.html|*.txt|*.xml|*.json) echo "$SITE/$f" ;;
+            esac
+          done < changed.txt >> urls.txt
+          # Home pages and the registry hub ride along whenever anything public changed
+          if [ -s urls.txt ]; then printf '%s\n' "$SITE/" "$SITE/de/" "$SITE/agents.html" >> urls.txt; fi
+          sort -u urls.txt | head -n 10000 > urls.sorted
+          echo "count=$(wc -l < urls.sorted | tr -d ' ')" >> "$GITHUB_OUTPUT"
+          cat urls.sorted
+
+      - name: Wait for GitHub Pages to publish
+        if: steps.urls.outputs.count != '0'
+        run: sleep 90
+
+      - name: Ping IndexNow
+        if: steps.urls.outputs.count != '0'
+        run: |
+          set -euo pipefail
+          jq -R -s --arg host "$HOST" --arg key "$KEY" --arg loc "$SITE/$KEY.txt" \
+            '{host:$host, key:$key, keyLocation:$loc, urlList:(split("\n")|map(select(length>0)))}' \
+            urls.sorted > payload.json
+          cat payload.json
+          code=$(curl -sS -o resp.txt -w '%{http_code}' -X POST 'https://api.indexnow.org/indexnow' \
+            -H 'Content-Type: application/json; charset=utf-8' --data @payload.json)
+          echo "IndexNow HTTP $code"; cat resp.txt || true
+          case "$code" in 200|202) ;; *) exit 1 ;; esac

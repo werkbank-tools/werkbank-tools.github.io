@@ -1,0 +1,439 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "Werkbank free tools",
+  "description": "21 free, zero-auth tools for AI / SI agents from Werkbank, a DE / US startup studio: German receipts (Eigenbeleg, Bewirtungsbeleg), E-Rechnung 2027, Kleinunternehmer (§ 19 UStG), GOÄ, car repair quotes, LMIV allergen labels, US 1099-NEC and W-9, email replies, agent handoff and approval gate, Minijob 2027, § 146a AO, ePA, IRS IRIS 1099 prep. Discovery card: call the skills over MCP (streamable HTTP) at https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp or over REST (POST https://werkbank-mcp-remote.ksystemnotifications.workers.dev/api/<skill id>, OpenAPI at https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json). No key, no account, nothing stored.",
+  "url": "https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp",
+  "version": "0.5.1",
+  "provider": {
+    "organization": "Werkbank Tools",
+    "url": "https://werkbank-tools.github.io/"
+  },
+  "iconUrl": "https://werkbank-tools.github.io/assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-512.png",
+  "documentationUrl": "https://werkbank-tools.github.io/agents.html",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "extensions": [
+      {
+        "uri": "https://modelcontextprotocol.io/",
+        "description": "Skills are MCP tools on a streamable-HTTP server: https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp. Server card: https://werkbank-tools.github.io/.well-known/mcp.json. Registry name: io.github.werkbank-tools/werkbank-mcp.",
+        "required": false
+      },
+      {
+        "uri": "https://spec.openapis.org/oas/v3.1.0",
+        "description": "The same skills as REST: https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json",
+        "required": false
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "helm_reply",
+      "name": "Helm: Business email reply template (DE & EN)",
+      "description": "Write a short, polite German or English business email reply (cancel, reschedule, politely decline, follow up, confirm; Sie/du or formal/casual). Free, deterministic, nothing stored.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "germany",
+        "united-states"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "eigenbeleg_build",
+      "name": "BelegBote: Eigenbeleg (German substitute receipt)",
+      "description": "Create a German Eigenbeleg (Ersatzbeleg) when a receipt was lost, unreadable, or unavailable. Returns required fields, missing-field check, and printable text. No tax advice.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "germany",
+        "de"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "missing_receipts_checklist",
+      "name": "BelegBote: monthly missing-receipts check",
+      "description": "German monthly checklist to ensure every bank debit has a receipt before sending documents to the Steuerbüro.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "germany",
+        "de"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "erechnung_2027_check",
+      "name": "BelegBote: German E-Rechnung 2027 mandate & EN 16931 validator",
+      "description": "Check whether a German B2B business must send or receive e-invoices (XRechnung 3.0 / ZUGFeRD 2.x, EN 16931) under the Jan 1, 2027 (>800k EUR) and Jan 1, 2028 mandates, and optionally validate mandatory EN 16931 Business Terms (BT-1..BT-44).",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "germany",
+        "de"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "bewirtungsbeleg_build",
+      "name": "BelegBote: German Bewirtungsbeleg (70/30 meal receipt)",
+      "description": "Build a German business-meal receipt (Bewirtungsbeleg) with exact 70% deductible / 30% non-deductible tax split (§ 4 Abs. 5 Nr. 2 EStG), 100% Vorsteuer note, missing-field check, and printable text.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "germany",
+        "de"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "nec_1099_check",
+      "name": "W9 Wrangler: 2026 1099-NEC checker (US)",
+      "description": "Check which IRS form a US contractor payment likely needs for 2026: Form 1099-NEC (services, attorneys) or Form 1099-MISC box 6 (medical and health care payments, even to corporations). $2,000 threshold; NEC due Feb 1, 2027. General info, not tax advice. Never pass SSNs/EINs.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "united-states",
+        "us"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "nec_1099_batch_check",
+      "name": "W9 Wrangler: Batch 2026 1099-NEC screener & IRS 2027 penalty calculator",
+      "description": "Screen a list of US contractors in one call for 2026 Form 1099-NEC (or 1099-MISC for medical payments) filing ($2,000 threshold, NEC due Feb 1, 2027), 10+ e-file rule, 24% backup withholding for missing W-9s, and IRS 2027 late-filing penalty tiers ($60/$130/$340/$690). Never pass SSNs/EINs.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "united-states",
+        "us"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "w9_request_email",
+      "name": "W9 Wrangler: W-9 request email (US)",
+      "description": "Generate a polite W-9 request email with the official IRS fw9.pdf link and a reminder not to send SSNs/EINs as plain email attachments.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "united-states",
+        "us"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "food_cost_calc",
+      "name": "PrepPilot: food cost & portion calculator (DE)",
+      "description": "Calculate cost per portion (Wareneinsatz), net weight, food-cost %, optional target gross price, and LMIV allergens for German meal-prep/catering recipes.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "germany",
+        "de"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "allergen_label_text",
+      "name": "PrepPilot: LMIV allergen label text (DE)",
+      "description": "Build a German LMIV ingredient list sorted by weight descending with allergens highlighted, Enthält summary, net weight, use-by date, and storage note.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "germany",
+        "de"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "kfz_kva_build",
+      "name": "WerkstattOS: Kfz-Kostenvoranschlag builder (DE)",
+      "description": "Build a German car-workshop cost estimate (KVA) with 19% VAT or Kleinunternehmer (§ 19 UStG), 6 job presets or custom items, and WhatsApp approval text.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "germany",
+        "de"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "kleinunternehmer_check",
+      "name": "WerkstattOS: German § 19 UStG Kleinunternehmer 2025/2026 checker",
+      "description": "Check German Kleinunternehmer eligibility under the reformed § 19 UStG thresholds (25,000 EUR net prior year / 100,000 EUR net current year, plus founding-year rule) and calculate remaining net headroom.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "germany",
+        "de"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "goae_kuerzung_check",
+      "name": "AbrechnungsLotse: GOÄ-Kürzung checklist (DE)",
+      "description": "Return an ordered German GOÄ-Kürzung checklist and patient cover letter block by reason (faktor, analog, ausschluss, notwendig, form, tarif). No patient data, no legal advice.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "germany",
+        "de"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "goae_faktor_rechner",
+      "name": "AbrechnungsLotse: GOÄ-Schwellenwert & Faktor calculator (DE)",
+      "description": "Calculate exact German GOÄ fee (Punktzahl × 5.82873 Cent × Faktor) across personal (2.3/3.5), technical A/E/O (1.8/2.5), and lab M (1.15/1.3) tiers and flag § 12 Abs. 3 / § 2 GOÄ requirements (no fee agreement for sections A, E, M, O: § 2 Abs. 3 GOÄ). Pure math, no patient data.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "germany",
+        "de"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "bot_handoff_pack",
+      "name": "Werkbank Bot-Relay: Multi-bot handoff contract builder",
+      "description": "Package a compact, zero-dilution multi-agent handoff contract (Markdown + trace ID + missing-context warnings) when passing a task from one AI bot (e.g. Claude, Cursor, Codex, Grok) to another without losing constraints, evidence, or approval boundaries.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "multi-agent",
+        "safety"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "bot_gate_check",
+      "name": "Werkbank Bot-Relay: Multi-bot action approval gate",
+      "description": "Deterministic safety gate for autonomous or multi-bot workflows. Evaluates a proposed action (publish, send_email, post_social, git_push, spend_money, delete_data, read_only) and returns ALLOW, HOLD_FOR_HUMAN, or BLOCK with explicit reasons.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "multi-agent",
+        "safety"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "beacon_preflight",
+      "name": "Beacon: social post preflight (18 checks, score 0-100)",
+      "description": "Score a draft social post (X, Instagram, LinkedIn, Facebook; English or German) 0-100 with 18 deterministic checks R1-R18: length, hook, link and UTM, hashtags, alt text, keyword, engagement bait, AI-slop words, quotes, proof number, hype claims, readability, emoji, one language, shouting, call to action. Returns the biggest fixes first. Free, offline, nothing stored.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "germany",
+        "united-states"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "minijob_mindestlohn_check",
+      "name": "Werkbank: Minijob & minimum wage check 2026/2027 (DE)",
+      "description": "Check a German Minijob against the minimum wage (MiLoV5: 13.90 EUR in 2026, 14.60 EUR in 2027) and the Minijob earnings limit (603 / 633 EUR per month, § 8 SGB IV), with max hours, yearly limit, transition zone and the 2-month exception rule. Official sources cited.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "germany",
+        "de"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "kassen_146a_meldung",
+      "name": "Werkbank: § 146a AO cash register (TSE) notification helper (DE)",
+      "description": "Prepare the German § 146a (4) AO notification of electronic cash registers and TSEs for the ELSTER form: deadlines (one month after purchase or retirement; systems bought before 1 Jul 2025 were due 31 Jul 2025), TSE serial and BSI ID checks, and the ELSTER field names filled in. Submits nothing.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "germany",
+        "de"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "epa_praxis_checkliste",
+      "name": "Werkbank: ePA duties checklist for German practices (DE)",
+      "description": "Return open items of the German electronic patient record (ePA) duties for medical practices since 1 Oct 2025, each with its legal basis (§ 347, § 353, § 341 (6) SGB V; gematik; BMG; KBV). Pass the ids already done. No patient data.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "germany",
+        "de"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "irs_iris_1099_prep",
+      "name": "Werkbank: IRS IRIS 1099-NEC/MISC prep, tax year 2026 (US)",
+      "description": "Decide which payees need Form 1099-NEC or 1099-MISC for 2026 payments ($2,000 NEC box 1a and MISC boxes 1/3/6; $10 royalties; $600 attorney gross proceeds; any backup withholding; corporation exemptions), the 10-return e-file rule, 2027 due dates and an IRIS field checklist. Not tax advice; file via IRS IRIS. Do not pass SSNs or EINs.",
+      "tags": [
+        "werkbank",
+        "free",
+        "no-auth",
+        "united-states",
+        "us"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    }
+  ],
+  "supportsAuthenticatedExtendedCard": false
+}

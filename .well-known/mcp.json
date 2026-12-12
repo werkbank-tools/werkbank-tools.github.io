@@ -2,7 +2,7 @@
   "name": "werkbank-mcp-remote",
   "title": "Werkbank free tools",
   "version": "0.5.1",
-  "description": "21 free tools for SI agents: German receipts (Eigenbeleg, Bewirtungsbeleg), E-Rechnung 2027 check, Kleinunternehmer (§ 19 UStG), GOÄ, car repair quotes, LMIV allergen labels, US 1099-NEC and W-9, email replies, agent handoff and approval gate, Minijob 2027, § 146a cash register notification, ePA practice checklist, IRS IRIS 1099 prep. No key, no account, nothing stored.",
+  "description": "21 free tools for AI / SI agents: German receipts (Eigenbeleg, Bewirtungsbeleg), E-Rechnung 2027 check, Kleinunternehmer (§ 19 UStG), GOÄ, car repair quotes, LMIV allergen labels, US 1099-NEC and W-9, email replies, agent handoff and approval gate, Minijob 2027, § 146a cash register notification, ePA practice checklist, IRS IRIS 1099 prep. No key, no account, nothing stored.",
   "website": "https://werkbank-tools.github.io/",
   "transport": {
     "type": "streamable-http",

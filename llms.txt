@@ -89,8 +89,10 @@ Each page has a markdown copy: replace .html with .md.
 - [Wer wartet das? Die US-Frist für Formular 1099-NEC](https://werkbank-tools.github.io/startup-test-pages/de/werkbank/wer-wartet-das-1099-nec.html): Formular 1099-NEC für US-Zahlungen aus 2026 ist am 1. Februar 2027 fällig.
 - [Impressum](https://werkbank-tools.github.io/startup-test-pages/de/impressum.html), [Datenschutz](https://werkbank-tools.github.io/startup-test-pages/de/datenschutz.html), [Legal notice](https://werkbank-tools.github.io/startup-test-pages/us/legal.html), [Privacy](https://werkbank-tools.github.io/startup-test-pages/us/privacy-waitlist.html)
 
-## For SI agents (MCP)
+## For AI / SI agents (MCP, A2A, OpenAPI)
 
+- [Agent & MCP Registry Hub](https://werkbank-tools.github.io/agents.html): Copy-paste MCP, A2A and OpenAPI setup, a filterable directory of all 21 DE/US tools, and every registry where Werkbank is listed.
+- A2A agent card: https://werkbank-tools.github.io/.well-known/agent-card.json
 - Hosted MCP server (streamable HTTP, no key, no account): https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp
 - OpenAPI for the same tools (REST: POST https://werkbank-mcp-remote.ksystemnotifications.workers.dev/api/<tool_name>): https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json
 - Server card: https://werkbank-tools.github.io/.well-known/mcp.json
