@@ -10,7 +10,7 @@
 <link href="https://werkbank-tools.github.io/de/" rel="canonical"/>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-180.png">
-<meta content="#121417" name="theme-color"/>
+<meta content="#000000" name="theme-color"/>
 <link href="https://werkbank-tools.github.io/llms.txt" rel="alternate" title="llms.txt" type="text/plain"/>
 <!-- bd:head -->
 <link href="https://werkbank-tools.github.io/" hreflang="en" rel="alternate"/>
@@ -23,15 +23,15 @@
   :root {
     --orange: #F28C28;
     --orange-hi: #ff9f40;
-    --black: #121417;
-    --graphit: #1B1F25;
-    --graphit-2: #222730;
-    --stahl: #333A44;
-    --zink: #A9B1BC;
-    --kreide: #EEF0F3;
-    --rost: #16120D;
+    --black: #000000;
+    --graphit: #0A0B0D;
+    --graphit-2: #111317;
+    --stahl: #22262E;
+    --zink: #A8B0BC;
+    --kreide: #F5F7FA;
+    --rost: #120D08;
     --green: #4DB87A;
-    --green-deep: #16211B;
+    --green-deep: #0E1B14;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -50,7 +50,7 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(18, 20, 23, 0.94);
+    background: rgba(0, 0, 0, 0.96);
     backdrop-filter: blur(8px);
     border-bottom: 2px solid var(--stahl);
   }
@@ -1075,20 +1075,20 @@ The difference: out of office tells your inbox. Feierabend tells you. Today's em
   .wbp-step-t h3{font-size:16px;font-weight:800;flex:1 1 100%;order:2}
   .wbp-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--orange);color:var(--rost);font-weight:900;font-size:13px;flex:none;order:1}
   .wbp-tag{order:1;white-space:nowrap}
-  .wbp-screen{background:#0e1117;border:1px solid var(--stahl);border-radius:10px;overflow:hidden;height:164px;font-size:11.5px;line-height:1.45;color:var(--kreide)}
-  .wbp-bar{display:flex;gap:5px;align-items:center;padding:6px 9px;background:#1b2330;border-bottom:1px solid var(--stahl);position:relative}
+  .wbp-screen{background:#050608;border:1px solid var(--stahl);border-radius:10px;overflow:hidden;height:164px;font-size:11.5px;line-height:1.45;color:var(--kreide)}
+  .wbp-bar{display:flex;gap:5px;align-items:center;padding:6px 9px;background:#12151B;border-bottom:1px solid var(--stahl);position:relative}
   .wbp-bar i{width:8px;height:8px;border-radius:50%;background:#ff5f57;display:block}
   .wbp-bar i:nth-child(2){background:#febc2e}.wbp-bar i:nth-child(3){background:#28c840}
   .wbp-bar span{position:absolute;left:0;right:0;text-align:center;font-size:11px;color:var(--zink)}
   .wbp-pad{padding:9px 11px;display:flex;flex-direction:column;gap:6px}
   .wbp-mrow{color:var(--zink);font-size:11px}
   .wbp-mrow.wbp-b{color:var(--kreide);font-weight:700;font-size:12px}
-  .wbp-mbody{background:#161c27;border:1px solid #232c3b;border-radius:6px;padding:7px 9px;color:#d7deea}
+  .wbp-mbody{background:#0B0D11;border:1px solid #1E222B;border-radius:6px;padding:7px 9px;color:#d7deea}
   .wbp-mono{font-family:Menlo,"DejaVu Sans Mono",monospace;font-size:10.5px}
   .wbp-pair{display:flex;align-items:center;gap:10px;justify-content:center;margin:6px 0}
-  .wbp-pair b{background:#1b2330;border:1px solid var(--stahl);border-radius:8px;padding:6px 12px;font-size:13px}
+  .wbp-pair b{background:#12151B;border:1px solid var(--stahl);border-radius:8px;padding:6px 12px;font-size:13px}
   .wbp-pair em{color:var(--orange);font-style:normal;font-weight:900}
-  .wbp-task{background:#161c27;border:1px solid var(--orange);border-radius:6px;padding:7px 9px;font-weight:700}
+  .wbp-task{background:#0B0D11;border:1px solid var(--orange);border-radius:6px;padding:7px 9px;font-weight:700}
   .wbp-eng{background:#0B132B}.wbp-eng .wbp-bar{background:#e4e4e7}.wbp-eng .wbp-bar span{color:#333}
   .wbp-log{margin:8px;padding:7px 9px;background:#111C3D;color:#F8FAFC;font:10.5px/1.45 Menlo,"DejaVu Sans Mono",monospace;white-space:pre-wrap;height:112px;overflow:hidden;border-radius:3px}
   .wbp-log .g{color:#D4AF37;font-weight:700}
@@ -1098,7 +1098,7 @@ The difference: out of office tells your inbox. Feierabend tells you. Today's em
   .wbp-apps{margin-top:44px}
   .wbp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:6px}
   .wbp-card{display:flex;flex-direction:column;background:var(--graphit);border:2px solid var(--stahl);border-radius:12px;overflow:hidden;min-width:0;transition:border-color .15s ease}
-  .wbp-card:hover{border-color:#4A525E}
+  .wbp-card:hover{border-color:#3B4250}
   .wbp-card:target{border-color:var(--orange)}
   .wbp-shot{margin:0;cursor:zoom-in;background:#0a0f1e;border-bottom:2px solid var(--stahl)}
   .wbp-shot img,.wbp-dbody img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain}
