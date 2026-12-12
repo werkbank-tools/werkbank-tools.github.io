@@ -1,4 +1,4 @@
-/* Werkbank type switch kit · v1 (2026-12-11) · pair with wb-type.css, see README.md
+/* Werkbank type switch kit · v2.1 (2026-12-12) · pair with wb-type.css, see README.md
    Load it as a plain <script> in <head>, after any script that sets <html lang>, so the face is
    applied before first paint. It sets <html data-wb-type="standard|fraktur">, wires every
    [data-wb-type-switch] on the page, remembers the choice per language for the whole site

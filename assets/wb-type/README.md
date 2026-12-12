@@ -1,4 +1,4 @@
-# Werkbank type switch kit (v2, 2026-12-11)
+# Werkbank type switch kit (v2.1, 2026-12-12)
 
 Lets any Werkbank app switch between its standard sans and Schwabacher blackletter with one `W | W` switch, including wordmarks and logo marks, without moving anything on the page.
 
@@ -16,6 +16,7 @@ v1 used UnifrakturMaguntia (a Fraktur). Its files are kept in `type-review-2026-
 | `wb-type.js` | Sets `<html data-wb-type>`, wires every switch, remembers the choice, `WBType` API |
 | `ModerneFetteSchwabacher-UNZ1A.ttf` | The font: Wiegel's original file, byte-for-byte, only renamed (76 KB). Keep it unconverted: the license treats a format change (e.g. to WOFF) or subsetting as a Modified Version, which may not use the name "Moderne Schwabacher". |
 | `OFL.txt` | Font license notice. Ship it with the font. |
+| `WBFrakturFixes.ttf` | 5.6 KB readability cut of the same Schwabacher, loaded under the same family name for five characters only: the hyphen (the original is the historical double stroke, so "werkbank-mcp" printed as "werkbank=mcp") and capital I (the historical I reads as J, so "SI" printed as "SJ"). New hyphen = the font's own en dash at 62% width; new I = the font's own bar with slab serifs cut from the en dash. Both are narrower than the originals, so no line can get longer. It is a Modified Version under the OFL, so it is renamed "WB Fraktur Fixes" and stays under the OFL; its build script is `build-fixes.py` in the kit source (the Orange Prototype folder). |
 | `../../tools/wb-type-check.mjs` | Automatic check: fails if switching moves anything |
 
 Copy the `wb-type` folder into the app's assets.

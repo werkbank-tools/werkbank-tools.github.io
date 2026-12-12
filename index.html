@@ -458,6 +458,9 @@ code,li{overflow-wrap:anywhere}
 /* Werkbank app layer for the type-switch kit (assets/wb-type, see its README.md).
    The kit owns the font, the text layer, the wordmark and the switch logic; this layer only holds
    what is specific to this page: switch styling, label sizes and header rows. */
+/* .nav { padding:14px 0 } overrides .wrap's side padding, which left the header flush with the screen edge
+   below ~1230px wide while the page below has 24px. Restore it so header and page line up. */
+header > .wrap.nav { padding-left:24px; padding-right:24px; }
 .wb-preview-toggles { display:inline-flex; flex:none; gap:6px; align-items:center; }
 .wb-preview-toggles .lang-btn { padding-inline:9px }
 .wb-preview-font [data-wb-type-value="fraktur"] { font-size:16px; line-height:1; }
@@ -470,6 +473,11 @@ html[data-wb-type="fraktur"] :is(main, footer) :is(.chip-free, .chip-orange, .ch
 @media (min-width:701px) { html[lang="de"] .nav > .nav-links { flex-basis:100%; } }
 /* On two-row headers pin the switches to the right edge, so the W button never slides away from the pointer. */
 @media (min-width:701px) { .nav > .nav-links > .wb-preview-toggles { margin-left:auto; } }
+/* Tablet (701-799px): the 24px side margin leaves too little room for links + switches on one row in the
+   sans (the Schwabacher is narrower), so rows are fixed by width here too: from 768px a 12px link gap keeps
+   one row in both faces; below 768px the switches always take their own row, in both faces. */
+@media (min-width:701px) and (max-width:799px) { .nav > .nav-links { column-gap:12px; } }
+@media (min-width:701px) and (max-width:767px) { .nav > .nav-links > .wb-preview-toggles { flex-basis:100%; justify-content:flex-end; } }
 @media (max-width:700px) {
   .nav > .nav-links {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px 8px; width:100%}
   .nav > .nav-links > a {height:34px; min-height:0; font-size:12px; line-height:1.25; overflow-wrap:anywhere}
@@ -539,7 +547,7 @@ html[data-wb-type="fraktur"] :is(main, footer) :is(.chip-free, .chip-orange, .ch
           <div class="wbp-step-t"><span class="wbp-num" aria-hidden="true">2</span><h3 data-en="Helm hands it to eng" data-de="Helm gibt es an eng weiter">Helm hands it to eng</h3> <span class="chip-orange wbp-tag" data-en="Planned" data-de="Geplant">Planned</span></div>
           <p data-en="Helm Mail turns the email into a task for eng." data-de="Helm Mail macht aus der E-Mail eine Aufgabe für eng.">Helm Mail turns the email into a task for eng.</p>
         </li>
-        <li class="wbp-step"><div class="wbp-screen wbp-eng" aria-hidden="true"><div class="wbp-bar"><i></i><i></i><i></i><span>eng</span></div><div class="wbp-log"><span class="g">eng</span>
+        <li class="wbp-step"><div class="wbp-screen wbp-eng" aria-hidden="true"><div class="wbp-bar"><i></i><i></i><i></i><span>eng</span></div><div class="wbp-log" data-wb-type-keep><span class="g">eng</span>
 --- Completed Run ---
 Status: PASSED
 Branch: eng/task-1
@@ -1066,11 +1074,11 @@ His only interview question: Who maintains that?</div>
             </div>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
               <img class="post-img" src="/startup-test-pages/assets/werkbank/wortwechsel-1.jpg" alt="Word card on a dark background: Kostenvoranschlag for Americans and ballpark figure for Germans, with a round portrait of Jana in the corner." loading="lazy" width="640" height="800">
-              <div style="background:var(--black);border:1px solid var(--stahl);border-radius:7px;padding:12px;font-size:13px;white-space:pre-line" lang="de"><div style="font-size:10.5px;font-weight:800;color:var(--orange);margin-bottom:5px">DEUTSCH</div>Wortwechsel mit Jana.
+              <div style="background:var(--black);border:1px solid var(--stahl);border-radius:7px;padding:12px;font-size:13px;white-space:pre-line" lang="de"><div style="font-size:10.5px;font-weight:800;color:var(--orange);margin-bottom:5px;text-transform:uppercase">Deutsch</div>Wortwechsel mit Jana.
 Für Amerika: Kostenvoranschlag (KOS-ten-for-AHN-shlahk). Ein schriftlicher Preis vor der Reparatur.
 Für Deutschland: ballpark figure. Eine grobe Schätzung, über den Daumen gepeilt.
 Der Unterschied kostet Geld: Eine Schätzung ist kein Kostenvoranschlag. Schreiben Sie es auf, bevor Sie anfangen.</div>
-              <div style="background:var(--black);border:1px solid var(--stahl);border-radius:7px;padding:12px;font-size:13px;white-space:pre-line" lang="en"><div style="font-size:10.5px;font-weight:800;color:var(--orange);margin-bottom:5px">ENGLISH</div>Word swap with Jana.
+              <div style="background:var(--black);border:1px solid var(--stahl);border-radius:7px;padding:12px;font-size:13px;white-space:pre-line" lang="en"><div style="font-size:10.5px;font-weight:800;color:var(--orange);margin-bottom:5px;text-transform:uppercase">English</div>Word swap with Jana.
 For Americans: Kostenvoranschlag, a written price before the repair.
 For Germans: ballpark figure, a rough guess.
 The difference costs money: a ballpark isn&#x27;t a quote. Write it down before you start.</div>
@@ -1082,11 +1090,11 @@ The difference costs money: a ballpark isn&#x27;t a quote. Write it down before 
             </div>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
               <img class="post-img" src="/startup-test-pages/assets/werkbank/wortwechsel-2.jpg" alt="Word card on a dark background: Feierabend for Americans and out of office for Germans, with a round portrait of Jana in a black blazer in the corner." loading="lazy" width="640" height="800">
-              <div style="background:var(--black);border:1px solid var(--stahl);border-radius:7px;padding:12px;font-size:13px;white-space:pre-line" lang="de"><div style="font-size:10.5px;font-weight:800;color:var(--orange);margin-bottom:5px">DEUTSCH</div>Wortwechsel mit Jana.
+              <div style="background:var(--black);border:1px solid var(--stahl);border-radius:7px;padding:12px;font-size:13px;white-space:pre-line" lang="de"><div style="font-size:10.5px;font-weight:800;color:var(--orange);margin-bottom:5px;text-transform:uppercase">Deutsch</div>Wortwechsel mit Jana.
 Für Amerika: Feierabend (FIRE-ah-bent). Der Moment, in dem die Arbeit aufhört und der Abend Ihnen gehört.
 Für Deutschland: out of office. Die automatische Antwort, wenn Sie nicht da sind.
 Der Unterschied: Out of office sagt es dem Postfach. Feierabend sagen Sie sich selbst. Die Mails von heute? Morgen früh, 20 Sekunden pro Antwort.</div>
-              <div style="background:var(--black);border:1px solid var(--stahl);border-radius:7px;padding:12px;font-size:13px;white-space:pre-line" lang="en"><div style="font-size:10.5px;font-weight:800;color:var(--orange);margin-bottom:5px">ENGLISH</div>Word swap with Jana.
+              <div style="background:var(--black);border:1px solid var(--stahl);border-radius:7px;padding:12px;font-size:13px;white-space:pre-line" lang="en"><div style="font-size:10.5px;font-weight:800;color:var(--orange);margin-bottom:5px;text-transform:uppercase">English</div>Word swap with Jana.
 For Americans: Feierabend, the moment work stops and the evening is yours. English has no single word for it.
 For Germans: out of office, the auto-reply when you&#x27;re away.
 The difference: out of office tells your inbox. Feierabend tells you. Today&#x27;s emails? Tomorrow morning, 20 seconds a reply.</div>
@@ -1104,13 +1112,13 @@ The difference: out of office tells your inbox. Feierabend tells you. Today&#x27
         </div>
         <div class="studio-grid">
           <article class="studio-card" style="border-top:4px solid var(--orange)">
-            <div style="font-size:11.5px;color:var(--orange);font-weight:700;margin-bottom:6px" data-en="BUILD JOURNAL · JANA, HUGO, BRUNO" data-de="WERKSTATT-JOURNAL · JANA, HUGO, BRUNO">BUILD JOURNAL · JANA, HUGO, BRUNO</div>
+            <div style="font-size:11.5px;color:var(--orange);font-weight:700;margin-bottom:6px;text-transform:uppercase" data-en="Build journal · Jana, Hugo, Bruno" data-de="Werkstatt-Journal · Jana, Hugo, Bruno">Build journal · Jana, Hugo, Bruno</div>
             <h3 data-en="Build Journal" data-de="Werkstatt-Journal">Build Journal</h3>
             <p style="margin-bottom:10px" data-en="Articles by Jana, Hugo and Bruno." data-de="Artikel von Jana, Hugo und Bruno.">Articles by Jana, Hugo and Bruno.</p>
             <a href="/startup-test-pages/us/werkbank/build-journal.html" style="color:var(--orange);font-weight:800;font-size:12.5px" data-en="Read the Build Journal →" data-de="Zum Werkstatt-Journal →">Read the Build Journal →</a>
           </article>
           <article class="studio-card" style="border-top:4px solid var(--orange)">
-            <div style="font-size:11.5px;color:var(--orange);font-weight:700;margin-bottom:6px" data-en="ARTICLE · US · 1099-NEC" data-de="ARTIKEL · USA · 1099-NEC">ARTICLE · US · 1099-NEC</div>
+            <div style="font-size:11.5px;color:var(--orange);font-weight:700;margin-bottom:6px;text-transform:uppercase" data-en="Article · US · 1099-NEC" data-de="Artikel · USA · 1099-NEC">Article · US · 1099-NEC</div>
             <h3 data-en="Who maintains that? The 1099-NEC deadline" data-de="Wer wartet das? Die US-Frist für Formular 1099-NEC">Who maintains that? The 1099-NEC deadline</h3>
             <p style="margin-bottom:10px" data-en="Form 1099-NEC for 2026 payments is due Feb 1, 2027. The $2,000 threshold, what goes elsewhere, and a five-question check." data-de="Formular 1099-NEC für Zahlungen aus 2026 ist am 1. Februar 2027 fällig. Die 2.000-Dollar-Schwelle, was woanders hingehört, und ein Check in fünf Fragen.">Form 1099-NEC for 2026 payments is due Feb 1, 2027. The $2,000 threshold, what goes elsewhere, and a five-question check.</p>
             <a href="/startup-test-pages/us/werkbank/who-maintains-that-1099-nec.html" style="color:var(--orange);font-weight:800;font-size:12.5px" data-en="Read the article →" data-de="Zum Artikel →">Read the article →</a>
