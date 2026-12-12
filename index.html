@@ -1579,6 +1579,63 @@ The difference: out of office tells your inbox. Feierabend tells you. Today&#x27
         </div>
       </div>
     </section>
+<!-- wb:faq -->
+<style>
+.wb-faq{margin:34px 0 8px}
+.wb-faq h2{font-size:26px;font-weight:900;letter-spacing:-0.015em;margin-bottom:4px}
+.wb-faq > p{color:var(--zink);font-size:14.5px;margin-bottom:14px}
+.wb-faq details{background:var(--graphit);border:2px solid var(--stahl);border-radius:10px;margin-top:10px}
+.wb-faq details[open]{border-color:#343a46}
+.wb-faq summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.wb-faq summary::-webkit-details-marker{display:none}
+.wb-faq summary::after{content:"+";color:var(--orange);font-weight:900;font-size:20px;line-height:1;flex:none}
+.wb-faq details[open] summary::after{content:"−"}
+.wb-faq summary:focus-visible{outline:2px dashed var(--orange);outline-offset:2px}
+.wb-faq h3{font-size:16px;font-weight:800;margin:0}
+.wb-faq .a{padding:0 18px 16px;color:var(--zink);font-size:14.5px;max-width:880px}
+.wb-faq .a a{color:var(--orange);word-break:break-all}
+.wb-faq .more{display:inline-block;margin-top:8px;font-weight:800;word-break:normal}
+</style>
+<section id="faq" class="wb-faq" aria-labelledby="faq-h">
+<h2 id="faq-h" data-en="Questions &amp; answers" data-de="Fragen &amp; Antworten">Questions &amp; answers</h2>
+<p data-en="Short answers to what people and agents ask us most." data-de="Kurze Antworten auf das, was Menschen und Agenten uns am häufigsten fragen.">Short answers to what people and agents ask us most.</p>
+<details open>
+<summary><h3 data-en="Are Werkbank&#x27;s tools really free, with no signup?" data-de="Sind die Werkbank-Tools wirklich kostenlos und ohne Anmeldung?">Are Werkbank&#x27;s tools really free, with no signup?</h3></summary>
+<div class="a">
+<p data-l="en">Yes. Every Werkbank web tool (Helm Lite, eng Lite, Beacon Post-Maxer Lite, Startup CFO Lite and 20 DE/US business tools) runs in your browser for free. No account, no email, no credit card, and nothing is stored on our servers.<br><a class="more" href="/suite.html">Open the Free Web Suite →</a></p>
+<p data-l="de">Ja. Alle Werkbank-Webtools (Helm Lite, eng Lite, Beacon Post-Maxer Lite, Startup CFO Lite und 20 DE/US-Business-Tools) laufen kostenlos im Browser. Kein Konto, keine E-Mail, keine Kreditkarte, und auf unseren Servern wird nichts gespeichert.<br><a class="more" href="/suite.html">Zur kostenlosen Web-Suite →</a></p>
+</div>
+</details>
+<details>
+<summary><h3 data-en="Can SI agents use Werkbank tools without an API key?" data-de="Können KI-Agenten die Werkbank-Tools ohne API-Schlüssel nutzen?">Can SI agents use Werkbank tools without an API key?</h3></summary>
+<div class="a">
+<p data-l="en">Yes. 21 Werkbank tools are exposed as zero-auth MCP endpoints on a hosted streamable-HTTP server at <a href="https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp">https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp</a>, with the same tools as REST via OpenAPI at <a href="https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json">https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json</a>. No key, no account, and no payload is stored. Discovery files: <a href="https://werkbank-tools.github.io/.well-known/mcp.json">https://werkbank-tools.github.io/.well-known/mcp.json</a> and <a href="https://werkbank-tools.github.io/.well-known/agent-card.json">https://werkbank-tools.github.io/.well-known/agent-card.json</a>.<br><a class="more" href="/agents.html">Agent &amp; MCP Registry Hub →</a></p>
+<p data-l="de">Ja. 21 Werkbank-Tools stehen als MCP-Endpunkte ohne Authentifizierung auf einem gehosteten Streamable-HTTP-Server bereit: <a href="https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp">https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp</a>. Dieselben Tools gibt es per REST über OpenAPI: <a href="https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json">https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json</a>. Kein Schlüssel, kein Konto, keine Speicherung der Eingaben. Discovery-Dateien: <a href="https://werkbank-tools.github.io/.well-known/mcp.json">https://werkbank-tools.github.io/.well-known/mcp.json</a> und <a href="https://werkbank-tools.github.io/.well-known/agent-card.json">https://werkbank-tools.github.io/.well-known/agent-card.json</a>.<br><a class="more" href="/agents.html">Zum Agenten- &amp; MCP-Verzeichnis →</a></p>
+</div>
+</details>
+<details>
+<summary><h3 data-en="What is the 1099-NEC threshold for 2026 payments, and when is it due?" data-de="Welche 1099-NEC-Grenze gilt in den USA für Zahlungen aus 2026 und bis wann?">What is the 1099-NEC threshold for 2026 payments, and when is it due?</h3></summary>
+<div class="a">
+<p data-l="en">For US business payments made in 2026, Form 1099-NEC is required once you pay a contractor $2,000 or more for services (up from $600). Forms for 2026 payments are due to recipients and the IRS by Monday, February 1, 2027. Werkbank&#x27;s free 1099-NEC Checker and the nec_1099_check MCP tool screen payees for you. Not tax advice.<br><a class="more" href="/tools/nec-1099-check.html">1099-NEC check: tool page →</a></p>
+<p data-l="de">Für US-Geschäftszahlungen aus 2026 ist Formular 1099-NEC ab 2.000 $ pro Auftragnehmer für Dienstleistungen nötig (bisher 600 $). Die Formulare für 2026 sind bis Montag, 1. Februar 2027 an Empfänger und IRS fällig. Der kostenlose 1099-NEC-Checker und das MCP-Tool nec_1099_check prüfen das für Sie. Keine Steuerberatung.<br><a class="more" href="/tools/nec-1099-check.html">1099-NEC-Check: Tool-Seite →</a></p>
+</div>
+</details>
+<details>
+<summary><h3 data-en="When does the German E-Rechnung (e-invoice) mandate apply?" data-de="Ab wann gilt die E-Rechnungspflicht in Deutschland?">When does the German E-Rechnung (e-invoice) mandate apply?</h3></summary>
+<div class="a">
+<p data-l="en">All German businesses must be able to receive B2B e-invoices since January 1, 2025. From January 1, 2027, businesses with more than €800,000 prior-year turnover must send structured e-invoices (XRechnung or ZUGFeRD, EN 16931). From January 1, 2028, the sending obligation applies to all domestic B2B invoices. Check your date with Werkbank&#x27;s free E-Rechnung 2027 Checker.<br><a class="more" href="/tools/erechnung-2027-check.html">E-Rechnung 2027 check: tool page →</a></p>
+<p data-l="de">Seit 1. Januar 2025 müssen alle Unternehmen B2B-E-Rechnungen empfangen können. Ab 1. Januar 2027 müssen Unternehmen mit mehr als 800.000 € Vorjahresumsatz strukturierte E-Rechnungen (XRechnung oder ZUGFeRD, EN 16931) versenden. Ab 1. Januar 2028 gilt die Versandpflicht für alle inländischen B2B-Rechnungen. Ihr Datum prüft der kostenlose E-Rechnung-2027-Checker.<br><a class="more" href="/tools/erechnung-2027-check.html">E-Rechnung-2027-Check: Tool-Seite →</a></p>
+</div>
+</details>
+<details>
+<summary><h3 data-en="What are the § 19 UStG Kleinunternehmer limits in Germany?" data-de="Welche Grenzen gelten für Kleinunternehmer nach § 19 UStG?">What are the § 19 UStG Kleinunternehmer limits in Germany?</h3></summary>
+<div class="a">
+<p data-l="en">Since 2025, the German small-business VAT exemption (§ 19 UStG) applies if net turnover was at most €25,000 in the prior year and does not exceed €100,000 in the current year. Crossing €100,000 during the year ends the exemption immediately. Werkbank&#x27;s free Kleinunternehmer-Rechner checks both limits, including the founding year.<br><a class="more" href="/tools/kleinunternehmer-check.html">Kleinunternehmer check: tool page →</a></p>
+<p data-l="de">Seit 2025 gilt die Kleinunternehmerregelung (§ 19 UStG), wenn der Nettoumsatz im Vorjahr höchstens 25.000 € betrug und im laufenden Jahr 100.000 € nicht übersteigt. Wer im laufenden Jahr 100.000 € überschreitet, verliert die Regelung sofort. Der kostenlose Kleinunternehmer-Rechner von Werkbank prüft beide Grenzen, auch im Gründungsjahr.<br><a class="more" href="/tools/kleinunternehmer-check.html">Kleinunternehmer-Check: Tool-Seite →</a></p>
+</div>
+</details>
+</section>
+<!-- /wb:faq -->
 <!-- bd:agents -->
 <style>
 .bd-agents{margin:34px 0 8px;border:2px solid var(--stahl);border-left:6px solid var(--orange);border-radius:10px;background:var(--graphit);padding:18px 20px}

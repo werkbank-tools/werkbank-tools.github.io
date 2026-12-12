@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" data-wb-type-default="fraktur">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agent handoff contract: pass work between SI agents without losing context | Werkbank</title>
+<meta name="description" content="Packages a compact Markdown handoff (goal, done, open items, constraints, forbidden actions, evidence) with a trace ID and warnings for missing context, so…" />
+<meta name="robots" content="index,follow" />
+<link rel="canonical" href="https://werkbank-tools.github.io/tools/bot-handoff-pack.html" />
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-180.png">
+<meta name="theme-color" content="#000000" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Agent handoff contract: pass work between SI agents without losing context" />
+<meta property="og:description" content="Packages a compact Markdown handoff (goal, done, open items, constraints, forbidden actions, evidence) with a trace ID and warnings for missing context, so…" />
+<meta property="og:url" content="https://werkbank-tools.github.io/tools/bot-handoff-pack.html" />
+<meta property="og:image" content="https://werkbank-tools.github.io/assets/og/home.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="alternate" type="text/markdown" href="https://werkbank-tools.github.io/tools/bot-handoff-pack.md" title="Markdown" />
+<link rel="alternate" type="application/json" href="https://werkbank-tools.github.io/.well-known/mcp.json" title="MCP server card" />
+<link rel="alternate" type="application/json" href="https://werkbank-tools.github.io/.well-known/agent-card.json" title="A2A agent card" />
+<link rel="describedby" type="application/json" href="https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json" title="OpenAPI" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://werkbank-tools.github.io/tools/bot-handoff-pack.html", "url": "https://werkbank-tools.github.io/tools/bot-handoff-pack.html", "name": "Agent handoff contract: pass work between SI agents without losing context", "description": "Packages a compact Markdown handoff (goal, done, open items, constraints, forbidden actions, evidence) with a trace ID and warnings for missing context, so the next agent picks up exactly where the last one stopped.", "inLanguage": "en", "isPartOf": {"@id": "https://werkbank-tools.github.io/#site"}, "publisher": {"@id": "https://werkbank-tools.github.io/#org"}, "dateModified": "2026-12-12", "breadcrumb": {"@id": "https://werkbank-tools.github.io/tools/bot-handoff-pack.html#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://werkbank-tools.github.io/tools/bot-handoff-pack.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Werkbank", "item": "https://werkbank-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Agent & MCP Registry", "item": "https://werkbank-tools.github.io/agents.html"}, {"@type": "ListItem", "position": 3, "name": "Werkbank Bot-Relay: Multi-bot handoff contract builder", "item": "https://werkbank-tools.github.io/tools/bot-handoff-pack.html"}]}, {"@type": "SoftwareApplication", "name": "Werkbank Bot-Relay: Multi-bot handoff contract builder", "alternateName": "bot_handoff_pack", "url": "https://werkbank-tools.github.io/startup-test-pages/us/bot-relay/handoff-and-gate-builder.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser, MCP client or HTTP)", "isAccessibleForFree": true, "description": "Package a compact, zero-dilution multi-agent handoff contract (Markdown + trace ID + missing-context warnings) when passing a task from one AI bot (e.g. Claude, Cursor, Codex, Grok) to another without losing constraints, evidence, or approval boundaries.", "softwareVersion": "0.5.1", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://werkbank-tools.github.io/#org"}, "potentialAction": {"@type": "UseAction", "target": "https://werkbank-mcp-remote.ksystemnotifications.workers.dev/api/bot_handoff_pack"}}]}</script>
+<script src="/assets/wb-i18n.js"></script>
+<script src="/assets/wb-lang.js"></script>
+<script src="/assets/wb-type/wb-type.js"></script>
+<link rel="stylesheet" href="/assets/wb-type/wb-type.css">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <span class="brand-stripe"></span>
+      <span class="brand-monogram" aria-hidden="true"><i></i><img class="brand-monogram-art" src="/assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-512.png" alt="" width="77" height="77"></span>
+      <a class="brand-home wb-wordmark" href="/"><span data-wb-type-show="standard">WERKBANK</span><span data-wb-type-show="fraktur">Werkbank</span></a>
+      <span class="brand-slogan" data-en="Agent &amp; MCP Registry" data-de="Agenten- &amp; MCP-Verzeichnis">Agent &amp; MCP Registry</span>
+    </div>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="/agents.html" data-en="Registry Hub" data-de="Verzeichnis">Registry Hub</a>
+      <a href="/agents.html#tools" data-en="All 21 tools" data-de="Alle 21 Tools">All 21 tools</a>
+            <a href="/" data-en="Home" data-de="Startseite">Home</a>
+      <div class="lang-switch" role="group" aria-label="Language / Sprache">
+        <button type="button" class="lang-btn wb-lang-btn" data-set-lang="en">EN</button>
+        <button type="button" class="lang-btn wb-lang-btn" data-set-lang="de">DE</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Werkbank</a><span>›</span><a href="/agents.html" data-en="Agent &amp; MCP Registry" data-de="Agenten- &amp; MCP-Verzeichnis">Agent &amp; MCP Registry</a><span>›</span><span data-en="bot_handoff_pack" data-de="bot_handoff_pack">bot_handoff_pack</span></nav>
+  <section class="tool-hero" aria-labelledby="tool-h">
+    <div class="tool-meta"><code>bot_handoff_pack</code><span class="chip chip-agents" data-en="Agents" data-de="Agenten">Agents</span><span class="chip chip-st-live" data-en="Free · no key" data-de="Gratis · ohne Schlüssel">Free · no key</span></div>
+    <h1 id="tool-h" data-en="Agent handoff contract: pass work between SI agents without losing context" data-de="Übergabe zwischen KI-Agenten: Kontext, Grenzen und Belege nicht verlieren">Agent handoff contract: pass work between SI agents without losing context</h1>
+    <p class="lead" data-en="Packages a compact Markdown handoff (goal, done, open items, constraints, forbidden actions, evidence) with a trace ID and warnings for missing context, so the next agent picks up exactly where the last one stopped." data-de="Packt eine kompakte Markdown-Übergabe (Ziel, erledigt, offen, Grenzen, verbotene Aktionen, Belege) mit Trace-ID und Warnungen bei fehlendem Kontext, damit der nächste Agent genau dort weitermacht.">Packages a compact Markdown handoff (goal, done, open items, constraints, forbidden actions, evidence) with a trace ID and warnings for missing context, so the next agent picks up exactly where the last one stopped.</p>
+    <div class="cta">
+      <a class="btn" href="/startup-test-pages/us/bot-relay/handoff-and-gate-builder.html" data-en="Use the free web version →" data-de="Kostenlose Web-Version öffnen →">Use the free web version →</a>
+      <a class="btn-ghost" href="#call" data-en="Call it from your agent" data-de="Aus Ihrem Agenten aufrufen">Call it from your agent</a>
+    </div>
+  </section>
+
+  <section id="example" aria-labelledby="ex-h">
+    <div class="sec-head"><div><h2 id="ex-h" data-en="Example with a real response" data-de="Beispiel mit echter Antwort">Example with a real response</h2><p data-en="This input was sent to the live API on Dec 12, 2026 (v0.5.1). The response is shown unedited." data-de="Diese Eingabe ging am 12.12.2026 an die Live-API (v0.5.1). Die Antwort ist unverändert.">This input was sent to the live API on Dec 12, 2026 (v0.5.1). The response is shown unedited.</p></div></div>
+    <div class="ex-grid">
+<article class="cp">
+  <div class="cp-head"><h3 data-en="Input" data-de="Eingabe">Input</h3><button type="button" class="cp-btn" data-copy="ex-in" data-en="Copy" data-de="Kopieren">Copy</button></div>
+  <p data-en="JSON body for POST /api/bot_handoff_pack or MCP arguments." data-de="JSON-Body für POST /api/bot_handoff_pack oder MCP-Argumente.">JSON body for POST /api/bot_handoff_pack or MCP arguments.</p>
+  <pre id="ex-in"><code>{
+  &quot;from_agent&quot;: &quot;Research agent&quot;,
+  &quot;to_agent&quot;: &quot;Writing agent&quot;,
+  &quot;goal&quot;: &quot;Draft a one-page summary of the E-Rechnung 2027 rules for a client&quot;,
+  &quot;done&quot;: [
+    &quot;Collected the official BMF sources&quot;
+  ],
+  &quot;open_items&quot;: [
+    &quot;Write the summary&quot;,
+    &quot;List the formats (XRechnung, ZUGFeRD)&quot;
+  ],
+  &quot;constraints&quot;: [
+    &quot;Plain German, max. 400 words&quot;
+  ],
+  &quot;forbidden_actions&quot;: [
+    &quot;send_email&quot;
+  ],
+  &quot;evidence_urls&quot;: [
+    &quot;https://werkbank-tools.github.io/startup-test-pages/de/belegbote/e-rechnung-pflicht-2027.html&quot;
+  ],
+  &quot;stop_condition&quot;: &quot;Summary draft ready for human review&quot;
+}</code></pre>
+</article>
+<article class="cp">
+  <div class="cp-head"><h3 data-en="Response" data-de="Antwort">Response</h3><button type="button" class="cp-btn" data-copy="ex-out" data-en="Copy" data-de="Kopieren">Copy</button></div>
+  <p data-en="Deterministic: the same input always gives the same answer." data-de="Deterministisch: dieselbe Eingabe ergibt immer dieselbe Antwort.">Deterministic: the same input always gives the same answer.</p>
+  <pre id="ex-out" class="out"><code>{
+  &quot;trace_id&quot;: &quot;wb-20261212111120&quot;,
+  &quot;from_agent&quot;: &quot;Research agent&quot;,
+  &quot;to_agent&quot;: &quot;Writing agent&quot;,
+  &quot;handoff_markdown&quot;: &quot;# Multi-Bot Handoff Contract (wb-20261212111120)\n**From:** Research agent -&gt; **To:** Writing agent\n**Goal:** Draft a one-page summary of the E-Rechnung 2027 rules for a client\n\n## Completed (do not redo)\n- [x] Collected the official BMF sources\n\n## Next Actions\n- [ ] Write the summary\n- [ ] List the formats (XRechnung, ZUGFeRD)\n\n## Constraints &amp; Assumptions\n- Plain German, max. 400 words\n\n## Forbidden Without Human Approval\n- NO: send_email\n\n## Evidence &amp; Source Links\n- https://werkbank-tools.github.io/startup-test-pages/de/belegbote/e-rechnung-pflicht-2027.html\n\n## Stop Condition\nSummary draft ready for human review&quot;,
+  &quot;estimated_tokens&quot;: 156,
+  &quot;dilution_warnings&quot;: [],
+  &quot;note&quot;: &quot;Free, stateless multi-agent handoff &amp; safety-gate helper by Werkbank. Nothing is stored or sent to a server.&quot;,
+  &quot;human_tool&quot;: &quot;https://werkbank-tools.github.io/startup-test-pages/us/bot-relay/handoff-and-gate-builder.html?utm_source=mcp&amp;utm_medium=agent&amp;utm_campaign=handlanger&quot;
+}</code></pre>
+</article>
+    </div>
+  </section>
+
+  <section id="call" aria-labelledby="call-h">
+    <div class="sec-head"><div><h2 id="call-h" data-en="Call it" data-de="Aufrufen">Call it</h2><p data-en="Same tool over REST or MCP. No key, no account, nothing stored." data-de="Dasselbe Tool per REST oder MCP. Kein Schlüssel, kein Konto, keine Speicherung.">Same tool over REST or MCP. No key, no account, nothing stored.</p></div></div>
+    <div class="cp-grid">
+<article class="cp">
+  <div class="cp-head"><h3 data-en="REST (curl)" data-de="REST (curl)">REST (curl)</h3><button type="button" class="cp-btn" data-copy="cp-rest" data-en="Copy" data-de="Kopieren">Copy</button></div>
+  <p data-en="Works from any HTTP client, script or GPT action." data-de="Funktioniert mit jedem HTTP-Client, Skript oder GPT-Action.">Works from any HTTP client, script or GPT action.</p>
+  <pre id="cp-rest"><code>curl -s -X POST https://werkbank-mcp-remote.ksystemnotifications.workers.dev/api/bot_handoff_pack \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;from_agent&quot;: &quot;Research agent&quot;, &quot;to_agent&quot;: &quot;Writing agent&quot;, &quot;goal&quot;: &quot;Draft a one-page summary of the E-Rechnung 2027 rules for a client&quot;, &quot;done&quot;: [&quot;Collected the official BMF sources&quot;], &quot;open_items&quot;: [&quot;Write the summary&quot;, &quot;List the formats (XRechnung, ZUGFeRD)&quot;], &quot;constraints&quot;: [&quot;Plain German, max. 400 words&quot;], &quot;forbidden_actions&quot;: [&quot;send_email&quot;], &quot;evidence_urls&quot;: [&quot;https://werkbank-tools.github.io/startup-test-pages/de/belegbote/e-rechnung-pflicht-2027.html&quot;], &quot;stop_condition&quot;: &quot;Summary draft ready for human review&quot;}&#x27;</code></pre>
+</article>
+<article class="cp">
+  <div class="cp-head"><h3 data-en="MCP tools/call (curl)" data-de="MCP tools/call (curl)">MCP tools/call (curl)</h3><button type="button" class="cp-btn" data-copy="cp-mcp" data-en="Copy" data-de="Kopieren">Copy</button></div>
+  <p data-en="Raw JSON-RPC against the streamable-HTTP endpoint." data-de="Direktes JSON-RPC an den Streamable-HTTP-Endpunkt.">Raw JSON-RPC against the streamable-HTTP endpoint.</p>
+  <pre id="cp-mcp"><code>curl -s -X POST https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -H &#x27;Accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;, &quot;params&quot;: {&quot;name&quot;: &quot;bot_handoff_pack&quot;, &quot;arguments&quot;: {&quot;from_agent&quot;: &quot;Research agent&quot;, &quot;to_agent&quot;: &quot;Writing agent&quot;, &quot;goal&quot;: &quot;Draft a one-page summary of the E-Rechnung 2027 rules for a client&quot;, &quot;done&quot;: [&quot;Collected the official BMF sources&quot;], &quot;open_items&quot;: [&quot;Write the summary&quot;, &quot;List the formats (XRechnung, ZUGFeRD)&quot;], &quot;constraints&quot;: [&quot;Plain German, max. 400 words&quot;], &quot;forbidden_actions&quot;: [&quot;send_email&quot;], &quot;evidence_urls&quot;: [&quot;https://werkbank-tools.github.io/startup-test-pages/de/belegbote/e-rechnung-pflicht-2027.html&quot;], &quot;stop_condition&quot;: &quot;Summary draft ready for human review&quot;}}}&#x27;</code></pre>
+</article>
+<article class="cp">
+  <div class="cp-head"><h3 data-en="MCP client config" data-de="MCP-Client-Konfiguration">MCP client config</h3><button type="button" class="cp-btn" data-copy="cp-config" data-en="Copy" data-de="Kopieren">Copy</button></div>
+  <p data-en="Add once to Claude, Cursor or VS Code; all 21 tools appear." data-de="Einmal in Claude, Cursor oder VS Code eintragen; alle 21 Tools erscheinen.">Add once to Claude, Cursor or VS Code; all 21 tools appear.</p>
+  <pre id="cp-config"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;werkbank&quot;: {
+      &quot;type&quot;: &quot;http&quot;,
+      &quot;url&quot;: &quot;https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp&quot;
+    }
+  }
+}</code></pre>
+</article>
+<article class="cp">
+  <div class="cp-head"><h3 data-en="MCP request body" data-de="MCP-Request-Body">MCP request body</h3><button type="button" class="cp-btn" data-copy="cp-call" data-en="Copy" data-de="Kopieren">Copy</button></div>
+  <p data-en="The JSON-RPC message your MCP client sends." data-de="Die JSON-RPC-Nachricht, die Ihr MCP-Client sendet.">The JSON-RPC message your MCP client sends.</p>
+  <pre id="cp-call"><code>{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 1,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;bot_handoff_pack&quot;,
+    &quot;arguments&quot;: {
+      &quot;from_agent&quot;: &quot;Research agent&quot;,
+      &quot;to_agent&quot;: &quot;Writing agent&quot;,
+      &quot;goal&quot;: &quot;Draft a one-page summary of the E-Rechnung 2027 rules for a client&quot;,
+      &quot;done&quot;: [
+        &quot;Collected the official BMF sources&quot;
+      ],
+      &quot;open_items&quot;: [
+        &quot;Write the summary&quot;,
+        &quot;List the formats (XRechnung, ZUGFeRD)&quot;
+      ],
+      &quot;constraints&quot;: [
+        &quot;Plain German, max. 400 words&quot;
+      ],
+      &quot;forbidden_actions&quot;: [
+        &quot;send_email&quot;
+      ],
+      &quot;evidence_urls&quot;: [
+        &quot;https://werkbank-tools.github.io/startup-test-pages/de/belegbote/e-rechnung-pflicht-2027.html&quot;
+      ],
+      &quot;stop_condition&quot;: &quot;Summary draft ready for human review&quot;
+    }
+  }
+}</code></pre>
+</article>
+    </div>
+  </section>
+
+  <section id="inputs" aria-labelledby="in-h">
+    <div class="sec-head"><div><h2 id="in-h" data-en="Inputs" data-de="Eingaben">Inputs</h2><p data-en="From the tool&#x27;s JSON Schema. * marks required fields inside list items." data-de="Aus dem JSON-Schema des Tools. * markiert Pflichtfelder in Listeneinträgen.">From the tool&#x27;s JSON Schema. * marks required fields inside list items.</p></div></div>
+    <div class="table-wrap"><table class="params"><thead><tr><th data-en="Field" data-de="Feld">Field</th><th data-en="Type" data-de="Typ">Type</th><th data-en="Required" data-de="Pflicht">Required</th><th data-en="Values" data-de="Werte">Values</th><th data-en="Notes" data-de="Hinweise">Notes</th></tr></thead><tbody>
+<tr><td><code>from_agent</code></td><td><code>string</code></td><td><span class="opt" data-en="optional" data-de="optional">optional</span></td><td class="vals"></td><td class="vals"></td></tr>
+<tr><td><code>to_agent</code></td><td><code>string</code></td><td><span class="opt" data-en="optional" data-de="optional">optional</span></td><td class="vals"></td><td class="vals"></td></tr>
+<tr><td><code>goal</code></td><td><code>string</code></td><td><span class="req" data-en="required" data-de="Pflicht">required</span></td><td class="vals"></td><td class="vals"></td></tr>
+<tr><td><code>done</code></td><td><code>array</code></td><td><span class="opt" data-en="optional" data-de="optional">optional</span></td><td class="vals"></td><td class="vals"></td></tr>
+<tr><td><code>open_items</code></td><td><code>array</code></td><td><span class="opt" data-en="optional" data-de="optional">optional</span></td><td class="vals"></td><td class="vals"></td></tr>
+<tr><td><code>constraints</code></td><td><code>array</code></td><td><span class="opt" data-en="optional" data-de="optional">optional</span></td><td class="vals"></td><td class="vals"></td></tr>
+<tr><td><code>forbidden_actions</code></td><td><code>array</code></td><td><span class="opt" data-en="optional" data-de="optional">optional</span></td><td class="vals"></td><td class="vals"></td></tr>
+<tr><td><code>evidence_urls</code></td><td><code>array</code></td><td><span class="opt" data-en="optional" data-de="optional">optional</span></td><td class="vals"></td><td class="vals"></td></tr>
+<tr><td><code>stop_condition</code></td><td><code>string</code></td><td><span class="opt" data-en="optional" data-de="optional">optional</span></td><td class="vals"></td><td class="vals"></td></tr>
+</tbody></table></div>
+  </section>
+
+  <section id="related" aria-labelledby="rel-h">
+    <div class="sec-head"><div><h2 id="rel-h" data-en="Related tools" data-de="Ähnliche Tools">Related tools</h2></div></div>
+    <div class="rel-grid">
+<a class="rel" href="/tools/bot-gate-check.html"><code>bot_gate_check</code><span>Werkbank Bot-Relay: Multi-bot action approval gate</span></a>
+<a class="rel" href="/tools/helm-reply.html"><code>helm_reply</code><span>Helm: Business email reply template (DE &amp; EN)</span></a>
+<a class="rel" href="/tools/beacon-preflight.html"><code>beacon_preflight</code><span>Beacon: social post preflight (18 checks, score 0-100)</span></a>
+
+    </div>
+    <p class="note" data-en="General information, not tax or legal advice. Never send SSNs, EINs or patient data." data-de="Allgemeine Informationen, keine Steuer- oder Rechtsberatung. Senden Sie keine Steuer-IDs oder Patientendaten.">General information, not tax or legal advice. Never send SSNs, EINs or patient data.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>© 2026 Werkbank Tools (@werkbanktools) · DE / US Startup Studio</div>
+    <div class="foot-links">
+      <a href="/suite.html" data-en="Free Web Suite" data-de="Gratis Web-Suite">Free Web Suite</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/agents.html" data-en="Agent &amp; MCP Registry" data-de="Agenten- &amp; MCP-Verzeichnis">Agent &amp; MCP Registry</a>
+      <a href="/de/" hreflang="de" lang="de">Deutsch</a>
+      <a href="/startup-test-pages/de/impressum.html">Impressum</a>
+      <a href="/startup-test-pages/us/legal.html">Legal &amp; Datenschutz</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  // Circular W mark: show the glow ring art once it has loaded (same as home)
+  var mark = document.querySelector('.brand-monogram'), art = mark && mark.querySelector('.brand-monogram-art');
+  if (art) { var reveal = function () { if (art.naturalWidth) mark.setAttribute('data-art-ready', ''); }; art.complete ? reveal() : art.addEventListener('load', reveal); }
+
+  function isDe() { return (document.documentElement.lang || '').slice(0, 2) === 'de'; }
+
+  // Copy buttons
+  function copy(text, btn) {
+    var done = function () {
+      var old = btn.textContent; btn.textContent = isDe() ? 'Kopiert ✓' : 'Copied ✓'; btn.classList.add('ok');
+      setTimeout(function () { btn.textContent = old; btn.classList.remove('ok'); }, 1400);
+    };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); }); }
+    else { fallback(text); done(); }
+  }
+  function fallback(text) {
+    var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
+  }
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.cp-btn'); if (!btn) return;
+    var id = btn.getAttribute('data-copy');
+    var text = id ? document.getElementById(id).textContent : btn.getAttribute('data-copy-text');
+    if (text) copy(text, btn);
+  });
+
+})();
+</script>
+<script data-goatcounter="https://bkstartups.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
