@@ -200,7 +200,7 @@
 
   /* Hero */
   .hero {
-    padding: 64px 0 52px;
+    padding: 16px 0 34px;
     border-bottom: 2px solid var(--stahl);
   }
   .hero h1 {
@@ -497,12 +497,12 @@ html[data-wb-mode="agent"] main > .wrap > section:not(.v2-agent-shell) { display
 html:not([data-wb-mode="agent"]) .v2-agent-shell { display: none !important; }
 
 /* V2 Hero + Live Interactive Workbench */
-.hero-v2 { padding: 44px 0 42px; border-bottom: 2px solid var(--stahl); }
+.hero-v2 { padding: 14px 0 30px; border-bottom: 2px solid var(--stahl); }
 .hero-v2-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
   gap: 28px;
-  align-items: center;
+  align-items: start;
 }
 @media (max-width: 960px) { .hero-v2-grid { grid-template-columns: 1fr; } }
 .hero-v2 h1 {
@@ -510,7 +510,7 @@ html:not([data-wb-mode="agent"]) .v2-agent-shell { display: none !important; }
   font-weight: 900;
   line-height: 1.05;
   letter-spacing: -0.025em;
-  margin: 14px 0 14px;
+  margin: 10px 0 12px;
 }
 .hero-v2 h1 .accent { color: var(--orange); }
 .hero-v2-sub {
@@ -628,7 +628,7 @@ html:not([data-wb-mode="agent"]) .v2-agent-shell { display: none !important; }
 
 /* Agent Terminal Shell */
 .v2-agent-shell {
-  padding: 36px 0 48px;
+  padding: 16px 0 36px;
   border-bottom: 2px solid var(--stahl);
   font-family: Menlo, "DejaVu Sans Mono", ui-monospace, monospace;
 }
