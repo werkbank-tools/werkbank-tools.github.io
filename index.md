@@ -34,7 +34,6 @@ Helm Mail and eng work as one flow: your chief of staff takes the job, eng build
 
 Today: eng's email bridge works in the free Mac app. Send yourself a task with [ENG] in the subject. The hand-off from Helm Mail is planned. Pictures show example data.
 
-[See Helm Mail](#app-helm-mail) · [Get eng free](https://github.com/werkbank-tools/eng/releases/latest)
 
 ## Our apps at a glance
 
@@ -104,7 +103,6 @@ Queue a task in plain words. eng builds it on its own git branch, runs your test
 - Commits locally and never pushes. Nothing is sent to us.
 - Needs a coding agent on your Mac, for example goose or opencode.
 
-[Get eng for Mac](https://github.com/werkbank-tools/eng/releases/latest) · [Try eng Lite](https://werkbank-tools.github.io/suite.html#enge)
 
 ### Startup CFO
 
@@ -171,12 +169,12 @@ The web tools are free, and so is the eng download. Paid plans start with your c
 
 Free
 
-### Free web suite + eng download
+### Free web suite (browser tools)
 
 $0 forever
 
 - Helm, eng, Beacon Post-Maxer and CFO Lite in your browser
-- The eng core app for Mac: free download
+- eng Lite in the browser (Free Web Suite — not a Mac download)
 - Every free tool and guide in the list below
 - No account needed to start
 
@@ -294,7 +292,6 @@ A Mac assistant that handles tasks across your mail, calendar and files, only wi
 
 [Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
-[eng for Mac](https://github.com/werkbank-tools/eng/releases/latest)Free · download
 
 Describe what you want and eng builds it, tests it and fixes problems on its own. The Mac app is a free download, and the browser version is free too (eng Lite). eng Pro adds overnight runs and automatic rollback and comes with the $30/mo Chief of Staff + eng bundle.
 

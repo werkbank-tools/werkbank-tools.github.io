@@ -1,705 +1,214 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-wb-type-default="fraktur">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Werkbank Free Web Suite — Helm, eng, Beacon &amp; Startup CFO Lite</title>
-<meta name="description" content="100% free browser-based startup suite from Werkbank. Bring your own API key (Gemini, OpenAI, Claude, or local Ollama) or use zero-key Startup CFO and Post-Maxer tools." />
-<meta name="theme-color" content="#000000" />
-<!-- bd:head -->
-<link rel="canonical" href="https://werkbank-tools.github.io/suite.html" />
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="alternate" type="text/plain" href="https://werkbank-tools.github.io/llms.txt" title="llms.txt" />
-<link rel="alternate" type="text/markdown" href="https://werkbank-tools.github.io/suite.md" title="Markdown" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://werkbank-tools.github.io/#org", "name": "Werkbank", "alternateName": "Werkbank Tools", "slogan": "Use our tools free", "url": "https://werkbank-tools.github.io/", "description": "Startup studio building tools for Germany and the US.", "sameAs": ["https://x.com/werkbanktools", "https://github.com/werkbank-tools"]}, {"@type": "WebPage", "url": "https://werkbank-tools.github.io/suite.html", "name": "Werkbank Free Web Suite", "inLanguage": "en", "isPartOf": {"@id": "https://werkbank-tools.github.io/#site"}}, {"@type": "WebApplication", "name": "Helm Lite", "url": "https://werkbank-tools.github.io/suite.html#helm", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "inLanguage": ["en", "de"], "description": "Command hub: route tasks across engineering, marketing and finance in plain English or German. Bring your own SI key.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://werkbank-tools.github.io/#org"}}, {"@type": "WebApplication", "name": "eng Lite", "url": "https://werkbank-tools.github.io/suite.html#enge", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "inLanguage": ["en", "de"], "description": "Code builder with live HTML/CSS/JS preview and file export, in the browser. Bring your own SI key.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://werkbank-tools.github.io/#org"}}, {"@type": "WebApplication", "name": "Beacon Post-Maxer Lite", "url": "https://werkbank-tools.github.io/suite.html#beacon", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "inLanguage": ["en", "de"], "description": "Bilingual DE/EN post scorer: 18 rules, 0 to 100, no key needed; writes DE + EN pairs with your key.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://werkbank-tools.github.io/#org"}}, {"@type": "WebApplication", "name": "Startup CFO Lite", "url": "https://werkbank-tools.github.io/suite.html#cfo", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "inLanguage": ["en", "de"], "description": "Runway, burn, hiring and pricing simulator with a printable one-page PDF. No key, no login.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://werkbank-tools.github.io/#org"}}]}</script>
-<!-- /bd:head -->
-<style>
-  :root {
-    --orange: #F28C28;
-    --orange-hi: #ff9f40;
-    --black: #000000;
-    --graphit: #0A0B0D;
-    --graphit-2: #111317;
-    --stahl: #22262E;
-    --zink: #A8B0BC;
-    --kreide: #F5F7FA;
-    --rost: #120D08;
-    --green: #4DB87A;
-    --green-deep: #0E1B14;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-    background: var(--black);
-    color: var(--kreide);
-    line-height: 1.5;
-  }
-  a { color: var(--orange); text-decoration: none; }
-  .topbar {
-    position: sticky; top: 0; z-index: 40;
-    background: #050608;
-    border-bottom: 2px solid var(--stahl);
-    padding: 10px 20px;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 15px; letter-spacing: 0.05em; color: var(--kreide); }
-  .brand-slogan { font-size: 12px; font-weight: 700; color: var(--orange); letter-spacing: 0.02em; padding-left: 10px; border-left: 2px solid var(--stahl); }
-  @media (max-width: 640px) { .brand { flex-wrap: wrap; row-gap: 2px; } .brand-slogan { flex-basis: 100%; border-left: 0; padding-left: 15px; } }
-  .stripe { width: 5px; height: 20px; background: var(--orange); border-radius: 2px; }
-  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tab {
-    background: var(--graphit); color: var(--zink); border: 1px solid var(--stahl);
-    padding: 7px 13px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-  }
-  .tab.active { background: var(--orange); color: var(--rost); border-color: var(--orange); font-weight: 800; }
-  .keybar {
-    background: var(--graphit);
-    border-bottom: 2px solid var(--stahl);
-    padding: 10px 20px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    font-size: 12.5px;
-  }
-  .keybar-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  select, input[type="password"], input[type="text"], textarea {
-    background: var(--black); color: var(--kreide); border: 1px solid var(--stahl);
-    border-radius: 6px; padding: 7px 10px; font-size: 13px; font-family: inherit;
-  }
-  select:focus, input:focus, textarea:focus { outline: none; border-color: var(--orange); }
-  .btn {
-    background: var(--orange); color: var(--rost); border: none;
-    padding: 8px 14px; border-radius: 6px; font-weight: 800; font-size: 12.5px; cursor: pointer;
-  }
-  .btn:hover { background: var(--orange-hi); }
-  .btn-ghost {
-    background: transparent; color: var(--kreide); border: 1px solid var(--stahl);
-    padding: 7px 12px; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;
-  }
-  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
-  .chip-free {
-    display: inline-flex; align-items: center; background: var(--green-deep); color: var(--green);
-    border: 1px solid rgba(77, 184, 122, 0.35); padding: 2px 8px; border-radius: 999px;
-    font-size: 11px; font-weight: 800; text-transform: uppercase;
-  }
-  .main { max-width: 1280px; margin: 0 auto; padding: 22px 20px 60px; }
-  .pane { display: none; }
-  .pane.active { display: block; }
-  .split-2 { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 16px; }
-  @media (max-width: 900px) { .split-2 { grid-template-columns: 1fr; } }
-  .card {
-    background: var(--graphit); border: 2px solid var(--stahl); border-radius: 10px; padding: 18px;
-    display: flex; flex-direction: column; gap: 12px;
-  }
-  .stream {
-    background: var(--black); border: 1px solid var(--stahl); border-radius: 8px;
-    padding: 12px; min-height: 280px; max-height: 440px; overflow-y: auto;
-    display: flex; flex-direction: column; gap: 8px; font-size: 13px;
-  }
-  .msg { padding: 9px 11px; border-radius: 8px; background: var(--graphit); border: 1px solid var(--stahl); white-space: pre-wrap; }
-  .msg.user { align-self: flex-end; max-width: 90%; border-color: var(--orange); }
-  .log-line { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--zink); border-left: 2px solid var(--orange); padding-left: 8px; }
-  .log-line.ok { border-left-color: var(--green); color: #b7e4c7; }
-  .preview-frame { width: 100%; height: 420px; border: 1px solid var(--stahl); border-radius: 8px; background: #fff; }
-  .score-badge { font-size: 24px; font-weight: 900; color: var(--orange); }
-  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .kpi-box { background: var(--black); border: 1px solid var(--stahl); border-radius: 8px; padding: 14px; text-align: center; }
-  .kpi-val { font-size: 24px; font-weight: 900; color: var(--orange); }
-  .kpi-lbl { font-size: 11px; color: var(--zink); text-transform: uppercase; margin-top: 3px; }
-  .slider-row label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
-  .slider-row input[type="range"] { width: 100%; accent-color: var(--orange); }
-  .upgrade-bar {
-    margin-top: 22px; background: var(--graphit-2); border: 2px solid var(--orange); border-radius: 10px;
-    padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-  }
-  @media print {
-    .topbar, .keybar, .upgrade-bar, .no-print { display: none !important; }
-    body { background: #fff; color: #111; }
-    .card { border: 1px solid #ccc; background: #fff; color: #111; }
-    .kpi-box { background: #f8f8f8; border-color: #ccc; }
-    .kpi-val { color: #b45309; }
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Werkbank Free Web Suite — 4 Working Browser Tools</title>
+<meta name="description" content="Startup CFO Lite, Beacon Post-Maxer Lite, Helm Lite, and eng Lite (browser HTML builder — not a Mac download).">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="en_US">
-<meta property="og:site_name" content="Werkbank">
-<meta property="og:title" content="Werkbank Free Web Suite — Helm, eng, Beacon &amp; Startup CFO Lite">
-<meta property="og:description" content="100% free browser-based startup suite from Werkbank. Bring your own API key (Gemini, OpenAI, Claude, or local Ollama) or use zero-key Startup CFO and Post-Maxer tools.">
-<meta property="og:url" content="https://werkbank-tools.github.io/suite.html">
-<meta property="og:image" content="https://werkbank-tools.github.io/assets/og/suite.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Werkbank Free Web Suite: Helm Lite, eng Lite, Beacon Lite and Startup CFO Lite in your browser.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@werkbanktools">
-<meta name="twitter:image" content="https://werkbank-tools.github.io/assets/og/suite.png">
-<script src="/assets/wb-i18n.js"></script>
-<script src="/assets/wb-lang.js"></script>
+<meta property="og:title" content="Werkbank Free Web Suite — 4 Working Browser Tools">
+<meta property="og:description" content="Working browser tools with truthful per-tool privacy badges. No desktop downloads.">
+<meta property="og:image" content="assets/og/werkbank-og-en.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-180.png">
+<link rel="stylesheet" href="assets/wb-type/wb-type.css">
+<link rel="stylesheet" href="assets/wb-brand.css">
+<script src="assets/wb-type/wb-type.js"></script>
+<script src="assets/wb-shell.js" defer></script>
+<style>
+:root { --wb-w-mask: url('assets/brand/schwabacher/werkbank-w-schwabacher-white-mask-384.png'); }
+.suite-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+.suite-tab { background:var(--graphit); color:var(--zink); border:2px solid var(--stahl); border-radius:8px; padding:10px 16px; font-weight:800; font-size:13.5px; cursor:pointer; }
+.suite-tab.active { background:var(--orange); color:var(--rost); border-color:var(--orange); }
+.suite-panel { display:none; background:var(--graphit); border:2px solid var(--stahl); border-left:4px solid var(--orange); border-radius:12px; padding:22px; }
+.suite-panel.active { display:block; }
+.field-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:12px; margin:14px 0; }
+.field label { display:block; font-size:12px; font-weight:700; color:var(--zink); margin-bottom:4px; }
+.field input, .field textarea { width:100%; background:#000; color:var(--kreide); border:1.5px solid var(--stahl); border-radius:8px; padding:10px; font-size:14px; font-family:inherit; }
+.result-box { background:#000; border:1.5px solid var(--stahl); border-radius:10px; padding:14px; margin-top:14px; }
+.notice-banner { background:#1A1208; border:1.5px solid var(--orange); border-radius:8px; padding:10px 14px; font-size:13px; color:#FFD5A8; margin-bottom:14px; }
+</style>
 </head>
 <body>
-
-<div class="topbar">
-  <a class="brand" href="/"><span class="stripe"></span><h1 style="font:inherit;margin:0;display:inline;letter-spacing:inherit">WERKBANK FREE SUITE</h1><span class="brand-slogan">Use our tools free</span></a>
-  <div class="tabs">
-    <button type="button" class="tab active" data-pane="helm">1 · Helm Lite</button>
-    <button type="button" class="tab" data-pane="enge">2 · eng Lite</button>
-    <button type="button" class="tab" data-pane="beacon">3 · Beacon Post-Maxer</button>
-    <button type="button" class="tab" data-pane="cfo">4 · Startup CFO Lite</button>
-  </div>
-  <a href="/#pricing" class="btn-ghost">Plans &amp; prices →</a>
-</div>
-
-<div class="keybar" style="flex-direction:column;align-items:stretch;gap:12px;padding:14px 20px">
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;max-width:1240px;margin:0 auto;width:100%">
-    <div style="background:var(--black);border:1px solid var(--stahl);border-radius:8px;padding:10px 12px;font-size:12.5px">
-      <strong style="color:var(--orange);display:block;margin-bottom:2px">1 · No Download Needed</strong>
-      <span style="color:var(--zink)">Runs right here in your browser. Nothing is stored on Werkbank servers.</span>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="wb-header">
+  <div class="wrap wb-nav">
+    <div class="wb-brand">
+      <span class="brand-stripe" aria-hidden="true"></span>
+      <button type="button" class="brand-monogram" data-mark-color="white" aria-pressed="false" aria-label="Werkbank mark">
+        <img class="brand-monogram-art" src="assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-512.png" alt="" width="77" height="77">
+        <i aria-hidden="true"></i>
+      </button>
+      <a class="brand-home" href="index.html">WERKBANK</a>
     </div>
-    <div style="background:var(--black);border:1px solid var(--stahl);border-radius:8px;padding:10px 12px;font-size:12.5px">
-      <strong style="color:var(--orange);display:block;margin-bottom:2px">2 · Try Instantly (Zero Key)</strong>
-      <span style="color:var(--zink)">Startup CFO, Beacon Scorer, and all 1-click examples work immediately.</span>
-    </div>
-    <div style="background:var(--black);border:1px solid var(--stahl);border-radius:8px;padding:10px 12px;font-size:12.5px">
-      <strong style="color:var(--orange);display:block;margin-bottom:2px">3 · Plug In Your Own SI</strong>
-      <span style="color:var(--zink)">Paste a Gemini, OpenAI, or local Ollama key below for custom SI runs.</span>
-    </div>
-  </div>
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:1240px;margin:0 auto;width:100%;padding-top:8px;border-top:1px solid var(--stahl)">
-    <div>
-      <span class="chip-free">✓ 100% Client-Side · $0 Forever</span>
-      <span style="color:var(--zink);margin-left:8px">Optional SI Key (saved only in your browser):</span>
-    </div>
-    <div class="keybar-controls">
-      <select id="providerSel" aria-label="SI Provider">
-        <option value="gemini">Gemini API</option>
-        <option value="openai">OpenAI API</option>
-        <option value="ollama">Local Ollama (localhost:11434)</option>
-      </select>
-      <input type="password" id="apiKeyInput" aria-label="Your SI API key (optional)" placeholder="Paste your API key (optional)…" style="width:240px" />
-      <button type="button" class="btn" id="saveKeyBtn">Save Locally</button>
-      <span id="keyStatus" style="font-size:12px;color:var(--green)"></span>
-    </div>
-  </div>
-</div>
-
-<main class="main">
-  <!-- 1. HELM LITE -->
-  <section id="pane-helm" class="pane active">
-    <div class="card" style="border-left:4px solid var(--orange);margin-bottom:14px">
-      <div>
-        <span class="chip-free">Web Chief of Staff</span>
-        <h2 style="font-size:20px;margin-top:6px">Helm Lite — Tell Your Chief of Staff What You Want</h2>
-        <p style="font-size:13.5px;color:var(--zink);margin-top:4px"><b style="color:var(--orange)">Step 1:</b> Click a 1-click example below or type any startup goal. · <b style="color:var(--orange)">Step 2:</b> Helm plans your steps or opens the right tool (eng, Beacon, or CFO). · <b style="color:var(--orange)">Step 3:</b> Add your own API key above for custom SI answers.</p>
+    <nav class="wb-nav-links" aria-label="Primary">
+      <a href="index.html#tools">Tools</a>
+      <a href="suite.html" aria-current="page">Web Suite</a>
+      <a href="links/index.html">Instagram Links</a>
+      <a href="agents.html">Agents</a>
+      <div class="wb-controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="de">DE</button>
+        </div>
+        <div class="lang-switch wb-font-switch" role="group" aria-label="Typography style">
+          <button type="button" class="lang-btn" data-wb-type-value="standard" aria-pressed="false">W</button>
+          <button type="button" class="lang-btn" data-wb-type-value="fraktur" aria-pressed="true"><span style="font-family:'WerkbankSchwabacher',serif">W</span></button>
+        </div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <span style="font-size:12px;color:var(--zink);font-weight:700">1-Click Examples:</span>
-        <button type="button" class="btn-ghost" onclick="document.getElementById('helmInput').value='Plan my startup launch week';document.getElementById('helmSendBtn').click()">Plan my launch week</button>
-        <button type="button" class="btn-ghost" onclick="document.getElementById('helmInput').value='Check my startup runway';document.getElementById('helmSendBtn').click()">Check my runway (CFO)</button>
-        <button type="button" class="btn-ghost" onclick="document.getElementById('helmInput').value='Score my launch post in Beacon';document.getElementById('helmSendBtn').click()">Score a post (Beacon)</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wb-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="chip chip-use-now">4 verified browser tools</span>
+          <h1 style="font-size:clamp(26px,4vw,38px);font-weight:900;margin-top:8px" data-i18n-en="Werkbank Free Web Suite" data-i18n-de="Werkbank Kostenlose Web-Suite">Werkbank Free Web Suite</h1>
+          <p data-i18n-en="Unified Werkbank header, truthful per-tool privacy badges, and working browser utilities. No desktop downloads." data-i18n-de="Einheitlicher Werkbank-Header, ehrliche Datenschutz-Hinweise pro Tool und funktionierende Browser-Tools. Keine App-Downloads.">Unified Werkbank header, truthful per-tool privacy badges, and working browser utilities. No desktop downloads.</p>
+        </div>
       </div>
-    </div>
-    <div class="card">
-      <div class="stream" id="helmStream">
-        <div class="log-line ok">Helm Lite ready · Click any 1-click example above or type your own goal below.</div>
+
+      <div class="suite-tabs" role="tablist">
+        <button type="button" class="suite-tab active" data-tab="cfo" role="tab" aria-selected="true">Startup CFO Lite</button>
+        <button type="button" class="suite-tab" data-tab="beacon" role="tab" aria-selected="false">Beacon Post-Maxer Lite</button>
+        <button type="button" class="suite-tab" data-tab="helm" role="tab" aria-selected="false">Helm Lite</button>
+        <button type="button" class="suite-tab" data-tab="eng" role="tab" aria-selected="false">eng Lite (Browser)</button>
       </div>
-      <div style="display:flex;gap:8px">
-        <input type="text" id="helmInput" aria-label="Tell Helm Lite what to do" placeholder="Tell Helm Lite what to plan, build, or check…" style="flex:1" />
-        <button type="button" class="btn" id="helmSendBtn">Ask Helm →</button>
+
+      <div id="panel-cfo" class="suite-panel active">
+        <div class="wb-card-top">
+          <span class="wb-card-for">For founders &amp; operators · Produces runway &amp; break-even math</span>
+          <span class="chip chip-use-now">Use now · 100% on your device · No signup</span>
+        </div>
+        <h2 style="margin:6px 0">Startup CFO Lite</h2>
+        <div class="field-grid">
+          <div class="field"><label for="cfo-cash">Cash on hand ($ / €)</label><input id="cfo-cash" type="number" value="48000"></div>
+          <div class="field"><label for="cfo-rev">Monthly revenue</label><input id="cfo-rev" type="number" value="6500"></div>
+          <div class="field"><label for="cfo-burn">Monthly expenses</label><input id="cfo-burn" type="number" value="10500"></div>
+        </div>
+        <button type="button" class="btn" id="cfo-calc">Calculate runway</button>
+        <div class="result-box" id="cfo-out">Net burn: <strong>4,000 / mo</strong> · Estimated runway: <strong>12.0 months</strong> · Revenue needed to break even: <strong>+4,000 / mo</strong>.</div>
+      </div>
+
+      <div id="panel-beacon" class="suite-panel">
+        <div class="wb-card-top">
+          <span class="wb-card-for">For marketers &amp; small businesses · Produces 18-rule post score</span>
+          <span class="chip chip-use-now">Use now · Scorer local; optional AI uses BYO key</span>
+        </div>
+        <h2 style="margin:6px 0">Beacon Post-Maxer Lite</h2>
+        <div class="field"><label for="beacon-text">Draft social post (checked locally in your browser)</label><textarea id="beacon-text" rows="4">Need a clean Kfz repair quote in 2 minutes? Try our free browser calculator — no signup, prints straight to PDF.</textarea></div>
+        <button type="button" class="btn" id="beacon-score" style="margin-top:10px">Score draft</button>
+        <div class="result-box" id="beacon-out">Click <strong>Score draft</strong> to run the local hook, clarity, length, and verb-CTA check.</div>
+      </div>
+
+      <div id="panel-helm" class="suite-panel">
+        <div class="wb-card-top">
+          <span class="wb-card-for">For founders · Produces structured daily priority brief</span>
+          <span class="chip chip-use-now">Use now · Browser tool · BYO API key or Ollama</span>
+        </div>
+        <h2 style="margin:6px 0">Helm Lite</h2>
+        <div class="notice-banner">Privacy note: Helm Lite runs in your browser without a Werkbank account. If you connect Gemini or OpenAI with your own API key, prompts are sent directly to that provider.</div>
+        <div class="field"><label for="helm-notes">Today's 3 priorities (one per line)</label><textarea id="helm-notes" rows="4">Approve website preview
+Review bilingual Beacon draft
+Decide on GitHub v1.0.1 release</textarea></div>
+        <button type="button" class="btn" id="helm-format" style="margin-top:10px">Generate structured brief</button>
+        <div class="result-box" id="helm-out">Click <strong>Generate structured brief</strong> to structure your list locally.</div>
+      </div>
+
+      <div id="panel-eng" class="suite-panel">
+        <div class="wb-card-top">
+          <span class="wb-card-for">For makers · Produces sandboxed HTML/CSS/JS preview &amp; export</span>
+          <span class="chip chip-use-now">Use now · Browser tool · Not a Mac download</span>
+        </div>
+        <h2 style="margin:6px 0">eng Lite — Browser HTML Builder</h2>
+        <div class="notice-banner"><strong>Browser tool only (not a Mac app download):</strong> Edit or paste HTML below to preview inside a sandboxed iframe and export a single .html file. Optional AI generation requires your own API key.</div>
+        <div class="field"><label for="eng-code">Single-file HTML snippet</label><textarea id="eng-code" rows="5">&lt;h2 style="font-family:sans-serif;color:#F28C28"&gt;Werkbank eng Lite Sandbox&lt;/h2&gt;&lt;p style="font-family:sans-serif"&gt;Working browser preview — zero downloads.&lt;/p&gt;</textarea></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button type="button" class="btn" id="eng-run">Render preview</button>
+          <button type="button" class="btn-ghost" id="eng-dl">Download .html file</button>
+        </div>
+        <iframe id="eng-frame" title="eng Lite sandboxed preview" sandbox="allow-scripts" style="width:100%;height:170px;border:1.5px solid var(--stahl);border-radius:8px;background:#fff;margin-top:12px"></iframe>
       </div>
     </div>
   </section>
-
-  <!-- 2. ENGE LITE -->
-  <section id="pane-enge" class="pane">
-    <div class="card" style="border-left:4px solid var(--orange);margin-bottom:14px">
-      <span class="chip-free">Web Code Builder</span>
-      <h2 style="font-size:20px;margin-top:4px">eng Lite — Build &amp; Preview a Web Page in Seconds</h2>
-      <p style="font-size:13.5px;color:var(--zink)"><b style="color:var(--orange)">Step 1:</b> Describe any page or widget below (with your API key in the top bar). · <b style="color:var(--orange)">Step 2:</b> Watch it render live on the right. · <b style="color:var(--orange)">Step 3:</b> Click <b>Export HTML</b> to download a ready-to-host file.</p>
-    </div>
-    <div class="split-2">
-      <div class="card">
-        <h3 style="font-size:16px">eng Lite — Prompt &amp; Ops Log</h3>
-        <div class="stream" id="engeStream">
-          <div class="log-line ok">eng Lite sandbox ready · Describe what to build below and click Generate &amp; Preview.</div>
-        </div>
-        <textarea id="engePrompt" aria-label="Describe what eng Lite should build" rows="3" placeholder="Example: Build a dark pricing calculator for a B2B SaaS with 3 tiers…"></textarea>
-        <div style="display:flex;gap:8px">
-          <button type="button" class="btn" id="engeBuildBtn" style="flex:1">1 · Generate &amp; Preview</button>
-          <button type="button" class="btn-ghost" id="engeExportBtn">2 · Export HTML</button>
-        </div>
-      </div>
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <h3 style="font-size:16px">Live Tool Preview Window</h3>
-          <span class="chip-free">Sandboxed</span>
-        </div>
-        <iframe id="engePreview" class="preview-frame" sandbox="allow-scripts" title="eng Lite Live Preview"></iframe>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. BEACON / POST-MAXER LITE -->
-  <section id="pane-beacon" class="pane">
-    <div class="card" style="border-left:4px solid var(--orange);margin-bottom:14px">
-      <span class="chip-free">Bilingual CMO · Zero Key Needed for Scorer</span>
-      <h2 style="font-size:20px;margin-top:4px">Beacon Post-Maxer Lite — Fix Weak Posts &amp; Ship in EN + DE</h2>
-      <p style="font-size:13.5px;color:var(--zink)"><b style="color:var(--orange)">Step 1:</b> Click a sample button below or paste your draft. · <b style="color:var(--orange)">Step 2:</b> Click <b>Score Draft</b> for an instant 0–100 score from 18 preflight checks, R1–R18 (no key required). · <b style="color:var(--orange)">Step 3:</b> Click <b>SI Bilingual EN + DE Rewrite</b> to polish both languages.</p>
-    </div>
-    <div class="split-2">
-      <div class="card">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <span style="font-size:12px;color:var(--zink);font-weight:700">1-Click Samples:</span>
-          <button type="button" class="btn-ghost" onclick="document.getElementById('beaconDraft').value='In today\'s fast-paced world, we are thrilled to unleash a game-changer that will revolutionize your synergy! #si #startup #growth #hustle #tech #innovation';document.getElementById('beaconScoreBtn').click()">Weak SI-Slop Post</button>
-          <button type="button" class="btn-ghost" onclick="document.getElementById('beaconDraft').value='Stop paying $200/month to click between 5 SI tabs. We opened all 4 Werkbank startup tools free in your browser—zero signup, zero server lock-in.';document.getElementById('beaconScoreBtn').click()">Strong Founder Post</button>
-        </div>
-        <textarea id="beaconDraft" aria-label="Your social post draft" rows="6" placeholder="Paste your X, Instagram, or LinkedIn draft here…"></textarea>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0">
-          <label style="font-size:12px;color:var(--zink);font-weight:700">Platform<select id="beaconPlatform" style="width:100%"><option value="x">X</option><option value="instagram">Instagram</option><option value="linkedin">LinkedIn</option><option value="facebook">Facebook</option></select></label>
-          <label style="font-size:12px;color:var(--zink);font-weight:700">Language<select id="beaconLang" style="width:100%"><option value="auto">Auto</option><option value="en">English</option><option value="de">Deutsch</option></select></label>
-          <label style="font-size:12px;color:var(--zink);font-weight:700">Keyword (optional)<input type="text" id="beaconKeyword" placeholder="e.g. runway" style="width:100%"></label>
-        </div>
-        <label style="font-size:12px;color:var(--zink);font-weight:700;display:flex;gap:6px;align-items:center;margin-bottom:4px"><input type="checkbox" id="beaconHasImage" style="width:auto"> Post has an image</label>
-        <textarea id="beaconAlt" aria-label="Image alt text (optional)" rows="2" placeholder="Image alt text (optional, 60–250 characters)"></textarea>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="btn" id="beaconScoreBtn">1 · Score Draft (Free · Instant)</button>
-          <button type="button" class="btn-ghost" id="beaconRewriteBtn">2 · SI Bilingual EN + DE Rewrite</button>
-        </div>
-      </div>
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <h3 style="font-size:16px">Preflight &amp; Bilingual Output</h3>
-          <span class="score-badge" id="beaconScoreOut">—/100</span>
-        </div>
-        <div class="stream" id="beaconFindings">
-          <div class="log-line">Click "Weak SI-Slop Post" or "Strong Founder Post" on the left to test instant 0–100 scoring.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. STARTUP CFO LITE -->
-  <section id="pane-cfo" class="pane">
-    <div class="card no-print" style="border-left:4px solid var(--orange);margin-bottom:14px">
-      <span class="chip-free">100% Free · Zero API Key Needed</span>
-      <h2 style="font-size:20px;margin-top:4px">Startup CFO Lite — Instant Runway &amp; Survival Simulator</h2>
-      <p style="font-size:13.5px;color:var(--zink)"><b style="color:var(--orange)">Step 1:</b> Pick a startup preset or drag the 5 sliders below. · <b style="color:var(--orange)">Step 2:</b> Watch your 24-month cash curve &amp; Default-Alive status update live. · <b style="color:var(--orange)">Step 3:</b> Click <b>Print / Save 1-Page PDF</b> for your board brief.</p>
-    </div>
-    <div class="split-2">
-      <div class="card no-print">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <span style="font-size:12px;color:var(--zink);font-weight:700">Presets:</span>
-          <button type="button" class="btn-ghost" onclick="document.getElementById('cfoCash').value=60000;document.getElementById('cfoBurn').value=4000;document.getElementById('cfoRev').value=2000;document.getElementById('cfoHires').value=0;document.getElementById('cfoGrowth').value=12;document.getElementById('cfoCash').dispatchEvent(new Event('input'))">Bootstrapped Solo</button>
-          <button type="button" class="btn-ghost" onclick="document.getElementById('cfoCash').value=450000;document.getElementById('cfoBurn').value=32000;document.getElementById('cfoRev').value=12000;document.getElementById('cfoHires').value=2;document.getElementById('cfoGrowth').value=10;document.getElementById('cfoCash').dispatchEvent(new Event('input'))">Seed Stage</button>
-          <button type="button" class="btn-ghost" onclick="document.getElementById('cfoCash').value=1500000;document.getElementById('cfoBurn').value=95000;document.getElementById('cfoRev').value=65000;document.getElementById('cfoHires').value=4;document.getElementById('cfoGrowth').value=8;document.getElementById('cfoCash').dispatchEvent(new Event('input'))">Scaling Team</button>
-        </div>
-        <div class="slider-row">
-          <label><span>Cash in Bank</span><span id="cfoLblCash">$250,000</span></label>
-          <input type="range" id="cfoCash" aria-label="Cash in bank" min="10000" max="3000000" step="10000" value="250000" />
-        </div>
-        <div class="slider-row">
-          <label><span>Monthly Gross Burn</span><span id="cfoLblBurn">$28,000/mo</span></label>
-          <input type="range" id="cfoBurn" aria-label="Monthly gross burn" min="1000" max="200000" step="1000" value="28000" />
-        </div>
-        <div class="slider-row">
-          <label><span>Current Monthly Revenue (MRR)</span><span id="cfoLblRev">$10,000/mo</span></label>
-          <input type="range" id="cfoRev" aria-label="Current monthly revenue (MRR)" min="0" max="200000" step="1000" value="10000" />
-        </div>
-        <div class="slider-row">
-          <label><span>Planned New Hires ($8k/mo each)</span><span id="cfoLblHires">1 hire</span></label>
-          <input type="range" id="cfoHires" aria-label="Planned new hires" min="0" max="15" step="1" value="1" />
-        </div>
-        <div class="slider-row">
-          <label><span>Monthly MRR Growth Rate</span><span id="cfoLblGrowth">10%/mo</span></label>
-          <input type="range" id="cfoGrowth" aria-label="Monthly MRR growth rate" min="0" max="35" step="1" value="10" />
-        </div>
-      </div>
-
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <h2 style="font-size:18px">Executive Runway Brief (Werkbank CFO Lite)</h2>
-          <button type="button" class="btn no-print" id="cfoPrintBtn">Print / Save 1-Page PDF</button>
-        </div>
-        <div class="kpi-row">
-          <div class="kpi-box"><div class="kpi-val" id="cfoOutRunway">9.6 mo</div><div class="kpi-lbl">Runway</div></div>
-          <div class="kpi-box"><div class="kpi-val" id="cfoOutBurn">$26k</div><div class="kpi-lbl">Net Burn / mo</div></div>
-          <div class="kpi-box"><div class="kpi-val" id="cfoOutStatus" style="font-size:18px;padding-top:4px">Raise Soon</div><div class="kpi-lbl">Status</div></div>
-        </div>
-        <div id="cfoChartWrap" style="background:var(--black);border:1px solid var(--stahl);border-radius:8px;padding:12px">
-          <svg id="cfoSvg" viewBox="0 0 520 150" style="width:100%;height:150px;display:block"></svg>
-        </div>
-        <p id="cfoAdvice" style="font-size:13.5px;color:var(--zink);background:var(--black);padding:12px;border-radius:8px;border-left:3px solid var(--orange)"></p>
-      </div>
-    </div>
-  </section>
-
-  <div class="upgrade-bar">
-    <div>
-      <strong>Want more than the browser?</strong>
-      <span style="color:var(--zink);font-size:13px;margin-left:6px">Paid plans start with Chief of Staff at $20/mo and go up to Pro at $249/mo; Enterprise starts at $2,500/mo, or run the whole stack under your own brand.</span>
-    </div>
-    <a href="/#pricing" class="btn">See plans &amp; prices →</a>
-  </div>
 </main>
 
-<!-- bd:agents -->
-<style>
-.bd-agents{max-width:1240px;margin:28px auto 28px;margin:34px 0 8px;border:2px solid var(--stahl);border-left:6px solid var(--orange);border-radius:10px;background:var(--graphit);padding:18px 20px}
-.bd-agents h2{font-size:19px;margin-bottom:6px;color:var(--kreide)}
-.bd-agents p{color:var(--zink);font-size:14px;margin-bottom:10px;max-width:none}
-.bd-agents ul{list-style:none;display:grid;gap:6px;font-size:13.5px}
-.bd-agents code{background:var(--black);border:1px solid var(--stahl);border-radius:5px;padding:1px 6px;color:var(--kreide);font-size:12.5px;word-break:break-all}
-.bd-agents .k{color:var(--orange);font-weight:800;margin-right:6px}
-</style>
-<section id="ai-agents" class="bd-agents" aria-labelledby="ai-agents-h">
-  <h2 id="ai-agents-h"><span data-l="en">For SI agents</span><span data-l="de">Für KI-Agenten</span></h2>
-  <p><span data-l="en">Agents can call 21 Werkbank tools over a hosted MCP server, no key, no account.</span> <span data-l="de">Agenten können 21 Werkbank-Tools über einen gehosteten MCP-Server nutzen, ohne Schlüssel und ohne Konto.</span></p>
-  <ul>
-    <li><span class="k">MCP</span><code>https://werkbank-mcp-remote.ksystemnotifications.workers.dev/mcp</code></li>
-    <li><span class="k">OpenAPI</span><a href="https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json">https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json</a></li>
-    <li><span class="k">npm</span><a href="https://www.npmjs.com/package/@ksystemnotifications/werkbank-mcp">@ksystemnotifications/werkbank-mcp</a> · <a href="https://github.com/werkbank-tools/werkbank-mcp">GitHub</a></li>
-    <li><span class="k">llms.txt</span><a href="/llms.txt">/llms.txt</a> · <a href="/suite.md">/suite.md</a></li>
-  </ul>
-</section>
-<!-- /bd:agents -->
+<footer class="wb-footer">
+  <div class="wrap">
+    <div class="foot-row">
+      <div><strong>WERKBANK STUDIO</strong> · DE / US</div>
+      <div class="foot-links">
+        <a href="index.html">EN</a>
+        <a href="de/index.html">DE</a>
+        <a href="links/index.html">/links/</a>
+        <a href="data/tools-catalog.json">Tool Catalog (JSON)</a>
+        <a href="agents.html">Agents</a>
+      </div>
+    </div>
+  </div>
+</footer>
 
 <script>
-(function () {
-  function mk(tag, cls, text) {
-    var el = document.createElement(tag);
-    if (cls) el.className = cls;
-    if (text != null) el.textContent = text;
-    return el;
-  }
-
-  // Tabs & Hash Routing
-  function showPane(name) {
-    var valid = ['helm', 'enge', 'beacon', 'cfo'].includes(name) ? name : 'helm';
-    document.querySelectorAll('.pane').forEach(function (p) { p.classList.toggle('active', p.id === 'pane-' + valid); });
-    document.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('active', b.dataset.pane === valid); });
-    try { history.replaceState(null, '', '#' + valid); } catch (_) {}
-  }
-  document.querySelectorAll('.tab').forEach(function (b) {
-    b.addEventListener('click', function () { showPane(b.dataset.pane); });
+function activateTab(id){
+  document.querySelectorAll('.suite-tab').forEach(function(b){
+    var on = b.getAttribute('data-tab') === id;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', String(on));
   });
-  showPane((window.location.hash || '#helm').replace('#', ''));
-
-  // BYO API Key Storage (strictly localStorage)
-  var provSel = document.getElementById('providerSel');
-  var keyInp = document.getElementById('apiKeyInput');
-  var keyStat = document.getElementById('keyStatus');
-  try {
-    if (localStorage.getItem('wbProvider')) provSel.value = localStorage.getItem('wbProvider');
-    if (localStorage.getItem('wbApiKey')) {
-      keyInp.value = localStorage.getItem('wbApiKey');
-      keyStat.textContent = 'Key saved in browser';
-    }
-  } catch (_) {}
-  document.getElementById('saveKeyBtn').addEventListener('click', function () {
-    try {
-      localStorage.setItem('wbProvider', provSel.value);
-      localStorage.setItem('wbApiKey', keyInp.value.trim());
-    } catch (_) {}
-    keyStat.textContent = provSel.value === 'ollama' ? 'Using local Ollama' : (keyInp.value.trim() ? 'Saved locally ✓' : 'Key cleared');
+  document.querySelectorAll('.suite-panel').forEach(function(p){
+    p.classList.toggle('active', p.id === 'panel-' + id);
   });
-
-  async function callUserModel(systemPrompt, userPrompt) {
-    var prov = provSel.value;
-    var key = keyInp.value.trim();
-    if (prov === 'ollama') {
-      var r = await fetch('http://localhost:11434/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: 'qwen2.5:3b', stream: false, messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }] })
-      });
-      var d = await r.json();
-      return (d.message && d.message.content) || 'No response from Ollama.';
-    }
-    if (!key) throw new Error('Paste your own Gemini or OpenAI API key in the bar above (or select Local Ollama).');
-    if (prov === 'gemini') {
-      var gr = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(key), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: systemPrompt + '\n\nUser: ' + userPrompt }] }] })
-      });
-      var gd = await gr.json();
-      if (gd.error) throw new Error(gd.error.message || 'Gemini API error');
-      return (((gd.candidates || [])[0] || {}).content || { parts: [{}] }).parts[0].text || 'Empty reply.';
-    }
-    var or = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-      body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }] })
-    });
-    var od = await or.json();
-    if (od.error) throw new Error(od.error.message || 'OpenAI API error');
-    return (((od.choices || [])[0] || {}).message || {}).content || 'Empty reply.';
-  }
-
-  // 1. Helm Lite
-  var helmStream = document.getElementById('helmStream');
-  var helmInp = document.getElementById('helmInput');
-  async function runHelm() {
-    var q = helmInp.value.trim();
-    if (!q) return;
-    helmInp.value = '';
-    helmStream.appendChild(mk('div', 'msg user', q));
-    if (/\b(runway|burn|cfo|hiring|mrr)\b/i.test(q)) {
-      helmStream.appendChild(mk('div', 'log-line ok', 'Routed to Startup CFO Lite → opening runway simulator.'));
-      showPane('cfo');
-      return;
-    }
-    if (/\b(beacon|score|social post|launch post)\b/i.test(q)) {
-      helmStream.appendChild(mk('div', 'log-line ok', 'Routed to Beacon Post-Maxer → opening instant scorer.'));
-      showPane('beacon');
-      return;
-    }
-    if (!keyInp.value.trim() && provSel.value !== 'ollama') {
-      helmStream.appendChild(mk('div', 'msg', 'Starter Plan for "' + q + '":\n1. Check your 24-month runway in Startup CFO Lite (Tab 4 — no key needed).\n2. Draft & score your EN/DE announcement in Beacon (Tab 3 — instant 0–100 check).\n3. Build & export a single-file launch page in eng Lite (Tab 2).\n\nTip: Paste your own Gemini or OpenAI API key in the top bar anytime for full custom SI replies.'));
-      helmStream.scrollTop = helmStream.scrollHeight;
-      return;
-    }
-    var wait = mk('div', 'log-line', 'Thinking with your connected model…');
-    helmStream.appendChild(wait);
-    helmStream.scrollTop = helmStream.scrollHeight;
-    try {
-      var ans = await callUserModel('You are Helm Lite, a concise, practical startup chief of staff. Reply in 3-5 crisp sentences in the same language as the user.', q);
-      wait.remove();
-      helmStream.appendChild(mk('div', 'msg', ans));
-    } catch (e) {
-      wait.remove();
-      helmStream.appendChild(mk('div', 'log-line', String(e.message || e)));
-    }
-    helmStream.scrollTop = helmStream.scrollHeight;
-  }
-  document.getElementById('helmSendBtn').addEventListener('click', runHelm);
-  helmInp.addEventListener('keydown', function (e) { if (e.key === 'Enter') runHelm(); });
-
-  // 2. eng Lite
-  var engeStream = document.getElementById('engeStream');
-  var engePreview = document.getElementById('engePreview');
-  var lastGeneratedHtml = '<!DOCTYPE html><html><body style="font-family:sans-serif;background:#000000;color:#F5F7FA;padding:28px"><h2>eng Lite Preview</h2><p style="color:#A8B0BC">Describe what you want built on the left and click Generate &amp; Preview.</p></body></html>';
-  engePreview.srcdoc = lastGeneratedHtml;
-
-  document.getElementById('engeBuildBtn').addEventListener('click', async function () {
-    var prompt = document.getElementById('engePrompt').value.trim();
-    if (!prompt) return;
-    engeStream.appendChild(mk('div', 'msg user', prompt));
-    var wait = mk('div', 'log-line', 'eng Lite generating single-file HTML/CSS/JS…');
-    engeStream.appendChild(wait);
-    engeStream.scrollTop = engeStream.scrollHeight;
-    try {
-      var code = await callUserModel('Return ONLY a complete, clean single-file HTML document (<!DOCTYPE html>...) with inline CSS and JS fulfilling the user request. No markdown fences or commentary.', prompt);
-      code = code.replace(/^```html\s*/i, '').replace(/```\s*$/, '').trim();
-      lastGeneratedHtml = code;
-      engePreview.srcdoc = code;
-      wait.remove();
-      engeStream.appendChild(mk('div', 'log-line ok', 'Rendered live preview (' + code.length + ' chars). Click Export HTML to download.'));
-    } catch (e) {
-      wait.remove();
-      engeStream.appendChild(mk('div', 'log-line', String(e.message || e)));
-    }
-    engeStream.scrollTop = engeStream.scrollHeight;
+}
+document.querySelectorAll('.suite-tab').forEach(function(b){
+  b.addEventListener('click', function(){ activateTab(b.getAttribute('data-tab')); });
+});
+if (location.hash) {
+  var h = location.hash.replace('#','');
+  if (['cfo','beacon','helm','eng'].indexOf(h) >= 0) activateTab(h);
+}
+document.getElementById('cfo-calc').addEventListener('click', function(){
+  var cash = parseFloat(document.getElementById('cfo-cash').value)||0;
+  var rev = parseFloat(document.getElementById('cfo-rev').value)||0;
+  var burn = parseFloat(document.getElementById('cfo-burn').value)||0;
+  var net = burn - rev;
+  var out = document.getElementById('cfo-out');
+  if (net <= 0) { out.innerHTML = 'Cash-flow positive: <strong>+' + Math.abs(net).toLocaleString() + ' / mo</strong> · Infinite runway at current spend.'; }
+  else { out.innerHTML = 'Net burn: <strong>' + net.toLocaleString() + ' / mo</strong> · Estimated runway: <strong>' + (cash/net).toFixed(1) + ' months</strong> · Break-even gap: <strong>+' + net.toLocaleString() + ' / mo</strong>.'; }
+});
+document.getElementById('beacon-score').addEventListener('click', function(){
+  var txt = (document.getElementById('beacon-text').value||'').trim();
+  var words = txt ? txt.split(/\s+/).length : 0;
+  var hasVerb = /\b(try|make|create|check|calculate|draft|open|build|erstellen|prüfen|berechnen)\b/i.test(txt);
+  var hasNoFluff = !/\b(game-?changer|revolutionary|synergy|unlock your potential)\b/i.test(txt);
+  var score = Math.min(100, (words >= 8 && words <= 45 ? 45 : 25) + (hasVerb ? 30 : 10) + (hasNoFluff ? 25 : 0));
+  document.getElementById('beacon-out').innerHTML = 'Local score: <strong>' + score + '/100</strong> · Words: ' + words + ' · Verb CTA: ' + (hasVerb ? 'Pass' : 'Add a direct verb') + ' · Anti-fluff: ' + (hasNoFluff ? 'Pass' : 'Remove buzzwords');
+});
+document.getElementById('helm-format').addEventListener('click', function(){
+  var lines = (document.getElementById('helm-notes').value||'').split('\n').map(function(s){return s.trim();}).filter(Boolean);
+  document.getElementById('helm-out').innerHTML = '<strong>Daily Brief (' + lines.length + ' items)</strong><ol style="margin:8px 0 0 18px">' + lines.map(function(l){return '<li>' + l.replace(/</g,'&lt;') + '</li>';}).join('') + '</ol>';
+});
+function renderEng(){
+  document.getElementById('eng-frame').srcdoc = document.getElementById('eng-code').value;
+}
+document.getElementById('eng-run').addEventListener('click', renderEng);
+document.getElementById('eng-dl').addEventListener('click', function(){
+  var blob = new Blob([document.getElementById('eng-code').value], {type:'text/html'});
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'werkbank-eng-lite-export.html'; a.click();
+});
+document.querySelectorAll('[data-set-lang]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var l = b.getAttribute('data-set-lang');
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-set-lang]').forEach(function(x){ x.classList.toggle('active', x === b); });
+    document.querySelectorAll('[data-i18n-en]').forEach(function(el){ el.textContent = el.getAttribute(l==='de'?'data-i18n-de':'data-i18n-en'); });
   });
-
-  document.getElementById('engeExportBtn').addEventListener('click', function () {
-    var blob = new Blob([lastGeneratedHtml], { type: 'text/html' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'enge-lite-build.html';
-    a.click();
-  });
-
-  // 3. Beacon / Post-Maxer Lite: zero-key local preflight (R1–R18, adapted from Beacon's preflight + score spec) + SI bilingual rewrite
-  var SLOP_WORDS = ['delve', 'game-changer', 'game changer', 'revolutionize', 'revolutionise', 'synergy', 'unlock the power', 'unlock your', 'in today\'s fast-paced', 'fast-paced world', 'leverage', 'elevate', 'unleash', 'tapestry', 'seamless', 'cutting-edge', 'next-level', 'supercharge', 'empower', 'harness the power', 'embark', 'navigate the', 'landscape', 'paradigm', 'thrilled to', 'excited to announce', 'in the realm of', 'testament to', 'look no further', 'dive into', 'deep dive', 'robust', 'holistic', 'transformative', 'bahnbrechend', 'revolutionär', 'nahtlos', 'ganzheitlich', 'in der heutigen schnelllebigen', 'tauchen sie ein', 'auf das nächste level', 'entfesseln'];
-  var HYPE = ['best ever', 'the best', '#1', 'number one', 'guaranteed', '100%', 'never before', 'world-class', 'world class', 'unbeatable', 'der beste', 'die beste', 'garantiert', 'weltklasse', 'einzigartig'];
-  var BAIT_X = ['link in bio', 'link in der bio', 'like and share', 'like & share', 'please rt', 'retweet', 'rt if', 'comment below', 'drop a comment', 'tag a friend', 'smash that', 'follow for more', 'kommentier', 'teilt das', 'teile das', 'markiere'];
-  var CTA = ['try', 'open', 'read', 'get', 'start', 'see', 'check', 'grab', 'join', 'book', 'download', 'use', 'testen', 'ausprobieren', 'öffnen', 'lesen', 'starten', 'holen', 'sichern', 'anmelden', 'nutzen', 'probier', 'link'];
-  var DE_HINT = /\b(und|der|die|das|nicht|mit|für|ist|sie|ihr|wir|auch|kostenlos|jetzt|eine?|zum|zur|bei|ohne)\b|[äöüß]/gi;
-  var EN_HINT = /\b(the|and|with|for|is|you|your|we|our|free|now|without|this|that|to|of)\b/gi;
-  var PLAT = {
-    x: { name: 'X', max: 280, tags: [0, 2] },
-    instagram: { name: 'Instagram', max: 2200, tags: [3, 5] },
-    linkedin: { name: 'LinkedIn', max: 3000, tags: [0, 3] },
-    facebook: { name: 'Facebook', max: 5000, tags: [0, 2] }
-  };
-  function scoreDraftLocal(txt, o) {
-    o = o || {};
-    var p = PLAT[o.platform] || PLAT.x, pk = PLAT[o.platform] ? o.platform : 'x';
-    var t = String(txt || '').trim(), low = t.toLowerCase();
-    var lines = t.split(/\n+/).filter(function (l) { return l.trim(); });
-    var urls = t.match(/https?:\/\/[^\s)]+/g) || [];
-    var tags = t.match(/#[\wäöüÄÖÜß]+/g) || [];
-    var emoji = t.match(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu) || [];
-    var words = t.split(/\s+/).filter(Boolean);
-    var sentences = t.split(/[.!?]+\s/).filter(function (s) { return s.trim(); });
-    var alt = String(o.alt || '').trim(), kw = String(o.keyword || '').trim().toLowerCase();
-    var deN = (t.match(DE_HINT) || []).length, enN = (t.match(EN_HINT) || []).length;
-    var lang = o.lang && o.lang !== 'auto' ? o.lang : (deN > enN ? 'de' : 'en');
-    var R = [];
-    function rule(id, name, pts, ok, fix, na) { R.push({ id: id, name: name, pts: pts, ok: !!ok, na: !!na, fix: fix }); }
-    rule('R1', 'Length fits ' + p.name, 10, t.length >= 40 && t.length <= p.max, t.length < 40 ? 'Too short (' + t.length + ' chars). Add one concrete proof point.' : 'Too long for ' + p.name + ' (' + t.length + '/' + p.max + ' chars). Cut it down.');
-    var hook = ((lines[0] || '').split(/(?<=[.!?])\s/)[0] || '');
-    rule('R2', 'Hook: first line is short and specific', 8, hook.length > 0 && hook.length <= 120 && !/^(in today|hey everyone|hi all|we are (so )?(thrilled|excited)|i'?m (so )?(thrilled|excited)|big news|exciting news)/i.test(hook), 'Open with one short, concrete line (under 120 chars), not a generic opener.');
-    var hasLink = urls.length > 0 || /link in (bio|der bio)/i.test(t);
-    rule('R3', 'Points to a tool or page', 8, hasLink, pk === 'instagram' ? 'Add "Link in Bio" so people know where to go.' : 'Add the link to the tool or page.');
-    var linkOk = pk === 'instagram' ? !urls.length : true;
-    rule('R4', 'Link style fits ' + p.name, 5, linkOk, 'Instagram captions do not make links clickable. Say "Link in Bio" instead of pasting the URL.', !hasLink);
-    var utmBad = urls.filter(function (u) { var q = u.toLowerCase(); return !(/utm_source=/.test(q) && /utm_medium=/.test(q) && /utm_campaign=/.test(q)) || u !== u.toLowerCase(); });
-    rule('R5', 'Link has complete lowercase UTM tags', 4, !utmBad.length, 'Add utm_source, utm_medium and utm_campaign (lowercase) so you can see what the post brought in.', !urls.length);
-    var uniq = {}; tags.forEach(function (h) { uniq[h.toLowerCase()] = 1; });
-    var tagOk = tags.length >= p.tags[0] && tags.length <= p.tags[1] && Object.keys(uniq).length === tags.length;
-    rule('R6', 'Hashtags: ' + p.tags[0] + '–' + p.tags[1] + ' for ' + p.name, 8, tagOk, 'Use ' + p.tags[0] + '–' + p.tags[1] + ' hashtags on ' + p.name + ' (you have ' + tags.length + '), no repeats.');
-    var altOk = alt.length >= 60 && alt.length <= 250 && !/#/.test(alt);
-    rule('R7', 'Image alt text 60–250 chars, no hashtags', 5, altOk, alt ? 'Alt text should be a plain description of 60–250 characters (now ' + alt.length + '), without hashtags.' : 'Add alt text for the image (60–250 characters).', !o.hasImage && !alt);
-    var kwOk = kw ? (pk === 'instagram' ? lines.slice(0, 2).join(' ').toLowerCase().indexOf(kw) !== -1 : low.indexOf(kw) !== -1) : true;
-    rule('R8', 'Keyword ' + (pk === 'instagram' ? 'in the first 2 lines' : 'in the text'), 6, kwOk, 'Put "' + kw + '" ' + (pk === 'instagram' ? 'in the first two lines.' : 'in the post.'), !kw);
-    var bait = pk === 'x' ? BAIT_X.filter(function (w) { return low.indexOf(w) !== -1; }) : BAIT_X.slice(2).filter(function (w) { return low.indexOf(w) !== -1; });
-    rule('R9', 'No engagement bait', 6, !bait.length, 'Remove: ' + bait.join(', ') + '. Platforms push these posts down.');
-    var slop = SLOP_WORDS.filter(function (w) { return low.indexOf(w) !== -1; });
-    rule('R10', 'No SI slop words', 12, !slop.length, 'Replace with plain words: ' + slop.join(', ') + '.');
-    var quotes = t.match(/[„“"][^„“"]{3,}[“”"]/g) || [];
-    rule('R11', 'Quotes are real and checked', 3, !quotes.length || o.quotesChecked, 'You quote someone (' + quotes.length + 'x). Only post quotes you can source word for word.', !quotes.length);
-    rule('R12', 'Concrete proof: a number, price or time', 7, /\d/.test(t), 'Add a number: a price, a time saved, a count, a date.');
-    var hype = HYPE.filter(function (w) { return low.indexOf(w) !== -1; });
-    rule('R13', 'No hype or unprovable claims', 5, !hype.length, 'Drop claims you cannot prove: ' + hype.join(', ') + '.');
-    var avg = sentences.length ? words.length / sentences.length : words.length;
-    var wall = lines.some(function (l) { return l.length > 300; });
-    rule('R14', 'Easy to read: short sentences, no wall of text', 4, avg <= 25 && !wall, wall ? 'Break the long paragraph into short lines.' : 'Sentences average ' + Math.round(avg) + ' words. Aim for 25 or fewer.');
-    var emoMax = pk === 'instagram' ? 5 : 3;
-    rule('R15', 'Emoji: ' + emoMax + ' or fewer', 3, emoji.length <= emoMax, 'Use at most ' + emoMax + ' emoji (you have ' + emoji.length + ').');
-    var mixed = deN >= 3 && enN >= 3 && Math.min(deN, enN) / Math.max(deN, enN) > 0.45;
-    var langOk = o.lang && o.lang !== 'auto' ? (o.lang === 'de' ? deN >= enN : enN >= deN) && !mixed : !mixed;
-    rule('R16', 'One language per post', 3, langOk, 'Mixed German and English. Post one language per version (the SI rewrite makes both).');
-    var caps = (t.match(/\b[A-ZÄÖÜ]{4,}\b/g) || []).filter(function (w) { return ['HTML', 'UTM', 'GOÄ', 'USA', 'NASA', 'JSON', 'HTTP', 'HTTPS', 'MWST', 'USTG', 'ESTG', 'BFSG'].indexOf(w) === -1; });
-    rule('R17', 'No shouting: caps and !!!', 3, caps.length <= 1 && !/!{2,}|\?{2,}/.test(t), 'Calm the caps (' + caps.join(', ') + ') and the repeated !!! or ???.');
-    var hasCta = CTA.some(function (w) { return new RegExp('\\b' + w, 'i').test(t); });
-    rule('R18', 'One clear next step (call to action)', 5, hasCta, 'End with one clear step, e.g. "Try it free:" or "Jetzt kostenlos testen".');
-    var lost = 0, max = 0;
-    R.forEach(function (r) { if (r.na) return; max += r.pts; if (!r.ok) lost += r.pts; });
-    var score = max ? Math.round(100 * (max - lost) / max) : 0;
-    var fails = R.filter(function (r) { return !r.na && !r.ok; }).sort(function (a, b) { return b.pts - a.pts; });
-    var notes = fails.map(function (r) { return '✗ ' + r.id + ' ' + r.name + ': ' + r.fix; });
-    R.forEach(function (r) { if (r.na) notes.push('– ' + r.id + ' ' + r.name + ': not applicable'); else if (r.ok) notes.push('✓ ' + r.id + ' ' + r.name); });
-    var nApp = R.filter(function (r) { return !r.na; }).length;
-    if (!fails.length) notes.unshift('All ' + nApp + ' checks that apply passed (of 18). Ready to publish.');
-    return { score: Math.max(0, Math.min(100, score)), notes: notes, rules: R, fails: fails, top3: fails.slice(0, 3), lang: lang, platform: pk };
-  }
-
-  var beaconFindings = document.getElementById('beaconFindings');
-  var beaconScoreOut = document.getElementById('beaconScoreOut');
-  function beaconOpts() {
-    return { platform: document.getElementById('beaconPlatform').value, lang: document.getElementById('beaconLang').value, keyword: document.getElementById('beaconKeyword').value, alt: document.getElementById('beaconAlt').value, hasImage: document.getElementById('beaconHasImage').checked };
-  }
-  document.getElementById('beaconScoreBtn').addEventListener('click', function () {
-    var txt = document.getElementById('beaconDraft').value;
-    if (!txt.trim()) return;
-    var res = scoreDraftLocal(txt, beaconOpts());
-    beaconScoreOut.textContent = res.score + '/100';
-    beaconFindings.textContent = '';
-    var pass = res.rules.filter(function (r) { return !r.na && r.ok; }).length, n = res.rules.filter(function (r) { return !r.na; }).length;
-    beaconFindings.appendChild(mk('div', 'log-line' + (res.fails.length ? '' : ' ok'), 'Preflight R1–R18: ' + pass + ' of ' + n + ' checks pass' + (res.fails.length ? '. Biggest fixes first:' : '.')));
-    res.notes.forEach(function (n) {
-      beaconFindings.appendChild(mk('div', 'log-line' + (n.charAt(0) === '✓' ? ' ok' : ''), n));
-    });
-  });
-  window.werkbankTool = { name: 'beacon_preflight', description: 'Score a social post draft 0-100 with 18 local preflight checks (length, hook, link, UTM, hashtags, alt text, keyword, engagement bait, SI slop words, quotes, proof, hype, readability, emoji, language, caps, call to action). Runs offline in the browser.', inputSchema: { type: 'object', properties: { text: { type: 'string' }, platform: { type: 'string', enum: ['x', 'instagram', 'linkedin', 'facebook'] }, keyword: { type: 'string' }, alt: { type: 'string' } }, required: ['text'] }, run: function (a) { a = a || {}; var r = scoreDraftLocal(a.text || '', { platform: a.platform, keyword: a.keyword, alt: a.alt, hasImage: !!a.alt }); return r.score + '/100\n' + r.notes.join('\n'); } };
-  document.getElementById('beaconRewriteBtn').addEventListener('click', async function () {
-    var txt = document.getElementById('beaconDraft').value.trim();
-    if (!txt) return;
-    var wait = mk('div', 'log-line', 'Generating bilingual EN + Sie-first DE rewrite…');
-    beaconFindings.appendChild(wait);
-    try {
-      var ans = await callUserModel('Rewrite the user post into two crisp, zero-fluff versions: [ENGLISH] and [DEUTSCH (Sie-first)]. No hype, no SI clichés.', txt);
-      wait.remove();
-      beaconFindings.appendChild(mk('div', 'msg', ans));
-    } catch (e) {
-      wait.remove();
-      beaconFindings.appendChild(mk('div', 'log-line', String(e.message || e)));
-    }
-  });
-
-  // 4. Startup CFO Lite (100% Client-Side Runway Simulator + Live SVG Chart)
-  function calcCFO() {
-    var cash = +document.getElementById('cfoCash').value;
-    var burn = +document.getElementById('cfoBurn').value;
-    var rev = +document.getElementById('cfoRev').value;
-    var hires = +document.getElementById('cfoHires').value;
-    var growth = +document.getElementById('cfoGrowth').value / 100;
-
-    document.getElementById('cfoLblCash').textContent = '$' + cash.toLocaleString();
-    document.getElementById('cfoLblBurn').textContent = '$' + burn.toLocaleString() + '/mo';
-    document.getElementById('cfoLblRev').textContent = '$' + rev.toLocaleString() + '/mo';
-    document.getElementById('cfoLblHires').textContent = hires + (hires === 1 ? ' hire' : ' hires');
-    document.getElementById('cfoLblGrowth').textContent = Math.round(growth * 100) + '%/mo';
-
-    var totalBurn = burn + hires * 8000;
-    var netBurnNow = totalBurn - rev;
-    document.getElementById('cfoOutBurn').textContent = netBurnNow <= 0 ? 'Profitable' : '$' + Math.round(netBurnNow / 1000) + 'k';
-
-    // Simulate 24 months with compounding MRR growth
-    var pts = [cash];
-    var curCash = cash;
-    var curRev = rev;
-    var zeroMonth = null;
-    for (var m = 1; m <= 24; m++) {
-      curRev = curRev * (1 + growth);
-      curCash = curCash - (totalBurn - curRev);
-      if (curCash <= 0 && zeroMonth === null) {
-        zeroMonth = m;
-        curCash = 0;
-      }
-      pts.push(Math.max(0, curCash));
-    }
-
-    var runwayEl = document.getElementById('cfoOutRunway');
-    var statusEl = document.getElementById('cfoOutStatus');
-    var adviceEl = document.getElementById('cfoAdvice');
-
-    if (zeroMonth === null) {
-      runwayEl.textContent = '24+ mo';
-      statusEl.textContent = 'Default Alive';
-      statusEl.style.color = '#4DB87A';
-      adviceEl.textContent = 'At ' + Math.round(growth * 100) + '% monthly MRR growth and $' + totalBurn.toLocaleString() + '/mo total burn, you stay cash-positive through the next 24 months.';
-    } else {
-      runwayEl.textContent = zeroMonth + ' mo';
-      statusEl.textContent = zeroMonth < 12 ? 'Danger Zone' : 'Healthy';
-      statusEl.style.color = zeroMonth < 12 ? '#F28C28' : '#4DB87A';
-      adviceEl.textContent = zeroMonth < 12
-        ? 'You hit $0 in month ' + zeroMonth + '. Cut ' + (hires > 0 ? '1 planned hire' : 'burn by 20%') + ' or raise MRR growth to cross 12+ months of runway.'
-        : 'You have ' + zeroMonth + ' months of runway. Plenty of time to hit milestones before raising.';
-    }
-
-    // Draw clean SVG line chart
-    var svg = document.getElementById('cfoSvg');
-    while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var maxVal = Math.max.apply(null, pts.concat([cash, 10000]));
-    var NS = 'http://www.w3.org/2000/svg';
-    var polyPts = pts.map(function (v, i) {
-      var x = 16 + (i / 24) * 488;
-      var y = 132 - (v / maxVal) * 114;
-      return x.toFixed(1) + ',' + y.toFixed(1);
-    }).join(' ');
-    var line = document.createElementNS(NS, 'polyline');
-    line.setAttribute('fill', 'none');
-    line.setAttribute('stroke', '#F28C28');
-    line.setAttribute('stroke-width', '3');
-    line.setAttribute('points', polyPts);
-    svg.appendChild(line);
-
-    var axis = document.createElementNS(NS, 'line');
-    axis.setAttribute('x1', '16'); axis.setAttribute('y1', '132');
-    axis.setAttribute('x2', '504'); axis.setAttribute('y2', '132');
-    axis.setAttribute('stroke', '#22262E'); axis.setAttribute('stroke-width', '1.5');
-    svg.appendChild(axis);
-  }
-
-  ['cfoCash', 'cfoBurn', 'cfoRev', 'cfoHires', 'cfoGrowth'].forEach(function (id) {
-    document.getElementById(id).addEventListener('input', calcCFO);
-  });
-  document.getElementById('cfoPrintBtn').addEventListener('click', function () { window.print(); });
-  calcCFO();
-})();
+});
+renderEng();
 </script>
-<script data-goatcounter="https://bkstartups.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script id="used-event">/* 'used' events: fires once per pane when a visitor works in a suite tool (Helm Lite, eng, Beacon, Startup CFO) */
-(function(){var seen={};document.addEventListener('click',function(e){var b=e.target.closest('button,a.btn,[role=button]');if(!b)return;var p=b.closest('section.pane');if(!p||!p.id)return;var k=p.id.replace(/^pane-/,'');if(seen[k])return;seen[k]=true;try{sessionStorage.setItem('wbLastTool','suite-'+k);}catch(x){}function go(){if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'used-suite-'+k,title:'used suite '+k,event:true});}else{setTimeout(go,800);}}go();},true);})();</script>
 </body>
 </html>

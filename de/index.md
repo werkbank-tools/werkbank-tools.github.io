@@ -34,7 +34,6 @@ Helm Mail und eng arbeiten als ein Ablauf: Ihr Stabschef nimmt den Auftrag an, e
 
 Heute: Die E-Mail-Brücke von eng läuft in der kostenlosen Mac-App. Schicken Sie sich selbst eine Aufgabe mit [ENG] im Betreff. Die Übergabe aus Helm Mail ist geplant. Die Bilder zeigen Beispieldaten.
 
-[Helm Mail ansehen](#app-helm-mail) · [eng kostenlos holen](https://github.com/werkbank-tools/eng/releases/latest)
 
 ## Unsere Apps im Überblick
 
@@ -104,7 +103,6 @@ Reihen Sie eine Aufgabe in einfachen Worten ein. eng baut sie auf einem eigenen 
 - Committet nur lokal und pusht nie. Nichts wird an uns gesendet.
 - Braucht einen Coding-Agenten auf Ihrem Mac, zum Beispiel goose oder opencode.
 
-[eng für Mac holen](https://github.com/werkbank-tools/eng/releases/latest) · [eng Lite testen](https://werkbank-tools.github.io/suite.html#enge)
 
 ### Startup CFO
 
@@ -294,7 +292,6 @@ Ein Mac-Assistent für Mail, Kalender und Dateien – nur mit den Rechten, die S
 
 [Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
-[eng for Mac](https://github.com/werkbank-tools/eng/releases/latest)Gratis · Download
 
 Beschreiben Sie, was Sie wollen, und eng baut es, testet es und behebt Probleme selbst. Die Mac-App ist ein kostenloser Download, und die Browser-Version ist ebenfalls gratis (eng Lite). eng Pro bringt Nachtläufe und automatisches Zurücksetzen und ist im Paket Stabschef + eng für 30 €/Monat enthalten.
 

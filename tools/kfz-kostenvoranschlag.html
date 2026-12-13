@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-wb-type-default="fraktur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kfz Repair Quote Generator — Werkbank Free Browser Tool</title>
+<meta name="description" content="Create a print-ready PDF auto repair quote and WhatsApp summary in your browser. Free, no signup, data stays on your device.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kfz Repair Quote Generator — Werkbank">
+<meta property="og:image" content="../assets/og/werkbank-og-en.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-180.png">
+<link rel="stylesheet" href="../assets/wb-type/wb-type.css">
+<link rel="stylesheet" href="../assets/wb-brand.css">
+<script src="../assets/wb-type/wb-type.js"></script>
+<script src="../assets/wb-shell.js" defer></script>
+<style>
+:root { --wb-w-mask: url('../assets/brand/schwabacher/werkbank-w-schwabacher-white-mask-384.png'); }
+.tool-grid { display:grid; grid-template-columns:1.15fr 0.85fr; gap:20px; align-items:start; }
+@media (max-width: 860px) { .tool-grid { grid-template-columns:1fr; } }
+.panel { background:var(--graphit); border:2px solid var(--stahl); border-radius:12px; padding:20px; }
+.panel h2 { font-size:18px; font-weight:900; margin-bottom:12px; }
+.row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+@media (max-width: 520px) { .row2 { grid-template-columns:1fr; } }
+label { display:block; font-size:12px; font-weight:700; color:var(--zink); margin-bottom:4px; }
+input, select { width:100%; background:#000; color:var(--kreide); border:1.5px solid var(--stahl); border-radius:8px; padding:9px 10px; font-size:14px; font-family:inherit; }
+.line-item { display:grid; grid-template-columns:2fr 70px 95px 36px; gap:8px; margin-bottom:8px; align-items:center; }
+@media (max-width: 520px) { .line-item { grid-template-columns:1fr 60px 80px 32px; } }
+.del-btn { background:#1E1010; color:#FF8A8A; border:1px solid #4A2020; border-radius:6px; height:38px; cursor:pointer; font-weight:800; }
+.quote-sheet { background:#FFFFFF; color:#111317; border-radius:10px; padding:22px; font-size:13.5px; line-height:1.5; }
+.quote-sheet h3 { font-size:18px; font-weight:900; border-bottom:2px solid #F28C28; padding-bottom:6px; margin-bottom:12px; }
+.quote-table { width:100%; border-collapse:collapse; margin:12px 0; font-size:13px; }
+.quote-table th, .quote-table td { border-bottom:1px solid #D5DBE3; padding:6px 4px; text-align:left; }
+.quote-table th:last-child, .quote-table td:last-child { text-align:right; }
+.totals { text-align:right; margin-top:10px; }
+.totals .grand { font-size:18px; font-weight:900; color:#000; border-top:2px solid #111317; padding-top:6px; margin-top:6px; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="wb-header">
+  <div class="wrap wb-nav">
+    <div class="wb-brand">
+      <span class="brand-stripe" aria-hidden="true"></span>
+      <button type="button" class="brand-monogram" data-mark-color="white" aria-pressed="false" aria-label="Werkbank mark">
+        <img class="brand-monogram-art" src="../assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-512.png" alt="" width="77" height="77">
+        <i aria-hidden="true"></i>
+      </button>
+      <a class="brand-home" href="../index.html">WERKBANK</a>
+    </div>
+    <nav class="wb-nav-links" aria-label="Primary">
+      <a href="../index.html#tools" aria-current="page">Tools</a>
+      <a href="../suite.html">Web Suite</a>
+      <a href="../links/index.html">Instagram Links</a>
+      <a href="../agents.html">Agents</a>
+      <div class="wb-controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="de">DE</button>
+        </div>
+        <div class="lang-switch wb-font-switch" role="group" aria-label="Typography style">
+          <button type="button" class="lang-btn" data-wb-type-value="standard" aria-pressed="false">W</button>
+          <button type="button" class="lang-btn" data-wb-type-value="fraktur" aria-pressed="true"><span style="font-family:'WerkbankSchwabacher',serif">W</span></button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wb-sec">
+    <div class="wrap">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+        <span class="chip chip-use-now" data-i18n-en="Use now · Free · No signup · Runs 100% on your device" data-i18n-de="Jetzt nutzen · Kostenlos · Ohne Anmeldung · Bleibt auf Ihrem Gerät">Use now · Free · No signup · Runs 100% on your device</span>
+        <a href="../links/index.html" style="font-size:12.5px;font-weight:700" data-i18n-en="← Back to /links/" data-i18n-de="← Zurück zu /links/">&larr; Back to /links/</a>
+      </div>
+      <h1 style="font-size:clamp(24px,4vw,36px);font-weight:900;margin-bottom:6px" data-i18n-en="Repair Quote Generator (Kfz)" data-i18n-de="Kfz-Kostenvoranschlag-Generator">Repair Quote Generator (Kfz)</h1>
+      <p style="color:var(--zink);margin-bottom:22px;max-width:720px" data-i18n-en="Enter vehicle, parts, and labor below. Prints clean to PDF or copies a ready-to-send WhatsApp summary." data-i18n-de="Fahrzeug, Teile und Arbeitszeit eingeben. Direkt als PDF druckbar oder als WhatsApp-Zusammenfassung kopierbar.">Enter vehicle, parts, and labor below. Prints clean to PDF or copies a ready-to-send WhatsApp summary.</p>
+
+      <div class="tool-grid">
+        <div class="panel noprint">
+          <h2 data-i18n-en="1. Workshop &amp; Vehicle" data-i18n-de="1. Werkstatt &amp; Fahrzeug">1. Workshop &amp; Vehicle</h2>
+          <div class="row2">
+            <div><label for="shop-name" data-i18n-en="Workshop name" data-i18n-de="Werkstatt">Workshop name</label><input id="shop-name" value="Kfz-Meisterbetrieb Muster GmbH"></div>
+            <div><label for="cust-name" data-i18n-en="Customer" data-i18n-de="Kunde">Customer</label><input id="cust-name" value="Max Mustermann"></div>
+          </div>
+          <div class="row2">
+            <div><label for="vehicle" data-i18n-en="Vehicle / Plate" data-i18n-de="Fahrzeug / Kennzeichen">Vehicle / Plate</label><input id="vehicle" value="VW Golf VII · M-WB 2026"></div>
+            <div><label for="vat-rate" data-i18n-en="VAT / Tax (%)" data-i18n-de="MwSt. (%)">VAT / Tax (%)</label>
+              <select id="vat-rate"><option value="19" selected>19% MwSt. (DE)</option><option value="0">0% (§19 Kleinunternehmer)</option><option value="8.25">8.25% Sales Tax (US)</option></select>
+            </div>
+          </div>
+
+          <h2 style="margin-top:16px" data-i18n-en="2. Parts &amp; Labor" data-i18n-de="2. Teile &amp; Arbeit">2. Parts &amp; Labor</h2>
+          <div id="items-wrap"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+            <button type="button" class="btn-ghost" id="add-row" data-i18n-en="+ Add line item" data-i18n-de="+ Position hinzufügen">+ Add line item</button>
+            <button type="button" class="btn" id="print-pdf" data-i18n-en="Print / Save PDF" data-i18n-de="Drucken / PDF speichern">Print / Save PDF</button>
+            <button type="button" class="btn-ghost" id="copy-wa" data-i18n-en="Copy WhatsApp summary" data-i18n-de="WhatsApp-Text kopieren">Copy WhatsApp summary</button>
+          </div>
+          <p id="copy-status" style="font-size:12px;color:var(--green);margin-top:8px;min-height:18px"></p>
+        </div>
+
+        <div class="quote-sheet" id="quote-preview" aria-live="polite">
+          <h3 id="pv-title">Kostenvoranschlag / Repair Quote</h3>
+          <div id="pv-meta" style="font-size:12.5px;color:#343B47;margin-bottom:8px"></div>
+          <table class="quote-table">
+            <thead><tr><th>Description</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead>
+            <tbody id="pv-body"></tbody>
+          </table>
+          <div class="totals" id="pv-totals"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wb-footer">
+  <div class="wrap">
+    <div class="foot-row">
+      <div><strong>WERKBANK STUDIO</strong> · DE / US</div>
+      <div class="foot-links">
+        <a href="../index.html">EN</a>
+        <a href="../de/index.html">DE</a>
+        <a href="../links/index.html">/links/</a>
+        <a href="../suite.html">Web Suite</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+var rows = [
+  { desc: "Bremsscheiben + Beläge vorne (Teile)", qty: 1, price: 215.00 },
+  { desc: "Arbeitszeit Bremsenwechsel (1,5 Std.)", qty: 1.5, price: 110.00 },
+  { desc: "Kleinteile & Entsorgung", qty: 1, price: 18.50 }
+];
+function fmt(n){ return n.toFixed(2).replace('.', ',') + ' €'; }
+function renderRows(){
+  var w = document.getElementById('items-wrap');
+  w.innerHTML = '';
+  rows.forEach(function(r, idx){
+    var d = document.createElement('div');
+    d.className = 'line-item';
+    d.innerHTML = '<input aria-label="Description" value="' + r.desc.replace(/"/g,'&quot;') + '">' +
+      '<input aria-label="Qty" type="number" step="0.5" value="' + r.qty + '">' +
+      '<input aria-label="Unit price" type="number" step="0.5" value="' + r.price + '">' +
+      '<button type="button" class="del-btn" aria-label="Remove">×</button>';
+    var ins = d.querySelectorAll('input');
+    ins[0].addEventListener('input', function(){ r.desc = this.value; updatePreview(); });
+    ins[1].addEventListener('input', function(){ r.qty = parseFloat(this.value)||0; updatePreview(); });
+    ins[2].addEventListener('input', function(){ r.price = parseFloat(this.value)||0; updatePreview(); });
+    d.querySelector('button').addEventListener('click', function(){ rows.splice(idx,1); renderRows(); updatePreview(); });
+    w.appendChild(d);
+  });
+}
+function updatePreview(){
+  var shop = document.getElementById('shop-name').value;
+  var cust = document.getElementById('cust-name').value;
+  var veh = document.getElementById('vehicle').value;
+  var vat = parseFloat(document.getElementById('vat-rate').value)||0;
+  document.getElementById('pv-meta').innerHTML = '<strong>' + shop + '</strong><br>Customer: ' + cust + ' · Vehicle: ' + veh + ' · Date: 2026-12-13';
+  var net = 0;
+  document.getElementById('pv-body').innerHTML = rows.map(function(r){
+    var sub = r.qty * r.price; net += sub;
+    return '<tr><td>' + r.desc + '</td><td>' + r.qty + '</td><td>' + fmt(r.price) + '</td><td>' + fmt(sub) + '</td></tr>';
+  }).join('');
+  var tax = net * (vat / 100);
+  var gross = net + tax;
+  document.getElementById('pv-totals').innerHTML =
+    '<div>Netto / Subtotal: ' + fmt(net) + '</div>' +
+    '<div>MwSt. / Tax (' + vat + '%): ' + fmt(tax) + '</div>' +
+    '<div class="grand">Gesamt / Total: ' + fmt(gross) + '</div>';
+}
+['shop-name','cust-name','vehicle','vat-rate'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', updatePreview);
+});
+document.getElementById('add-row').addEventListener('click', function(){
+  rows.push({ desc: "Zusatzarbeit / Extra item", qty: 1, price: 45.00 });
+  renderRows(); updatePreview();
+});
+document.getElementById('print-pdf').addEventListener('click', function(){ window.print(); });
+document.getElementById('copy-wa').addEventListener('click', function(){
+  var shop = document.getElementById('shop-name').value;
+  var veh = document.getElementById('vehicle').value;
+  var vat = parseFloat(document.getElementById('vat-rate').value)||0;
+  var net = rows.reduce(function(a,r){ return a + r.qty*r.price; }, 0);
+  var gross = net * (1 + vat/100);
+  var msg = shop + ' — Repair Quote (' + veh + '): ' + fmt(gross) + ' incl. ' + vat + '% tax.';
+  if (navigator.clipboard) navigator.clipboard.writeText(msg);
+  document.getElementById('copy-status').textContent = 'Copied WhatsApp summary: ' + msg;
+});
+document.querySelectorAll('[data-set-lang]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var l = b.getAttribute('data-set-lang');
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-set-lang]').forEach(function(x){ x.classList.toggle('active', x === b); });
+    document.querySelectorAll('[data-i18n-en]').forEach(function(el){ el.textContent = el.getAttribute(l==='de'?'data-i18n-de':'data-i18n-en'); });
+  });
+});
+renderRows();
+updatePreview();
+</script>
+</body>
+</html>
