@@ -516,7 +516,7 @@ Fordert W-9-Formulare bei Auftragnehmern an, verfolgt die 2.000-$-Schwelle und m
 
 [Öffnen](https://werkbank-tools.github.io/startup-test-pages/us/w9wrangler/index.html)
 
-[Vitruvian](https://vitruvian-7sp.pages.dev/de/#waitlist)Warteliste offen
+[Vitruvian Search](https://vitruvian-7sp.pages.dev/de/#waitlist)Warteliste offen
 
 Kostenlose Quellenrecherche zu Verfahren und Mitteln. Eine E-Mail am Tag, an dem die Vitruvian-App startet.
 

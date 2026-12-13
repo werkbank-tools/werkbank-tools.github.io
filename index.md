@@ -516,7 +516,7 @@ Chases contractors for W-9s, tracks who crosses the $2,000 threshold and gets yo
 
 [Open](https://werkbank-tools.github.io/startup-test-pages/us/w9wrangler/index.html)
 
-[Vitruvian](https://vitruvian-7sp.pages.dev/#waitlist)Waitlist open
+[Vitruvian Search](https://vitruvian-7sp.pages.dev/#waitlist)Waitlist open
 
 Free source search for treatments and supplements. One email, the day the Vitruvian app opens.
 
