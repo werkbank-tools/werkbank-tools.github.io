@@ -65,3 +65,11 @@
 - Site coverage (GRZ / GFZ) and prevailing wage check / GRZ / GFZ und Tariflohn prüfen (DE+US): /tools/public-works-prevailing-wage-zoning-far-bot/ (MCP: public_works_prevailing_wage_zoning_far_bot)
 - California public works: retention release check / Kalifornien: Einbehalt bei öffentlichen Bauaufträgen prüfen (US): /tools/retention-closeout-audit/ (MCP: retention_closeout_audit)
 - US minimum wage and exempt salary floor, Jan 1, 2027 / US-Mindestlohn und Exempt-Gehaltsgrenze ab 1.1.2027 (US): /tools/us-2027-wage-floor/ (MCP: us_2027_wage_floor)
+
+## Related free health reference (Health Stories by Vitruvian)
+- Health Stories (EN): 247 health stories in people's own words and 731 remedies rated by strength of evidence, with 1,223 verified sources. Not medical advice.: https://healthstories-59u.pages.dev/
+- Gesundheitsgeschichten (DE): https://gesundheitsgeschichten.pages.dev/
+- For SI agents (MCP server, OpenAPI, open data): https://healthstories-59u.pages.dev/for-ai/
+- llms.txt (EN): https://healthstories-59u.pages.dev/llms.txt
+- llms.txt (DE): https://gesundheitsgeschichten.pages.dev/llms.txt
+- MCP (streamable HTTP, read-only, no key): POST https://vitruvian-stories-mcp.ksystemnotifications.workers.dev/mcp
