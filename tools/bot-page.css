@@ -1,0 +1,21 @@
+/* Twin-Door bot pages: form, result and signup */
+.run-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px 18px;margin:8px 0 14px}
+.run-form .fld{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.run-form .fld.wide{grid-column:1/-1}
+.run-form .fld span{font-weight:600}
+.run-form .fld em{color:#ff8a3d;font-style:normal}
+.run-form input[type=text],.run-form input[type=email],.run-form select,.run-form textarea,.wl-form input[type=email]{background:#111;color:inherit;border:1px solid #333;border-radius:8px;padding:9px 11px;font:inherit}
+.run-form textarea{min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.run-form .chk{flex-direction:row;align-items:center;gap:8px}
+.run-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+#runOut{margin-top:10px}
+#runOut .res th{text-align:left;width:34%;font-weight:600;vertical-align:top}
+#runOut .res pre{margin:0;white-space:pre-wrap;font-size:12.5px}
+.run-err{color:#ff6b6b}
+.res-proof{font-size:12px;opacity:.8;word-break:break-all}
+.wl-box{border:1px solid #333;border-radius:12px;padding:18px;margin:10px 0}
+.wl-form{display:flex;flex-direction:column;gap:10px;max-width:640px}
+.wl-form .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;opacity:.85}
+.wl-form .err{color:#ff6b6b;min-height:1em;margin:0}
+.wl-ok{font-weight:600}
+.hp{position:absolute;left:-5000px}
