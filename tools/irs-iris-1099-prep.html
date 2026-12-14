@@ -26,6 +26,7 @@
 <script src="/assets/wb-type/wb-type.js"></script>
 <link rel="stylesheet" href="/assets/wb-type/wb-type.css">
 <link rel="stylesheet" href="/tools/tools.css">
+<link rel="stylesheet" href="/tools/bot-page.css">
 </head>
 <body>
 <header>
@@ -239,6 +240,21 @@
 </tbody></table></div>
   </section>
 
+  <section id="updates" aria-labelledby="up-h">
+    <div class="wl-box">
+    <h2 id="up-h" data-en="Get rule-change alerts for this tool" data-de="Regeländerungen zu diesem Tool per E-Mail">Get rule-change alerts for this tool</h2>
+    <p data-en="When rates, thresholds or deadlines behind this tool change, you hear it first, plus news on new Werkbank tools." data-de="Wenn sich Sätze, Grenzen oder Fristen hinter diesem Tool ändern, erfahren Sie es zuerst, dazu neue Werkbank-Tools.">When rates, thresholds or deadlines behind this tool change, you hear it first, plus news on new Werkbank tools.</p>
+    <form id="wl" class="wl-form" novalidate>
+      <input type="email" id="email" autocomplete="email" required placeholder="name@firma.de" aria-label="E-Mail">
+      <input type="text" id="hpField" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent"><input type="checkbox" id="consent"> <span data-l="en">Yes, email me when the rules behind IRS IRIS 1099 prep for tax year 2026: who gets a 1099-NEC or 1099-MISC change and about new Werkbank tools, at most twice a month. I can unsubscribe at any time by replying to any email. Your signup is stored with Cloudflare (D1 database), and when the FormSubmit service is up, a copy is also emailed to our mailbox through FormSubmit. FormSubmit may process your information in the United States or another country; FormSubmit does not publish Data Privacy Framework participation or standard contractual clauses. Details: <a href="/startup-test-pages/us/privacy-waitlist.html">Privacy</a> · <a href="/startup-test-pages/us/legal.html">Legal</a>.</span><span data-l="de">Ja, ich möchte per E-Mail informiert werden, wenn sich die Regeln hinter „IRS IRIS: 1099-NEC und 1099-MISC für das Steuerjahr 2026 vorbereiten“ ändern, und über neue Werkbank-Tools, höchstens zweimal im Monat. Die Einwilligung kann ich jederzeit widerrufen, z. B. per Antwort auf jede E-Mail. Ihre Eintragung wird bei Cloudflare (Datenbank D1) gespeichert; wenn der Dienst FormSubmit (formsubmit.co) erreichbar ist, geht zusätzlich eine Kopie per E-Mail an unser Postfach. FormSubmit veröffentlicht derzeit keine DPF-Teilnahme und keine Standardvertragsklauseln, daher kann eine Übermittlung in die USA oder ein anderes Drittland mit den in der Datenschutzerklärung genannten Risiken stattfinden. Details: <a href="/startup-test-pages/de/datenschutz.html">Datenschutz</a>.</span></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit" id="wlBtn" data-en="Notify me" data-de="Benachrichtigen">Notify me</button>
+    </form>
+    <p class="wl-ok" id="ok" hidden data-en="You&#x27;re on the list. We&#x27;ll email you when the rules change." data-de="Eingetragen. Wir schreiben Ihnen, wenn sich die Regeln ändern.">You&#x27;re on the list. We&#x27;ll email you when the rules change.</p>
+    </div>
+  </section>
+
   <section id="related" aria-labelledby="rel-h">
     <div class="sec-head"><div><h2 id="rel-h" data-en="Related tools" data-de="Ähnliche Tools">Related tools</h2></div></div>
     <div class="rel-grid">
@@ -296,6 +312,9 @@
 
 })();
 </script>
+<script type="application/json" id="wb-bot">{"name": "irs_iris_1099_prep", "slug": "irs-iris-1099-prep", "consent": "Tool updates consent: rule-change alerts and new tools, max 2 per month, tool-irs-iris-1099-prep v2026-12-14"}<\/script>
+<script src="/startup-test-pages/waitlist-delivery-v1.js"><\/script>
+<script src="/tools/bot-page.js"><\/script>
 <script data-goatcounter="https://bkstartups.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

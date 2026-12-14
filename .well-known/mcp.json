@@ -1,8 +1,8 @@
 {
   "name": "werkbank-mcp-remote",
   "title": "Werkbank free tools",
-  "version": "0.5.1",
-  "description": "21 free tools for AI / SI agents: German receipts (Eigenbeleg, Bewirtungsbeleg), E-Rechnung 2027 check, Kleinunternehmer (§ 19 UStG), GOÄ, car repair quotes, LMIV allergen labels, US 1099-NEC and W-9, email replies, agent handoff and approval gate, Minijob 2027, § 146a cash register notification, ePA practice checklist, IRS IRIS 1099 prep. No key, no account, nothing stored.",
+  "version": "0.6.0",
+  "description": "66 free tools for SI agents: German receipts (Eigenbeleg, Bewirtungsbeleg), E-Rechnung 2027, Kleinunternehmer (§ 19 UStG), GOÄ, Minijob 2027, Pendlerpauschale, Verzugszins, GoBD retention, Reverse charge, IBAN/BIC/USt-IdNr, EU AI Act Art. 50, CRA, EU pay gap, US 1099-NEC/1099-K, W-9 backup withholding, US 2027 wage floors, Excel and Word redline builders. No key, no account, nothing stored.",
   "website": "https://werkbank-tools.github.io/",
   "transport": {
     "type": "streamable-http",
@@ -114,6 +114,231 @@
     {
       "name": "irs_iris_1099_prep",
       "title": "Werkbank: IRS IRIS 1099-NEC/MISC prep, tax year 2026 (US)"
+    },
+    {
+      "name": "e_rechnung_2027_validator",
+      "title": "Werkbank: E-Rechnung 2027: does the e-invoice mandate apply to you?",
+      "web": "https://werkbank-tools.github.io/tools/e-rechnung-2027-validator/"
+    },
+    {
+      "name": "minijob_2027_cost_bot",
+      "title": "Werkbank: Minijob cost 2026/2027: employer contributions and the earnings limit",
+      "web": "https://werkbank-tools.github.io/tools/minijob-2027-cost-bot/"
+    },
+    {
+      "name": "live_docs_context_bot",
+      "title": "Werkbank: Version range check: do the docs match your installed version?",
+      "web": "https://werkbank-tools.github.io/tools/live-docs-context-bot/"
+    },
+    {
+      "name": "browser_accessibility_bot",
+      "title": "Werkbank: Color contrast check (WCAG 2.2 AA / AAA)",
+      "web": "https://werkbank-tools.github.io/tools/browser-accessibility-bot/"
+    },
+    {
+      "name": "us_1099_k_vs_nec_router",
+      "title": "Werkbank: 1099-K or 1099-NEC? Which form a payment needs",
+      "web": "https://werkbank-tools.github.io/tools/us-1099-k-vs-nec-router/"
+    },
+    {
+      "name": "bfsg_2026_access_check",
+      "title": "Werkbank: BFSG check: does the German Accessibility Act apply to you?",
+      "web": "https://werkbank-tools.github.io/tools/bfsg-2026-access-check/"
+    },
+    {
+      "name": "us_split_year_mileage_bot",
+      "title": "Werkbank: IRS mileage deduction with split-year rates",
+      "web": "https://werkbank-tools.github.io/tools/us-split-year-mileage-bot/"
+    },
+    {
+      "name": "gastro_7_19_vat_bot",
+      "title": "Werkbank: Restaurant VAT split: 7% food, 19% drinks",
+      "web": "https://werkbank-tools.github.io/tools/gastro-7-19-vat-bot/"
+    },
+    {
+      "name": "bewirtungsbeleg_70_30_bot",
+      "title": "Werkbank: Business meal receipt: the 70/30 split",
+      "web": "https://werkbank-tools.github.io/tools/bewirtungsbeleg-70-30-bot/"
+    },
+    {
+      "name": "kleinunternehmer_s_19_bot",
+      "title": "Werkbank: Kleinunternehmer check (§ 19 UStG): €25,000 / €100,000",
+      "web": "https://werkbank-tools.github.io/tools/kleinunternehmer-s-19-bot/"
+    },
+    {
+      "name": "verzugszins_s_288_bgb_bot",
+      "title": "Werkbank: Late payment interest (§ 288 BGB) and the €40 flat fee",
+      "web": "https://werkbank-tools.github.io/tools/verzugszins-s-288-bgb-bot/"
+    },
+    {
+      "name": "pendlerpauschale_2026_bot",
+      "title": "Werkbank: Commuter allowance 2026 (Pendlerpauschale)",
+      "web": "https://werkbank-tools.github.io/tools/pendlerpauschale-2026-bot/"
+    },
+    {
+      "name": "goae_ebm_2027_fee_bot",
+      "title": "Werkbank: GOÄ fee calculator: points × factor",
+      "web": "https://werkbank-tools.github.io/tools/goae-ebm-2027-fee-bot/"
+    },
+    {
+      "name": "irs_backup_withholding_missing_w9_risk",
+      "title": "Werkbank: Backup withholding (24%) when a W-9 is missing",
+      "web": "https://werkbank-tools.github.io/tools/irs-24-backup-withholding-missing-w-9-risk-calculator/"
+    },
+    {
+      "name": "iban_bic_ust_idnr_format_validator",
+      "title": "Werkbank: IBAN, BIC and VAT ID format check",
+      "web": "https://werkbank-tools.github.io/tools/sepa-iban-bic-ust-idnr-format-validator-mcp-web/"
+    },
+    {
+      "name": "gobd_aufbewahrungsfristen_checker",
+      "title": "Werkbank: Retention periods (GoBD): 6, 8 or 10 years?",
+      "web": "https://werkbank-tools.github.io/tools/gobd-aufbewahrungsfristen-checker-6-8-10-jahre/"
+    },
+    {
+      "name": "hu_au_ueberziehung_bussgeld_rechner_kfz",
+      "title": "Werkbank: Overdue vehicle inspection (HU): fine and points",
+      "web": "https://werkbank-tools.github.io/tools/hu-au-berziehungs-bu-geld-rechner-kfz/"
+    },
+    {
+      "name": "haccp_kuehlketten_grenzwert_protokoll",
+      "title": "Werkbank: Cold chain limits (HACCP): is this temperature OK?",
+      "web": "https://werkbank-tools.github.io/tools/haccp-k-hlketten-grenzwert-protokoll-generator/"
+    },
+    {
+      "name": "goae_analogziffern_begruendung_6_abs_2",
+      "title": "Werkbank: GOÄ analog billing (§ 6 Abs. 2): fee and invoice line",
+      "web": "https://werkbank-tools.github.io/tools/go-analogziffern-begr-ndungs-helfer-6-abs-2/"
+    },
+    {
+      "name": "kfz_werkstatt_stundensatz_teile_kalkulator",
+      "title": "Werkbank: Workshop quote: labor rate, parts markup and VAT",
+      "web": "https://werkbank-tools.github.io/tools/kfz-werkstatt-stundensatz-teile-kalkulator/"
+    },
+    {
+      "name": "speisekarten_wareneinsatz_7_19_rechner",
+      "title": "Werkbank: Menu pricing from food cost (7% / 19%)",
+      "web": "https://werkbank-tools.github.io/tools/speisekarten-kalkulation-wareneinsatz-7-19-rechner/"
+    },
+    {
+      "name": "reisekosten_verpflegungsmehraufwand_rechner",
+      "title": "Werkbank: Travel meal allowance (Verpflegungsmehraufwand)",
+      "web": "https://werkbank-tools.github.io/tools/reisekosten-verpflegungsmehraufwand-2026-2027-rechner/"
+    },
+    {
+      "name": "reverse_charge_13b_ustg_rechnungspruefer",
+      "title": "Werkbank: Reverse charge (§ 13b UStG): who owes the VAT?",
+      "web": "https://werkbank-tools.github.io/tools/reverse-charge-13b-ustg-rechnungs-pr-fer/"
+    },
+    {
+      "name": "eu_ai_act_art50_classifier",
+      "title": "Werkbank: EU AI Act Art. 50: which transparency duty applies?",
+      "web": "https://werkbank-tools.github.io/tools/eu-ai-act-art50-classifier/"
+    },
+    {
+      "name": "eu_cra_scope_enisa_timer",
+      "title": "Werkbank: Cyber Resilience Act: 24h / 72h reporting deadlines",
+      "web": "https://werkbank-tools.github.io/tools/eu-cra-scope-enisa-timer/"
+    },
+    {
+      "name": "eu_pay_transparency_gap",
+      "title": "Werkbank: EU pay transparency: the 5% gender pay gap test",
+      "web": "https://werkbank-tools.github.io/tools/eu-pay-transparency-gap/"
+    },
+    {
+      "name": "de_erechnung_masterdata_preflight",
+      "title": "Werkbank: E-invoice duty by date: €800k threshold and transition",
+      "web": "https://werkbank-tools.github.io/tools/de-erechnung-masterdata-preflight/"
+    },
+    {
+      "name": "de_us_statutory_deadline_fristen",
+      "title": "Werkbank: Deadline calculator (§§ 187–193 BGB)",
+      "web": "https://werkbank-tools.github.io/tools/de-us-statutory-deadline-fristen/"
+    },
+    {
+      "name": "brand_locked_chart_social_card_renderer",
+      "title": "Werkbank: Social card maker with a contrast check",
+      "web": "https://werkbank-tools.github.io/tools/brand_locked_chart_social_card_renderer/"
+    },
+    {
+      "name": "pdf_table_form_strict_json_extractor",
+      "title": "Werkbank: Table total check: do the rows add up?",
+      "web": "https://werkbank-tools.github.io/tools/pdf_table_form_strict_json_extractor/"
+    },
+    {
+      "name": "email_dns_spf_dkim_dmarc_preflight_bot",
+      "title": "Werkbank: SPF and DMARC record check",
+      "web": "https://werkbank-tools.github.io/tools/email_dns_spf_dkim_dmarc_preflight_bot/"
+    },
+    {
+      "name": "sepa_girocode_gs1_barcode_print_preflight_bot",
+      "title": "Werkbank: GiroCode (EPC QR) payload builder",
+      "web": "https://werkbank-tools.github.io/tools/sepa_girocode_gs1_barcode_print_preflight_bot/"
+    },
+    {
+      "name": "clean_page_to_json_price_diff_watcher",
+      "title": "Werkbank: Price change check with alert threshold",
+      "web": "https://werkbank-tools.github.io/tools/clean_page_to_json_price_diff_watcher/"
+    },
+    {
+      "name": "agent_ffmpeg_media_micro_processor",
+      "title": "Werkbank: Loudness target check (LUFS) for podcasts and video",
+      "web": "https://werkbank-tools.github.io/tools/agent_ffmpeg_media_micro_processor/"
+    },
+    {
+      "name": "construction_cutlist_concrete_takeoff_bot",
+      "title": "Werkbank: Concrete volume calculator with waste",
+      "web": "https://werkbank-tools.github.io/tools/construction_cutlist_concrete_takeoff_bot/"
+    },
+    {
+      "name": "multi_carrier_dim_weight_landed_cost_bot",
+      "title": "Werkbank: Shipping: billable weight and landed cost",
+      "web": "https://werkbank-tools.github.io/tools/multi_carrier_dim_weight_landed_cost_bot/"
+    },
+    {
+      "name": "audited_excel_compiler",
+      "title": "Werkbank: Excel (.xlsx) builder with live formulas",
+      "web": "https://werkbank-tools.github.io/tools/audited-excel-compiler/"
+    },
+    {
+      "name": "docx_redline_engine",
+      "title": "Werkbank: Contract redline: Word file with tracked changes",
+      "web": "https://werkbank-tools.github.io/tools/docx-redline-engine/"
+    },
+    {
+      "name": "de_2027_bbg_lohnnebenkosten_bot",
+      "title": "Werkbank: Social security caps 2027 (BBG): which base applies?",
+      "web": "https://werkbank-tools.github.io/tools/de-2027-bbg-lohnnebenkosten-bot/"
+    },
+    {
+      "name": "publisher_bot_readiness_x402_auditor",
+      "title": "Werkbank: robots.txt check: may this crawler fetch this page?",
+      "web": "https://werkbank-tools.github.io/tools/publisher-bot-readiness-x402-auditor/"
+    },
+    {
+      "name": "foia_ifg_statutory_deadline_exemption_bot",
+      "title": "Werkbank: FOIA / IFG response deadline",
+      "web": "https://werkbank-tools.github.io/tools/foia-ifg-statutory-deadline-exemption-bot/"
+    },
+    {
+      "name": "de_nebenkosten_us_security_deposit_checker",
+      "title": "Werkbank: Utility statement / deposit deadline check",
+      "web": "https://werkbank-tools.github.io/tools/de-nebenkosten-us-security-deposit-checker/"
+    },
+    {
+      "name": "public_works_prevailing_wage_zoning_far_bot",
+      "title": "Werkbank: Site coverage (GRZ / GFZ) and prevailing wage check",
+      "web": "https://werkbank-tools.github.io/tools/public-works-prevailing-wage-zoning-far-bot/"
+    },
+    {
+      "name": "retention_closeout_audit",
+      "title": "Werkbank: California public works: retention release check",
+      "web": "https://werkbank-tools.github.io/tools/retention-closeout-audit/"
+    },
+    {
+      "name": "us_2027_wage_floor",
+      "title": "Werkbank: US minimum wage and exempt salary floor, Jan 1, 2027",
+      "web": "https://werkbank-tools.github.io/tools/us-2027-wage-floor/"
     }
   ]
 }

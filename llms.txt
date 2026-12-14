@@ -1,4 +1,4 @@
-# Werkbank Studio (2026-12-13)
+# Werkbank Studio (2026-12-14)
 > Practical free browser tools for everyday work (DE / US). Unlisted desktop apps and downloads are excluded by default.
 
 ## Core Pages
@@ -9,7 +9,7 @@
 - Single-Source Public Tool Catalog (JSON): /data/tools-catalog.json
 
 ## Machine-Readable Agent & MCP Endpoints
-- MCP Manifest (21 tools, v0.5.1): /.well-known/mcp.json
+- MCP Manifest (66 tools, v0.6.0): /.well-known/mcp.json
 - Agent Card: /.well-known/agent-card.json
 - Agents Directory (EN): /agents.html
 - Agents Directory (DE): /de/agents.html
@@ -18,3 +18,50 @@
 - eng Lite is a working browser HTML/CSS/JS builder inside /suite.html (BYO API key). It is NOT a Mac desktop download.
 - Internal desktop applications and paid subscription tiers are waitlist-only until separately approved for public release.
 - Maintainer: Ben Krempp (Werkbank Studio)
+
+## Twin-Door Tools (45 free web tools, each also an MCP tool and REST endpoint)
+- E-Rechnung 2027: does the e-invoice mandate apply to you? / E-Rechnung 2027: Gilt die Pflicht für Sie? (DE): /tools/e-rechnung-2027-validator/ (MCP: e_rechnung_2027_validator)
+- Minijob cost 2026/2027: employer contributions and the earnings limit / Minijob-Kosten 2026/2027: Arbeitgeberabgaben und Verdienstgrenze (DE): /tools/minijob-2027-cost-bot/ (MCP: minijob_2027_cost_bot)
+- Version range check: do the docs match your installed version? / Versionsbereich prüfen: Passt die Doku zu Ihrer Version? (DE+US): /tools/live-docs-context-bot/ (MCP: live_docs_context_bot)
+- Color contrast check (WCAG 2.2 AA / AAA) / Farbkontrast prüfen (WCAG 2.2 AA / AAA) (DE+US): /tools/browser-accessibility-bot/ (MCP: browser_accessibility_bot)
+- 1099-K or 1099-NEC? Which form a payment needs / 1099-K oder 1099-NEC? Welches US-Formular gilt (US): /tools/us-1099-k-vs-nec-router/ (MCP: us_1099_k_vs_nec_router)
+- BFSG check: does the German Accessibility Act apply to you? / BFSG-Check: Gilt das Barrierefreiheitsstärkungsgesetz für Sie? (DE): /tools/bfsg-2026-access-check/ (MCP: bfsg_2026_access_check)
+- IRS mileage deduction with split-year rates / IRS-Kilometerpauschale mit Halbjahressätzen (USA) (US): /tools/us-split-year-mileage-bot/ (MCP: us_split_year_mileage_bot)
+- Restaurant VAT split: 7% food, 19% drinks / Gastro-Umsatzsteuer aufteilen: 7 % Speisen, 19 % Getränke (DE): /tools/gastro-7-19-vat-bot/ (MCP: gastro_7_19_vat_bot)
+- Business meal receipt: the 70/30 split / Bewirtungsbeleg: die 70/30-Aufteilung (DE): /tools/bewirtungsbeleg-70-30-bot/ (MCP: bewirtungsbeleg_70_30_bot)
+- Kleinunternehmer check (§ 19 UStG): €25,000 / €100,000 / Kleinunternehmer-Check (§ 19 UStG): 25.000 € / 100.000 € (DE): /tools/kleinunternehmer-s-19-bot/ (MCP: kleinunternehmer_s_19_bot)
+- Late payment interest (§ 288 BGB) and the €40 flat fee / Verzugszinsen (§ 288 BGB) und 40-€-Pauschale (DE): /tools/verzugszins-s-288-bgb-bot/ (MCP: verzugszins_s_288_bgb_bot)
+- Commuter allowance 2026 (Pendlerpauschale) / Pendlerpauschale 2026 berechnen (DE): /tools/pendlerpauschale-2026-bot/ (MCP: pendlerpauschale_2026_bot)
+- GOÄ fee calculator: points × factor / GOÄ-Gebührenrechner: Punkte × Faktor (DE): /tools/goae-ebm-2027-fee-bot/ (MCP: goae_ebm_2027_fee_bot)
+- Backup withholding (24%) when a W-9 is missing / 24 % Backup Withholding bei fehlendem W-9 (USA) (US): /tools/irs-24-backup-withholding-missing-w-9-risk-calculator/ (MCP: irs_backup_withholding_missing_w9_risk)
+- IBAN, BIC and VAT ID format check / IBAN, BIC und USt-IdNr. prüfen (DE+US): /tools/sepa-iban-bic-ust-idnr-format-validator-mcp-web/ (MCP: iban_bic_ust_idnr_format_validator)
+- Retention periods (GoBD): 6, 8 or 10 years? / Aufbewahrungsfristen (GoBD): 6, 8 oder 10 Jahre? (DE): /tools/gobd-aufbewahrungsfristen-checker-6-8-10-jahre/ (MCP: gobd_aufbewahrungsfristen_checker)
+- Overdue vehicle inspection (HU): fine and points / HU überzogen: Bußgeld und Punkte (DE): /tools/hu-au-berziehungs-bu-geld-rechner-kfz/ (MCP: hu_au_ueberziehung_bussgeld_rechner_kfz)
+- Cold chain limits (HACCP): is this temperature OK? / Kühlkette (HACCP): Ist die Temperatur in Ordnung? (DE): /tools/haccp-k-hlketten-grenzwert-protokoll-generator/ (MCP: haccp_kuehlketten_grenzwert_protokoll)
+- GOÄ analog billing (§ 6 Abs. 2): fee and invoice line / GOÄ-Analogabrechnung (§ 6 Abs. 2): Gebühr und Rechnungszeile (DE): /tools/go-analogziffern-begr-ndungs-helfer-6-abs-2/ (MCP: goae_analogziffern_begruendung_6_abs_2)
+- Workshop quote: labor rate, parts markup and VAT / Werkstatt-Kalkulation: Stundensatz, Teileaufschlag und USt (DE): /tools/kfz-werkstatt-stundensatz-teile-kalkulator/ (MCP: kfz_werkstatt_stundensatz_teile_kalkulator)
+- Menu pricing from food cost (7% / 19%) / Speisekarten-Kalkulation aus dem Wareneinsatz (7 % / 19 %) (DE): /tools/speisekarten-kalkulation-wareneinsatz-7-19-rechner/ (MCP: speisekarten_wareneinsatz_7_19_rechner)
+- Travel meal allowance (Verpflegungsmehraufwand) / Verpflegungsmehraufwand berechnen (Reisekosten) (DE): /tools/reisekosten-verpflegungsmehraufwand-2026-2027-rechner/ (MCP: reisekosten_verpflegungsmehraufwand_rechner)
+- Reverse charge (§ 13b UStG): who owes the VAT? / Reverse-Charge (§ 13b UStG): Wer schuldet die Umsatzsteuer? (DE): /tools/reverse-charge-13b-ustg-rechnungs-pr-fer/ (MCP: reverse_charge_13b_ustg_rechnungspruefer)
+- EU AI Act Art. 50: which transparency duty applies? / EU AI Act Art. 50: Welche Transparenzpflicht gilt? (DE+EU): /tools/eu-ai-act-art50-classifier/ (MCP: eu_ai_act_art50_classifier)
+- Cyber Resilience Act: 24h / 72h reporting deadlines / Cyber Resilience Act: Meldefristen 24 h / 72 h (DE+EU): /tools/eu-cra-scope-enisa-timer/ (MCP: eu_cra_scope_enisa_timer)
+- EU pay transparency: the 5% gender pay gap test / EU-Entgelttransparenz: der 5-%-Test (DE+EU): /tools/eu-pay-transparency-gap/ (MCP: eu_pay_transparency_gap)
+- E-invoice duty by date: €800k threshold and transition / E-Rechnungspflicht nach Datum: 800.000-€-Grenze und Übergang (DE): /tools/de-erechnung-masterdata-preflight/ (MCP: de_erechnung_masterdata_preflight)
+- Deadline calculator (§§ 187–193 BGB) / Fristenrechner (§§ 187–193 BGB) (DE+US): /tools/de-us-statutory-deadline-fristen/ (MCP: de_us_statutory_deadline_fristen)
+- Social card maker with a contrast check / Social-Card-Generator mit Kontrastprüfung (DE+US): /tools/brand_locked_chart_social_card_renderer/ (MCP: brand_locked_chart_social_card_renderer)
+- Table total check: do the rows add up? / Tabellensumme prüfen: Stimmen die Zeilen? (DE+US): /tools/pdf_table_form_strict_json_extractor/ (MCP: pdf_table_form_strict_json_extractor)
+- SPF and DMARC record check / SPF- und DMARC-Eintrag prüfen (DE+US): /tools/email_dns_spf_dkim_dmarc_preflight_bot/ (MCP: email_dns_spf_dkim_dmarc_preflight_bot)
+- GiroCode (EPC QR) payload builder / GiroCode (EPC-QR) erstellen (DE+EU+US): /tools/sepa_girocode_gs1_barcode_print_preflight_bot/ (MCP: sepa_girocode_gs1_barcode_print_preflight_bot)
+- Price change check with alert threshold / Preisänderung prüfen mit Alarmschwelle (DE+US): /tools/clean_page_to_json_price_diff_watcher/ (MCP: clean_page_to_json_price_diff_watcher)
+- Loudness target check (LUFS) for podcasts and video / Lautheit prüfen (LUFS) für Podcasts und Video (DE+US): /tools/agent_ffmpeg_media_micro_processor/ (MCP: agent_ffmpeg_media_micro_processor)
+- Concrete volume calculator with waste / Betonmenge berechnen mit Verschnitt (DE+US): /tools/construction_cutlist_concrete_takeoff_bot/ (MCP: construction_cutlist_concrete_takeoff_bot)
+- Shipping: billable weight and landed cost / Versand: abrechenbares Gewicht und Gesamtkosten (DE+EU+US): /tools/multi_carrier_dim_weight_landed_cost_bot/ (MCP: multi_carrier_dim_weight_landed_cost_bot)
+- Excel (.xlsx) builder with live formulas / Excel-Datei (.xlsx) mit echten Formeln erstellen (DE+US): /tools/audited-excel-compiler/ (MCP: audited_excel_compiler)
+- Contract redline: Word file with tracked changes / Vertragsvergleich: Word-Datei mit Änderungsverfolgung (DE+US): /tools/docx-redline-engine/ (MCP: docx_redline_engine)
+- Social security caps 2027 (BBG): which base applies? / Beitragsbemessungsgrenzen 2027: Welche Basis gilt? (DE): /tools/de-2027-bbg-lohnnebenkosten-bot/ (MCP: de_2027_bbg_lohnnebenkosten_bot)
+- robots.txt check: may this crawler fetch this page? / robots.txt prüfen: Darf dieser Crawler die Seite abrufen? (DE+US): /tools/publisher-bot-readiness-x402-auditor/ (MCP: publisher_bot_readiness_x402_auditor)
+- FOIA / IFG response deadline / Antwortfrist nach FOIA / IFG (DE+US): /tools/foia-ifg-statutory-deadline-exemption-bot/ (MCP: foia_ifg_statutory_deadline_exemption_bot)
+- Utility statement / deposit deadline check / Nebenkostenabrechnung: Frist prüfen (DE+US): /tools/de-nebenkosten-us-security-deposit-checker/ (MCP: de_nebenkosten_us_security_deposit_checker)
+- Site coverage (GRZ / GFZ) and prevailing wage check / GRZ / GFZ und Tariflohn prüfen (DE+US): /tools/public-works-prevailing-wage-zoning-far-bot/ (MCP: public_works_prevailing_wage_zoning_far_bot)
+- California public works: retention release check / Kalifornien: Einbehalt bei öffentlichen Bauaufträgen prüfen (US): /tools/retention-closeout-audit/ (MCP: retention_closeout_audit)
+- US minimum wage and exempt salary floor, Jan 1, 2027 / US-Mindestlohn und Exempt-Gehaltsgrenze ab 1.1.2027 (US): /tools/us-2027-wage-floor/ (MCP: us_2027_wage_floor)
