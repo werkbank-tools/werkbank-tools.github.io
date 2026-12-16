@@ -25,8 +25,8 @@ Calculate exact German GOÄ fee (Punktzahl × 5.82873 Cent × Faktor) across per
 
 | Field | Type | Required | Values | Notes |
 |---|---|---|---|---|
-| `punktzahl` | number | string | yes |  | GOÄ Punktzahl |
-| `faktor` | number | string | no |  | Steigerungsfaktor, e.g. 2.3 or 3.5 |
+| `punktzahl` | number | string | yes |  | GOÄ-Punktzahl |
+| `faktor` | number | string | no |  | Steigerungsfaktor, z. B. 2,3 oder 3,5 |
 | `leistungsart` | string | no | persoenlich · technisch · labor; default: "persoenlich" |  |
 
 ## Example (live response, Dec 12, 2026, v0.5.1)

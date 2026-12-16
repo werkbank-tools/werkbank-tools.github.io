@@ -63,7 +63,7 @@ Response:
     "Grund für Eigenbeleg": "Kein Beleg erhältlich (z. B. Parkautomat, Trinkgeld)"
   },
   "missing_fields": [],
-  "document_text": "Eigenbeleg (Ersatzbeleg)\n\nAussteller: Jana Beispiel\nDatum der Ausgabe: 28.11.2026\nBetrag (brutto): 14,50 €\nZahlungsempfänger: Parkhaus am Markt\nZahlungsart: Bar\nGegenstand / Zweck: Parken beim Kundentermin Müller GmbH\nGrund für Eigenbeleg: Kein Beleg erhältlich (z. B. Parkautomat, Trinkgeld)\n\nIch bestätige die Richtigkeit der Angaben.\n\nErstellt am 12.12.2026 · Unterschrift: ____________________\n\nErstellt mit dem kostenlosen Eigenbeleg-Generator von BelegBote",
+  "document_text": "Eigenbeleg (Ersatzbeleg)\n\nAussteller: Jana Beispiel\nDatum der Ausgabe: 28.11.2026\nBetrag (brutto): 14,50 €\nZahlungsempfänger: Parkhaus am Markt\nZahlungsart: Bar\nGegenstand / Zweck: Parken beim Kundentermin Müller GmbH\nGrund für den Eigenbeleg: Kein Beleg erhältlich (z. B. Parkautomat, Trinkgeld)\n\nIch bestätige die Richtigkeit der Angaben.\n\nErstellt am 12.12.2026 · Unterschrift: ____________________\n\nErstellt mit dem kostenlosen Eigenbeleg-Generator von BelegBote",
   "warning": "",
   "sign_reminder": "Unterschreiben nicht vergessen.",
   "note": "Hinweis: Hilfsmittel ohne Gewähr, keine Steuerberatung. Der erzeugte Eigenbeleg ersetzt keine steuerliche Prüfung und keinen Originalbeleg, soweit dieser noch beschafft werden kann. Eigenbelege sind eine Ausnahme und berechtigen in der Regel nicht zum Vorsteuerabzug. Klären Sie die Verwendung mit Ihrer Steuerberatung.",

@@ -8,7 +8,7 @@ lang: de
 
 Lists the open electronic patient record (ePA) duties for practices since Oct 1, 2025, each with its legal basis (SGB V, gematik, BMG, KBV). Pass what is already done to see only what is left. No patient data.
 
-**DE:** ePA-Checkliste für Praxen: Pflichten seit 01.10.2025 — Listet die offenen Pflichten zur elektronischen Patientenakte (ePA) für Praxen seit 01.10.2025, jeweils mit Rechtsgrundlage (SGB V, gematik, BMG, KBV). Erledigtes mitgeben, nur Offenes sehen. Ohne Patientendaten.
+**DE:** ePA-Checkliste für Praxen: Pflichten seit 01.10.2025 — Listet die offenen Pflichten zur elektronischen Patientenakte (ePA) für Praxen seit 01.10.2025, jeweils mit Rechtsgrundlage (SGB V, gematik, BMG, KBV). Geben Sie Erledigtes mit und sehen Sie nur, was noch offen ist. Ohne Patientendaten.
 
 - Tool id: `epa_praxis_checkliste` (Werkbank: ePA duties checklist for German practices (DE))
 - Free web version: https://werkbank-tools.github.io/startup-test-pages/de/werkzeuge/epa-praxis-checkliste.html
@@ -68,7 +68,7 @@ Response:
     },
     {
       "id": "fill2",
-      "item": "Befundberichte bildgebende Diagnostik eingestellt",
+      "item": "Befundberichte zur bildgebenden Diagnostik eingestellt",
       "legal_basis": "§ 347 Abs. 2 Nr. 2 SGB V"
     },
     {

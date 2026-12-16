@@ -133,7 +133,7 @@ Gratis Web
 
 Ihr Kommando-Hub. Steuern Sie Entwicklung, Marketing und Finanzen per Chat auf Deutsch oder Englisch – ohne zehn offene Tabs.
 
-BYO Key · Browser
+Eigener API-Schlüssel · Browser
 [Starten →](https://werkbank-tools.github.io/suite.html#helm)
 
 Gratis Web
@@ -142,7 +142,7 @@ Gratis Web
 
 Autonomer Code-Builder mit Live-Protokoll, direkter HTML/CSS/JS-Vorschau und 1-Klick-Export direkt aus dem Browser.
 
-BYO Key · Live Preview
+Eigener API-Schlüssel · Live Preview
 [Starten →](https://werkbank-tools.github.io/suite.html#enge)
 
 Gratis Web

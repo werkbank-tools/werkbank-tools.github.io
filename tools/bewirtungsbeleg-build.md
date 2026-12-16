@@ -32,7 +32,7 @@ Build a German business-meal receipt (Bewirtungsbeleg) with exact 70% deductible
 | `occasion` | string | yes |  |  |
 | `amount_gross_eur` | number | string | no |  |  |
 | `amount_net_eur` | number | string | no |  |  |
-| `vat_percent` | number | no | 7 · 19; default: 19 | VAT rate on the bill: 7 for food in restaurants since 2026-01-01, 19 for drinks (and before 2026). Mixed bills: use the amounts from the restaurant receipt. |
+| `vat_percent` | number | no | 7 · 19; default: 19 | USt.-Satz auf der Rechnung: 7 % für Speisen in der Gastronomie seit 01.01.2026, 19 % für Getränke (und vor 2026). Bei gemischten Rechnungen die Beträge aus der Restaurantrechnung übernehmen. |
 | `tip_eur` | number | string | no |  |  |
 
 ## Example (live response, Dec 12, 2026, v0.5.1)

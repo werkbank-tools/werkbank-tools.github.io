@@ -25,8 +25,8 @@ Check German Kleinunternehmer eligibility under the reformed § 19 UStG threshol
 
 | Field | Type | Required | Values | Notes |
 |---|---|---|---|---|
-| `prior_year_net_eur` | number | string | no |  | Prior calendar year net turnover in EUR |
-| `current_year_net_eur` | number | string | yes |  | Current year net turnover so far in EUR |
+| `prior_year_net_eur` | number | string | no |  | Nettoumsatz im Vorjahr in Euro |
+| `current_year_net_eur` | number | string | yes |  | Nettoumsatz im laufenden Jahr bisher in Euro |
 | `founded_this_year` | boolean | no | default: false |  |
 
 ## Example (live response, Dec 12, 2026, v0.5.1)

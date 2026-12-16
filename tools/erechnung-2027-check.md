@@ -25,7 +25,7 @@ Check whether a German B2B business must send or receive e-invoices (XRechnung 3
 
 | Field | Type | Required | Values | Notes |
 |---|---|---|---|---|
-| `prior_year_turnover_eur` | number | string | yes |  | Prior-year turnover in EUR |
+| `prior_year_turnover_eur` | number | string | yes |  | Vorjahresumsatz in Euro |
 | `b2b` | boolean | no | default: true |  |
 | `kleinunternehmer_19` | boolean | no | default: false |  |
 | `invoice_amount_gross_eur` | number | string | no |  |  |

@@ -57,7 +57,7 @@ Response:
   "language": "de",
   "situation": "Meeting verschieben",
   "subject": "Neuer Termin: Projekt-Kickoff",
-  "body": "Guten Tag Frau Weber,\n\nkönnen wir „Projekt-Kickoff“ verschieben?\n\nIch könnte Donnerstag, 10 Uhr. Wenn beides nicht passt, nennen Sie mir gern zwei Zeiten, die Ihnen besser liegen.\n\nDanke für Ihr Verständnis und freundliche Grüße\nJana",
+  "body": "Guten Tag Frau Weber,\n\nkönnen wir „Projekt-Kickoff“ verschieben?\n\nIch könnte am Donnerstag um 10 Uhr. Wenn das nicht passt, nennen Sie mir gern zwei Zeiten, die Ihnen besser liegen.\n\nDanke für Ihr Verständnis und freundliche Grüße\nJana",
   "formality": "Sie",
   "note": "Hinweis: Die Vorlagen sind Vorschläge. Bitte vor dem Senden lesen und anpassen.",
   "human_tool": "https://werkbank-tools.github.io/startup-test-pages/de/helm/antwort-vorlagen-generator.html?s=move&utm_source=mcp&utm_medium=agent&utm_campaign=handlanger"
