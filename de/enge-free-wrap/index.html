@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enge Free Wrap — Werkbank kostenlose Tools</title>
+<meta name="description" content="Bringen Sie Ihr Setup mit. Enge verpackt es als einfaches Bot-Paket für OpenSandbox und Helm Plus. Kostenlos, ohne Anmeldung.">
+<style>
+  :root{--bg:#0d0d0f;--panel:#17171a;--line:#2b2b30;--text:#f4f1ea;--muted:#b9b3a7;--orange:#ff7a1a;--orange2:#ffa25e;--ok:#7dd87d;--warn:#ffd166}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  header{border-bottom:1px solid var(--line);padding:18px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{letter-spacing:.18em;font-weight:800}.free{color:var(--orange);font-weight:700}
+  main{max-width:980px;margin:0 auto;padding:28px 20px 64px}
+  h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:8px 0 12px} h2{margin:28px 0 10px}
+  .lede{font-size:19px;color:var(--muted);max-width:760px}.lede strong{color:var(--text)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  label{display:block;font-weight:700;margin:16px 0 6px} label:first-child{margin-top:0}
+  input[type=text],textarea,select{width:100%;background:#101013;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}
+  textarea{min-height:96px;resize:vertical}.hint{color:var(--muted);font-size:14px;margin-top:4px}
+  .checks label{font-weight:500;display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+  button{background:var(--orange);color:#161006;border:0;border-radius:999px;padding:14px 22px;font:inherit;font-weight:800;cursor:pointer}
+  button.secondary{background:transparent;color:var(--orange2);border:1px solid var(--orange)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  pre{background:#101013;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+  .note{border-left:4px solid var(--orange);padding:10px 14px;background:#1c150f;border-radius:0 10px 10px 0}
+  .ok{color:var(--ok)}.warn{color:var(--warn)} footer{color:var(--muted);border-top:1px solid var(--line);padding:20px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="brand">WERKBANK</div><div class="free">Nutzen Sie unsere Tools kostenlos · Ohne Anmeldung</div></header>
+<main>
+  <p class="free">ENGE FREE WRAP</p>
+  <h1>Bringen Sie Ihr Setup mit.<br>Enge verpackt es als Bot. Kostenlos.</h1>
+  <p class="lede">Sie haben bereits Ihre Arbeitsweise — einen Prompt, Dokumente, einen Workflow, eine Tabelle.
+  Fügen Sie sie hier ein, und Enge macht daraus ein <strong>einfaches Bot-Paket</strong> für einen
+  <a href="https://github.com/opensandbox-group/OpenSandbox">OpenSandbox</a> — einem sicheren Linux-Raum — und für <strong>Helm Plus</strong>. Sie haben eine Idee? Lassen Sie eine KI Ihrer Wahl sie programmieren, dann geben Sie sie Enge und Enge macht daraus einen Bot.
+  Einfach heißt: nur lesen und entwerfen. Es kann nichts senden, posten, ausgeben, löschen oder sich irgendwo anmelden.</p>
+  <p class="note">Nichts verlässt Ihren Browser. Das Paket entsteht auf dieser Seite und wird von Ihnen heruntergeladen.
+  Kein Konto, kein Schlüssel, kein Upload. Anspruchsvolles Verpacken — handelnde Bots, Anmeldungen, eigener Code,
+  Zeitpläne, Teams — ist Enge Pro, eine andere Sache.</p>
+
+  <h2>1 · Ihr Setup</h2>
+  <div class="card">
+    <label for="botName">Bot-Name</label>
+    <input id="botName" type="text" placeholder="z. B. Kampagnen-Entwurf-Bot" maxlength="80">
+    <label for="job">Eine Aufgabe, in klaren Worten</label>
+    <input id="job" type="text" placeholder="z. B. Entwirft eine Woche Social Posts aus unserem Markenleitfaden" maxlength="200">
+    <label for="whoFor">Für wen ist er?</label>
+    <input id="whoFor" type="text" placeholder="z. B. Kleine Marketing-Teams" maxlength="120">
+    <label for="instructions">Ihr Prompt / Ihre Anweisungen / Ihre Methode</label>
+    <textarea id="instructions" placeholder="Fügen Sie den Prompt ein oder beschreiben Sie die Methode genau so, wie Sie sie heute nutzen."></textarea>
+    <label for="documents">Ihre Dokumente (Text einfügen oder .txt- / .md-Dateien hinzufügen)</label>
+    <textarea id="documents" placeholder="Markenleitfaden, Beispiele, Preisliste, frühere Arbeiten…"></textarea>
+    <input id="docFiles" type="file" accept=".txt,.md,text/plain,text/markdown" multiple>
+    <div class="hint">Dateien werden nur auf dieser Seite gelesen und in Ihr Paket gelegt.</div>
+    <label for="neverDo">Was darf er niemals tun?</label>
+    <textarea id="neverDo" style="min-height:64px" placeholder="z. B. Niemals Preise erfinden. Niemals Wettbewerber nennen."></textarea>
+  </div>
+
+  <h2>2 · Ein gutes Beispiel</h2>
+  <div class="card">
+    <label for="sampleJob">Eine Beispielaufgabe für den Bot</label>
+    <textarea id="sampleJob" style="min-height:72px" placeholder="z. B. Entwirf drei Posts für unseren Frühjahrsverkauf, freundlich, je unter 40 Wörter."></textarea>
+    <label for="goodOutput">So sieht ein gutes Ergebnis aus</label>
+    <textarea id="goodOutput" style="min-height:72px" placeholder="Fügen Sie ein Ergebnis ein, mit dem Sie zufrieden waren. Das wird sein Test."></textarea>
+    <label for="door">Was machen Sie zuerst mit dem Paket?</label>
+    <select id="door">
+      <option>Erst einmal privat behalten</option><option>Selbst in OpenSandbox ausführen</option>
+      <option>In Helm Plus importieren</option><option>Paket mit meinem Team teilen</option>
+    </select>
+  </div>
+
+  <h2>3 · Die ehrliche Grenze</h2>
+  <div class="card checks">
+    <p style="margin-top:0">Markieren Sie alles, was Ihr Bot tun muss. Free Wrap kann nur lesen und entwerfen —
+    alles Markierte ist anspruchsvolles Verpacken (Enge Pro), und das Paket sagt das klar,
+    statt es vorzutäuschen.</p>
+    <label><input type="checkbox" class="boundary" value="act"> Senden, posten, ausgeben, löschen oder buchen</label>
+    <label><input type="checkbox" class="boundary" value="login"> Sich in Konten anmelden oder API-Schlüssel nutzen</label>
+    <label><input type="checkbox" class="boundary" value="code"> Eigenen Code oder spezielle Tools ausführen</label>
+    <label><input type="checkbox" class="boundary" value="multi"> In mehreren Systemen zugleich arbeiten</label>
+    <label><input type="checkbox" class="boundary" value="schedule"> Nach Zeitplan oder für ein Team laufen</label>
+    <label><input type="checkbox" class="boundary" value="regulated"> Regulierte Arbeit oder Geldthemen berühren</label>
+    <p id="boundaryMsg" class="ok">Einfaches Paket: lesen und entwerfen, Ihre Dokumente, Ihr Modell. Kostenlos.</p>
+  </div>
+
+  <h2>4 · Verpacken</h2>
+  <p><button id="wrapBtn" type="button">Meinen Bot verpacken — kostenlos</button>
+     <button id="sampleBtn" class="secondary" type="button">Marketing-Beispiel ausfüllen</button></p>
+  <p id="status" class="hint">Sie erhalten eine <strong>.helmbot</strong>-Datei: Aufgabenkarte, Anweisungen, Dokumente,
+  Berechtigungsblatt, Beispieltest, Paketübersicht und klare Anleitungen für OpenSandbox / Helm Plus.</p>
+  <pre id="preview" hidden></pre>
+</main>
+<footer>Werkbank kostenlose Tools · Enge Free Wrap (einfach) · Enge Pro für anspruchsvolles Verpacken</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const slug = s => (s||"my-bot").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60) || "my-bot";
+const yamlQuote = s => JSON.stringify(String(s||""));
+let fileDocs = [];
+
+$("docFiles").addEventListener("change", async e => {
+  fileDocs = [];
+  for (const f of e.target.files) {
+    if (f.size > 512*1024) continue;
+    fileDocs.push({name:f.name, text: await f.text()});
+  }
+  $("status").textContent = fileDocs.length ? fileDocs.length + " document file(s) ready, read locally." : "No document files added.";
+});
+document.querySelectorAll(".boundary").forEach(c => c.addEventListener("change", () => {
+  const n = document.querySelectorAll(".boundary:checked").length;
+  const m = $("boundaryMsg");
+  m.textContent = n ? "That crosses into sophisticated wrapping (Enge Pro). The free package will still wrap the basic read-and-draft core and list what Pro must add — it will not fake the rest."
+                    : "Einfaches Paket: lesen und entwerfen, Ihre Dokumente, Ihr Modell. Kostenlos.";
+  m.className = n ? "warn" : "ok";
+}));
+$("sampleBtn").addEventListener("click", () => {
+  $("botName").value="Campaign Draft Bot";
+  $("job").value="Drafts a week of social posts from our brand guide";
+  $("whoFor").value="Small marketing teams";
+  $("instructions").value="Write in our voice: plain, friendly, specific. Every post names one real benefit and one clear next step. Under 40 words. No hype words.";
+  $("documents").value="Brand guide (paste yours here): We sell practical tools for everyday work. Voice: plainspoken, German-American, no jargon. Colours: black and orange.";
+  $("neverDo").value="Never invent prices or features. Never mention competitors. Never post anything — drafts only.";
+  $("sampleJob").value="Draft three posts for our spring sale, friendly, under 40 words each.";
+  $("goodOutput").value="Three short drafts, each with one benefit and one next step, no invented prices, ready for a human to approve.";
+});
+
+function packageFiles(d) {
+  const today = new Date().toISOString().slice(0,10);
+  const proNeeds = d.boundary.length ? d.boundary.join(", ") : "none";
+  const botYaml = [
+    "# Helm bot package — basic wrap by Enge Free Wrap",
+    "format: helmbot/1",
+    "name: " + yamlQuote(d.name),
+    "slug: " + slug(d.name),
+    "version: 0.1.0",
+    "created: " + today,
+    "tier: basic-free-wrap",
+    "job: " + yamlQuote(d.job),
+    "who_for: " + yamlQuote(d.whoFor),
+    "brain:",
+    "  mode: bring-your-own",
+    "  note: Runs on the owner's local model or API key. No hosted brain included.",
+    "runtime:",
+    "  sandbox: opensandbox",
+    "  home: helm-plus",
+    "permissions:",
+    "  read_documents: true",
+    "  draft_outputs: true",
+    "  send_or_post: false",
+    "  spend_money: false",
+    "  delete: false",
+    "  log_into_accounts: false",
+    "  run_custom_code: false",
+    "  scheduled_runs: false",
+    "pro_wrap_needed_for: " + yamlQuote(proNeeds),
+    "first_use: " + yamlQuote(d.door),
+    ""
+  ].join("\n");
+  const docs = [d.documents, ...fileDocs.map(f => "\n\n## File: " + f.name + "\n\n" + f.text)].join("").trim();
+  return {
+    "bot.yaml": botYaml,
+    "README.md": "# " + d.name + "\n\n" + d.job + "\n\nFor: " + d.whoFor + "\n\nBasic bot package wrapped free by Enge. Read-and-draft only: it cannot send, post, spend, delete, or log into anything.\n\n## Run it\n\n- Helm Plus: Add a bot, choose this .helmbot file, read the permissions sheet, approve.\n- OpenSandbox: create a sandbox, copy this package in, point your model at skills/main/SKILL.md and docs/documents.md, run tests/sample-job.md first.\n\n## Sophisticated wrapping\n\nNeeds beyond basic: " + proNeeds + ". Acting bots, logins, custom code, schedules and teams are Enge Pro wrapping.\n",
+    "skills/main/SKILL.md": "# " + d.name + "\n\nJob: " + d.job + "\n\n## Instructions (the owner's method, as brought)\n\n" + d.instructions + "\n\n## Never do\n\n" + (d.neverDo || "Nothing specified. Default: drafts only, invent nothing.") + "\n\n## Rules that always apply\n\n- Draft only. Never send, post, spend, delete, or log into anything.\n- Use docs/documents.md as the source of truth. If it is not there, say so.\n- Show your work plainly so a human can approve it.\n",
+    "docs/documents.md": docs || "(No documents were brought. Add brand guides, examples, or reference text here.)\n",
+    "permissions.md": "# Permissions — " + d.name + "\n\nMay: read the documents in this package; draft text, tables and files for human approval.\n\nMay not: send, post, spend, delete, book, log into accounts, use API keys, run custom code, or run on a schedule.\n\nAnything in the may-not list is sophisticated wrapping (Enge Pro) and needs its own approvals and fences.\n",
+    "tests/sample-job.md": "# Sample job\n\n" + (d.sampleJob || "(Add one real job you would give this bot.)") + "\n",
+    "tests/good-output.md": "# So sieht ein gutes Ergebnis aus\n\n" + (d.goodOutput || "(Add one result you were happy with. This is the test.)") + "\n\nProof run: not run by the free wrapper. Run tests/sample-job.md once in OpenSandbox or Helm Plus and compare with this file before trusting or listing the bot.\n",
+    "listing.md": "# " + d.name + "\n\n" + d.job + "\n\nFor: " + d.whoFor + "\n\nFirst use: " + d.door + "\n\nPermissions: read-and-draft only. Brain: bring your own model or key. Proof: sample job and good-output test included; add a dated proof run before sharing widely.\n",
+    "run/OPENSANDBOX.md": "# Run in OpenSandbox / Helm Plus\n\n1. Helm Plus: Add a bot -> choose the .helmbot file -> read permissions.md -> approve -> run tests/sample-job.md.\n2. OpenSandbox: start a sandbox from a plain image, copy this package in, connect your own model or key, give the model skills/main/SKILL.md plus docs/documents.md, run the sample job, compare with tests/good-output.md.\n3. Keep egress off or allowlisted for basic bots. No secrets belong inside this package.\n"
+  };
+}
+
+/* Minimal store-only ZIP writer (no library, works offline). */
+const crcTable = (()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(bytes){let c=0xFFFFFFFF;for(const b of bytes)c=crcTable[(c^b)&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipStore(files){
+  const enc=new TextEncoder(), chunks=[], central=[]; let offset=0;
+  for(const [name,text] of Object.entries(files)){
+    const nameB=enc.encode(name), data=enc.encode(text), crc=crc32(data);
+    const head=new DataView(new ArrayBuffer(30));
+    head.setUint32(0,0x04034b50,true); head.setUint16(4,20,true); head.setUint16(6,0x0800,true);
+    head.setUint32(14,crc,true); head.setUint32(18,data.length,true); head.setUint32(22,data.length,true);
+    head.setUint16(26,nameB.length,true);
+    chunks.push(new Uint8Array(head.buffer),nameB,data);
+    const cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true); cen.setUint16(4,20,true); cen.setUint16(6,20,true); cen.setUint16(8,0x0800,true);
+    cen.setUint32(16,crc,true); cen.setUint32(20,data.length,true); cen.setUint32(24,data.length,true);
+    cen.setUint16(28,nameB.length,true); cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer),nameB);
+    offset += 30+nameB.length+data.length;
+  }
+  const cenSize=central.reduce((a,c)=>a+c.length,0);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true); end.setUint16(8,Object.keys(files).length,true);
+  end.setUint16(10,Object.keys(files).length,true); end.setUint32(12,cenSize,true); end.setUint32(16,offset,true);
+  return new Blob([...chunks,...central,new Uint8Array(end.buffer)],{type:"application/zip"});
+}
+
+$("wrapBtn").addEventListener("click", () => {
+  const d={
+    name:$("botName").value.trim(), job:$("job").value.trim(), whoFor:$("whoFor").value.trim(),
+    instructions:$("instructions").value.trim(), documents:$("documents").value.trim(),
+    neverDo:$("neverDo").value.trim(), sampleJob:$("sampleJob").value.trim(),
+    goodOutput:$("goodOutput").value.trim(), door:$("door").value,
+    boundary:[...document.querySelectorAll(".boundary:checked")].map(c=>c.value)
+  };
+  if(!d.name||!d.job||!d.instructions){
+    $("status").textContent="Three things are needed: bot name, one job, and your prompt/instructions. Everything else can grow later.";
+    return;
+  }
+  const files=packageFiles(d), blob=zipStore(files);
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=slug(d.name)+".helmbot"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  const p=$("preview"); p.hidden=false;
+  p.textContent="Wrapped: "+slug(d.name)+".helmbot\n\n"+files["bot.yaml"]+"\nFiles inside:\n"+Object.keys(files).map(f=>"- "+f).join("\n");
+  $("status").textContent="Done. Your basic bot package downloaded. Next: import it in Helm Plus, or run the sample job in OpenSandbox and compare with your good-output test.";
+});
+</script>
+</body>
+</html>
