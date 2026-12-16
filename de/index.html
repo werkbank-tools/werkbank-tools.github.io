@@ -30,6 +30,11 @@
 .story-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .plan-card { background: var(--graphit); border: 2px solid var(--stahl); border-radius: 10px; padding: 20px; display:flex; flex-direction:column; gap:10px; }
 </style>
+<style>
+.hm-lead-link { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+.hm-lead-link:hover, .hm-lead-link:focus { text-decoration: underline; }
+.hm-lead-more { white-space: nowrap; font-weight: 700; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -66,8 +71,9 @@
   <section class="hero">
     <div class="wrap">
       <div style="margin-bottom:12px"><span class="chip chip-use-now">65 geprüfte kostenlose Tools · Heute nutzbar</span></div>
-      <h1>Praktische Werkzeuge für die tägliche Arbeit.</h1>
-      <p class="lead">Starten Sie direkt mit einem funktionierenden Browser-Tool für Werkstatt, Selbstständigkeit, Küche oder Büro — ohne Warteliste, ohne App-Download.</p>
+      <h1>Nutzen Sie unsere Tools kostenlos.</h1>
+      <p class="lead"><a class="hm-lead-link" href="../helm-mail/de/"><strong>Helm Mail — durch und durch deutsch: pünktlich, geordnet, systematisch.</strong> Ein Stabschef für Ihre Post, geführt wie ein deutsches Büro. Helm baut ein ganzes System für Ihre E-Mails und betreut es vollständig: jede Nachricht sortiert, Antworten als Entwurf zur Freigabe, und jeden Morgen ein systematischer Bericht — und jeden Abend, wenn Sie wollen — der Ihnen genau sagt, was los ist. Nichts wird ohne Ihr Wort gesendet. Gründungsmitglieder 10 $ im Monat. <span class="hm-lead-more">Zu Helm Mail &rarr;</span></a></p>
+      <p class="lead">Kostenlose Tools für Startups, Werkstatt, Küche und die tägliche Arbeit. Jetzt nutzen — ohne Anmeldung, ohne Installation.</p>
       <div class="hero-actions">
         <a class="btn" href="#tools">Kostenloses Tool finden &darr;</a>
         <a class="btn-ghost" href="../links/index.html?lang=de" data-preserve-params>Instagram-Linkseite (/links/)</a>
@@ -94,7 +100,7 @@
       <div class="sec-head">
         <div>
           <h2>Über Werkbank Studio</h2>
-          <p>Ein deutsch-amerikanisches Studio für nüchterne, lokale Werkzeuge. Wir veröffentlichen zuerst nützliche Browser-Rechner und trennen geplante Desktop-Apps klar davon.</p>
+          <p>Ein deutsch-amerikanisches Studio für klare, praktische Werkzeuge. Wir veröffentlichen zuerst nützliche Browser-Rechner und trennen geplante Desktop-Apps klar davon.</p>
         </div>
       </div>
       <div class="story-grid">
@@ -126,6 +132,13 @@
         </div>
       </div>
       <div class="story-grid">
+        <div class="plan-card" style="border-left:4px solid var(--orange)">
+          <span class="chip chip-waitlist">Gründungsliste</span>
+          <h3 style="display:flex;align-items:center;gap:10px"><img src="../helm-mail/assets/Helm-Logo-8A-mark.png" alt="Helm" width="32" height="32">Helm Mail</h3>
+          <div style="font-size:26px;font-weight:900;color:var(--kreide)">10 $<span style="font-size:15px;font-weight:600">/Monat zum Start</span></div>
+          <p style="font-size:13.5px;color:var(--zink)">Ihr Stabschef im Postfach. Gründungsmitglieder 10 $ im Monat. Nichts wird ohne Ihr Wort gesendet.</p>
+          <a class="btn" href="../helm-mail/de/">Auf die Gründungsliste — 10 $ zum Start</a>
+        </div>
         <div class="plan-card" style="border-left:4px solid var(--green)">
           <span class="chip chip-use-now">Jetzt nutzen</span>
           <h3>Kostenlose Browser-Tools &amp; Web-Suite</h3>
