@@ -31,6 +31,11 @@
 .filter-btn.active { background: var(--orange); color: var(--rost); border-color: var(--orange); }
 .story-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .plan-card { background: var(--graphit); border: 2px solid var(--stahl); border-radius: 10px; padding: 20px; display:flex; flex-direction:column; gap:10px; }
+.hero h1 .accent { color: var(--orange); }
+.hero-v2-trust { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; font-size: 12.5px; color: var(--zink); }
+.hero-v2-trust span { display: inline-flex; align-items: center; gap: 6px; }
+.hero-v2-trust b { color: var(--kreide); }
+@media (max-width: 480px) { .hero-trial-grid .chip-use-now { white-space: normal; text-align: center; } }
 </style>
 </head>
 <body>
@@ -69,13 +74,19 @@
   <section class="hero">
     <div class="wrap hero-trial-grid">
       <div>
-      <div style="margin-bottom:12px"><span class="chip chip-use-now">65 verified free tools · Ready today</span></div>
-      <h1>Use all of our tools for free.</h1>
+      <div style="margin-bottom:12px"><span class="chip chip-use-now">✓ Free in Browser · No Signup · Private on Your Device</span></div>
+      <h1>Use all of our tools <span class="accent">for free.</span></h1>
       <p class="lead">Run your own AI chief of staff, autonomous coder, bilingual marketer, and startup CFO right in your browser—plus 20 instant DE/US business tools. Zero account, zero lock-in.</p>
       <div class="hero-actions">
-        <a class="btn" href="#tools">Find a free tool &darr;</a>
-        <a class="btn-ghost" href="links/index.html" data-preserve-params>Instagram links</a>
-        <a class="btn-ghost" href="suite.html" data-preserve-params>Open Free Web Suite</a>
+        <a class="btn" href="suite.html">Launch Free Web Suite →</a>
+        <a class="btn-ghost" href="#roadmap">See plans &amp; prices</a>
+      </div>
+      <div class="hero-v2-trust">
+            <span><b>DE / US</b> Startup Studio</span>
+            <span>·</span>
+            <span><b>21 MCP</b> endpoints for AI / SI agents</span>
+            <span>·</span>
+            <span><b>BYO Key</b> or 100% offline</span>
       </div>
       </div>
 
