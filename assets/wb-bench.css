@@ -1,0 +1,126 @@
+/* Trial panel ("wb-bench") copied from the Dec 12 Werkbank prototype hero (previous-prototype-2026-12-12), plus the two-column hero that places it beside the heading. */
+.hero-trial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: 28px;
+  align-items: start;
+}
+@media (max-width: 960px) { .hero-trial-grid { grid-template-columns: 1fr; } }
+.hero-trial-grid > div { min-width: 0; }
+
+/* Live Interactive Workbench Card */
+.wb-bench {
+  background: var(--graphit);
+  border: 2px solid var(--stahl);
+  border-top: 3px solid var(--orange);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(242, 140, 40, 0.14);
+}
+.wb-bench-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--graphit-2);
+  border-bottom: 1px solid var(--stahl);
+  flex-wrap: wrap;
+}
+.wb-bench-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.wb-btab {
+  background: var(--black);
+  color: var(--zink);
+  border: 1px solid var(--stahl);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.wb-btab:hover { color: var(--kreide); border-color: #424A58; }
+.wb-btab.active { background: var(--orange); color: var(--rost); border-color: var(--orange); }
+.wb-bench-live {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.wb-bench-body { padding: 16px; min-height: 252px; display: flex; flex-direction: column; gap: 12px; }
+.wb-pane { display: none; flex-direction: column; gap: 11px; flex: 1; }
+.wb-pane.active { display: flex; }
+.wb-bench-label { font-size: 12px; font-weight: 700; color: var(--zink); }
+.wb-bench-input, .wb-bench-textarea {
+  width: 100%;
+  background: var(--black);
+  border: 1.5px solid var(--stahl);
+  border-radius: 7px;
+  color: var(--kreide);
+  padding: 9px 11px;
+  font: inherit;
+  font-size: 13px;
+}
+.wb-bench-textarea { min-height: 68px; resize: vertical; }
+.wb-bench-input:focus, .wb-bench-textarea:focus { outline: none; border-color: var(--orange); }
+.wb-bench-out {
+  background: var(--black);
+  border: 1px solid var(--stahl);
+  border-left: 3px solid var(--orange);
+  border-radius: 7px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: var(--kreide);
+  line-height: 1.48;
+}
+.wb-bench-out.mono { font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 11.5px; white-space: pre-wrap; }
+.wb-bench-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+.wb-preset-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.wb-preset {
+  background: var(--graphit-2);
+  border: 1px solid var(--stahl);
+  color: var(--zink);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wb-preset:hover { border-color: var(--orange); color: var(--kreide); }
+.wb-cfo-sliders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 560px) { .wb-cfo-sliders { grid-template-columns: 1fr; } }
+.wb-cfo-box { background: var(--black); border: 1px solid var(--stahl); border-radius: 7px; padding: 8px 10px; }
+.wb-cfo-box label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--zink); font-weight: 700; margin-bottom: 5px; }
+.wb-cfo-box label b { color: var(--kreide); }
+.wb-cfo-box input[type="range"] { width: 100%; accent-color: var(--orange); }
+.wb-cfo-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.wb-cfo-stat { background: var(--black); border: 1px solid var(--stahl); border-radius: 7px; padding: 9px 10px; }
+.wb-cfo-stat small { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--zink); }
+.wb-cfo-stat strong { font-size: 18px; font-weight: 900; color: var(--kreide); }
+.wb-cfo-stat strong.ok { color: var(--green); }
+.wb-cfo-stat strong.warn { color: var(--orange); }
+.wb-bench-foot {
+  padding: 9px 14px;
+  background: var(--graphit-2);
+  border-top: 1px solid var(--stahl);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--zink);
+}
+.wb-bench-foot a { font-weight: 800; }
+/* Helm Mail pane (first tab, selected by default) */
+.wb-hm-head { display: flex; align-items: center; gap: 10px; }
+.wb-hm-head img { width: 36px; height: 36px; flex: none; }
+.wb-hm-title { font-size: 15px; font-weight: 900; color: var(--kreide); line-height: 1.25; }
+.wb-hm-sub { font-size: 12px; color: var(--zink); }
+.wb-hm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 12.5px; line-height: 1.4; color: var(--zink); }
+.wb-hm-list li { padding-left: 14px; position: relative; }
+.wb-hm-list li::before { content: "\25AA"; position: absolute; left: 0; color: var(--orange); }
+.wb-hm-list b { color: var(--kreide); }
+.wb-hm-price { font-size: 12.5px; color: var(--zink); }
+.wb-hm-price b { color: var(--kreide); }

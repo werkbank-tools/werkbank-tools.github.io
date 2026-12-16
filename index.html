@@ -16,6 +16,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-180.png">
 <link rel="stylesheet" href="assets/wb-type/wb-type.css">
 <link rel="stylesheet" href="assets/wb-brand.css">
+<link rel="stylesheet" href="assets/wb-prototype-header.css">
+<link rel="stylesheet" href="assets/wb-bench.css">
 <script src="assets/wb-type/wb-type.js"></script>
 <script src="assets/wb-shell.js" defer></script>
 <script src="assets/wb-catalog-render.js" defer></script>
@@ -46,7 +48,8 @@
         <img class="brand-monogram-art" src="assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-512.png" alt="" width="77" height="77">
         <i aria-hidden="true"></i>
       </button>
-      <a class="brand-home" href="index.html">WERKBANK</a>
+      <a class="brand-home wb-wordmark" href="index.html"><span data-wb-type-show="standard">WERKBANK</span><span data-wb-type-show="fraktur">Werkbank</span></a>
+      <span class="brand-slogan">Use our tools free</span>
     </div>
     <nav class="wb-nav-links" aria-label="Primary">
       <a href="#tools" aria-current="page">Tools</a>
@@ -69,16 +72,112 @@
 
 <main id="main">
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap hero-trial-grid">
+      <div>
       <div style="margin-bottom:12px"><span class="chip chip-use-now">65 verified free tools · Ready today</span></div>
       <h1>Use our free tools.</h1>
-      <p class="lead"><a class="hm-lead-link" href="helm-mail/"><strong>Helm Mail — super German: prompt, organized, systematic.</strong> A chief of staff for your mail, run like a German office. Helm builds out an entire system for your email and takes care of it: every message sorted, replies drafted for your approval, and a systematic report every morning — and every night, if you want — telling you exactly what is going on. Nothing sends without your word. Founding members $10 a month. <span class="hm-lead-more">See Helm Mail &rarr;</span></a></p>
+      <p class="lead"><strong>Helm Mail — super German: prompt, organized, systematic.</strong> A chief of staff for your mail, run like a German office. Helm builds out an entire system for your email and takes care of it: every message sorted, replies drafted for your approval, and a systematic report every morning — and every night, if you want — telling you exactly what is going on. Nothing sends without your word. Founding members $10 a month. <a class="hm-lead-link hm-lead-more" href="helm-mail/">See Helm Mail &rarr;</a></p>
       <p class="lead">Free tools for startups, workshops, kitchens, and everyday work. Use them now — no signup, no install.</p>
       <div class="hero-actions">
         <a class="btn" href="#tools">Find a free tool &darr;</a>
         <a class="btn-ghost" href="links/index.html" data-preserve-params>Instagram links</a>
         <a class="btn-ghost" href="suite.html" data-preserve-params>Open Free Web Suite</a>
       </div>
+      </div>
+
+        <div class="wb-bench" aria-label="Interactive Werkbank Preview">
+          <div class="wb-bench-top">
+            <div class="wb-bench-tabs" role="tablist">
+              <button type="button" class="wb-btab active" data-pane="helm" role="tab" aria-selected="true">Helm Mail</button>
+              <button type="button" class="wb-btab" data-pane="cfo" role="tab" aria-selected="false">Startup CFO</button>
+              <button type="button" class="wb-btab" data-pane="beacon" role="tab" aria-selected="false">Beacon Scorer</button>
+              <button type="button" class="wb-btab" data-pane="eng" role="tab" aria-selected="false">eng</button>
+            </div>
+            <span class="wb-bench-live">● Live · No Signup</span>
+          </div>
+
+          <div class="wb-bench-body">
+            <!-- Helm Mail (first, selected by default) -->
+            <div class="wb-pane active" id="pane-helm">
+              <div class="wb-hm-head">
+                <img src="helm-mail/assets/Helm-Logo-8A-mark.png" alt="Helm" width="36" height="36">
+                <div><div class="wb-hm-title">Helm Mail — your German chief of staff</div><div class="wb-hm-sub">Prompt, organized, systematic. Your mail, run like a German office.</div></div>
+              </div>
+              <ul class="wb-hm-list">
+                <li><b>Setup by email conversation.</b> Helm takes you through the system step by step, by email.</li>
+                <li><b>You forward, Helm takes over.</b> Hand off a task by forwarding it or putting Helm in CC.</li>
+                <li><b>Nothing goes out without your yes.</b> Every reply is drafted for your approval.</li>
+                <li><b>Morning briefing at 07:30.</b> What needs you, what can wait — and Helm always asks what to add next.</li>
+                <li><b>Thread summaries and tasks.</b> Long threads summarized, with the tasks and deadlines pulled out.</li>
+                <li><b>Meeting prep briefs.</b> A short brief before an important meeting.</li>
+                <li><b>Friday weekly report.</b> What Helm handled for you that week.</li>
+                <li><b>Your Living System Document.</b> One per customer, linked in every morning email; every change only with your word.</li>
+              </ul>
+              <div class="wb-bench-row">
+                <span class="wb-hm-price"><b>$10/month</b> for founding members, locked for 24 months · $20/month after</span>
+                <a class="btn" style="padding:7px 14px;font-size:12.5px" href="helm-mail/">See Helm Mail →</a>
+              </div>
+            </div>
+
+            <!-- CFO Live Calculator -->
+            <div class="wb-pane" id="pane-cfo">
+              <div class="wb-cfo-sliders">
+                <div class="wb-cfo-box">
+                  <label><span>Cash</span><b id="cfoCashVal">$240k</b></label>
+                  <input type="range" id="cfoCash" min="20" max="1000" step="10" value="240">
+                </div>
+                <div class="wb-cfo-box">
+                  <label><span>Burn / mo</span><b id="cfoBurnVal">$22k</b></label>
+                  <input type="range" id="cfoBurn" min="2" max="100" step="1" value="22">
+                </div>
+                <div class="wb-cfo-box">
+                  <label><span>MRR</span><b id="cfoMrrVal">$10k</b></label>
+                  <input type="range" id="cfoMrr" min="0" max="100" step="1" value="10">
+                </div>
+              </div>
+              <div class="wb-cfo-metrics">
+                <div class="wb-cfo-stat"><small>Net Burn</small><strong id="cfoNetOut">$12k/mo</strong></div>
+                <div class="wb-cfo-stat"><small>Runway</small><strong id="cfoRunwayOut" class="ok">20.0 mo</strong></div>
+                <div class="wb-cfo-stat"><small>Status</small><strong id="cfoStatusOut" class="ok">Healthy</strong></div>
+              </div>
+              <div class="wb-bench-row">
+                <span class="wb-bench-label">Runs 100% locally in your browser.</span>
+                <a class="btn" style="padding:7px 14px;font-size:12.5px" href="suite.html#cfo">Open full PDF simulator →</a>
+              </div>
+            </div>
+
+            <!-- Beacon Live Post Scorer -->
+            <div class="wb-pane" id="pane-beacon">
+              <div class="wb-bench-label">Type or edit a post draft — instant anti-slop score (0–100):</div>
+              <textarea class="wb-bench-textarea" id="beaconInput">We just shipped 20 free browser tools for German and US founders. No signup, no tracking. Try the 1099-NEC checker or Startup CFO in 30 seconds: werkbank-tools.github.io</textarea>
+              <div class="wb-bench-out" id="beaconOut"></div>
+              <div class="wb-bench-row">
+                <span class="wb-bench-label">Checks buzzwords, clarity, length &amp; CTA.</span>
+                <a class="btn" style="padding:7px 14px;font-size:12.5px" href="suite.html#beacon">Open full DE/EN Beacon →</a>
+              </div>
+            </div>
+
+            <!-- eng Live Preview -->
+            <div class="wb-pane" id="pane-eng">
+              <div class="wb-preset-row">
+                <button type="button" class="wb-preset" data-eng="calc">Build price calculator</button>
+                <button type="button" class="wb-preset" data-eng="vat">DE §19 VAT check</button>
+              </div>
+              <div class="wb-bench-out mono" id="engOut">$ eng queue "Build a simple bakery price calculator page"
+→ Branch: eng/bakery-calc (main untouched)
+→ Running tests... 5 passed (2.1s)
+→ Status: PASSED · Emailed diff back for review</div>
+              <div class="wb-bench-row">
+                <span class="wb-bench-label">Commits locally. Never pushes without you.</span>
+                <a class="btn" style="padding:7px 14px;font-size:12.5px" href="suite.html#enge">Open eng Lite →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="wb-bench-foot">
+            <span>Quick tools: <a href="startup-test-pages/us/w9wrangler/1099-checker-and-w9-request.html">1099-NEC</a> · <a href="startup-test-pages/de/belegbote/eigenbeleg-generator.html">Eigenbeleg</a> · <a href="startup-test-pages/de/werkstattos/kostenvoranschlag-generator.html">Kfz Quote</a> · <a href="startup-test-pages/de/belegbote/e-rechnung-2027-pflicht-checker.html">E-Rechnung 2027</a></span>
+          </div>
+        </div>
     </div>
   </section>
 
@@ -178,5 +277,77 @@
   </div>
 </footer>
 <script>document.addEventListener('DOMContentLoaded', function(){ window.wbInitCatalog('en', ''); });</script>
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.wb-btab');
+  var panes = document.querySelectorAll('.wb-pane');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var id = t.getAttribute('data-pane');
+      tabs.forEach(function (x) { x.classList.toggle('active', x === t); x.setAttribute('aria-selected', String(x === t)); });
+      panes.forEach(function (p) { p.classList.toggle('active', p.id === 'pane-' + id); });
+    });
+  });
+  var cash = document.getElementById('cfoCash');
+  var burn = document.getElementById('cfoBurn');
+  var mrr = document.getElementById('cfoMrr');
+  function updateCfo() {
+    if (!cash || !burn || !mrr) return;
+    var c = +cash.value, b = +burn.value, m = +mrr.value;
+    document.getElementById('cfoCashVal').textContent = '$' + c + 'k';
+    document.getElementById('cfoBurnVal').textContent = '$' + b + 'k';
+    document.getElementById('cfoMrrVal').textContent = '$' + m + 'k';
+    var net = b - m;
+    var netEl = document.getElementById('cfoNetOut');
+    var runEl = document.getElementById('cfoRunwayOut');
+    var stEl = document.getElementById('cfoStatusOut');
+    if (net <= 0) {
+      netEl.textContent = '+$' + Math.abs(net) + 'k/mo';
+      runEl.textContent = '∞';
+      runEl.className = 'ok';
+      stEl.textContent = 'Default Alive';
+      stEl.className = 'ok';
+    } else {
+      var mo = c / net;
+      netEl.textContent = '$' + net + 'k/mo';
+      runEl.textContent = mo.toFixed(1) + ' mo';
+      runEl.className = mo >= 12 ? 'ok' : 'warn';
+      stEl.textContent = mo >= 18 ? 'Healthy' : (mo >= 9 ? 'Watch Burn' : 'Raise / Cut');
+      stEl.className = mo >= 12 ? 'ok' : 'warn';
+    }
+  }
+  [cash, burn, mrr].forEach(function (el) { if (el) el.addEventListener('input', updateCfo); });
+  updateCfo();
+  var bIn = document.getElementById('beaconInput');
+  var bOut = document.getElementById('beaconOut');
+  function scoreBeacon() {
+    if (!bIn || !bOut) return;
+    var txt = bIn.value.trim();
+    var score = 78;
+    var notes = [];
+    var slop = ['synergy','delve','game-changer','revolutionary','unlock','leverage','disrupt','excited to announce'];
+    var foundSlop = slop.filter(function (w) { return txt.toLowerCase().indexOf(w) !== -1; });
+    if (foundSlop.length) { score -= foundSlop.length * 14; notes.push('Cut buzzwords: ' + foundSlop.join(', ')); }
+    if (txt.length >= 80 && txt.length <= 260) { score += 10; notes.push('Tight length (' + txt.length + ' chars)'); }
+    else { score -= 8; notes.push('Aim for 80–260 chars (currently ' + txt.length + ')'); }
+    if (/\d/.test(txt)) { score += 6; notes.push('Concrete numbers included'); }
+    if (/https?:\/\/|\.[a-z]{2,3}/i.test(txt)) { score += 6; notes.push('Clear link / CTA'); }
+    else { score -= 6; notes.push('Add a clear link or CTA'); }
+    score = Math.max(0, Math.min(100, score));
+    bOut.innerHTML = '<strong>Score: ' + score + ' / 100</strong> · ' + notes.join(' · ');
+  }
+  if (bIn) { bIn.addEventListener('input', scoreBeacon); scoreBeacon(); }
+  var engData = {
+    calc: '$ eng queue "Build a simple bakery price calculator page"\n→ Branch: eng/bakery-calc (main untouched)\n→ Running tests... 5 passed (2.1s)\n→ Status: PASSED · Emailed diff back for review',
+    vat: '$ eng queue "Add DE §19 UStG threshold check (€25k / €100k)"\n→ Branch: eng/ustg-19-check (main untouched)\n→ Running tests... 8 passed (1.4s)\n→ Status: PASSED · Ready for merge'
+  };
+  document.querySelectorAll('[data-eng]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var o = document.getElementById('engOut');
+      if (o) o.textContent = engData[b.getAttribute('data-eng')] || '';
+    });
+  });
+})();
+</script>
 </body>
 </html>
