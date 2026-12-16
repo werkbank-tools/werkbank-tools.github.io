@@ -55,6 +55,16 @@ main ul { margin: 0 0 20px; padding-left: 22px; max-width: 760px; }
 main li { margin-bottom: 10px; line-height: 1.65; }
 @media (max-width: 700px) { .hero-flex { flex-direction: column; align-items: flex-start; gap: 24px; } .hero-logo { width: 300px; max-width: 100%; } }
 </style>
+<style>
+.buckets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.bucket{background:var(--graphit);border:2px solid var(--stahl);border-radius:10px;padding:18px}
+.bucket h3{margin:0 0 8px;font-size:18px}
+.bucket ul{margin:0;padding-left:18px}
+.bucket li{margin-bottom:6px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media(max-width:900px){.buckets{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.buckets{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -150,6 +160,56 @@ main li { margin-bottom: 10px; line-height: 1.65; }
 <li>Every reply approved by you by default.</li>
 <li>First access, ahead of the public opening, at the founding price locked for 24 months.</li>
 </ul>
+
+<h2>Nine buckets, one system</h2>
+<p>Every email you forward or CC lands in exactly one of nine buckets — the same nine names appear in your morning report, in the same order, every day. One glance shows where your mail stands. Every draft waits for your approval.</p>
+<div class="buckets">
+<div class="bucket"><h3>1. Inquiries &amp; quotes</h3><ul>
+<li>Quote requests, estimates and price questions get a drafted reply with the correct greeting.</li>
+<li>Service, timing and price stay placeholders until you enter the real values — Helm Mail never invents a price.</li>
+<li>The polite decline when you have no capacity, and the general inquiry, file here too.</li>
+</ul></div>
+<div class="bucket"><h3>2. Appointments</h3><ul>
+<li>Booking and reservation, confirmation, rescheduling and cancellation with an alternative time.</li>
+<li>The concrete time stays a placeholder until you enter it.</li>
+<li>No commitment goes out before you approve it.</li>
+</ul></div>
+<div class="bucket"><h3>3. Invoices &amp; payment</h3><ul>
+<li>Invoice and payment questions get a draft with the invoice number as a placeholder.</li>
+<li>E-invoices: if a customer asks for XRechnung, ZUGFeRD or a routing ID, Helm Mail drafts the reply — you enter format and recipient; your own software creates the structured invoice.</li>
+<li>The polite payment reminder chases open amounts without sharpening the tone.</li>
+</ul></div>
+<div class="bucket"><h3>4. Delivery &amp; orders</h3><ul>
+<li>Delivery time, shipping and delivery date: the draft names item and delivery time as placeholders.</li>
+<li>No invented delivery promise — what you have not entered is not in the reply.</li>
+<li>Every answer to a customer stays honest and checkable.</li>
+</ul></div>
+<div class="bucket"><h3>5. Complaints &amp; problems</h3><ul>
+<li>A complaint, dissatisfaction or a mistake: the draft apologizes and names problem and timing as placeholders.</li>
+<li>Urgent complaints stand under “Needs you” in the morning report — you see them first.</li>
+<li>The tone stays calm and formal, even when the customer is not.</li>
+</ul></div>
+<div class="bucket"><h3>6. Follow-ups &amp; deadlines</h3><ul>
+<li>When a reply is outstanding, Helm Mail drafts a short, polite follow-up.</li>
+<li>Deadlines in emails are detected — “by tomorrow”, a date, “in two days” — and overdue items are flagged.</li>
+<li>The morning report orders nearest deadline first.</li>
+</ul></div>
+<div class="bucket"><h3>7. Thanks &amp; referrals</h3><ul>
+<li>Thanks and referrals get a warm reply — proper form, never over-familiar.</li>
+<li>Formal, friendly or short: the tone from your setup applies here too.</li>
+<li>Small mail, large effect: no thank-you is left unanswered.</li>
+</ul></div>
+<div class="bucket"><h3>8. Order &amp; morning report</h3><ul>
+<li>Every email is sorted: needs you, draft ready, or can wait — newsletters wait instead of pushing.</li>
+<li>The morning report arrives in the same order every day, with the nine buckets and the question of how the system can improve.</li>
+<li>Your rules and standard answers live in your System Document; changes apply only after you confirm them.</li>
+</ul></div>
+<div class="bucket"><h3>9. Trust &amp; approval</h3><ul>
+<li>Helm Mail sees only emails you forward or CC it on, and never asks for your password.</li>
+<li>Every draft waits for your approval, your edit, or your rejection; open placeholders block approval.</li>
+<li>Attachments are listed by name, size and status only, content is not read; executable files are blocked.</li>
+</ul></div>
+</div>
 
 <h2>Free today</h2>
 <p>The <a href="https://werkbank-tools.github.io/startup-test-pages/us/helm/email-reply-generator.html">Email Reply Generator</a> is live now — decline, reschedule, follow-up and confirm drafts, formal or casual, no signup, runs in your browser.</p>

@@ -55,6 +55,16 @@ main ul { margin: 0 0 20px; padding-left: 22px; max-width: 760px; }
 main li { margin-bottom: 10px; line-height: 1.65; }
 @media (max-width: 700px) { .hero-flex { flex-direction: column; align-items: flex-start; gap: 24px; } .hero-logo { width: 300px; max-width: 100%; } }
 </style>
+<style>
+.buckets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.bucket{background:var(--graphit);border:2px solid var(--stahl);border-radius:10px;padding:18px}
+.bucket h3{margin:0 0 8px;font-size:18px}
+.bucket ul{margin:0;padding-left:18px}
+.bucket li{margin-bottom:6px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media(max-width:900px){.buckets{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.buckets{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -150,6 +160,56 @@ main li { margin-bottom: 10px; line-height: 1.65; }
 <li>Standardmäßig geben Sie jede Antwort selbst frei.</li>
 <li>Zugang vor der öffentlichen Öffnung, als einer der Ersten, zum Gründungspreis, der 24 Monate fest bleibt.</li>
 </ul>
+
+<h2>Neun Bereiche, ein System</h2>
+<p>Jede E-Mail, die Sie weiterleiten oder in Kopie setzen, landet in genau einem von neun Bereichen — dieselben neun Namen stehen in Ihrem Morgenbericht, in derselben Reihenfolge, jeden Tag. So sehen Sie auf einen Blick, wo Ihre Post steht. Jeder Entwurf wartet auf Ihre Freigabe.</p>
+<div class="buckets">
+<div class="bucket"><h3>1. Anfragen &amp; Angebote</h3><ul>
+<li>Angebotsanfrage, Kostenvoranschlag und Preisfrage bekommen einen Antwortentwurf in Sie-Form mit korrekter Anrede.</li>
+<li>Leistung, Zeitpunkt und Preis bleiben Platzhalter, bis Sie die echten Werte eintragen — Helm Mail erfindet keinen Preis.</li>
+<li>Auch die höfliche Absage, wenn keine Kapazität frei ist, und die allgemeine Anfrage gehören hierher.</li>
+</ul></div>
+<div class="bucket"><h3>2. Termine</h3><ul>
+<li>Buchung und Reservierung, Bestätigung, Terminverschiebung und Terminabsage mit Alternativtermin.</li>
+<li>Der konkrete Termin bleibt ein Platzhalter, bis Sie ihn eintragen.</li>
+<li>Keine Zusage geht hinaus, bevor Sie sie freigegeben haben.</li>
+</ul></div>
+<div class="bucket"><h3>3. Rechnung &amp; Zahlung</h3><ul>
+<li>Fragen zur Rechnung und zur Zahlung bekommen einen Entwurf mit Rechnungsnummer als Platzhalter.</li>
+<li>E-Rechnung: Fragt ein Kunde nach XRechnung, ZUGFeRD oder Leitweg-ID, entwirft Helm Mail die Antwort — Format und Empfänger tragen Sie ein; die strukturierte Rechnung erstellt Ihre eigene Software.</li>
+<li>Die höfliche Mahnung erinnert an offene Beträge, ohne den Ton zu verschärfen.</li>
+</ul></div>
+<div class="bucket"><h3>4. Lieferung &amp; Auftrag</h3><ul>
+<li>Lieferzeit, Versand und Liefertermin: Der Entwurf nennt Artikel und Lieferzeit als Platzhalter.</li>
+<li>Keine erfundene Lieferzusage — was Sie nicht eingetragen haben, steht nicht in der Antwort.</li>
+<li>So bleibt jede Auskunft an Kunden ehrlich und prüfbar.</li>
+</ul></div>
+<div class="bucket"><h3>5. Reklamation &amp; Probleme</h3><ul>
+<li>Beschwerde, Unzufriedenheit oder ein Fehler: Der Entwurf entschuldigt sich und nennt Problem und Zeitpunkt als Platzhalter.</li>
+<li>Dringende Beschwerden stehen im Morgenbericht unter „Braucht Sie“ — Sie sehen sie zuerst.</li>
+<li>Der Ton bleibt ruhig und förmlich, auch wenn der Kunde es nicht ist.</li>
+</ul></div>
+<div class="bucket"><h3>6. Nachfassen &amp; Fristen</h3><ul>
+<li>Bleibt eine Antwort aus, entwirft Helm Mail eine kurze, höfliche Nachfrage.</li>
+<li>Fristen in E-Mails werden erkannt — „bis morgen“, ein Datum, „in zwei Tagen“ — und Überfälliges wird markiert.</li>
+<li>Der Morgenbericht ordnet nach der nächsten Frist zuerst.</li>
+</ul></div>
+<div class="bucket"><h3>7. Dank &amp; Weiterempfehlung</h3><ul>
+<li>Dank und Weiterempfehlung bekommen eine warme Antwort — in Sie-Form, nie kumpelhaft.</li>
+<li>Förmlich, freundlich oder kurz: Ihr Ton aus der Einrichtung gilt auch hier.</li>
+<li>Kleine Post, große Wirkung: Kein Dank bleibt unbeantwortet liegen.</li>
+</ul></div>
+<div class="bucket"><h3>8. Ordnung &amp; Morgenbericht</h3><ul>
+<li>Jede E-Mail wird sortiert: Braucht Sie, Entwurf bereit oder kann warten — Newsletter warten, statt zu drängen.</li>
+<li>Der Morgenbericht kommt jeden Tag in derselben Ordnung, mit den neun Bereichen und der Frage, wie das System besser werden kann.</li>
+<li>Ihre Regeln und Standardantworten stehen im Systemdokument; Änderungen gelten erst nach Ihrer Bestätigung.</li>
+</ul></div>
+<div class="bucket"><h3>9. Vertrauen &amp; Freigabe</h3><ul>
+<li>Helm Mail sieht nur E-Mails, die Sie weiterleiten oder in Kopie setzen, und fragt nie nach Ihrem Passwort.</li>
+<li>Jeder Entwurf wartet auf Ihre Freigabe, Ihre Änderung oder Ihre Ablehnung; offene Platzhalter sperren die Freigabe.</li>
+<li>Anhänge werden nur mit Name, Größe und Status aufgeführt, der Inhalt wird nicht gelesen; ausführbare Dateien werden blockiert.</li>
+</ul></div>
+</div>
 
 <h2>Heute kostenlos</h2>
 <p>Der <a href="https://werkbank-tools.github.io/startup-test-pages/us/helm/email-reply-generator.html">E-Mail-Antwort-Generator</a> ist jetzt live — Entwürfe für Absagen, Verschiebungen, Nachfassen und Bestätigungen, förmlich oder locker, ohne Anmeldung, läuft in Ihrem Browser.</p>
