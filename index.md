@@ -1,14 +1,14 @@
 ---
-title: Werkbank: use all of our tools for free
+title: Werkbank: use our free tools
 url: https://werkbank-tools.github.io/
 lang: en
 ---
 
-# Werkbank: use all of our tools for free
+# Werkbank: use our free tools
 
 ✓ 100% Free Core Suite · Bring Your Own SI Key
 
-# Use all of our tools for free.
+# Use our free tools.
 
 Built in our German and US startup studio. Run your own SI chief of staff, autonomous engineer, bilingual marketing assistant and startup CFO right in your browser: free, no account, no lock-in. Want more? Get the full apps whenever you are ready.
 

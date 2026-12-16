@@ -1,14 +1,14 @@
 ---
-title: Werkbank: Nutzen Sie alle unsere Werkzeuge kostenlos
+title: Werkbank: Nutzen Sie unsere Tools kostenlos
 url: https://werkbank-tools.github.io/de/
 lang: de
 ---
 
-# Werkbank: Nutzen Sie alle unsere Werkzeuge kostenlos
+# Werkbank: Nutzen Sie unsere Tools kostenlos
 
 ✓ 100 % kostenlose Kern-Suite · Eigener KI-Schlüssel
 
-# Nutzen Sie alle unsere Werkzeuge kostenlos.
+# Nutzen Sie unsere Tools kostenlos.
 
 Entwickelt in unserem deutsch-amerikanischen Startup-Studio. Nutzen Sie Ihren eigenen KI-Stabschef, autonomen Entwickler, zweisprachigen Marketing-Assistenten und Startup-CFO direkt im Browser: kostenlos, ohne Konto, ohne Bindung. Mehr gewünscht? Die Vollversionen holen Sie sich, wann immer Sie so weit sind.
 
