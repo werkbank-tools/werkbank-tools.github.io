@@ -129,20 +129,20 @@
             <div class="wb-pane" id="pane-cfo">
               <div class="wb-cfo-sliders">
                 <div class="wb-cfo-box">
-                  <label><span>Cash</span><b id="cfoCashVal">$240k</b></label>
+                  <label><span>Bestand</span><b id="cfoCashVal">240 Tsd. $</b></label>
                   <input type="range" id="cfoCash" min="20" max="1000" step="10" value="240">
                 </div>
                 <div class="wb-cfo-box">
-                  <label><span>Burn / Monat</span><b id="cfoBurnVal">$22k</b></label>
+                  <label><span>Ausgaben pro Monat</span><b id="cfoBurnVal">22 Tsd. $</b></label>
                   <input type="range" id="cfoBurn" min="2" max="100" step="1" value="22">
                 </div>
                 <div class="wb-cfo-box">
-                  <label><span>MRR</span><b id="cfoMrrVal">$10k</b></label>
+                  <label><span>MRR</span><b id="cfoMrrVal">10 Tsd. $</b></label>
                   <input type="range" id="cfoMrr" min="0" max="100" step="1" value="10">
                 </div>
               </div>
               <div class="wb-cfo-metrics">
-                <div class="wb-cfo-stat"><small>Netto-Burn</small><strong id="cfoNetOut">$12k/mo</strong></div>
+                <div class="wb-cfo-stat"><small>Netto-Ausgaben</small><strong id="cfoNetOut">12 Tsd. $/Monat</strong></div>
                 <div class="wb-cfo-stat"><small>Laufzeit</small><strong id="cfoRunwayOut" class="ok">20,0 Monate</strong></div>
                 <div class="wb-cfo-stat"><small>Status</small><strong id="cfoStatusOut" class="ok">Gesund</strong></div>
               </div>
@@ -335,7 +335,7 @@
       netEl.textContent = net + ' Tsd. $/Monat';
       runEl.textContent = mo.toFixed(1).replace('.', ',') + ' Monate';
       runEl.className = mo >= 12 ? 'ok' : 'warn';
-      stEl.textContent = mo >= 18 ? 'Gesund' : (mo >= 9 ? 'Burn beobachten' : 'Finanzieren / kürzen');
+      stEl.textContent = mo >= 18 ? 'Gesund' : (mo >= 9 ? 'Ausgaben beobachten' : 'Finanzieren / kürzen');
       stEl.className = mo >= 12 ? 'ok' : 'warn';
     }
   }
