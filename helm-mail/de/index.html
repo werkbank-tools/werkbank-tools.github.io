@@ -40,8 +40,8 @@
 body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.65; }
 .hero { padding: 64px 0 48px; }
 .hero-flex { display: flex; align-items: center; gap: 48px; }
-.hero-logo { width: clamp(160px, 24vw, 260px); height: auto; flex: 0 0 auto; }
-.hero-text { min-width: 0; }
+.hero-logo { order: 2; width: clamp(280px, 34vw, 440px); height: auto; flex: 0 0 auto; }
+.hero-text { order: 1; min-width: 0; flex: 1 1 auto; }
 .hero h1 { margin: 0 0 16px; }
 .hero p { margin: 0 0 14px; }
 .hero p.lead { margin-top: 0; }
@@ -53,7 +53,7 @@ main h2:first-child { margin-top: 0; }
 main p { margin: 0 0 16px; max-width: 760px; }
 main ul { margin: 0 0 20px; padding-left: 22px; max-width: 760px; }
 main li { margin-bottom: 10px; line-height: 1.65; }
-@media (max-width: 700px) { .hero-flex { flex-direction: column; align-items: flex-start; gap: 24px; } .hero-logo { width: 180px; } }
+@media (max-width: 700px) { .hero-flex { flex-direction: column; align-items: flex-start; gap: 24px; } .hero-logo { width: 300px; max-width: 100%; } }
 </style>
 </head>
 <body>
