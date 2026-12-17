@@ -16,7 +16,7 @@
 
 ## Important Product Status Notes
 - eng Lite is a working browser HTML/CSS/JS builder inside /suite.html (BYO API key). It is NOT a Mac desktop download.
-- Internal desktop applications and paid subscription tiers are waitlist-only until separately approved for public release.
+- Helm Mail is available now ($10/month founding price, 14 days free, card asked with Skip and nothing charged before day 14; founding members keep $10/month with no rise at month 24). Helm Plus ($79/month) and other paid tiers are waitlist-only until separately approved for public release.
 - Maintainer: Ben Krempp (Werkbank Studio)
 
 ## Twin-Door Tools (45 free web tools, each also an MCP tool and REST endpoint)

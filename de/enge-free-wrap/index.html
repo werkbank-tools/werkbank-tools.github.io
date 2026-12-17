@@ -16,7 +16,7 @@
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
   label{display:block;font-weight:700;margin:16px 0 6px} label:first-child{margin-top:0}
-  input[type=text],textarea,select{width:100%;background:#101013;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}
+  input[type=text],input[type=password],textarea,select{width:100%;background:#101013;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}
   textarea{min-height:96px;resize:vertical}.hint{color:var(--muted);font-size:14px;margin-top:4px}
   .checks label{font-weight:500;display:flex;gap:10px;align-items:flex-start;margin:10px 0}
   button{background:var(--orange);color:#161006;border:0;border-radius:999px;padding:14px 22px;font:inherit;font-weight:800;cursor:pointer}
@@ -85,6 +85,20 @@
     <p id="boundaryMsg" class="ok">Einfaches Paket: lesen und entwerfen, Ihre Dokumente, Ihr Modell. Kostenlos.</p>
   </div>
 
+  <h2>3b · Probelauf (optional, Ihr Schlüssel)</h2>
+  <div class="card">
+    <p style="margin-top:0">Sehen Sie zu, wie Ihr Bot die Beispielaufgabe einmal erledigt, hier in Ihrem Browser, mit Ihrem eigenen Schlüssel.
+    Der Schlüssel wird nur für diesen einen Aufruf benutzt und nie gespeichert oder ins Paket gelegt. Überspringen Sie dies, wird trotzdem verpackt — der Probelauf-Vermerk sagt dann ehrlich „nicht ausgeführt".</p>
+    <label for="provider">Anbieter</label>
+    <select id="provider"><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option></select>
+    <label for="apiKey">Ihr API-Schlüssel (nur dieser Aufruf)</label>
+    <input id="apiKey" type="password" autocomplete="off" placeholder="sk-…">
+    <label for="model">Modell</label>
+    <input id="model" type="text" value="gpt-4o-mini">
+    <p><button id="proofBtn" class="secondary" type="button">Probelauf starten</button></p>
+    <pre id="proofOut" hidden></pre>
+  </div>
+
   <h2>4 · Verpacken</h2>
   <p><button id="wrapBtn" type="button">Meinen Bot verpacken — kostenlos</button>
      <button id="sampleBtn" class="secondary" type="button">Marketing-Beispiel ausfüllen</button></p>
@@ -100,6 +114,7 @@ const $ = id => document.getElementById(id);
 const slug = s => (s||"my-bot").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60) || "my-bot";
 const yamlQuote = s => JSON.stringify(String(s||""));
 let fileDocs = [];
+let lastProof = null;
 
 $("docFiles").addEventListener("change", async e => {
   fileDocs = [];
@@ -125,6 +140,58 @@ $("sampleBtn").addEventListener("click", () => {
   $("neverDo").value="Never invent prices or features. Never mention competitors. Never post anything — drafts only.";
   $("sampleJob").value="Draft three posts for our spring sale, friendly, under 40 words each.";
   $("goodOutput").value="Three short drafts, each with one benefit and one next step, no invented prices, ready for a human to approve.";
+});
+
+
+function scanSetup(d){
+  const text=[d.instructions,d.documents,d.neverDo,...fileDocs.map(f=>f.text)].join("\n");
+  const secrets=[];
+  const secretPats=[["API key",/\b(sk-[A-Za-z0-9_-]{16,}|sk-ant-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b/],
+    ["password assignment",/\b(password|passwd|pwd)\s*[:=]\s*\S+/i],
+    ["bearer token",/\bBearer\s+[A-Za-z0-9._-]{16,}/],
+    ["private key",/-----BEGIN [A-Z ]*PRIVATE KEY-----/]];
+  for(const [label,re] of secretPats) if(re.test(text)) secrets.push(label);
+  const triggers=[];
+  const trigPats=[["act",/\b(send|post|publish|spend|pay|delete|book|order)\b[^.\n]{0,40}\b(email|message|post|money|order|booking|tweet|invoice)\b/i],
+    ["login",/\b(log ?in|sign ?in|password|credentials|api key)\b/i],
+    ["code",/\b(run|execute)\b[^.\n]{0,30}\b(code|script|python|javascript|shell|command)\b/i],
+    ["schedule",/\b(every (day|morning|hour|week)|daily at|schedule|cron)\b/i]];
+  for(const [label,re] of trigPats) if(re.test(d.instructions)) triggers.push(label);
+  return {secrets,triggers};
+}
+function collect(){
+  return {name:$("botName").value.trim(),job:$("job").value.trim(),whoFor:$("whoFor").value.trim(),
+    instructions:$("instructions").value.trim(),documents:$("documents").value.trim(),
+    neverDo:$("neverDo").value.trim(),sampleJob:$("sampleJob").value.trim(),
+    goodOutput:$("goodOutput").value.trim(),door:$("door").value,
+    boundary:[...document.querySelectorAll(".boundary:checked")].map(c=>c.value)};
+}
+$("provider").addEventListener("change",()=>{ $("model").value = $("provider").value==="anthropic" ? "claude-haiku-4-5" : "gpt-4o-mini"; });
+$("proofBtn").addEventListener("click", async () => {
+  const d=collect(), key=$("apiKey").value.trim(), out=$("proofOut"); out.hidden=false;
+  if(!d.instructions||!d.sampleJob){ out.textContent="Proof run needs your instructions and a sample job first (sections 1 and 2)."; return; }
+  if(!key){ out.textContent="Proof run needs your API key for this one call. It is never stored or packaged."; return; }
+  const scan=scanSetup(d);
+  if(scan.secrets.length){ out.textContent="Stopped: possible secret found ("+scan.secrets.join(", ")+"). Remove it before any run or wrap — secrets never belong in a bot package."; return; }
+  out.textContent="Running the sample job on your key…";
+  const system=d.instructions+"\n\nNever do: "+(d.neverDo||"drafts only, invent nothing")+"\n\nDocuments:\n"+(d.documents||"(none)").slice(0,12000);
+  try{
+    let text="";
+    if($("provider").value==="anthropic"){
+      const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+        body:JSON.stringify({model:$("model").value.trim(),max_tokens:1024,system,messages:[{role:"user",content:d.sampleJob}]})});
+      const j=await r.json(); if(!r.ok) throw new Error((j.error&&j.error.message)||r.status);
+      text=j.content.map(c=>c.text||"").join("");
+    }else{
+      const r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+key},
+        body:JSON.stringify({model:$("model").value.trim(),messages:[{role:"system",content:system},{role:"user",content:d.sampleJob}]})});
+      const j=await r.json(); if(!r.ok) throw new Error((j.error&&j.error.message)||r.status);
+      text=j.choices[0].message.content;
+    }
+    lastProof={date:new Date().toISOString(),provider:$("provider").value,model:$("model").value.trim(),job:d.sampleJob,output:text};
+    out.textContent="Proof output — compare with your good example:\n\n"+text+"\n\nFix the instructions in plain words and run again, or wrap it: this proof record goes in the package.";
+  }catch(e){ out.textContent="Proof run failed: "+e.message+" — nothing was stored. Check the key/model, or skip and wrap anyway."; }
+  $("apiKey").value="";
 });
 
 function packageFiles(d) {
@@ -160,17 +227,36 @@ function packageFiles(d) {
     ""
   ].join("\n");
   const docs = [d.documents, ...fileDocs.map(f => "\n\n## File: " + f.name + "\n\n" + f.text)].join("").trim();
-  return {
+  const manifest={
+    format:"helm.bot/1", name:d.name, slug:slug(d.name), version:"0.1.0", created:today,
+    tier:"basic-free-wrap", job:d.job, whoFor:d.whoFor,
+    brain:{mode:"bring-your-own",note:"Owner local model or API key. No hosted brain included."},
+    runtime:{sandbox:"opensandbox",home:"helm-plus"},
+    tools:{reads:["package documents"],drafts:["text","tables","files for human approval"],acts:[],destroys:[]},
+    permissions:{readDocuments:true,draftOutputs:true,sendOrPost:false,spendMoney:false,delete:false,logIntoAccounts:false,runCustomCode:false,scheduledRuns:false},
+    egress:{default:"deny",allow:[]},
+    memory:{scope:"per-owner",shared:false},
+    proWrapNeededFor:d.boundary, firstUse:d.door,
+    proof:lastProof?{ran:true,date:lastProof.date,provider:lastProof.provider,model:lastProof.model}:{ran:false}
+  };
+  const skillMd="---\nname: "+slug(d.name)+"\ndescription: "+JSON.stringify(d.job+" For: "+(d.whoFor||"the owner")+". Read-and-draft only.")+"\n---\n\n# "+d.name+"\n\nJob: "+d.job+"\n\n## Instructions (the owner's method, as brought)\n\n"+d.instructions+"\n\n## Never do\n\n"+(d.neverDo||"Nothing specified. Default: drafts only, invent nothing.")+"\n\n## Rules that always apply\n\n- Draft only. Never send, post, spend, delete, or log into anything.\n- Use docs/documents.md as the source of truth. If it is not there, say so.\n- Show your work plainly so a human can approve it.\n";
+  const files={
+    "helm.bot.json": JSON.stringify(manifest,null,2)+"\n",
     "bot.yaml": botYaml,
-    "README.md": "# " + d.name + "\n\n" + d.job + "\n\nFor: " + d.whoFor + "\n\nBasic bot package wrapped free by Enge. Read-and-draft only: it cannot send, post, spend, delete, or log into anything.\n\n## Run it\n\n- Helm Plus: Add a bot, choose this .helmbot file, read the permissions sheet, approve.\n- OpenSandbox: create a sandbox, copy this package in, point your model at skills/main/SKILL.md and docs/documents.md, run tests/sample-job.md first.\n\n## Sophisticated wrapping\n\nNeeds beyond basic: " + proNeeds + ". Acting bots, logins, custom code, schedules and teams are Enge Pro wrapping.\n",
+    "README.md": "# " + d.name + "\n\n" + d.job + "\n\nFor: " + d.whoFor + "\n\nBasic bot package wrapped free by Enge. Read-and-draft only: it cannot send, post, spend, delete, or log into anything.\n\n## Run it\n\n- Helm Plus: Add a bot, choose this .helmbot file, read the permissions sheet, approve.\n- OpenSandbox: create a sandbox, copy this package in, point your model at the skill file in skills/ and docs/documents.md, run tests/sample-job.md first.\n\n## Sophisticated wrapping\n\nNeeds beyond basic: " + proNeeds + ". Acting bots, logins, custom code, schedules and teams are Enge Pro wrapping.\n",
     "skills/main/SKILL.md": "# " + d.name + "\n\nJob: " + d.job + "\n\n## Instructions (the owner's method, as brought)\n\n" + d.instructions + "\n\n## Never do\n\n" + (d.neverDo || "Nothing specified. Default: drafts only, invent nothing.") + "\n\n## Rules that always apply\n\n- Draft only. Never send, post, spend, delete, or log into anything.\n- Use docs/documents.md as the source of truth. If it is not there, say so.\n- Show your work plainly so a human can approve it.\n",
     "docs/documents.md": docs || "(No documents were brought. Add brand guides, examples, or reference text here.)\n",
     "permissions.md": "# Permissions — " + d.name + "\n\nMay: read the documents in this package; draft text, tables and files for human approval.\n\nMay not: send, post, spend, delete, book, log into accounts, use API keys, run custom code, or run on a schedule.\n\nAnything in the may-not list is sophisticated wrapping (Enge Pro) and needs its own approvals and fences.\n",
     "tests/sample-job.md": "# Sample job\n\n" + (d.sampleJob || "(Add one real job you would give this bot.)") + "\n",
     "tests/good-output.md": "# So sieht ein gutes Ergebnis aus\n\n" + (d.goodOutput || "(Add one result you were happy with. This is the test.)") + "\n\nProof run: not run by the free wrapper. Run tests/sample-job.md once in OpenSandbox or Helm Plus and compare with this file before trusting or listing the bot.\n",
     "listing.md": "# " + d.name + "\n\n" + d.job + "\n\nFor: " + d.whoFor + "\n\nFirst use: " + d.door + "\n\nPermissions: read-and-draft only. Brain: bring your own model or key. Proof: sample job and good-output test included; add a dated proof run before sharing widely.\n",
-    "run/OPENSANDBOX.md": "# Run in OpenSandbox / Helm Plus\n\n1. Helm Plus: Add a bot -> choose the .helmbot file -> read permissions.md -> approve -> run tests/sample-job.md.\n2. OpenSandbox: start a sandbox from a plain image, copy this package in, connect your own model or key, give the model skills/main/SKILL.md plus docs/documents.md, run the sample job, compare with tests/good-output.md.\n3. Keep egress off or allowlisted for basic bots. No secrets belong inside this package.\n"
+    "run/OPENSANDBOX.md": "# Run in OpenSandbox / Helm Plus\n\n1. Helm Plus: Add a bot -> choose the .helmbot file -> read permissions.md -> approve -> run tests/sample-job.md.\n2. OpenSandbox: start a sandbox from a plain image, copy this package in, connect your own model or key, give the model the skill file plus docs/documents.md, run the sample job, compare with tests/good-output.md.\n3. Keep egress off or allowlisted for basic bots. No secrets belong inside this package.\n",
+    "tests/proof-run.md": lastProof ? "# Proof run\n\nDate: "+lastProof.date+"\nProvider: "+lastProof.provider+" ("+lastProof.model+", owner's key)\n\n## Sample job\n\n"+lastProof.job+"\n\n## Output\n\n"+lastProof.output+"\n\n## Good example to compare\n\n"+(d.goodOutput||"(none given)")+"\n"
+      : "# Proof run\n\nNot run by the free wrapper. Run tests/sample-job.md once in OpenSandbox or Helm Plus and compare with tests/good-output.md before trusting or listing the bot.\n"
   };
+  files["skills/"+slug(d.name)+"/SKILL.md"]=skillMd;
+  delete files["skills/main/SKILL.md"];
+  return files;
 }
 
 /* Minimal store-only ZIP writer (no library, works offline). */
@@ -200,24 +286,30 @@ function zipStore(files){
 }
 
 $("wrapBtn").addEventListener("click", () => {
-  const d={
-    name:$("botName").value.trim(), job:$("job").value.trim(), whoFor:$("whoFor").value.trim(),
-    instructions:$("instructions").value.trim(), documents:$("documents").value.trim(),
-    neverDo:$("neverDo").value.trim(), sampleJob:$("sampleJob").value.trim(),
-    goodOutput:$("goodOutput").value.trim(), door:$("door").value,
-    boundary:[...document.querySelectorAll(".boundary:checked")].map(c=>c.value)
-  };
+  const d=collect();
   if(!d.name||!d.job||!d.instructions){
     $("status").textContent="Three things are needed: bot name, one job, and your prompt/instructions. Everything else can grow later.";
     return;
+  }
+  const scan=scanSetup(d);
+  if(scan.secrets.length){
+    $("status").textContent="Stopped before wrapping: possible secret found ("+scan.secrets.join(", ")+"). Remove it from your instructions/documents first — secrets never belong in a bot package. Nothing was downloaded.";
+    return;
+  }
+  const found=scan.triggers.filter(t=>!d.boundary.includes(t));
+  if(found.length){
+    found.forEach(t=>{const c=document.querySelector('.boundary[value="'+t+'"]'); if(c)c.checked=true;});
+    d.boundary=[...new Set([...d.boundary,...found])];
+    $("boundaryMsg").textContent="Enge read your instructions and ticked the boundary for you ("+found.join(", ")+") — that part is sophisticated wrapping (Enge Pro). The free package wraps the read-and-draft core and names the rest.";
+    $("boundaryMsg").className="warn";
   }
   const files=packageFiles(d), blob=zipStore(files);
   const a=document.createElement("a");
   a.href=URL.createObjectURL(blob); a.download=slug(d.name)+".helmbot"; a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   const p=$("preview"); p.hidden=false;
-  p.textContent="Wrapped: "+slug(d.name)+".helmbot\n\n"+files["bot.yaml"]+"\nFiles inside:\n"+Object.keys(files).map(f=>"- "+f).join("\n");
-  $("status").textContent="Done. Your basic bot package downloaded. Next: import it in Helm Plus, or run the sample job in OpenSandbox and compare with your good-output test.";
+  p.textContent="Wrapped: "+slug(d.name)+".helmbot\n\n"+files["helm.bot.json"]+"\nFiles inside:\n"+Object.keys(files).map(f=>"- "+f).join("\n");
+  $("status").textContent="Done. Your basic bot package downloaded"+(lastProof?" with its proof record inside.":". Next: run the proof job above, or run the sample job in OpenSandbox and compare with your good-output test.");
 });
 </script>
 </body>
