@@ -280,11 +280,11 @@ Ein Ort für jedes Produkt, jedes kostenlose Werkzeug, jeden Ratgeber und jede W
 
 Was wir verkaufen oder verkaufen werden. Die Preise stehen oben bei den Tarifen.
 
-[Helm Mail](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Stabschef · 20 €/Monat · Warteliste
+[Helm Mail](https://werkbank-tools.github.io/helm-mail/de/)Stabschef · 10 €/Monat Gründungspreis · heute starten
 
-Ihr KI-Stabschef fürs Postfach. E-Mail weiterleiten oder in CC setzen, Entwurf in Ihrem Ton erhalten und jede Antwort selbst freigeben. Geplant: 14 Tage kostenlos testen.
+Ihr KI-Stabschef fürs Postfach. E-Mail weiterleiten oder in CC setzen, Entwurf in Ihrem Ton erhalten und jede Antwort selbst freigeben. 14 Tage kostenlos, keine Karte zum Start, vor Tag 14 wird nichts berechnet; danach 10 €/Monat zum Gründungspreis, ohne Erhöhung nach 24 Monaten.
 
-[Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
+[Helm Mail starten (Deutschland)](https://werkbank-tools.github.io/helm-mail/de/)[Start Helm Mail (US, Englisch)](https://werkbank-tools.github.io/helm-mail/)
 
 [Helm Desktop](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Essential · 79 €/Monat · Warteliste
 

@@ -289,7 +289,7 @@ What we sell or will sell. Prices are in the plans above.
 
 [Helm Mail](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Chief of Staff · $20/mo · waitlist
 
-Your SI chief of staff for email. Forward or CC an email, get a draft reply in your tone, and approve every reply yourself. 14 days free planned at launch.
+Your SI chief of staff for email. Forward or CC an email, get a draft reply in your tone, and approve every reply yourself. 14 days free, card asked with Skip, nothing charged before day 14; then $10/month founding price, kept for founding members with no rise at month 24.
 
 [Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
@@ -903,7 +903,7 @@ Was wir verkaufen oder verkaufen werden. Die Preise stehen oben bei den Tarifen.
 
 [Helm Mail](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Stabschef · 20 €/Monat · Warteliste
 
-Ihr KI-Stabschef fürs Postfach. E-Mail weiterleiten oder in CC setzen, Entwurf in Ihrem Ton erhalten und jede Antwort selbst freigeben. Geplant: 14 Tage kostenlos testen.
+Ihr KI-Stabschef fürs Postfach. E-Mail weiterleiten oder in CC setzen, Entwurf in Ihrem Ton erhalten und jede Antwort selbst freigeben. 14 Tage kostenlos, keine Karte zum Start, vor Tag 14 wird nichts berechnet; danach 10 €/Monat zum Gründungspreis, ohne Erhöhung nach 24 Monaten.
 
 [Warteliste (US, Englisch)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (Deutschland)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
 
@@ -2524,7 +2524,7 @@ Wir öffnen den Zugang schrittweise, zuerst für die Warteliste in der Reihenfol
 
 **Was kostet die Zugangsanfrage?**
 
-Nichts. Es werden keine Zahlungsdaten erfragt und nichts abgebucht. Geplant ist eine kostenlose Testphase von 14 Tagen ohne Zahlungsdaten; danach entscheiden Sie.
+Zum Start keine Karte und vor Tag 14 wird nichts berechnet: 14 Tage kostenlos testen, keine Karte zum Start; Karte bis Tag 14 hinterlegen, sonst stoppt Helm und Ihre Bibliothek bleibt erhalten. Danach 10 €/Monat zum Gründungspreis.
 
 **Wo werden meine E-Mails verarbeitet?**
 
@@ -4100,7 +4100,7 @@ Tier 1 is live today. Tiers 2 and 3 are in development: join the waitlist for th
 
 - You approve each reply by default
 
-- Planned: 14 days free at launch, no card
+- 14 days free, card asked with Skip, nothing charged before day 14
 
 ### Desktop
 
@@ -4178,7 +4178,7 @@ Planned: only what you switch on one by one, such as connected mailboxes, folder
 
 **How would the 14-day trial work?**
 
-Planned: when Tier 2 opens, waitlist members try it free for 14 days, no card. After that you decide. Details aren't final.
+Helm Mail is open today: 14 days free, card asked with Skip, nothing charged before day 14; then $10/month founding price.
 
 ---
 

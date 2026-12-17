@@ -280,11 +280,11 @@ One place for every product, free tool, guide and waitlist. Free tools need no s
 
 What we sell or will sell. Prices are in the plans above.
 
-[Helm Mail](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Chief of Staff · $20/mo · waitlist
+[Helm Mail](https://werkbank-tools.github.io/helm-mail/)Chief of Staff · $10/mo founding price · start today
 
-Your SI chief of staff for email. Forward or CC an email, get a draft reply in your tone, and approve every reply yourself. 14 days free planned at launch.
+Your SI chief of staff for email. Forward or CC an email, get a draft reply in your tone, and approve every reply yourself. 14 days free, card asked with Skip, nothing charged before day 14; then $10/month founding price, kept for founding members with no rise at month 24.
 
-[Join the waitlist (US)](https://werkbank-tools.github.io/startup-test-pages/us/helm/)[Warteliste (DE)](https://werkbank-tools.github.io/startup-test-pages/de/helm/)
+[Start Helm Mail (US)](https://werkbank-tools.github.io/helm-mail/)[Helm Mail starten (DE)](https://werkbank-tools.github.io/helm-mail/de/)
 
 [Helm Desktop](https://werkbank-tools.github.io/startup-test-pages/us/helm/)Essential · $79/mo · waitlist
 
