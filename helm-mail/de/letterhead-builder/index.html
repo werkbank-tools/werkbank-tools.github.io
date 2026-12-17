@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Helm Mail — kostenloser Briefkopf-Builder | Werkbank</title>
+<meta name="description" content="Helm schreibt Ihnen im Helm-Design. Helm schreibt für Sie in Ihrem. Fünf Fragen beantworten, live sehen, Ergebnis zurück an Helm kopieren. Kostenlos, läuft in Ihrem Browser, nichts wird hochgeladen.">
+<style>*{box-sizing:border-box;margin:0}body{background:#06080d;color:#f6f2ea;
+font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:38px 20px 60px}
+.wrap{max-width:1060px;margin:0 auto}h1{font-family:Georgia,serif;font-weight:400;font-size:40px;color:#ffd68a;text-align:center}
+.sub{color:#969caa;line-height:1.65;max-width:70ch;margin:14px auto 30px;text-align:center}
+.cols{display:grid;grid-template-columns:320px 1fr;gap:24px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.panel{background:#0c0f16;border:1px solid #443520;border-radius:16px;padding:22px}
+label{display:block;color:#ffd68a;font-size:13px;letter-spacing:1px;margin:16px 0 6px}
+label:first-child{margin-top:0}
+input,select{width:100%;background:#12161f;color:#f6f2ea;border:1px solid #443520;border-radius:10px;padding:11px 12px;font-size:15px}
+input[type=color]{height:46px;padding:4px}
+button{width:100%;background:#eea43e;color:#0e0b08;font-weight:700;border:0;border-radius:11px;padding:14px;font-size:16px;margin-top:22px;cursor:pointer}
+#done{color:#4ade80;text-align:center;margin-top:12px;min-height:20px}
+.links{text-align:center;margin-top:30px}a{color:#ffd68a}
+#preview{background:#06080d;border:1px solid #443520;border-radius:16px;padding:26px 14px}</style></head><body>
+<div class="wrap"><h1>Gestalten Sie Ihren Briefkopf.</h1><p class="sub">Helm schreibt Ihnen im Helm-Design. Helm schreibt für Sie in Ihrem. Fünf Fragen beantworten, live sehen, Ergebnis zurück an Helm kopieren. Kostenlos, läuft in Ihrem Browser, nichts wird hochgeladen.</p>
+<div class="cols"><div class="panel">
+<label>Ihr Name / Ihre Firma</label><input id="name" value="Ben Krempp">
+<label>Eine Zeile unter Ihrem Namen</label><input id="tag" value="WERKBANK">
+<label>Stil</label><select id="style">
+<option value="formal">Formeller Briefkopf</option><option value="card">Karten-Kurzfassung zuerst</option><option value="minimal">Minimal, eine Linie</option></select>
+<label>Akzentfarbe</label><input id="color" type="color" value="#eea43e">
+<label>Helm-Fußzeile</label><select id="foot">
+<option value="on">„Entworfen von Helm“ zeigen</option><option value="off">Keine Fußzeile (Helm Plus)</option></select>
+<button id="copy">Meinen Briefkopf für Helm kopieren</button><div id="done"></div></div>
+<div id="preview"></div></div>
+<div class="links"><a href="../">Helm Mail starten — 14 Tage kostenlos</a> · <a href="../">Zurück zu Helm Mail</a></div></div>
+<script>
+var GREET='Sehr geehrte Frau [Name],',MSG='Ihre Nachricht hier — entworfen von Helm, von Ihnen freigegeben, bevor sie gesendet wird.',SIGN='Mit freundlichen Grüßen',COPIED='Kopiert — fügen Sie ihn in Ihre Antwort an Helm ein.';
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function build(){
+ var name=esc(document.getElementById('name').value||'Your Name'),
+ tag=esc(document.getElementById('tag').value||''),style=document.getElementById('style').value,
+ color=document.getElementById('color').value,foot=document.getElementById('foot').value;
+ var footer=foot==='on'?'<div style="border-top:1px solid #2b2417;margin-top:26px;padding-top:14px;font-size:12px;line-height:1.6"><a href="https://werkbank-tools.github.io/helm-mail/sample-brief/" style="color:'+color+';text-decoration:none;font-weight:600">Helm Mail</a> <span style="color:#969caa">— drafted by Helm, approved by '+name+'.</span></div>':'';
+ var head='';
+ if(style==='formal')head='<div style="font-family:Georgia,serif;font-size:28px;color:#ffd68a">'+name+'</div><div style="color:#969caa;font-size:12px;letter-spacing:2px;margin:5px 0 18px">'+tag+'</div><div style="border-top:2px solid '+color+';margin-bottom:22px"></div>';
+ if(style==='card')head='<div style="background:#12161f;border:1px solid '+color+';border-radius:12px;padding:16px 18px;margin-bottom:20px"><div style="font-family:Georgia,serif;color:#ffd68a;font-size:18px;margin-bottom:8px">Das Wichtigste</div><div style="color:#f6f2ea;line-height:1.6">The short version of your message, first.</div></div>';
+ if(style==='minimal')head='<div style="border-top:2px solid '+color+';width:64px;margin-bottom:20px"></div>';
+ var inner=head+'<p style="color:#f6f2ea;line-height:1.65;margin:0 0 14px">'+GREET+'</p>'
+ +'<p style="color:#c9c3b8;line-height:1.65;margin:0 0 14px">'+MSG+'</p>'
+ +'<p style="color:#f6f2ea;line-height:1.65;margin:20px 0 0">'+SIGN+'<br><b>'+name+'</b></p>'+footer;
+ var card=style==='minimal'?inner:'<div style="background:#0c0f16;border:1px solid #443520;border-radius:16px;padding:30px 34px;max-width:640px;margin:0 auto">'+inner+'</div>';
+ document.getElementById('preview').innerHTML=card;
+ return {name:name,tagline:tag,style:style,accent:color,footer:foot,html:card};
+}
+['name','tag','style','color','foot'].forEach(function(id){document.getElementById(id).addEventListener('input',build)});
+build();
+document.getElementById('copy').onclick=function(){
+ var d=build();
+ var text='HELM LETTERHEAD\nName: '+d.name+'\nTagline: '+d.tagline+'\nStyle: '+d.style+'\nAccent: '+d.accent+'\nHelm footer: '+d.footer+'\n\n'+d.html;
+ navigator.clipboard.writeText(text).then(function(){document.getElementById('done').textContent=COPIED});
+};
+</script></body></html>
