@@ -81,13 +81,6 @@
         <a class="btn" href="../suite.html">Kostenlose Web-Suite starten →</a>
         <a class="btn-ghost" href="#roadmap">Tarife &amp; Preise</a>
       </div>
-      <div class="hero-actions" style="margin-top:10px">
-        <a class="btn" href="https://buy.stripe.com/9B614p5F9ekl7ST0BmdUY04?locale=de">Helm Mail — 14 Tage kostenlos, dann 10 €/Monat · 14 Tage kostenlos starten</a>
-      </div>
-      <div style="background:var(--graphit);border:2px solid var(--stahl);border-left:4px solid var(--orange);border-radius:12px;padding:16px;margin-top:16px">
-        <p style="margin:0 0 12px">Ich bin Helm — Ihr Stabschef für Ihr Postfach. Leiten Sie mir eine E-Mail weiter oder setzen Sie mich in CC, und ich entwerfe die Antwort. Nichts geht raus ohne Ihr Ja. Durch und durch deutsch: pünktlich, geordnet, systematisch. Testen Sie mich: 14 Tage kostenlos, danach 10 €/Monat. Keine Karte zum Start, vor Tag 14 wird nichts berechnet.</p>
-        <a class="btn" href="https://buy.stripe.com/9B614p5F9ekl7ST0BmdUY04?locale=de">14 Tage kostenlos starten</a>
-      </div>
       <div class="hero-v2-trust">
             <span><b>DE / US</b> Startup-Studio</span>
             <span>·</span>
@@ -102,6 +95,8 @@
             <div class="wb-bench-tabs" role="tablist">
               <button type="button" class="wb-btab active" data-pane="helm" role="tab" aria-selected="true">Helm Mail</button>
               <button type="button" class="wb-btab" data-pane="enge" role="tab" aria-selected="false">Enge — Eigenen Bot bauen</button>
+              <button type="button" class="wb-btab" data-pane="cfo" role="tab" aria-selected="false">Startup CFO</button>
+              <button type="button" class="wb-btab" data-pane="eng" role="tab" aria-selected="false">eng</button>
             </div>
             <span class="wb-bench-live">● Live · Ohne Anmeldung</span>
           </div>
@@ -130,6 +125,33 @@
               </div>
             </div>
 
+            <!-- CFO Live Calculator -->
+            <div class="wb-pane" id="pane-cfo">
+              <div class="wb-cfo-sliders">
+                <div class="wb-cfo-box">
+                  <label><span>Bestand</span><b id="cfoCashVal">240 Tsd. $</b></label>
+                  <input type="range" id="cfoCash" min="20" max="1000" step="10" value="240">
+                </div>
+                <div class="wb-cfo-box">
+                  <label><span>Ausgaben pro Monat</span><b id="cfoBurnVal">22 Tsd. $</b></label>
+                  <input type="range" id="cfoBurn" min="2" max="100" step="1" value="22">
+                </div>
+                <div class="wb-cfo-box">
+                  <label><span>MRR</span><b id="cfoMrrVal">10 Tsd. $</b></label>
+                  <input type="range" id="cfoMrr" min="0" max="100" step="1" value="10">
+                </div>
+              </div>
+              <div class="wb-cfo-metrics">
+                <div class="wb-cfo-stat"><small>Netto-Ausgaben</small><strong id="cfoNetOut">12 Tsd. $/Monat</strong></div>
+                <div class="wb-cfo-stat"><small>Laufzeit</small><strong id="cfoRunwayOut" class="ok">20,0 Monate</strong></div>
+                <div class="wb-cfo-stat"><small>Status</small><strong id="cfoStatusOut" class="ok">Gesund</strong></div>
+              </div>
+              <div class="wb-bench-row">
+                <span class="wb-bench-label">Läuft zu 100 % lokal in Ihrem Browser.</span>
+                <a class="btn" style="padding:7px 14px;font-size:12.5px" href="../suite.html#cfo">Vollständigen PDF-Simulator öffnen →</a>
+              </div>
+            </div>
+
             <!-- Enge Free Wrap (zweites Produkt) -->
             <div class="wb-pane" id="pane-enge">
               <div class="wb-hm-head">
@@ -146,7 +168,21 @@
               </div>
             </div>
 
-
+            <!-- eng Live Preview -->
+            <div class="wb-pane" id="pane-eng">
+              <div class="wb-preset-row">
+                <button type="button" class="wb-preset" data-eng="calc">Preisrechner bauen</button>
+                <button type="button" class="wb-preset" data-eng="vat">DE §19 USt-Prüfung</button>
+              </div>
+              <div class="wb-bench-out mono" id="engOut">$ eng queue "Build a simple bakery price calculator page"
+→ Branch: eng/bakery-calc (main untouched)
+→ Running tests... 5 passed (2.1s)
+→ Status: PASSED · Emailed diff back for review</div>
+              <div class="wb-bench-row">
+                <span class="wb-bench-label">Committet lokal. Pusht nie ohne Sie.</span>
+                <a class="btn" style="padding:7px 14px;font-size:12.5px" href="../suite.html#eng">eng Lite öffnen →</a>
+              </div>
+            </div>
           </div>
 
           <div class="wb-bench-foot">
@@ -275,6 +311,36 @@
       panes.forEach(function (p) { p.classList.toggle('active', p.id === 'pane-' + id); });
     });
   });
+  var cash = document.getElementById('cfoCash');
+  var burn = document.getElementById('cfoBurn');
+  var mrr = document.getElementById('cfoMrr');
+  function updateCfo() {
+    if (!cash || !burn || !mrr) return;
+    var c = +cash.value, b = +burn.value, m = +mrr.value;
+    document.getElementById('cfoCashVal').textContent = c + ' Tsd. $';
+    document.getElementById('cfoBurnVal').textContent = b + ' Tsd. $';
+    document.getElementById('cfoMrrVal').textContent = m + ' Tsd. $';
+    var net = b - m;
+    var netEl = document.getElementById('cfoNetOut');
+    var runEl = document.getElementById('cfoRunwayOut');
+    var stEl = document.getElementById('cfoStatusOut');
+    if (net <= 0) {
+      netEl.textContent = '+' + Math.abs(net) + ' Tsd. $/Monat';
+      runEl.textContent = '∞';
+      runEl.className = 'ok';
+      stEl.textContent = 'Aus eigener Kraft profitabel';
+      stEl.className = 'ok';
+    } else {
+      var mo = c / net;
+      netEl.textContent = net + ' Tsd. $/Monat';
+      runEl.textContent = mo.toFixed(1).replace('.', ',') + ' Monate';
+      runEl.className = mo >= 12 ? 'ok' : 'warn';
+      stEl.textContent = mo >= 18 ? 'Gesund' : (mo >= 9 ? 'Ausgaben beobachten' : 'Finanzieren / kürzen');
+      stEl.className = mo >= 12 ? 'ok' : 'warn';
+    }
+  }
+  [cash, burn, mrr].forEach(function (el) { if (el) el.addEventListener('input', updateCfo); });
+  updateCfo();
   var bIn = document.getElementById('beaconInput');
   var bOut = document.getElementById('beaconOut');
   function scoreBeacon() {
@@ -294,6 +360,16 @@
     bOut.innerHTML = '<strong>Bewertung: ' + score + ' / 100</strong> · ' + notes.join(' · ');
   }
   if (bIn) { bIn.addEventListener('input', scoreBeacon); scoreBeacon(); }
+  var engData = {
+    calc: '$ eng queue "Build a simple bakery price calculator page"\n→ Branch: eng/bakery-calc (main untouched)\n→ Running tests... 5 passed (2.1s)\n→ Status: PASSED · Emailed diff back for review',
+    vat: '$ eng queue "Add DE §19 UStG threshold check (€25k / €100k)"\n→ Branch: eng/ustg-19-check (main untouched)\n→ Running tests... 8 passed (1.4s)\n→ Status: PASSED · Ready for merge'
+  };
+  document.querySelectorAll('[data-eng]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var o = document.getElementById('engOut');
+      if (o) o.textContent = engData[b.getAttribute('data-eng')] || '';
+    });
+  });
 })();
 </script>
 <footer style="text-align:center;padding:24px;font-size:14px"><a href="/startup-test-pages/de/impressum.html">Impressum</a> · <a href="/startup-test-pages/de/datenschutz.html">Datenschutz</a> · <a href="/startup-test-pages/us/legal.html">Legal Notice</a></footer>
