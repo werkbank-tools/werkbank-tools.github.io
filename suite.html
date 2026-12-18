@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-wb-type-default="fraktur">
+<html lang="en" data-wb-type-default="standard">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -45,16 +45,16 @@
       <a class="brand-home" href="index.html">WERKBANK</a>
     </div>
     <nav class="wb-nav-links" aria-label="Primary">
-      <a href="index.html#tools">Tools</a>
-      <a href="suite.html" aria-current="page">Web Suite</a>
-      <a href="links/index.html">Instagram Links</a>
-      <a href="agents.html">Agents</a>
+      <a href="index.html#tools" data-i18n-en="Tools" data-i18n-de="Tools">Tools</a>
+      <a href="suite.html" aria-current="page" data-i18n-en="Web Suite" data-i18n-de="Web-Suite">Web Suite</a>
+      <a href="links/index.html" data-i18n-en="Instagram Links" data-i18n-de="Instagram-Links">Instagram Links</a>
+      <a href="agents.html" data-i18n-en="Agents" data-i18n-de="Agenten">Agents</a>
       <div class="wb-controls">
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
           <button type="button" class="lang-btn" data-set-lang="de">DE</button>
         </div>
-        <div class="lang-switch wb-font-switch" role="group" aria-label="Typography style">
+        <div class="lang-switch wb-font-switch" data-wb-type-switch role="group" aria-label="Typography style">
           <button type="button" class="lang-btn" data-wb-type-value="standard" aria-pressed="false">W</button>
           <button type="button" class="lang-btn" data-wb-type-value="fraktur" aria-pressed="true"><span style="font-family:'WerkbankSchwabacher',serif">W</span></button>
         </div>
@@ -68,70 +68,78 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <span class="chip chip-use-now">4 verified browser tools</span>
+          <span class="chip chip-use-now" data-i18n-en="4 verified browser tools" data-i18n-de="4 geprüfte Browser-Tools">4 verified browser tools</span>
           <h1 style="font-size:clamp(26px,4vw,38px);font-weight:900;margin-top:8px" data-i18n-en="Use our free tools" data-i18n-de="Nutzen Sie unsere Tools kostenlos">Use our free tools</h1>
           <p data-i18n-en="Free tools that run in your browser. No signup, no downloads." data-i18n-de="Kostenlose Tools, die in Ihrem Browser laufen. Keine Anmeldung, keine Downloads.">Free tools that run in your browser. No signup, no downloads.</p>
         </div>
       </div>
 
+      <div class="helm-mail-cta" style="margin-bottom:20px">
+        <span class="chip chip-use-now" data-i18n-en="Helm Mail — open today" data-i18n-de="Helm Mail — heute offen">Helm Mail — open today</span>
+        <h2 style="margin:6px 0" data-i18n-en="Helm Mail — a chief of staff for your inbox" data-i18n-de="Helm Mail — Ihr Stabschef für Ihr Postfach">Helm Mail — a chief of staff for your inbox</h2>
+        <p data-i18n-en="I’m Helm. Forward me an email, or put me in CC, and I’ll draft the reply — nothing goes out without your yes. Every morning at 07:30 sharp your brief is ready: sorted, deadlines pulled out, what needs you first. Super German: prompt, organized, systematic — and I change nothing in your Living System Document without your word." data-i18n-de="Ich bin Helm. Leiten Sie mir eine E-Mail weiter oder setzen Sie mich in CC, und ich entwerfe die Antwort — nichts geht raus ohne Ihr Ja. Jeden Morgen um 07:30 Uhr, auf die Minute, liegt Ihr Briefing bereit: sortiert, alle Fristen herausgezogen, was Sie braucht zuerst. Durch und durch deutsch: pünktlich, geordnet, systematisch — und ich ändere nichts in Ihrem lebenden Systemdokument ohne Ihr Wort.">I’m Helm. Forward me an email, or put me in CC, and I’ll draft the reply — nothing goes out without your yes. Every morning at 07:30 sharp your brief is ready: sorted, deadlines pulled out, what needs you first. Super German: prompt, organized, systematic — and I change nothing in your Living System Document without your word.</p>
+        <p style="margin:8px 0" data-i18n-en="Helm Mail — 14 days free, then $10/month" data-i18n-de="Helm Mail — 14 Tage kostenlos, dann 10 € im Monat">Helm Mail — 14 days free, then $10/month</p>
+        <p style="margin-top:10px"><a class="btn" href="https://buy.stripe.com/3cI9AV1oT3FH6OP83OdUY00" data-goatcounter-click="event/trial_click_helm_mail" data-i18n-en="Start Helm Mail — 14 days free" data-i18n-de="Helm Mail starten — 14 Tage kostenlos">Start Helm Mail — 14 days free</a></p>
+      </div>
+
       <div class="suite-tabs" role="tablist">
-        <button type="button" class="suite-tab active" data-tab="cfo" role="tab" aria-selected="true">Startup CFO Lite</button>
+        <button type="button" class="suite-tab" data-tab="cfo" role="tab" aria-selected="false">Startup CFO Lite</button>
         <button type="button" class="suite-tab" data-tab="beacon" role="tab" aria-selected="false">Beacon Post-Maxer Lite</button>
         <button type="button" class="suite-tab" data-tab="helm" role="tab" aria-selected="false">Helm Lite</button>
         <button type="button" class="suite-tab" data-tab="eng" role="tab" aria-selected="false">eng Lite (Browser)</button>
       </div>
 
-      <div id="panel-cfo" class="suite-panel active">
+      <div id="panel-cfo" class="suite-panel">
         <div class="wb-card-top">
-          <span class="wb-card-for">For founders &amp; operators · Produces runway &amp; break-even math</span>
-          <span class="chip chip-use-now">Use now · 100% on your device · No signup</span>
+          <span class="wb-card-for" data-i18n-en="For founders &amp; operators · Produces runway &amp; break-even math" data-i18n-de="Für Gründer &amp; Betreiber · Errechnet Laufzeit &amp; Break-even">For founders &amp; operators · Produces runway &amp; break-even math</span>
+          <span class="chip chip-use-now" data-i18n-en="Use now · 100% on your device · No signup" data-i18n-de="Jetzt nutzen · 100 % auf Ihrem Gerät · Ohne Anmeldung">Use now · 100% on your device · No signup</span>
         </div>
         <h2 style="margin:6px 0">Startup CFO Lite</h2>
         <div class="field-grid">
-          <div class="field"><label for="cfo-cash">Cash on hand ($ / €)</label><input id="cfo-cash" type="number" value="48000"></div>
-          <div class="field"><label for="cfo-rev">Monthly revenue</label><input id="cfo-rev" type="number" value="6500"></div>
-          <div class="field"><label for="cfo-burn">Monthly expenses</label><input id="cfo-burn" type="number" value="10500"></div>
+          <div class="field"><label for="cfo-cash" data-i18n-en="Cash on hand ($ / €)" data-i18n-de="Bestand ($ / €)">Cash on hand ($ / €)</label><input id="cfo-cash" type="number" placeholder="e.g. 48000"></div>
+          <div class="field"><label for="cfo-rev" data-i18n-en="Monthly revenue" data-i18n-de="Monatlicher Umsatz">Monthly revenue</label><input id="cfo-rev" type="number" placeholder="e.g. 6500"></div>
+          <div class="field"><label for="cfo-burn" data-i18n-en="Monthly expenses" data-i18n-de="Ausgaben pro Monat">Monthly expenses</label><input id="cfo-burn" type="number" placeholder="e.g. 10500"></div>
         </div>
-        <button type="button" class="btn" id="cfo-calc">Calculate runway</button>
-        <div class="result-box" id="cfo-out">Net burn: <strong>4,000 / mo</strong> · Estimated runway: <strong>12.0 months</strong> · Revenue needed to break even: <strong>+4,000 / mo</strong>.</div>
+        <button type="button" class="btn" id="cfo-calc" data-i18n-en="Calculate runway" data-i18n-de="Laufzeit berechnen">Calculate runway</button>
+        <div class="result-box" id="cfo-out"><span data-i18n-en="Enter your numbers and click " data-i18n-de="Geben Sie Ihre Zahlen ein und klicken Sie auf ">Enter your numbers and click </span><strong data-i18n-en="Calculate runway" data-i18n-de="Laufzeit berechnen">Calculate runway</strong><span data-i18n-en=" to see your net burn, runway, and break-even gap." data-i18n-de=", um Ihre Netto-Ausgaben, Laufzeit und den Break-even-Abstand zu sehen."> to see your net burn, runway, and break-even gap.</span></div>
       </div>
 
       <div id="panel-beacon" class="suite-panel">
         <div class="wb-card-top">
-          <span class="wb-card-for">For marketers &amp; small businesses · Produces 18-rule post score</span>
-          <span class="chip chip-use-now">Use now · Scorer local; optional AI uses BYO key</span>
+          <span class="wb-card-for" data-i18n-en="For marketers &amp; small businesses · Produces 18-rule post score" data-i18n-de="Für Marketing &amp; kleine Unternehmen · Liefert eine Post-Bewertung nach 18 Regeln">For marketers &amp; small businesses · Produces 18-rule post score</span>
+          <span class="chip chip-use-now" data-i18n-en="Use now · Scorer local; optional AI uses BYO key" data-i18n-de="Jetzt nutzen · Bewertung lokal; optionale KI mit eigenem Schlüssel">Use now · Scorer local; optional AI uses BYO key</span>
         </div>
         <h2 style="margin:6px 0">Beacon Post-Maxer Lite</h2>
-        <div class="field"><label for="beacon-text">Draft social post (checked locally in your browser)</label><textarea id="beacon-text" rows="4">Need a clean Kfz repair quote in 2 minutes? Try our free browser calculator — no signup, prints straight to PDF.</textarea></div>
-        <button type="button" class="btn" id="beacon-score" style="margin-top:10px">Score draft</button>
-        <div class="result-box" id="beacon-out">Click <strong>Score draft</strong> to run the local hook, clarity, length, and verb-CTA check.</div>
+        <div class="field"><label for="beacon-text" data-i18n-en="Draft social post (checked locally in your browser)" data-i18n-de="Social-Media-Entwurf (wird lokal in Ihrem Browser geprüft)">Draft social post (checked locally in your browser)</label><textarea id="beacon-text" rows="4">Need a clean Kfz repair quote in 2 minutes? Try our free browser calculator — no signup, prints straight to PDF.</textarea></div>
+        <button type="button" class="btn" id="beacon-score" style="margin-top:10px" data-i18n-en="Score draft" data-i18n-de="Entwurf bewerten">Score draft</button>
+        <div class="result-box" id="beacon-out"><span data-i18n-en="Click " data-i18n-de="Klicken Sie auf ">Click </span><strong data-i18n-en="Score draft" data-i18n-de="Entwurf bewerten">Score draft</strong><span data-i18n-en=" to run the local hook, clarity, length, and verb-CTA check." data-i18n-de=", um die lokale Prüfung von Hook, Klarheit, Länge und Handlungsaufruf zu starten."> to run the local hook, clarity, length, and verb-CTA check.</span></div>
       </div>
 
       <div id="panel-helm" class="suite-panel">
         <div class="wb-card-top">
-          <span class="wb-card-for">For founders · Produces structured daily priority brief</span>
-          <span class="chip chip-use-now">Use now · Browser tool · BYO API key or Ollama</span>
+          <span class="wb-card-for" data-i18n-en="For founders · Produces structured daily priority brief" data-i18n-de="Für Gründer · Erstellt eine strukturierte Übersicht Ihrer Tagesprioritäten">For founders · Produces structured daily priority brief</span>
+          <span class="chip chip-use-now" data-i18n-en="Use now · Browser tool · BYO API key or Ollama" data-i18n-de="Jetzt nutzen · Browser-Tool · Eigener API-Schlüssel oder Ollama">Use now · Browser tool · BYO API key or Ollama</span>
         </div>
         <h2 style="margin:6px 0">Helm Lite</h2>
-        <div class="notice-banner">Privacy note: Helm Lite runs in your browser without a Werkbank account. If you connect Gemini or OpenAI with your own API key, prompts are sent directly to that provider.</div>
-        <div class="field"><label for="helm-notes">Today's 3 priorities (one per line)</label><textarea id="helm-notes" rows="4">Approve website preview
+        <div class="notice-banner" data-i18n-en="Privacy note: Helm Lite runs in your browser without a Werkbank account. If you connect Gemini or OpenAI with your own API key, prompts are sent directly to that provider." data-i18n-de="Datenschutz: Helm Lite läuft in Ihrem Browser, ohne Werkbank-Konto. Wenn Sie Gemini oder OpenAI mit Ihrem eigenen API-Schlüssel verbinden, werden Ihre Prompts direkt an diesen Anbieter gesendet.">Privacy note: Helm Lite runs in your browser without a Werkbank account. If you connect Gemini or OpenAI with your own API key, prompts are sent directly to that provider.</div>
+        <div class="field"><label for="helm-notes" data-i18n-en="Today's 3 priorities (one per line)" data-i18n-de="Ihre 3 Prioritäten für heute (eine pro Zeile)">Today's 3 priorities (one per line)</label><textarea id="helm-notes" rows="4">Approve website preview
 Review bilingual Beacon draft
 Decide on GitHub v1.0.1 release</textarea></div>
-        <button type="button" class="btn" id="helm-format" style="margin-top:10px">Generate structured brief</button>
-        <div class="result-box" id="helm-out">Click <strong>Generate structured brief</strong> to structure your list locally.</div>
+        <button type="button" class="btn" id="helm-format" style="margin-top:10px" data-i18n-en="Generate structured brief" data-i18n-de="Strukturierte Übersicht erstellen">Generate structured brief</button>
+        <div class="result-box" id="helm-out"><span data-i18n-en="Click " data-i18n-de="Klicken Sie auf ">Click </span><strong data-i18n-en="Generate structured brief" data-i18n-de="Strukturierte Übersicht erstellen">Generate structured brief</strong><span data-i18n-en=" to structure your list locally." data-i18n-de=", um Ihre Liste lokal zu strukturieren."> to structure your list locally.</span></div>
       </div>
 
       <div id="panel-eng" class="suite-panel">
         <div class="wb-card-top">
-          <span class="wb-card-for">For makers · Produces sandboxed HTML/CSS/JS preview &amp; export</span>
-          <span class="chip chip-use-now">Use now · Browser tool · Not a Mac download</span>
+          <span class="wb-card-for" data-i18n-en="For makers · Produces sandboxed HTML/CSS/JS preview &amp; export" data-i18n-de="Für Macher · Erstellt Sandbox-Vorschau &amp; Export für HTML/CSS/JS">For makers · Produces sandboxed HTML/CSS/JS preview &amp; export</span>
+          <span class="chip chip-use-now" data-i18n-en="Use now · Browser tool · Not a Mac download" data-i18n-de="Jetzt nutzen · Browser-Tool · Kein Mac-Download">Use now · Browser tool · Not a Mac download</span>
         </div>
-        <h2 style="margin:6px 0">eng Lite — Browser HTML Builder</h2>
-        <div class="notice-banner"><strong>Browser tool only (not a Mac app download):</strong> Edit or paste HTML below to preview inside a sandboxed iframe and export a single .html file. Optional AI generation requires your own API key.</div>
-        <div class="field"><label for="eng-code">Single-file HTML snippet</label><textarea id="eng-code" rows="5">&lt;h2 style="font-family:sans-serif;color:#F28C28"&gt;Werkbank eng Lite Sandbox&lt;/h2&gt;&lt;p style="font-family:sans-serif"&gt;Working browser preview — zero downloads.&lt;/p&gt;</textarea></div>
+        <h2 style="margin:6px 0" data-i18n-en="eng Lite — Browser HTML Builder" data-i18n-de="eng Lite — HTML-Builder im Browser">eng Lite — Browser HTML Builder</h2>
+        <div class="notice-banner"><strong data-i18n-en="Browser tool only (not a Mac app download):" data-i18n-de="Nur Browser-Tool (kein Mac-App-Download):">Browser tool only (not a Mac app download):</strong><span data-i18n-en=" Edit or paste HTML below to preview inside a sandboxed iframe and export a single .html file. Optional AI generation requires your own API key." data-i18n-de=" Bearbeiten oder fügen Sie unten HTML ein, um es in einem Sandbox-iframe anzusehen und als einzelne .html-Datei zu exportieren. Optionale KI-Erstellung braucht Ihren eigenen API-Schlüssel."> Edit or paste HTML below to preview inside a sandboxed iframe and export a single .html file. Optional AI generation requires your own API key.</span></div>
+        <div class="field"><label for="eng-code" data-i18n-en="Single-file HTML snippet" data-i18n-de="HTML-Snippet (eine Datei)">Single-file HTML snippet</label><textarea id="eng-code" rows="5">&lt;h2 style="font-family:sans-serif;color:#F28C28"&gt;Werkbank eng Lite Sandbox&lt;/h2&gt;&lt;p style="font-family:sans-serif"&gt;Working browser preview — zero downloads.&lt;/p&gt;</textarea></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-          <button type="button" class="btn" id="eng-run">Render preview</button>
-          <button type="button" class="btn-ghost" id="eng-dl">Download .html file</button>
+          <button type="button" class="btn" id="eng-run" data-i18n-en="Render preview" data-i18n-de="Vorschau anzeigen">Render preview</button>
+          <button type="button" class="btn-ghost" id="eng-dl" data-i18n-en="Download .html file" data-i18n-de=".html-Datei herunterladen">Download .html file</button>
         </div>
         <iframe id="eng-frame" title="eng Lite sandboxed preview" sandbox="allow-scripts" style="width:100%;height:170px;border:1.5px solid var(--stahl);border-radius:8px;background:#fff;margin-top:12px"></iframe>
       </div>
@@ -144,7 +152,7 @@ Decide on GitHub v1.0.1 release</textarea></div>
         <h2 style="margin:6px 0" data-i18n-en="Helm Mail — a chief of staff for your inbox" data-i18n-de="Helm Mail — Ihr Stabschef für Ihr Postfach">Helm Mail — a chief of staff for your inbox</h2>
         <div style="font-size:26px;font-weight:900;color:var(--kreide)" data-i18n-en="14 days free, then $10/month" data-i18n-de="14 Tage kostenlos, danach 10 € im Monat">14 days free, then $10/month</div>
         <p data-i18n-en="Helm Mail is your chief of staff for email: forward or CC an email, get a drafted reply back. You approve every reply before it sends. Nothing goes out in your name without your word." data-i18n-de="Helm Mail ist Ihr Stabschef für E-Mail: Leiten Sie eine E-Mail weiter oder setzen Sie Helm in CC und erhalten Sie einen Antwortentwurf zurück. Sie geben jede Antwort frei, bevor sie gesendet wird. Ohne Ihr Wort geht nichts in Ihrem Namen hinaus.">Helm Mail is your chief of staff for email: forward or CC an email, get a drafted reply back. You approve every reply before it sends. Nothing goes out in your name without your word.</p>
-        <p data-i18n-en="Start with 14 days free — card asked with Skip, nothing charged before day 14. After the trial, Helm Mail is $10/month at the founding price — and it stays $10/month for founding members." data-i18n-de="Starten Sie mit 14 kostenlosen Tagen — keine Karte zum Start, vor Tag 14 wird nichts berechnet. Nach der Testphase kostet Helm Mail 10 € im Monat zum Gründungspreis — und er bleibt für Sie als Gründungsmitglied bei 10 € im Monat.">Start with 14 days free — card asked with Skip, nothing charged before day 14. After the trial, Helm Mail is $10/month at the founding price — and it stays $10/month for founding members.</p>
+        <p data-i18n-en="Start with 14 days free — No card to start — nothing charged before day 14. Add your card by day 14 to continue: Helm reminds you on day 7, and without a card on day 14 Helm stops and your library is kept. After the trial, Helm Mail is $10/month at the founding price — and it stays $10/month for founding members." data-i18n-de="Starten Sie mit 14 kostenlosen Tagen — keine Karte zum Start, vor Tag 14 wird nichts berechnet. Nach der Testphase kostet Helm Mail 10 € im Monat zum Gründungspreis — und er bleibt für Sie als Gründungsmitglied bei 10 € im Monat.">Start with 14 days free — No card to start — nothing charged before day 14. Add your card by day 14 to continue: Helm reminds you on day 7, and without a card on day 14 Helm stops and your library is kept. After the trial, Helm Mail is $10/month at the founding price — and it stays $10/month for founding members.</p>
         <p style="margin-top:14px"><a class="btn" href="https://buy.stripe.com/3cI9AV1oT3FH6OP83OdUY00" data-goatcounter-click="event/trial_click_helm_mail" data-i18n-en="Start 14 days free" data-i18n-de="14 Tage kostenlos starten">Start 14 days free</a></p>
         <p data-i18n-en="Secure checkout by Stripe. After you start, Helm emails you to start setup by email conversation." data-i18n-de="Sicherer Kauf über Stripe. Nach Ihrem Start schreibt Helm Ihnen eine E-Mail und beginnt die Einrichtung im E-Mail-Gespräch mit Ihnen.">Secure checkout by Stripe. After you start, Helm emails you to start setup by email conversation.</p>
       </div>
@@ -160,8 +168,8 @@ Decide on GitHub v1.0.1 release</textarea></div>
         <a href="index.html">EN</a>
         <a href="de/index.html">DE</a>
         <a href="links/index.html">/links/</a>
-        <a href="data/tools-catalog.json">Tool Catalog (JSON)</a>
-        <a href="agents.html">Agents</a>
+        <a href="data/tools-catalog.json" data-i18n-en="Tool Catalog (JSON)" data-i18n-de="Tool-Katalog (JSON)">Tool Catalog (JSON)</a>
+        <a href="agents.html" data-i18n-en="Agents" data-i18n-de="Agenten">Agents</a>
       </div>
     </div>
   </div>
