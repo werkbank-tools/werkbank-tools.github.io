@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-wb-type-default="standard">
+<html lang="de" data-wb-type-default="standard" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -18,7 +18,9 @@
 <link rel="stylesheet" href="../assets/wb-brand.css">
 <link rel="stylesheet" href="../assets/wb-prototype-header.css">
 <link rel="stylesheet" href="../assets/wb-bench.css">
+<link rel="stylesheet" href="../assets/wb-switches.css">
 <script src="../assets/wb-type/wb-type.js"></script>
+<script src="../assets/wb-theme.js"></script>
 <script src="../assets/wb-shell.js" defer></script>
 <script src="../assets/wb-catalog-render.js" defer></script>
 <style>
@@ -57,6 +59,10 @@
       <a href="../links/index.html?lang=de">Instagram-Links</a>
       <a href="../de/agents.html">Agenten</a>
       <div class="wb-controls">
+        <div class="lang-switch" role="group" aria-label="Ansicht">
+          <button type="button" class="lang-btn active" data-view="human" aria-pressed="true">Mensch</button>
+          <button type="button" class="lang-btn" data-view="agent" aria-pressed="false">Agent</button>
+        </div>
         <div class="lang-switch" role="group" aria-label="Sprache">
           <a class="lang-btn" href="../index.html" style="display:inline-flex;align-items:center;text-decoration:none">EN</a>
           <a class="lang-btn active" href="index.html" style="display:inline-flex;align-items:center;text-decoration:none">DE</a>
@@ -65,12 +71,26 @@
           <button type="button" class="lang-btn" data-wb-type-value="standard" aria-pressed="false" title="Standard">W</button>
           <button type="button" class="lang-btn" data-wb-type-value="fraktur" aria-pressed="true" title="Werkbank Schwabacher"><span style="font-family:'WerkbankSchwabacher',serif">W</span></button>
         </div>
+        <div class="lang-switch" role="group" aria-label="Darstellung">
+          <button type="button" class="lang-btn" data-toggle data-label-light="☾ Dunkel" data-label-dark="☀ Hell" aria-label="Switch light or dark" aria-pressed="true">☀ Hell</button>
+        </div>
       </div>
     </nav>
   </div>
 </header>
+<section class="evi-agent" id="evi-agent" hidden aria-labelledby="evi-agent-title">
+  <h2 id="evi-agent-title">Werkbank für Agenten</h2>
+  <p>Nutzen Sie die öffentlichen Werkzeuge und Daten von Werkbank mit einem kompatiblen Agenten. Die Links beschreiben die Schnittstellen; es wird keine Verbindung automatisch hergestellt.</p>
+  <ul>
+    <li><a href="../llms.txt">Integrationsanleitung</a></li>
+    <li><a href="../.well-known/mcp.json">MCP-Serverkarte</a></li>
+    <li><a href="../data/tools-catalog.json">Tool Catalog (JSON)</a></li>
+    <li><a href="../de/agents.html">Agenten</a></li>
+  </ul>
+</section>
 
-<main id="main">
+
+<main id="main" data-wb-human>
   <section class="hero">
     <div class="wrap hero-trial-grid">
       <div>
@@ -373,5 +393,6 @@
 })();
 </script>
 <footer style="text-align:center;padding:24px;font-size:14px"><a href="/startup-test-pages/de/impressum.html">Impressum</a> · <a href="/startup-test-pages/de/datenschutz.html">Datenschutz</a> · <a href="/startup-test-pages/us/legal.html">Legal Notice</a></footer>
+<script src="../assets/wb-switches.js"></script>
 </body>
 </html>

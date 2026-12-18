@@ -1,0 +1,62 @@
+/* Werkbank switches layer — mockup v3.
+   Mirrors switches.css on Ben's other sites (Health Stories / Vitruvian):
+   the Agent/Human view panel, the hidden-state class, and the light palette
+   that <html data-theme="light"> switches to. Colours are Werkbank's own
+   brand variables, flipped — no new palette is introduced.
+   Loaded AFTER the brand/bench CSS so these rules win ties. */
+
+/* ---- Agent view (pattern: .evi-agent / .evi-hidden on the sister sites) ---- */
+.evi-agent {
+  max-width: 640px;
+  margin: 18px auto;
+  padding: 15px 20px;
+  border-radius: 12px;
+  background: var(--graphit);
+  border: 2px solid var(--stahl);
+  border-left: 4px solid var(--orange);
+  color: var(--kreide);
+}
+.evi-agent[hidden], .evi-hidden { display: none !important; }
+.evi-agent h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.evi-agent ul {
+  display: flex; flex-wrap: wrap; gap: 6px 18px;
+  list-style: none; padding: 0; margin: 12px 0 0;
+}
+
+/* ---- Slogan next to the logo on every width (Ben, 2026-12-17 20:58 PT) ----
+   Same rule as wb-prototype-header.css, without its <=1099px hide.
+   (The suite page does not load wb-prototype-header.css, so the base rule
+   lives here too; on the front pages this file loads later and the
+   max-width override below restores what the prototype layer hides.) */
+.wb-brand .brand-slogan {
+  font-size: 12px; font-weight: 700; color: var(--orange); letter-spacing: 0.02em;
+  padding-left: 10px; border-left: 2px solid var(--stahl); white-space: nowrap;
+}
+html[data-wb-type="fraktur"] .wb-brand .brand-slogan { letter-spacing: 0; }
+@media (max-width: 1099px) {
+  .wb-brand .brand-slogan { display: inline-block; }
+}
+@media (max-width: 600px) {
+  .wb-brand .brand-slogan { font-size: 11px; padding-left: 7px; }
+}
+
+/* ---- Light theme: Werkbank's own variables, flipped ----
+   The brand system is variable-driven (wb-brand.css / wb-bench.css), so —
+   exactly like the sister sites' [data-theme="dark"] blocks — the light
+   theme is a variable redefinition, plus the few hard-coded dark surfaces. */
+html[data-theme="light"] {
+  --black: #F2F4F7;
+  --graphit: #FFFFFF;
+  --graphit-2: #E9EDF2;
+  --stahl: #C7D0DB;
+  --stahl-hi: #9AA7B8;
+  --zink: #4B5766;
+  --kreide: #131820;
+  --green-deep: #DDF0E4;
+  --amber-deep: #FBEED2;
+}
+html[data-theme="light"] header.wb-header { background: rgba(255, 255, 255, 0.96); }
+/* suite page: form surfaces are hard-coded #000 in its page <style> */
+html[data-theme="light"] .field input,
+html[data-theme="light"] .field textarea,
+html[data-theme="light"] .result-box { background: #FFFFFF; }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-wb-type-default="fraktur">
+<html lang="en" data-wb-type-default="standard" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,7 +15,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-180.png">
 <link rel="stylesheet" href="assets/wb-type/wb-type.css">
 <link rel="stylesheet" href="assets/wb-brand.css">
+<link rel="stylesheet" href="assets/wb-switches.css">
 <script src="assets/wb-type/wb-type.js"></script>
+<script src="assets/wb-theme.js"></script>
 <script src="assets/wb-shell.js" defer></script>
 <style>
 :root { --wb-w-mask: url('assets/brand/schwabacher/werkbank-w-schwabacher-white-mask-384.png'); }
@@ -43,6 +45,7 @@
         <i aria-hidden="true"></i>
       </button>
       <a class="brand-home" href="index.html">WERKBANK</a>
+      <span class="brand-slogan" data-i18n-en="Use our free tools" data-i18n-de="Nutzen Sie unsere Tools kostenlos">Use our free tools</span>
     </div>
     <nav class="wb-nav-links" aria-label="Primary">
       <a href="index.html#tools">Tools</a>
@@ -50,21 +53,52 @@
       <a href="links/index.html">Instagram Links</a>
       <a href="agents.html">Agents</a>
       <div class="wb-controls">
+        <div class="lang-switch" role="group" aria-label="View">
+          <button type="button" class="lang-btn active" data-view="human" aria-pressed="true" data-i18n-en="Human" data-i18n-de="Mensch">Human</button>
+          <button type="button" class="lang-btn" data-view="agent" aria-pressed="false">Agent</button>
+        </div>
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
           <button type="button" class="lang-btn" data-set-lang="de">DE</button>
         </div>
-        <div class="lang-switch wb-font-switch" role="group" aria-label="Typography style">
+        <div class="lang-switch wb-font-switch" data-wb-type-switch role="group" aria-label="Typography style">
           <button type="button" class="lang-btn" data-wb-type-value="standard" aria-pressed="false">W</button>
           <button type="button" class="lang-btn" data-wb-type-value="fraktur" aria-pressed="true"><span style="font-family:'WerkbankSchwabacher',serif">W</span></button>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Theme">
+          <button type="button" class="lang-btn" data-toggle aria-label="Switch light or dark" aria-pressed="true">☀ Light</button>
         </div>
       </div>
     </nav>
   </div>
 </header>
+<section class="evi-agent" id="evi-agent" hidden aria-labelledby="evi-agent-title">
+  <h2 id="evi-agent-title" data-i18n-en="Werkbank for agents" data-i18n-de="Werkbank für Agenten">Werkbank for agents</h2>
+  <p data-i18n-en="Use the public, read-only Werkbank tools and data with a compatible SI agent. These links describe the interfaces; nothing connects automatically." data-i18n-de="Nutzen Sie die öffentlichen Werkzeuge und Daten von Werkbank mit einem kompatiblen Agenten. Die Links beschreiben die Schnittstellen; es wird keine Verbindung automatisch hergestellt.">Use the public, read-only Werkbank tools and data with a compatible SI agent. These links describe the interfaces; nothing connects automatically.</p>
+  <ul>
+    <li><a href="llms.txt" data-i18n-en="Integration guide (llms.txt)" data-i18n-de="Integrationsanleitung">Integration guide (llms.txt)</a></li>
+    <li><a href=".well-known/mcp.json" data-i18n-en="MCP server card" data-i18n-de="MCP-Serverkarte">MCP server card</a></li>
+    <li><a href="data/tools-catalog.json">Tool Catalog (JSON)</a></li>
+    <li><a href="agents.html" data-i18n-en="Agents" data-i18n-de="Agenten">Agents</a></li>
+  </ul>
+</section>
 
-<main id="main">
+
+<main id="main" data-wb-human>
   <section class="wb-sec">
+    <div class="wrap">
+      <div class="helm-mail-cta">
+        <span class="chip chip-use-now" data-i18n-en="Helm Mail — open today" data-i18n-de="Helm Mail — heute offen">Helm Mail — open today</span>
+        <h2 style="margin:6px 0" data-i18n-en="Helm Mail — a chief of staff for your inbox" data-i18n-de="Helm Mail — Ihr Stabschef für Ihr Postfach">Helm Mail — a chief of staff for your inbox</h2>
+        <div style="font-size:26px;font-weight:900;color:var(--kreide)" data-i18n-en="14 days free, then $10/month" data-i18n-de="14 Tage kostenlos, danach 10 € im Monat">14 days free, then $10/month</div>
+        <p data-i18n-en="Helm Mail is your chief of staff for email: forward or CC an email, get a drafted reply back. You approve every reply before it sends. Nothing goes out in your name without your word." data-i18n-de="Helm Mail ist Ihr Stabschef für E-Mail: Leiten Sie eine E-Mail weiter oder setzen Sie Helm in CC und erhalten Sie einen Antwortentwurf zurück. Sie geben jede Antwort frei, bevor sie gesendet wird. Ohne Ihr Wort geht nichts in Ihrem Namen hinaus.">Helm Mail is your chief of staff for email: forward or CC an email, get a drafted reply back. You approve every reply before it sends. Nothing goes out in your name without your word.</p>
+        <p data-i18n-en="Start with 14 days free — card asked with Skip, nothing charged before day 14. After the trial, Helm Mail is $10/month at the founding price — and it stays $10/month for founding members." data-i18n-de="Starten Sie mit 14 kostenlosen Tagen — keine Karte zum Start, vor Tag 14 wird nichts berechnet. Nach der Testphase kostet Helm Mail 10 € im Monat zum Gründungspreis — und er bleibt für Sie als Gründungsmitglied bei 10 € im Monat.">Start with 14 days free — card asked with Skip, nothing charged before day 14. After the trial, Helm Mail is $10/month at the founding price — and it stays $10/month for founding members.</p>
+        <p style="margin-top:14px"><a class="btn" href="https://buy.stripe.com/3cI9AV1oT3FH6OP83OdUY00" data-goatcounter-click="event/trial_click_helm_mail" data-i18n-en="Start 14 days free" data-i18n-de="14 Tage kostenlos starten">Start 14 days free</a></p>
+        <p data-i18n-en="Secure checkout by Stripe. After you start, Helm emails you to start setup by email conversation." data-i18n-de="Sicherer Kauf über Stripe. Nach Ihrem Start schreibt Helm Ihnen eine E-Mail und beginnt die Einrichtung im E-Mail-Gespräch mit Ihnen.">Secure checkout by Stripe. After you start, Helm emails you to start setup by email conversation.</p>
+      </div>
+    </div>
+  </section>
+<section class="wb-sec">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -137,19 +171,7 @@ Decide on GitHub v1.0.1 release</textarea></div>
       </div>
     </div>
   </section>
-  <section class="wb-sec">
-    <div class="wrap">
-      <div class="helm-mail-cta">
-        <span class="chip chip-use-now" data-i18n-en="Helm Mail — open today" data-i18n-de="Helm Mail — heute offen">Helm Mail — open today</span>
-        <h2 style="margin:6px 0" data-i18n-en="Helm Mail — a chief of staff for your inbox" data-i18n-de="Helm Mail — Ihr Stabschef für Ihr Postfach">Helm Mail — a chief of staff for your inbox</h2>
-        <div style="font-size:26px;font-weight:900;color:var(--kreide)" data-i18n-en="14 days free, then $10/month" data-i18n-de="14 Tage kostenlos, danach 10 € im Monat">14 days free, then $10/month</div>
-        <p data-i18n-en="Helm Mail is your chief of staff for email: forward or CC an email, get a drafted reply back. You approve every reply before it sends. Nothing goes out in your name without your word." data-i18n-de="Helm Mail ist Ihr Stabschef für E-Mail: Leiten Sie eine E-Mail weiter oder setzen Sie Helm in CC und erhalten Sie einen Antwortentwurf zurück. Sie geben jede Antwort frei, bevor sie gesendet wird. Ohne Ihr Wort geht nichts in Ihrem Namen hinaus.">Helm Mail is your chief of staff for email: forward or CC an email, get a drafted reply back. You approve every reply before it sends. Nothing goes out in your name without your word.</p>
-        <p data-i18n-en="Start with 14 days free — card asked with Skip, nothing charged before day 14. After the trial, Helm Mail is $10/month at the founding price — and it stays $10/month for founding members." data-i18n-de="Starten Sie mit 14 kostenlosen Tagen — keine Karte zum Start, vor Tag 14 wird nichts berechnet. Nach der Testphase kostet Helm Mail 10 € im Monat zum Gründungspreis — und er bleibt für Sie als Gründungsmitglied bei 10 € im Monat.">Start with 14 days free — card asked with Skip, nothing charged before day 14. After the trial, Helm Mail is $10/month at the founding price — and it stays $10/month for founding members.</p>
-        <p style="margin-top:14px"><a class="btn" href="https://buy.stripe.com/3cI9AV1oT3FH6OP83OdUY00" data-goatcounter-click="event/trial_click_helm_mail" data-i18n-en="Start 14 days free" data-i18n-de="14 Tage kostenlos starten">Start 14 days free</a></p>
-        <p data-i18n-en="Secure checkout by Stripe. After you start, Helm emails you to start setup by email conversation." data-i18n-de="Sicherer Kauf über Stripe. Nach Ihrem Start schreibt Helm Ihnen eine E-Mail und beginnt die Einrichtung im E-Mail-Gespräch mit Ihnen.">Secure checkout by Stripe. After you start, Helm emails you to start setup by email conversation.</p>
-      </div>
-    </div>
-  </section>
+  
 </main>
 
 <footer class="wb-footer">
@@ -234,5 +256,6 @@ function storedCampaign(){try{return sessionStorage.getItem('wb_campaign')||'';}
 function wbEvent(n,t){if(window.goatcounter)goatcounter.count({path:'/event/'+n,title:t,event:true,referrer:storedCampaign()});}
 </script>
 <script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="assets/wb-switches.js"></script>
 </body>
 </html>
