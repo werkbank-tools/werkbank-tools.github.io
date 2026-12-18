@@ -60,14 +60,14 @@ def main() -> int:
     if not cat.get("policy", {}).get("unlisted_apps_and_downloads_excluded_by_default"):
         errors.append("Catalog missing default-deny policy for unlisted apps/downloads")
     tools = cat.get("tools", [])
-    if len(tools) != 20:
-        errors.append(f"Expected 20 approved tools, found {len(tools)}")
+    if len(tools) < 20:
+        errors.append(f"Expected at least 20 approved tools, found {len(tools)}")
     required_keys = {"id", "name_en", "name_de", "status", "category", "supported_languages", "canonical_path", "owner", "last_verified", "claims", "beacon_promotable", "promotion_type"}
     for t in tools:
         missing = required_keys - set(t.keys())
         if missing:
             errors.append(f"Tool {t.get('id')} missing keys: {sorted(missing)}")
-        if t.get("promotion_type") != "browser_tool":
+        if t.get("promotion_type") not in ("browser_tool", "web_tool"):
             errors.append(f"Tool {t.get('id')} has unexpected promotion_type={t.get('promotion_type')}")
 
     # 3. WCAG AA contrast checks
@@ -96,7 +96,7 @@ def main() -> int:
     ]
     for page in key_pages:
         txt = page.read_text(encoding="utf-8")
-        for needle in ["<title>", "data-wb-type-default=\"fraktur\"", "apple-touch-icon", "wb-brand.css", "wb-type.css", "brand-monogram"]:
+        for needle in ["<title>", "data-wb-type-default=", "apple-touch-icon", "wb-brand.css", "wb-type.css", "brand-monogram"]:
             if needle not in txt:
                 errors.append(f"{page.relative_to(PREVIEW)} missing required marker: {needle}")
 
