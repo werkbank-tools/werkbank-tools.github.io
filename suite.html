@@ -145,7 +145,7 @@ Decide on GitHub v1.0.1 release</textarea></div>
         <div style="font-size:26px;font-weight:900;color:var(--kreide)" data-i18n-en="14 days free, then $10/month" data-i18n-de="14 Tage kostenlos, danach 10 € im Monat">14 days free, then $10/month</div>
         <p data-i18n-en="Helm Mail is your chief of staff for email: forward or CC an email, get a drafted reply back. You approve every reply before it sends. Nothing goes out in your name without your word." data-i18n-de="Helm Mail ist Ihr Stabschef für E-Mail: Leiten Sie eine E-Mail weiter oder setzen Sie Helm in CC und erhalten Sie einen Antwortentwurf zurück. Sie geben jede Antwort frei, bevor sie gesendet wird. Ohne Ihr Wort geht nichts in Ihrem Namen hinaus.">Helm Mail is your chief of staff for email: forward or CC an email, get a drafted reply back. You approve every reply before it sends. Nothing goes out in your name without your word.</p>
         <p data-i18n-en="Start with 14 days free — card asked with Skip, nothing charged before day 14. After the trial, Helm Mail is $10/month at the founding price — and it stays $10/month for founding members." data-i18n-de="Starten Sie mit 14 kostenlosen Tagen — keine Karte zum Start, vor Tag 14 wird nichts berechnet. Nach der Testphase kostet Helm Mail 10 € im Monat zum Gründungspreis — und er bleibt für Sie als Gründungsmitglied bei 10 € im Monat.">Start with 14 days free — card asked with Skip, nothing charged before day 14. After the trial, Helm Mail is $10/month at the founding price — and it stays $10/month for founding members.</p>
-        <p style="margin-top:14px"><a class="btn" href="https://buy.stripe.com/3cI9AV1oT3FH6OP83OdUY00" data-i18n-en="Start 14 days free" data-i18n-de="14 Tage kostenlos starten">Start 14 days free</a></p>
+        <p style="margin-top:14px"><a class="btn" href="https://buy.stripe.com/3cI9AV1oT3FH6OP83OdUY00" data-goatcounter-click="event/trial_click_helm_mail" data-i18n-en="Start 14 days free" data-i18n-de="14 Tage kostenlos starten">Start 14 days free</a></p>
         <p data-i18n-en="Secure checkout by Stripe. After you start, Helm emails you to start setup by email conversation." data-i18n-de="Sicherer Kauf über Stripe. Nach Ihrem Start schreibt Helm Ihnen eine E-Mail und beginnt die Einrichtung im E-Mail-Gespräch mit Ihnen.">Secure checkout by Stripe. After you start, Helm emails you to start setup by email conversation.</p>
       </div>
     </div>
@@ -193,6 +193,8 @@ document.getElementById('cfo-calc').addEventListener('click', function(){
   var out = document.getElementById('cfo-out');
   if (net <= 0) { out.innerHTML = 'Cash-flow positive: <strong>+' + Math.abs(net).toLocaleString() + ' / mo</strong> · Infinite runway at current spend.'; }
   else { out.innerHTML = 'Net burn: <strong>' + net.toLocaleString() + ' / mo</strong> · Estimated runway: <strong>' + (cash/net).toFixed(1) + ' months</strong> · Break-even gap: <strong>+' + net.toLocaleString() + ' / mo</strong>.'; }
+
+  wbEvent('tool_used_cfo','Event: tool used CFO');
 });
 document.getElementById('beacon-score').addEventListener('click', function(){
   var txt = (document.getElementById('beacon-text').value||'').trim();
@@ -200,16 +202,18 @@ document.getElementById('beacon-score').addEventListener('click', function(){
   var hasVerb = /\b(try|make|create|check|calculate|draft|open|build|erstellen|prüfen|berechnen)\b/i.test(txt);
   var hasNoFluff = !/\b(game-?changer|revolutionary|synergy|unlock your potential)\b/i.test(txt);
   var score = Math.min(100, (words >= 8 && words <= 45 ? 45 : 25) + (hasVerb ? 30 : 10) + (hasNoFluff ? 25 : 0));
+  wbEvent('tool_used_post-maxer','Event: tool used Post-Maxer');
   document.getElementById('beacon-out').innerHTML = 'Local score: <strong>' + score + '/100</strong> · Words: ' + words + ' · Verb CTA: ' + (hasVerb ? 'Pass' : 'Add a direct verb') + ' · Anti-fluff: ' + (hasNoFluff ? 'Pass' : 'Remove buzzwords');
 });
 document.getElementById('helm-format').addEventListener('click', function(){
   var lines = (document.getElementById('helm-notes').value||'').split('\n').map(function(s){return s.trim();}).filter(Boolean);
+  wbEvent('tool_used_helm-lite','Event: tool used Helm Lite');
   document.getElementById('helm-out').innerHTML = '<strong>Daily Brief (' + lines.length + ' items)</strong><ol style="margin:8px 0 0 18px">' + lines.map(function(l){return '<li>' + l.replace(/</g,'&lt;') + '</li>';}).join('') + '</ol>';
 });
 function renderEng(){
   document.getElementById('eng-frame').srcdoc = document.getElementById('eng-code').value;
 }
-document.getElementById('eng-run').addEventListener('click', renderEng);
+document.getElementById('eng-run').addEventListener('click', function(){ renderEng(); wbEvent('tool_used_eng-lite','Event: tool used Eng Lite'); });
 document.getElementById('eng-dl').addEventListener('click', function(){
   var blob = new Blob([document.getElementById('eng-code').value], {type:'text/html'});
   var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'werkbank-eng-lite-export.html'; a.click();
@@ -223,6 +227,11 @@ document.querySelectorAll('[data-set-lang]').forEach(function(b){
   });
 });
 renderEng();
+</script>
+<script>
+(function(){var c=new URLSearchParams(location.search).get('utm_campaign');if(c)try{sessionStorage.setItem('wb_campaign',c);}catch(e){}})();
+function storedCampaign(){try{return sessionStorage.getItem('wb_campaign')||'';}catch(e){return '';}}
+function wbEvent(n,t){if(window.goatcounter)goatcounter.count({path:'/event/'+n,title:t,event:true,referrer:storedCampaign()});}
 </script>
 <script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
