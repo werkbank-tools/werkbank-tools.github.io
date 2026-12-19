@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Treasury Checker — what your agent's spending really costs (SAMPLE data)</title>
+<!--
+  FREE TOOL (Ben, 2026-12-18; deployed live 2026-12-19): the Agent Treasury Checker.
+  A builder enters an agent, what it buys, and how often -> the tool
+  shows the card-fee vs x402/stablecoin cost difference, generates a
+  copy-ready ACK-style spending policy, and shows a sample receipt in
+  the Treasury module's receipt style. Built on ACK by Catena, and it
+  says so on the page — the name-drop is the point of the tool.
+  Black and gold, tokens copied verbatim from the Helm app stylesheet
+  (same :root as prototype/cfo-prototype.html). No backend; all math
+  is local JavaScript; all data is SAMPLE. English only for now —
+  German is a later step.
+-->
+<style>
+:root{
+ --bg:#06080d;--surface:#0c0f16;--surface-2:#12161f;--surface-3:#181e2b;--hairline:#443520;
+ --ink:#f6f2ea;--sub:#c9c3b8;--muted:#969caa;
+ --gold:#eea43e;--gold-hover:#f5b454;--gold-soft:#ffd68a;--gold-ink:#0e0b08;
+ --line:rgba(238,164,62,.55);--line-soft:#2b2417;--focus:#ffd68a;
+ --ok:#4ade80;--ok-soft:rgba(74,222,128,.12);--safe:#2dd4bf;--safe-soft:rgba(45,212,191,.12);
+ --warn:#f5c26b;--warn-soft:rgba(245,194,107,.13);--bad:#f87171;--bad-soft:rgba(248,113,113,.12);
+ --glow:drop-shadow(0 0 12px rgba(245,166,66,.36));
+ --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+ --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+ --fraktur:"Schwabacher",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line-soft);padding-bottom:16px}
+.wm{font-family:var(--fraktur);color:var(--gold-soft);font-size:30px;font-weight:400}
+header h1{font-size:19px;margin:0;font-weight:600}
+.sample{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--gold-ink);background:var(--gold);border-radius:6px;padding:2px 8px;font-weight:700;letter-spacing:.04em}
+.sub{color:var(--sub);font-size:13.5px;margin-top:2px}
+h2{font-size:16px;margin:26px 0 12px;color:var(--gold-soft);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line-soft);border-radius:13px;padding:16px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+input{width:100%;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:8px;color:var(--ink);font-family:var(--font);font-size:15px;padding:9px 12px}
+input:focus{border-color:var(--line);outline:2px solid var(--focus);outline-offset:1px}
+.field{margin-bottom:12px}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.big{font-size:30px;margin-top:2px}
+.big small{font-size:14px;color:var(--sub)}
+.k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.n{font-size:12.5px;color:var(--sub);margin-top:4px}
+.win{border-color:var(--line)}
+.win .big{color:var(--gold-soft)}
+.save{margin-top:12px;background:var(--ok-soft);border:1px solid transparent;border-radius:13px;padding:14px 18px;font-size:15px}
+.save b{color:var(--ok)}
+pre{background:var(--surface);border:1px solid var(--line-soft);border-radius:13px;padding:16px 18px;font-family:var(--mono);font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;margin:0;color:var(--ink)}
+.btn{font-family:var(--font);font-size:13.5px;border-radius:8px;padding:8px 16px;cursor:pointer;border:1px solid var(--line-soft);background:var(--surface-2);color:var(--ink);margin-top:10px}
+.btn:hover{border-color:var(--line)}
+.btn.gold{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:600}
+.btn.gold:hover{background:var(--gold-hover)}
+.copied{color:var(--ok);font-size:13px;margin-left:10px}
+select{width:100%;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:8px;color:var(--ink);font-family:var(--font);font-size:15px;padding:9px 12px}
+.grade-big{font-size:44px;font-weight:700;color:var(--gold-soft);line-height:1}
+.toggle{display:flex;gap:8px;flex-wrap:wrap}
+.toggle button{font-family:var(--font);font-size:13.5px;border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid var(--line-soft);background:var(--surface-2);color:var(--ink)}
+.toggle button.on{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:600}
+.rates{font-size:12.5px;color:var(--muted);margin-top:10px}
+footer{margin-top:34px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line-soft);padding-top:14px}
+footer a{color:var(--gold);text-decoration:none}
+footer a:hover{text-decoration:underline}
+.credit{font-size:14px;color:var(--sub)}
+.credit a{color:var(--gold-soft);font-weight:600;text-decoration:none}
+.credit a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="wm">Treasury</div>
+  <div>
+    <h1>Agent Treasury Checker</h1>
+    <div class="sub">What does it really cost when your agent pays by card — and what would the same spend cost on stablecoin rails?</div>
+  </div>
+  <div class="sample">SAMPLE DATA</div>
+</header>
+
+<h2>Your agent's spending — SAMPLE inputs, change them</h2>
+<div class="card">
+  <div class="field">
+    <label for="agentName">Agent name</label>
+    <input id="agentName" type="text" value="research-agent">
+  </div>
+  <div class="field">
+    <label for="buys">What it buys</label>
+    <input id="buys" type="text" value="API data calls">
+  </div>
+  <div class="grid">
+    <div class="field">
+      <label for="perMonth">Purchases per month</label>
+      <input id="perMonth" type="number" min="0" step="1" value="3000">
+    </div>
+    <div class="field">
+      <label for="avgSize">Average purchase size (USD)</label>
+      <input id="avgSize" type="number" min="0" step="0.01" value="0.50">
+    </div>
+  </div>
+  <div class="n">Monthly spend at these numbers: <span id="monthlySpend" class="mono"></span></div>
+  <div class="field" style="margin-top:14px">
+    <label>Currency / rail view</label>
+    <div class="toggle" role="group" aria-label="Currency view">
+      <button type="button" id="viewUsd" class="on">USD / USDC — card vs x402</button>
+      <button type="button" id="viewEur">EUR / EURC — card vs SEPA Instant vs x402</button>
+    </div>
+    <div class="n" id="eurNote" hidden>Europe view: EEA card pricing, EURC on x402, and SEPA Instant — which by regulation (EU 2024/886) costs no more than a standard SEPA transfer and settles in under 10 seconds. SEPA Instant is final: there is no chargeback, so the Confirm Gate is the review point.</div>
+  </div>
+  <div class="rates" id="ratesStamp">Rates as of 2026-12-18 — US card 2.9% + $0.30 (Stripe published); EEA card 1.5% + €0.25 (Stripe published); CDP x402 facilitator: first 1,000 on-chain settlements/month free, then $0.001 each, verification free; Stripe stablecoin 0.8% promotional rate ends 2027-01-01. Rates change — check the date before quoting these numbers.</div>
+</div>
+
+<h2>The cost of paying — card vs x402 / stablecoin</h2>
+<div class="vs">
+  <div class="card">
+    <div class="k">By card — 2.9% + $0.30 per purchase</div>
+    <div class="big" id="cardMonth">$0.00 <small>/ month</small></div>
+    <div class="n" id="cardYear"></div>
+    <div class="n" id="cardFeeShare"></div>
+  </div>
+  <div class="card win">
+    <div class="k">By x402 / stablecoin — about $0.001 per payment</div>
+    <div class="big" id="x402Month">$0.00 <small>/ month</small></div>
+    <div class="n" id="x402Year"></div>
+    <div class="n">Per-payment network/facilitator cost, estimated. No percentage, no 30-cent floor — that floor is what makes small agent payments impossible on cards.</div>
+  </div>
+</div>
+<div class="card" id="sepaCard" hidden>
+    <div class="k">By SEPA Instant — EUR / EURC</div>
+    <div class="big" id="sepaMonth">€0.00 <small>/ month</small></div>
+    <div class="n">Estimated at a flat €0.35 per transfer (standard SEPA pricing; Instant may not cost more than a standard transfer under EU 2024/886). No percentage. For small agent payments the per-payment flat fee still adds up — that is what the x402 / EURC line avoids.</div>
+  </div>
+</div>
+<div class="save" id="saveLine"></div>
+
+<h2>Is this agent safe to let spend? — the 5-question grade</h2>
+<div class="card">
+  <div class="grid">
+    <div class="field"><label for="qCap">1. Per-payment cap set?</label><select id="qCap"><option value="yes">Yes</option><option value="no" selected>No / not sure</option></select></div>
+    <div class="field"><label for="qRolling">2. Rolling budget (7/30-day), not just a daily cap?</label><select id="qRolling"><option value="yes">Yes</option><option value="no" selected>No / not sure</option></select></div>
+    <div class="field"><label for="qAllow">3. Counterparty allowlist?</label><select id="qAllow"><option value="yes">Yes</option><option value="no" selected>No / not sure</option></select></div>
+    <div class="field"><label for="qAsk">4. Ask-first threshold (a human approves over a limit)?</label><select id="qAsk"><option value="yes">Yes</option><option value="no" selected>No / not sure</option></select></div>
+    <div class="field"><label for="qRevoke">5. Pause / revoke path you have actually tested?</label><select id="qRevoke"><option value="yes">Yes</option><option value="no" selected>No / not sure</option></select></div>
+  </div>
+  <div class="n">Answer honestly — “not sure” counts as no. A per-payment cap alone does not stop a split-payment attack: ten payments just under the cap drain ten times the cap. Only the rolling budget (question 2) closes that.</div>
+</div>
+<div class="card" id="resultCard" style="margin-top:12px">
+  <div class="k">Shareable result — Agent Treasury Checker</div>
+  <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:8px">
+    <div class="grade-big" id="gradeLetter">F</div>
+    <div>
+      <div id="gradePlain" style="font-size:16px;font-weight:600">Not safe to let spend yet</div>
+      <div class="n" id="gradeDetail"></div>
+      <div class="n" id="gradeAgent"></div>
+    </div>
+  </div>
+  <button class="btn gold" id="copyResult" type="button">Copy the result card</button>
+  <span class="copied" id="copiedResult" hidden>Copied.</span>
+</div>
+
+<h2>A spending policy for this agent — copy-ready, ACK-style</h2>
+<pre id="policyText"></pre>
+<button class="btn gold" id="copyPolicy" type="button">Copy the policy</button>
+<span class="copied" id="copiedNote" hidden>Copied.</span>
+
+<h2>What you get back for every payment — a sample receipt</h2>
+<pre id="receiptText"></pre>
+
+<h2>The desk that runs this for you</h2>
+<p class="credit">The Checker is free and runs in your browser. The full desk — books, agent wallets with this policy built in, and a receipt for every payment — is opening soon as CFO and CFO Plus. <a href="/cfo-waitlist.html">Join the waitlist</a> and hear first when it opens.</p>
+
+<footer>
+  <p class="credit">Built on <a href="https://catena.com" target="_blank" rel="noopener">ACK by Catena</a> — the Agent Commerce Kit: scoped grants, spending policies, and receipts for agent money.</p>
+  <p>Free tool from the Treasury Module project (Werkbank / Helm). How it works: the numbers are computed in your browser from the SAMPLE inputs above; the x402 per-payment cost is an estimate, and card pricing is the standard 2.9% + $0.30. Nothing is sent anywhere.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var CARD_PCT = 0.029, CARD_FLAT = 0.30, X402_PER = 0.001;
+  var $ = function(id){ return document.getElementById(id); };
+  var els = {
+    agent: $("agentName"), buys: $("buys"), perMonth: $("perMonth"), avg: $("avgSize"),
+    monthlySpend: $("monthlySpend"), cardMonth: $("cardMonth"), cardYear: $("cardYear"),
+    cardFeeShare: $("cardFeeShare"), x402Month: $("x402Month"), x402Year: $("x402Year"),
+    saveLine: $("saveLine"), policy: $("policyText"), receipt: $("receiptText"),
+    copyBtn: $("copyPolicy"), copied: $("copiedNote"),
+    viewUsd: $("viewUsd"), viewEur: $("viewEur"), eurNote: $("eurNote"), sepaCard: $("sepaCard"),
+    sepaMonth: $("sepaMonth"),
+    qCap: $("qCap"), qRolling: $("qRolling"), qAllow: $("qAllow"), qAsk: $("qAsk"), qRevoke: $("qRevoke"),
+    gradeLetter: $("gradeLetter"), gradePlain: $("gradePlain"), gradeDetail: $("gradeDetail"),
+    gradeAgent: $("gradeAgent"), copyResult: $("copyResult"), copiedResult: $("copiedResult")
+  };
+  var view = "USD";
+  var GRADES = {5:["A","Strong — the five basics are in place"],4:["B","Mostly safe — one gap left"],3:["C","Partly safe — real gaps remain"],2:["D","Weak — an agent could overspend before you notice"],1:["F","Not safe to let spend yet"],0:["F","Not safe to let spend yet"]};
+  function num(v, fallback){ var n = parseFloat(v); return isFinite(n) && n >= 0 ? n : fallback; }
+  function money(n){ return "$" + n.toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function plain(n){ return n.toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function roundUp(n, step){ return Math.ceil(n / step) * step; }
+
+  function compute(){
+    var eur = view === "EUR";
+    var sym = eur ? "\u20ac" : "$";
+    var cur = eur ? "EURC (EUR)" : "USDC (USD)";
+    var cardPct = eur ? 0.015 : CARD_PCT, cardFlat = eur ? 0.25 : CARD_FLAT;
+    var agent = els.agent.value.trim() || "my-agent";
+    var buys = els.buys.value.trim() || "API calls";
+    var count = Math.round(num(els.perMonth.value, 0));
+    var avg = num(els.avg.value, 0);
+    var spend = count * avg;
+    var cardPer = avg * cardPct + cardFlat;
+    var cardMonthly = cardPer * count, cardYearly = cardMonthly * 12;
+    var xMonthly = X402_PER * count, xYearly = xMonthly * 12;
+    var saved = cardMonthly - xMonthly;
+
+    function fm(n){ return sym + n.toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2}); }
+    document.querySelector(".vs .card .k").textContent = eur ? "By card \u2014 1.5% + \u20ac0.25 per purchase (EEA)" : "By card \u2014 2.9% + $0.30 per purchase";
+    els.sepaCard.hidden = !eur; els.eurNote.hidden = !eur;
+    if (eur) { els.sepaMonth.innerHTML = fm(0.35 * count) + " <small>/ month</small>"; }
+    els.monthlySpend.textContent = fm(spend);
+    els.cardMonth.innerHTML = fm(cardMonthly) + " <small>/ month</small>";
+    els.cardYear.textContent = fm(cardYearly) + " per year in card fees alone.";
+    els.cardFeeShare.textContent = spend > 0
+      ? "That is " + (100 * cardMonthly / spend).toFixed(1) + "% of everything the agent spends — paid to the card rail, not to the work."
+      : "Add an average purchase size to see what the fees eat.";
+    els.x402Month.innerHTML = fm(xMonthly) + " <small>/ month</small>";
+    els.x402Year.textContent = fm(xYearly) + " per year, estimated.";
+    els.saveLine.innerHTML = count > 0
+      ? "Same purchases, same work: <b>" + fm(saved) + " a month</b> (" + fm(saved * 12) + " a year) stays with you instead of going to card fees."
+      : "Add purchases per month to see the difference.";
+
+    // ACK-style spending policy, derived from the inputs.
+    var perPaymentCap = Math.max(1, roundUp(avg * 5, 1));
+    var askFirst = Math.max(1, roundUp(avg * 20, 1));
+    var dailyCap = Math.max(perPaymentCap, roundUp((spend / 30) * 1.5, 1));
+    var monthlyCap = Math.max(dailyCap, roundUp(spend * 1.1, 1));
+    var policy = [
+      "ACK-STYLE SPENDING POLICY — copy, adjust, hand to your agent setup",
+      "==================================================================",
+      "agent:        " + agent,
+      "owner:        you (the human holds the Confirm Gate)",
+      "may_buy:      " + buys,
+      "rail:         " + (eur ? "x402 / EURC or SEPA Instant; card only where neither is offered" : "x402 / USDC (stablecoin); card only where x402 is not offered"),
+      "currency:     " + cur,
+      "",
+      "limits:",
+      "  per_payment_cap:    " + plain(perPaymentCap) + " " + (eur ? "EURC" : "USDC") + "  (one payment may never exceed this)",
+      "  ask_first_over:     " + plain(askFirst) + " " + (eur ? "EURC" : "USDC") + "  (above this, a human approves first)",
+      "  daily_cap:          " + plain(dailyCap) + " " + (eur ? "EURC" : "USDC") + "  (a daily cap alone resets at midnight \u2014 pair it with the rolling budget below)",
+      "  monthly_cap:        " + plain(monthlyCap) + " " + (eur ? "EURC" : "USDC"),
+      "  rolling_budget:     " + plain(Math.max(perPaymentCap, roundUp((spend / 30) * 7 * 1.5, 1))) + " " + (eur ? "EURC" : "USDC") + " in any rolling 7 days; " + plain(monthlyCap) + " in any rolling 30 days",
+      "                      (a per-payment cap alone is split-gameable: 10 payments",
+      "                       just under the cap drain 10x the cap. The rolling",
+      "                       budget is the line that stops split-payment attacks.)",
+      "counterparties: allowlist only — add each seller before the first payment",
+      "receipts:     every payment files a receipt (offer, grant, policy",
+      "              decision, approval if any, settlement) in the vault",
+      "grants:       short-lived and scoped; the agent carries a grant,",
+      "              never the owner's key"
+    ].join("\n");
+    els.policy.textContent = policy;
+
+    var now = new Date().toISOString();
+    var receipt = [
+      "RECEIPT — Agent Treasury Checker (SAMPLE)",
+      "====================================================",
+      "Receipt ID:   sample-0001",
+      "When:         " + now,
+      "Agent:        " + agent + " (owner: you)",
+      "Paid to:      example-data-api",
+      "Amount:       " + plain(avg) + " USDC",
+      "Rail:         x402 on local-test (mock, no chain)",
+      "For:          " + buys + " — one purchase",
+      "Offer (402):  " + plain(avg) + " USDC for the resource, from example-data-api",
+      "Grant ID:     sample-grant (scoped: payments:send, short-lived)",
+      "Policy check: completed-eligible — within the policy above",
+      "Approval:     not needed (within policy)",
+      "Settlement:   settled, ref sample-settlement-0001",
+      "Money:        SAMPLE — no real funds moved."
+    ].join("\n");
+    els.receipt.textContent = receipt;
+
+    // 5-question safety grade
+    var qs = [["per-payment cap", els.qCap], ["rolling budget", els.qRolling], ["counterparty allowlist", els.qAllow], ["ask-first threshold", els.qAsk], ["tested pause/revoke path", els.qRevoke]];
+    var yes = qs.filter(function(q){ return q[1].value === "yes"; });
+    var missing = qs.filter(function(q){ return q[1].value !== "yes"; }).map(function(q){ return q[0]; });
+    var g = GRADES[yes.length];
+    els.gradeLetter.textContent = g[0];
+    els.gradePlain.textContent = g[1];
+    els.gradeDetail.textContent = yes.length === 5 ? "All five basics are set. Keep caps low and raise them only on a clean history." : "Missing: " + missing.join(", ") + ". The generated policy above already includes each missing line — copy it and set them.";
+    els.gradeAgent.textContent = agent + " \u2014 graded " + new Date().toISOString().slice(0,10) + " \u00b7 Agent Treasury Checker \u00b7 Built on ACK by Catena";
+    els.copyResult.onclick = function(){
+      var card = ["AGENT TREASURY CHECKER \u2014 RESULT CARD", "Agent: " + agent, "Safety grade: " + g[0] + " \u2014 " + g[1], "Set (" + yes.length + "/5): " + (yes.map(function(q){return q[0];}).join(", ") || "none"), "Missing: " + (missing.join(", ") || "none"), "Rates as of 2026-12-18. Built on ACK by Catena."].join("\n");
+      function done(){ els.copiedResult.hidden = false; setTimeout(function(){ els.copiedResult.hidden = true; }, 2000); }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(card).then(done, done); } else { done(); }
+    };
+  }
+
+  ["input", "change"].forEach(function(evt){
+    [els.agent, els.buys, els.perMonth, els.avg, els.qCap, els.qRolling, els.qAllow, els.qAsk, els.qRevoke].forEach(function(el){
+      el.addEventListener(evt, compute);
+    });
+  });
+  els.viewUsd.addEventListener("click", function(){ view = "USD"; els.viewUsd.classList.add("on"); els.viewEur.classList.remove("on"); compute(); });
+  els.viewEur.addEventListener("click", function(){ view = "EUR"; els.viewEur.classList.add("on"); els.viewUsd.classList.remove("on"); compute(); });
+  els.copyBtn.addEventListener("click", function(){
+    var text = els.policy.textContent;
+    function done(){ els.copied.hidden = false; setTimeout(function(){ els.copied.hidden = true; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); done();
+    }
+  });
+  compute();
+})();
+</script>
+</body>
+</html>
