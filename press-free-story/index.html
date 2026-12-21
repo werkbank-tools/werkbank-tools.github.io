@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Press — free daily story by email</title>
+<link rel="icon" type="image/png" href="https://helm-press.pages.dev/press-globe-192.png">
+<!-- Press free-daily-story email capture, embedded by helm-press.pages.dev (press-funnel.js).
+     Lives on werkbank-tools.github.io because the werkbank-forms waitlist worker only accepts
+     browser submissions whose Origin is https://werkbank-tools.github.io (helm-press.pages.dev gets HTTP 403).
+     Posts to the same D1 worker and schema the Helm / CFO waitlists use. -->
+<style>
+html,body{margin:0;padding:0;background:transparent;color:#F3F5FA;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+form{display:flex;gap:8px;flex-wrap:wrap;margin:0}
+input[type=email]{flex:1 1 200px;min-width:0;background:#121824;color:#F3F5FA;border:1px solid #232C3D;border-radius:10px;padding:10px 12px;font-size:14px;outline:none}
+input[type=email]:focus{border-color:#A9C0E4}
+input[type=email]::placeholder{color:#7E8AA3}
+button{background:transparent;color:#A9C0E4;border:1px solid #3A4860;border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+button:hover{border-color:#A9C0E4}
+button[disabled]{opacity:.6;cursor:default}
+.hp{position:absolute !important;left:-9999px !important;width:1px;height:1px;opacity:0}
+.msg{font-size:13.5px;margin:8px 0 0;color:#A9C0E4;display:none}
+.msg.show{display:block}
+.msg a{color:#A9C0E4;text-decoration:underline}
+@media (max-width:560px){button{width:100%}form{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<form id="f" novalidate>
+  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input type="email" id="email" name="email" required autocomplete="email" inputmode="email" aria-label="Email">
+  <button type="submit" id="btn"></button>
+</form>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+<script>
+(function(){
+  "use strict";
+  var CAPTURE_URL = "https://werkbank-forms.ksystemnotifications.workers.dev/submit";
+  var IDEA = "helm-press-stand";
+  var MAILTO = "ksystemnotifications@gmail.com";
+  var q = new URLSearchParams(location.search);
+  var L = /^de/i.test(q.get("lang") || "") ? "de" : "en";
+  var PARENT = q.get("page") || "";
+  var T = {
+    en:{ph:"Your email", send:"Email me 1 free daily story & paper", wait:"Sending\u2026",
+        ok:"Thank you \u2014 you're on the list for the free daily Press story.",
+        bad:"Please enter a valid email address.",
+        fail:"The form could not be sent right now. ", faillink:"Send your request by email instead"},
+    de:{ph:"Ihre E-Mail", send:"1 kostenlose Geschichte & Zeitung per E-Mail", wait:"Wird gesendet\u2026",
+        ok:"Danke \u2014 Sie stehen auf der Liste f\u00fcr die kostenlose Tagesgeschichte von Press.",
+        bad:"Bitte geben Sie eine g\u00fcltige E-Mail-Adresse ein.",
+        fail:"Das Formular konnte gerade nicht gesendet werden. ", faillink:"Anfrage stattdessen per E-Mail senden"}
+  }[L];
+  document.documentElement.lang = L;
+  var f = document.getElementById("f"), inp = document.getElementById("email"), btn = document.getElementById("btn"), msg = document.getElementById("msg");
+  inp.placeholder = T.ph; inp.setAttribute("aria-label", T.ph); btn.textContent = T.send;
+  function height(){
+    try{ parent.postMessage({pf:"height", h: Math.ceil(document.body.getBoundingClientRect().height), id: q.get("id") || ""}, "*"); }catch(e){}
+  }
+  function track(name){
+    try{ parent.postMessage({pf:"event", name:name, id: q.get("id") || ""}, "*"); }catch(e){}
+  }
+  function mailtoHref(email){
+    var subj = L==="de" ? "Kostenlose Tagesgeschichte von Press" : "Free daily story from Press";
+    var body = (L==="de" ? "Bitte schicken Sie mir die kostenlose Tagesgeschichte von Press an: " : "Please send me the free daily Press story at: ") + email + "\n" + (L==="de" ? "Sprache: Deutsch" : "Language: English") + "\n" + (PARENT || location.href);
+    return "mailto:" + MAILTO + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+  }
+  function fallback(email){
+    var a = document.createElement("a");
+    a.href = mailtoHref(email); a.target = "_top"; a.textContent = T.faillink;
+    msg.replaceChildren(document.createTextNode(T.fail), a);
+    msg.className = "msg show"; btn.disabled = false; btn.textContent = T.send;
+    height();
+  }
+  f.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var email = (inp.value || "").trim();
+    msg.className = "msg show";
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ msg.textContent = T.bad; inp.focus(); height(); return; }
+    if(f.querySelector(".hp").value){ msg.textContent = T.ok; height(); return; }
+    var rec = {
+      _subject: "Press free daily story [" + IDEA + "]", _replyto: email, _template: "table",
+      idea: IDEA, status: "free-daily-story-requested", email: email,
+      consent: "Free daily Press story request: email used only to send the free daily story (" + IDEA + " v2026-12-21)",
+      lang: L, page: PARENT || location.pathname, host: "helm-press.pages.dev", ts: new Date().toISOString(),
+      utm_source: q.get("utm_source") || "", utm_medium: q.get("utm_medium") || "", utm_campaign: q.get("utm_campaign") || "",
+      utm_content: q.get("utm_content") || "", ref: q.get("ref") || document.referrer || ""
+    };
+    btn.disabled = true; btn.textContent = T.wait;
+    var ctl = new AbortController(); var timer = setTimeout(function(){ ctl.abort(); }, 8000);
+    fetch(CAPTURE_URL, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"}, body: JSON.stringify(rec), referrerPolicy:"origin", credentials:"omit", signal: ctl.signal})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(j){
+        clearTimeout(timer);
+        if(j && (j.success === true || j.success === "true")){
+          f.style.display = "none"; msg.textContent = T.ok; msg.className = "msg show";
+          try{ localStorage.setItem("hp_free_story_email_v1", JSON.stringify([{email:email, at:rec.ts, page:rec.page, lang:L, status:"stored"}])); }catch(e){}
+          track("signup-" + IDEA); height();
+        } else { fallback(email); }
+      })
+      .catch(function(){ clearTimeout(timer); fallback(email); });
+  });
+  window.addEventListener("load", height); window.addEventListener("resize", height);
+  if(window.ResizeObserver){ try{ new ResizeObserver(height).observe(document.body); }catch(e){} }
+  setTimeout(height, 50);
+})();
+</script>
+</body>
+</html>
