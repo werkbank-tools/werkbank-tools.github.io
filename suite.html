@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Use our free tools — Werkbank</title>
-<meta name="description" content="Startup CFO Lite, Beacon Post-Maxer Lite, Helm Lite, and eng Lite (browser HTML builder — not a Mac download).">
+<meta name="description" content="Fuga Lite, Beacon Post-Maxer Lite, Helm Lite, and eng Lite (browser HTML builder — not a Mac download).">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Use our free tools — Werkbank">
 <meta property="og:description" content="Working browser tools with truthful per-tool privacy badges. No desktop downloads.">
 <meta property="og:image" content="assets/og/suite.png">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png?v=2">
+<link rel="icon" href="/favicon.ico?v=3">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png?v=3">
 <link rel="stylesheet" href="assets/wb-type/wb-type.css">
 <link rel="stylesheet" href="assets/wb-brand.css">
 <link rel="stylesheet" href="assets/wb-switches.css">
@@ -23,17 +24,17 @@
 :root { --wb-w-mask: url('/assets/brand/schwabacher/werkbank-w-schwabacher-white-mask-384.png'); }
 .suite-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
 .suite-tab { background:var(--graphit); color:var(--zink); border:2px solid var(--stahl); border-radius:8px; padding:10px 16px; font-weight:800; font-size:13.5px; cursor:pointer; }
-.suite-tab.active { background:var(--orange); color:var(--rost); border-color:var(--orange); }
-.suite-panel { display:none; background:var(--graphit); border:2px solid var(--stahl); border-left:4px solid var(--orange); border-radius:12px; padding:22px; }
+.suite-tab.active { background:var(--slate); color:var(--ink-dark); border-color:var(--slate); }
+.suite-panel { display:none; background:var(--graphit); border:2px solid var(--stahl); border-left:4px solid var(--slate); border-radius:12px; padding:22px; }
 .suite-panel.active { display:block; }
 .field-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:12px; margin:14px 0; }
 .field label { display:block; font-size:12px; font-weight:700; color:var(--zink); margin-bottom:4px; }
 .field input, .field textarea { width:100%; background:#000; color:var(--kreide); border:1.5px solid var(--stahl); border-radius:8px; padding:10px; font-size:14px; font-family:inherit; }
 .result-box { background:#000; border:1.5px solid var(--stahl); border-radius:10px; padding:14px; margin-top:14px; }
-.notice-banner { background:#1A1208; border:1.5px solid var(--orange); border-radius:8px; padding:10px 14px; font-size:13px; color:#FFD5A8; margin-bottom:14px; }
+.notice-banner { background:#1A1208; border:1.5px solid var(--slate); border-radius:8px; padding:10px 14px; font-size:13px; color:#FFD5A8; margin-bottom:14px; }
 /* 2026-12-21: longer German chip labels wrap on small phones instead of widening the page. */
 @media (max-width: 480px) { .chip { white-space: normal; max-width: 100%; } }
-.helm-mail-cta { background:var(--graphit); border:2px solid var(--stahl); border-left:4px solid var(--orange); border-radius:12px; padding:22px; margin-top:20px; }
+.helm-mail-cta { background:var(--graphit); border:2px solid var(--stahl); border-left:4px solid var(--slate); border-radius:12px; padding:22px; margin-top:20px; }
 </style>
 </head>
 <body>
@@ -43,7 +44,7 @@
     <div class="wb-brand">
       <span class="brand-stripe" aria-hidden="true"></span>
       <button type="button" class="brand-monogram" data-mark-color="white" aria-pressed="false" aria-label="Werkbank mark">
-        <img class="brand-monogram-art" src="/favicon.svg?v=2" alt="" width="77" height="77">
+        <img class="brand-monogram-art" src="/favicon.svg?v=3" alt="" width="38" height="38">
         <i aria-hidden="true"></i>
       </button>
       <a class="brand-home" href="index.html">WERKBANK</a>
@@ -111,7 +112,7 @@
       </div>
 
       <div class="suite-tabs" role="tablist">
-        <button type="button" class="suite-tab active" data-tab="cfo" role="tab" aria-selected="true">Startup CFO Lite</button>
+        <button type="button" class="suite-tab active" data-tab="cfo" role="tab" aria-selected="true">Fuga Lite</button>
         <button type="button" class="suite-tab" data-tab="beacon" role="tab" aria-selected="false">Beacon Post-Maxer Lite</button>
         <button type="button" class="suite-tab" data-tab="helm" role="tab" aria-selected="false">Helm Lite</button>
         <button type="button" class="suite-tab" data-tab="eng" role="tab" aria-selected="false">eng Lite (Browser)</button>
@@ -122,7 +123,7 @@
           <span data-i18n-en="For founders &amp; operators · Produces runway &amp; break-even math" data-i18n-de="Für Gründer &amp; Selbstständige · Berechnet Runway und Break-even" class="wb-card-for">For founders &amp; operators · Produces runway &amp; break-even math</span>
           <span data-i18n-en="Use now · 100% on your device · No signup" data-i18n-de="Jetzt nutzen · 100 % auf Ihrem Gerät · Ohne Anmeldung" class="chip chip-use-now">Use now · 100% on your device · No signup</span>
         </div>
-        <h2 style="margin:6px 0">Startup CFO Lite</h2>
+        <h2 style="margin:6px 0">Fuga Lite</h2>
         <div class="field-grid">
           <div class="field"><label data-i18n-en="Cash on hand ($ / €)" data-i18n-de="Verfügbare Mittel ($ / €)" for="cfo-cash">Cash on hand ($ / €)</label><input id="cfo-cash" type="number" value="48000"></div>
           <div class="field"><label data-i18n-en="Monthly revenue" data-i18n-de="Monatlicher Umsatz" for="cfo-rev">Monthly revenue</label><input id="cfo-rev" type="number" value="6500"></div>
@@ -164,7 +165,7 @@ Decide on GitHub v1.0.1 release</textarea></div>
         </div>
         <h2 data-i18n-en="eng Lite — Browser HTML Builder" data-i18n-de="eng Lite — HTML-Builder im Browser" style="margin:6px 0">eng Lite — Browser HTML Builder</h2>
         <div class="notice-banner" data-i18n-html="1" data-i18n-en="&lt;strong&gt;Browser tool only (not a Mac app download):&lt;/strong&gt; Edit or paste HTML below to preview inside a sandboxed iframe and export a single .html file. Optional SI generation requires your own API key." data-i18n-de="&lt;strong&gt;Nur Browser-Tool (kein Download einer Mac-App):&lt;/strong&gt; Bearbeiten Sie unten HTML oder fügen Sie es ein, um es in einem abgeschotteten iframe anzusehen und als einzelne .html-Datei zu exportieren. Die optionale KI-Erzeugung erfordert Ihren eigenen API-Schlüssel."><strong>Browser tool only (not a Mac app download):</strong> Edit or paste HTML below to preview inside a sandboxed iframe and export a single .html file. Optional SI generation requires your own API key.</div>
-        <div class="field"><label data-i18n-en="Single-file HTML snippet" data-i18n-de="HTML-Snippet in einer Datei" for="eng-code">Single-file HTML snippet</label><textarea id="eng-code" rows="5">&lt;h2 style="font-family:sans-serif;color:#F28C28"&gt;Werkbank eng Lite Sandbox&lt;/h2&gt;&lt;p style="font-family:sans-serif"&gt;Working browser preview — zero downloads.&lt;/p&gt;</textarea></div>
+        <div class="field"><label data-i18n-en="Single-file HTML snippet" data-i18n-de="HTML-Snippet in einer Datei" for="eng-code">Single-file HTML snippet</label><textarea id="eng-code" rows="5">&lt;h2 style="font-family:sans-serif;color:#7E94B8"&gt;Werkbank eng Lite Sandbox&lt;/h2&gt;&lt;p style="font-family:sans-serif"&gt;Working browser preview — zero downloads.&lt;/p&gt;</textarea></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
           <button data-i18n-en="Render preview" data-i18n-de="Vorschau anzeigen" type="button" class="btn" id="eng-run">Render preview</button>
           <button data-i18n-en="Download .html file" data-i18n-de=".html-Datei herunterladen" type="button" class="btn-ghost" id="eng-dl">Download .html file</button>

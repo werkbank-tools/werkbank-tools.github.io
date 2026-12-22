@@ -11,9 +11,10 @@
 <meta property="og:description" content="Free verified browser tools for workshops, freelancers, kitchens, and business paperwork.">
 <meta property="og:image" content="assets/og/home.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png?v=2">
+<link rel="icon" href="/favicon.ico?v=3">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png?v=3">
 <link rel="stylesheet" href="assets/wb-type/wb-type.css">
 <link rel="stylesheet" href="assets/wb-brand.css">
 <link rel="stylesheet" href="assets/wb-prototype-header.css">
@@ -30,10 +31,10 @@
 .hero p.lead { font-size: clamp(16px, 2vw, 19px); color: var(--zink); max-width: 680px; margin-top: 14px; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-.filter-btn.active { background: var(--orange); color: var(--rost); border-color: var(--orange); }
+.filter-btn.active { background: var(--slate); color: var(--ink-dark); border-color: var(--slate); }
 .story-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .plan-card { background: var(--graphit); border: 2px solid var(--stahl); border-radius: 10px; padding: 20px; display:flex; flex-direction:column; gap:10px; }
-.hero h1 .accent { color: var(--orange); }
+.hero h1 .accent { color: var(--slate); }
 .hero-v2-trust { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; font-size: 12.5px; color: var(--zink); }
 .hero-v2-trust span { display: inline-flex; align-items: center; gap: 6px; }
 .hero-v2-trust b { color: var(--kreide); }
@@ -46,8 +47,8 @@
   <div class="wrap wb-nav">
     <div class="wb-brand">
       <span class="brand-stripe" aria-hidden="true"></span>
-      <button type="button" class="brand-monogram" data-mark-color="white" aria-pressed="false" aria-label="Werkbank mark (toggle white/orange preview)">
-        <img class="brand-monogram-art" src="/favicon.svg?v=2" alt="" width="77" height="77">
+      <button type="button" class="brand-monogram" data-mark-color="white" aria-pressed="false" aria-label="Werkbank mark">
+        <img class="brand-monogram-art" src="/favicon.svg?v=3" alt="" width="38" height="38">
         <i aria-hidden="true"></i>
       </button>
       <a class="brand-home wb-wordmark" href="index.html"><span data-wb-type-show="standard">WERKBANK</span><span data-wb-type-show="fraktur">Werkbank</span></a>
@@ -96,7 +97,7 @@
       <div>
       <div style="margin-bottom:12px"><span class="chip chip-use-now">✓ Free in Browser · No Signup · Private on Your Device</span></div>
       <h1>Use our free <span class="accent">tools.</span></h1>
-      <p class="lead">Helm Mail, your German chief of staff for your inbox. Enge wraps your own setup into a bot — build your own bot for free. Plus all our browser tools, free. Zero account, zero lock-in.</p>
+      <p class="lead">Helm Mail, your local-model-first SI chief of staff for your inbox (with BYOK cloud fallback for Gemini or Claude). Fuga for financial modeling, Enge to wrap your own bot free, plus 67 browser tools — zero lock-in.</p>
       <div class="hero-actions">
         <a class="btn" href="suite.html">Launch Free Web Suite →</a>
         <a class="btn-ghost" href="#roadmap">See plans &amp; prices</a>
@@ -106,7 +107,7 @@
             <span>·</span>
             <span><b>66 MCP</b> endpoints for SI agents</span>
             <span>·</span>
-            <span><b>BYO Key</b> or 100% offline</span>
+            <span><b>Local-First</b> + BYOK (Gemini / Claude)</span>
       </div>
       </div>
 
@@ -115,7 +116,7 @@
             <div class="wb-bench-tabs" role="tablist">
               <button type="button" class="wb-btab active" data-pane="helm" role="tab" aria-selected="true">Helm Mail</button>
               <button type="button" class="wb-btab" data-pane="enge" role="tab" aria-selected="false">Enge — Build your own bot</button>
-              <button type="button" class="wb-btab" data-pane="cfo" role="tab" aria-selected="false">Startup CFO</button>
+              <button type="button" class="wb-btab" data-pane="cfo" role="tab" aria-selected="false">Fuga</button>
               <button type="button" class="wb-btab" data-pane="eng" role="tab" aria-selected="false">eng</button>
             </div>
             <span class="wb-bench-live">● Live · No Signup</span>
@@ -126,20 +127,17 @@
             <div class="wb-pane active" id="pane-helm">
               <div class="wb-hm-head">
                 <img src="helm-mail/assets/Helm-Logo-8A-mark.png" alt="Helm" width="36" height="36">
-                <div><div class="wb-hm-title">Helm Mail — your German chief of staff</div><div class="wb-hm-sub">Prompt, organized, systematic — <i>Ordnung</i> (ORd-nung: order, everything in its place) for your inbox.</div></div>
+                <div><div class="wb-hm-title">Helm Mail — local-model-first SI inbox chief of staff</div><div class="wb-hm-sub">Runs locally on your Mac at Morning &amp; Evening Digest windows (weekends off, optional 15-min mode on fast Macs) with BYOK cloud fallback (Gemini or Claude).</div></div>
               </div>
               <ul class="wb-hm-list">
-                <li><b>Setup by email conversation.</b> Helm takes you through the system step by step, by email.</li>
-                <li><b>You forward, Helm takes over.</b> Hand off a task by forwarding it or putting Helm in CC.</li>
-                <li><b>Nothing goes out without your yes.</b> Every reply is drafted and waits for your approval before it moves.</li>
-                <li><b>Morning briefing at 07:30 sharp.</b> What needs you, what can wait — in exactly that order. And Helm always asks what to add next.</li>
-                <li><b>Thread summaries and tasks.</b> Long threads summarized, with the tasks and deadlines pulled out.</li>
-                <li><b>Meeting prep briefs.</b> A short brief before an important meeting.</li>
-                <li><b>Friday weekly report.</b> What Helm handled for you that week, item by item.</li>
-                <li><b>Your Living System Document.</b> One per customer, linked in every morning email; no change without your word, ever.</li>
+                <li><b>Local-first with BYOK fallback.</b> Drafts locally on your Mac on your schedule; bring your own Gemini or Claude API key for weekends and cloud fallback.</li>
+                <li><b>Approve Each — nothing sends without your yes.</b> Every reply is drafted and waits for your explicit approval before anything moves.</li>
+                <li><b>Morning briefing &amp; evening digest.</b> What needs you, what can wait — in exact priority order, on your schedule.</li>
+                <li><b>Thread summaries &amp; meeting prep.</b> Long threads distilled with tasks, deadlines, and concise pre-meeting briefs.</li>
+                <li><b>Friday weekly report &amp; Living System Document.</b> Item-by-item weekly recap plus your single Living System Document — never changed without your word.</li>
               </ul>
               <div class="wb-bench-row">
-                <span class="wb-hm-price"><b>$10/month</b> for founding members, and it stays $10/month — no rise at month 24</span>
+                <span class="wb-hm-price"><b>$10/mo</b> founding member rate — locked forever, 14 days free</span>
                 <a class="btn" style="padding:7px 14px;font-size:12.5px" href="helm-mail/">See Helm Mail →</a>
                 <a class="btn" style="padding:7px 14px;font-size:12.5px" href="https://buy.stripe.com/3cI9AV1oT3FH6OP83OdUY00">Start 14 days free</a>
               </div>
@@ -223,7 +221,7 @@
       <div id="catalog-filters" class="filter-bar" role="group" aria-label="Filter tools by job"></div>
       <div id="catalog-mount"></div>
       <div class="story-grid" style="margin-top:16px">
-        <div class="plan-card" style="border-left:4px solid var(--orange)">
+        <div class="plan-card" style="border-left:4px solid var(--slate)">
           <span class="chip chip-use-now">Use now · Free</span>
           <h3>Enge Free Wrap</h3>
           <p style="font-size:13.5px;color:var(--zink)">Bring your setup — prompt, documents, workflow, spreadsheet. Enge wraps it into a basic bot package for OpenSandbox and Helm Plus. Free, no signup, nothing leaves your browser.</p>
@@ -273,18 +271,18 @@
         </div>
       </div>
       <div class="story-grid">
-        <div class="plan-card" style="border-left:4px solid var(--orange)">
+        <div class="plan-card" style="border-left:4px solid var(--slate)">
           <span class="chip chip-waitlist">Founding membership</span>
           <h3 style="display:flex;align-items:center;gap:10px"><img src="helm-mail/assets/Helm-Logo-8A-mark.png" alt="" width="32" height="32">Helm Mail</h3>
           <div style="font-size:26px;font-weight:900;color:var(--kreide)">14 days free<span style="font-size:15px;font-weight:600">, then $10/month</span></div>
-          <p style="font-size:13.5px;color:var(--zink)">Your chief of staff in your inbox. Founding price $10/month — and it stays $10/month for founding members, with no rise at month 24. 14 days free, no card to start. Nothing sends without your word.</p>
+          <p style="font-size:13.5px;color:var(--zink)">Local-model-first SI inbox chief of staff (Morning &amp; Evening Digest local windows + BYOK Gemini/Claude fallback). Approve Each — nothing sends without your yes. Founding price $10/mo locked forever; 14 days free, no card to start.</p>
           <a class="btn" href="https://buy.stripe.com/3cI9AV1oT3FH6OP83OdUY00">Start 14 days free — then $10/month</a>
         </div>
         <div class="plan-card" style="border-left:4px solid var(--green)">
           <span class="chip chip-use-now">Use now</span>
           <h3>Free Browser Tools &amp; Web Suite</h3>
           <div style="font-size:26px;font-weight:900;color:var(--kreide)">Free</div>
-          <p style="font-size:13.5px;color:var(--zink)">All 67 catalog tools above including Enge Free Wrap, Startup CFO Lite, Beacon Post-Maxer Lite, Helm Lite, and eng Lite (browser version; BYO API key where SI is used).</p>
+          <p style="font-size:13.5px;color:var(--zink)">All 67 catalog tools above including Enge Free Wrap, Fuga Lite, Beacon Post-Maxer Lite, Helm Lite, and eng Lite (browser version; BYO API key where SI is used).</p>
           <a class="btn" href="#tools">Browse free tools</a>
         </div>
 <div class="plan-card">

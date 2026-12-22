@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,follow" />
 <link rel="canonical" href="https://werkbank-tools.github.io/tools/erechnung-2027-check.html" />
 <style>
-  :root { --orange:#F28C28; --orange-hi:#ff9f40; --bg:#000000; --card:#0A0B0D; --card2:#111317; --line:#22262E; --muted:#A8B0BC; --text:#F5F7FA; --ok:#4DB87A; --okbg:#0E1B14; --warn:#F28C28; --warnbg:#120D08; color-scheme: dark; }
+  :root { --slate:#7E94B8; --slate-hi:#A8C0E0; --bg:#000000; --card:#0A0B0D; --card2:#111317; --line:#22262E; --muted:#A8B0BC; --text:#F5F7FA; --ok:#4DB87A; --okbg:#0E1B14; --warn:#7E94B8; --warnbg:#120D08; color-scheme: dark; }
   html[data-theme="light"] { --bg:#ffffff; --card:#ffffff; --card2:#f5f6f8; --line:#d9dde3; --muted:#4b5563; --text:#111317; --okbg:#e9f7ef; --ok:#1f7a45; --warnbg:#fff4e8; --warn:#b45309; color-scheme: light; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; font-size:15px; }
@@ -17,23 +17,23 @@
   form { display:grid; gap:8px; }
   label { font-size:13px; font-weight:700; color:var(--text); }
   input[type=number], select { width:100%; font:600 15px/1.2 inherit; color:var(--text); background:var(--card2); border:2px solid var(--line); border-radius:9px; padding:10px 12px; }
-  input:focus, select:focus { outline:none; border-color:var(--orange); }
+  input:focus, select:focus { outline:none; border-color:var(--slate); }
   .chk { display:flex; gap:8px; align-items:center; font-weight:600; }
-  .chk input { width:18px; height:18px; accent-color:var(--orange); }
-  button { margin-top:6px; background:var(--orange); color:#120D08; border:0; border-radius:10px; padding:11px 16px; font:900 15px/1.2 inherit; cursor:pointer; }
-  button:hover { background:var(--orange-hi); }
+  .chk input { width:18px; height:18px; accent-color:var(--slate); }
+  button { margin-top:6px; background:var(--slate); color:#120D08; border:0; border-radius:10px; padding:11px 16px; font:900 15px/1.2 inherit; cursor:pointer; }
+  button:hover { background:var(--slate-hi); }
   button:disabled { opacity:.6; cursor:wait; }
   .res { margin-top:14px; border-radius:10px; padding:14px; border:2px solid var(--line); background:var(--card2); }
   .res[hidden] { display:none; }
   .res.ok { border-color:var(--ok); background:var(--okbg); }
   .res.warn { border-color:var(--warn); background:var(--warnbg); }
   .res h2 { font-size:16px; font-weight:900; margin-bottom:6px; }
-  .res .big { font-size:24px; font-weight:900; color:var(--orange); }
+  .res .big { font-size:24px; font-weight:900; color:var(--slate); }
   .res p { font-size:14px; margin-top:6px; }
   .res ul { margin:8px 0 0 18px; font-size:13.5px; }
   .res .fine { color:var(--muted); font-size:12px; }
   .foot { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px; padding-top:10px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); }
-  .foot a { color:var(--orange); font-weight:800; text-decoration:none; }
+  .foot a { color:var(--slate); font-weight:800; text-decoration:none; }
   .brand { display:inline-flex; align-items:center; gap:6px; color:var(--text) !important; }
   .brand img { width:22px; height:22px; border-radius:50%; }
 </style>
@@ -49,7 +49,7 @@
   </form>
   <div class="res" id="res" hidden aria-live="polite"></div>
   <div class="foot">
-    <span>Kostenlos von <a class="brand" href="https://werkbank-tools.github.io/?utm_source=embed&amp;utm_medium=widget&amp;utm_campaign=e-rechnung-2027" target="_blank" rel="noopener"><img src="/favicon.svg?v=2" alt="" width="22" height="22">Werkbank</a></span>
+    <span>Kostenlos von <a class="brand" href="https://werkbank-tools.github.io/?utm_source=embed&amp;utm_medium=widget&amp;utm_campaign=e-rechnung-2027" target="_blank" rel="noopener"><img src="/favicon.svg?v=3" alt="" width="22" height="22">Werkbank</a></span>
     <a href="https://werkbank-tools.github.io/tools/erechnung-2027-check.html?utm_source=embed&amp;utm_medium=widget&amp;utm_campaign=e-rechnung-2027" target="_blank" rel="noopener">Ausführliche Version öffnen ↗</a>
   </div>
 </div>

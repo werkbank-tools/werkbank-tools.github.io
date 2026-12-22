@@ -1,5 +1,5 @@
 /* Werkbank switches layer — mockup v3.
-   Mirrors switches.css on Ben's other sites (Health Stories / Vitruvian):
+   Werkbank theme & agent/human view switches (Slate palette):
    the Agent/Human view panel, the hidden-state class, and the light palette
    that <html data-theme="light"> switches to. Colours are Werkbank's own
    brand variables, flipped — no new palette is introduced.
@@ -13,7 +13,7 @@
   border-radius: 12px;
   background: var(--graphit);
   border: 2px solid var(--stahl);
-  border-left: 4px solid var(--orange);
+  border-left: 4px solid var(--slate);
   color: var(--kreide);
 }
 .evi-agent[hidden], .evi-hidden { display: none !important; }
@@ -24,12 +24,12 @@
 }
 
 /* ---- Slogan next to the logo on every width (Ben, 2026-12-17 20:58 PT) ----
-   Same rule as wb-prototype-header.css, without its <=1099px hide.
-   (The suite page does not load wb-prototype-header.css, so the base rule
+   Same rule as wb-Werkbank-header.css, without its <=1099px hide.
+   (The suite page does not load wb-Werkbank-header.css, so the base rule
    lives here too; on the front pages this file loads later and the
-   max-width override below restores what the prototype layer hides.) */
+   max-width override below restores what the Werkbank layer hides.) */
 .wb-brand .brand-slogan {
-  font-size: 12px; font-weight: 700; color: var(--orange); letter-spacing: 0.02em;
+  font-size: 12px; font-weight: 700; color: var(--slate); letter-spacing: 0.02em;
   padding-left: 10px; border-left: 2px solid var(--stahl); white-space: nowrap;
 }
 html[data-wb-type="fraktur"] .wb-brand .brand-slogan { letter-spacing: 0; }
@@ -53,7 +53,7 @@ html[data-theme="light"] {
   --zink: #4B5766;
   --kreide: #131820;
   --green-deep: #DDF0E4;
-  --amber-deep: #FBEED2;
+  --slate-deep: #FBEED2;
 }
 html[data-theme="light"] header.wb-header { background: rgba(255, 255, 255, 0.96); }
 /* suite page: form surfaces are hard-coded #000 in its page <style> */

@@ -1,9 +1,7 @@
-/* Orange Prototype header layer on top of the shared Werkbank brand CSS (prototype only).
-   Brings back the prototype wordmark (WERKBANK in Standard, Werkbank in Schwabacher) and the orange slogan. */
+/* Werkbank header wordmark and slogan layer on top of shared Slate brand CSS */
 .wb-brand { flex-wrap: nowrap; }
 .wb-brand .brand-home.wb-wordmark { font-weight: 900; letter-spacing: 0.06em; }
-.wb-brand .brand-slogan { font-size: 12px; font-weight: 700; color: var(--orange); letter-spacing: 0.02em;
+.wb-brand .brand-slogan { font-size: 12px; font-weight: 700; color: var(--slate-hi); letter-spacing: 0.02em;
   padding-left: 10px; border-left: 2px solid var(--stahl); white-space: nowrap; }
 html[data-wb-type="fraktur"] .wb-brand .brand-slogan { letter-spacing: 0; }
-/* Keep one tidy header row: the slogan only shows where there is room for it next to the nav. */
 @media (max-width: 1099px) { .wb-brand .brand-slogan { display: none; } }

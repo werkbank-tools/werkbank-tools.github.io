@@ -1,4 +1,4 @@
-/* Trial panel ("wb-bench") copied from the Dec 12 Werkbank prototype hero (previous-prototype-2026-12-12), plus the two-column hero that places it beside the heading. */
+/* Trial panel ("wb-bench") copied from the Dec 12 Werkbank Werkbank hero (previous-Werkbank-2026-12-12), plus the two-column hero that places it beside the heading. */
 .hero-trial-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
@@ -12,10 +12,10 @@
 .wb-bench {
   background: var(--graphit);
   border: 2px solid var(--stahl);
-  border-top: 3px solid var(--orange);
+  border-top: 3px solid var(--slate);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(242, 140, 40, 0.14);
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(126, 148, 184, 0.14);
 }
 .wb-bench-top {
   display: flex;
@@ -40,7 +40,7 @@
   transition: all 0.14s ease;
 }
 .wb-btab:hover { color: var(--kreide); border-color: #424A58; }
-.wb-btab.active { background: var(--orange); color: var(--rost); border-color: var(--orange); }
+.wb-btab.active { background: var(--slate); color: var(--ink-dark); border-color: var(--slate); }
 .wb-bench-live {
   font-size: 11px;
   font-weight: 800;
@@ -63,11 +63,11 @@
   font-size: 13px;
 }
 .wb-bench-textarea { min-height: 68px; resize: vertical; }
-.wb-bench-input:focus, .wb-bench-textarea:focus { outline: none; border-color: var(--orange); }
+.wb-bench-input:focus, .wb-bench-textarea:focus { outline: none; border-color: var(--slate); }
 .wb-bench-out {
   background: var(--black);
   border: 1px solid var(--stahl);
-  border-left: 3px solid var(--orange);
+  border-left: 3px solid var(--slate);
   border-radius: 7px;
   padding: 10px 12px;
   font-size: 12.5px;
@@ -87,19 +87,19 @@
   font-weight: 700;
   cursor: pointer;
 }
-.wb-preset:hover { border-color: var(--orange); color: var(--kreide); }
+.wb-preset:hover { border-color: var(--slate); color: var(--kreide); }
 .wb-cfo-sliders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 560px) { .wb-cfo-sliders { grid-template-columns: 1fr; } }
 .wb-cfo-box { background: var(--black); border: 1px solid var(--stahl); border-radius: 7px; padding: 8px 10px; }
 .wb-cfo-box label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--zink); font-weight: 700; margin-bottom: 5px; }
 .wb-cfo-box label b { color: var(--kreide); }
-.wb-cfo-box input[type="range"] { width: 100%; accent-color: var(--orange); }
+.wb-cfo-box input[type="range"] { width: 100%; accent-color: var(--slate); }
 .wb-cfo-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .wb-cfo-stat { background: var(--black); border: 1px solid var(--stahl); border-radius: 7px; padding: 9px 10px; }
 .wb-cfo-stat small { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--zink); }
 .wb-cfo-stat strong { font-size: 18px; font-weight: 900; color: var(--kreide); }
 .wb-cfo-stat strong.ok { color: var(--green); }
-.wb-cfo-stat strong.warn { color: var(--orange); }
+.wb-cfo-stat strong.warn { color: var(--slate); }
 .wb-bench-foot {
   padding: 9px 14px;
   background: var(--graphit-2);
@@ -120,7 +120,7 @@
 .wb-hm-sub { font-size: 12px; color: var(--zink); }
 .wb-hm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 12.5px; line-height: 1.4; color: var(--zink); }
 .wb-hm-list li { padding-left: 14px; position: relative; }
-.wb-hm-list li::before { content: "\25AA"; position: absolute; left: 0; color: var(--orange); }
+.wb-hm-list li::before { content: "\25AA"; position: absolute; left: 0; color: var(--slate); }
 .wb-hm-list b { color: var(--kreide); }
 .wb-hm-price { font-size: 12.5px; color: var(--zink); }
 .wb-hm-price b { color: var(--kreide); }

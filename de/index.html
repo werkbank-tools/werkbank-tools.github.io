@@ -11,9 +11,10 @@
 <meta property="og:description" content="Geprüfte kostenlose Browser-Tools für Werkstätten, Selbstständige, Küchen und Büro-Belege.">
 <meta property="og:image" content="../assets/og/home.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png?v=2">
+<link rel="icon" href="/favicon.ico?v=3">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png?v=3">
 <link rel="stylesheet" href="../assets/wb-type/wb-type.css">
 <link rel="stylesheet" href="../assets/wb-brand.css">
 <link rel="stylesheet" href="../assets/wb-prototype-header.css">
@@ -30,10 +31,10 @@
 .hero p.lead { font-size: clamp(16px, 2vw, 19px); color: var(--zink); max-width: 680px; margin-top: 14px; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-.filter-btn.active { background: var(--orange); color: var(--rost); border-color: var(--orange); }
+.filter-btn.active { background: var(--slate); color: var(--ink-dark); border-color: var(--slate); }
 .story-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .plan-card { background: var(--graphit); border: 2px solid var(--stahl); border-radius: 10px; padding: 20px; display:flex; flex-direction:column; gap:10px; }
-.hero h1 .accent { color: var(--orange); }
+.hero h1 .accent { color: var(--slate); }
 .hero-v2-trust { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; font-size: 12.5px; color: var(--zink); }
 .hero-v2-trust span { display: inline-flex; align-items: center; gap: 6px; }
 .hero-v2-trust b { color: var(--kreide); }
@@ -47,7 +48,7 @@
     <div class="wb-brand">
       <span class="brand-stripe" aria-hidden="true"></span>
       <button type="button" class="brand-monogram" data-mark-color="white" aria-pressed="false" aria-label="Werkbank-Marke">
-        <img class="brand-monogram-art" src="/favicon.svg?v=2" alt="" width="77" height="77">
+        <img class="brand-monogram-art" src="/favicon.svg?v=3" alt="" width="38" height="38">
         <i aria-hidden="true"></i>
       </button>
       <a class="brand-home wb-wordmark" href="index.html"><span data-wb-type-show="standard">WERKBANK</span><span data-wb-type-show="fraktur">Werkbank</span></a>
@@ -115,7 +116,7 @@
             <div class="wb-bench-tabs" role="tablist">
               <button type="button" class="wb-btab active" data-pane="helm" role="tab" aria-selected="true">Helm Mail</button>
               <button type="button" class="wb-btab" data-pane="enge" role="tab" aria-selected="false">Enge — Eigenen Bot bauen</button>
-              <button type="button" class="wb-btab" data-pane="cfo" role="tab" aria-selected="false">Startup CFO</button>
+              <button type="button" class="wb-btab" data-pane="cfo" role="tab" aria-selected="false">Fuga</button>
               <button type="button" class="wb-btab" data-pane="eng" role="tab" aria-selected="false">eng</button>
             </div>
             <span class="wb-bench-live">● Live · Ohne Anmeldung</span>
@@ -126,22 +127,19 @@
             <div class="wb-pane active" id="pane-helm">
               <div class="wb-hm-head">
                 <img src="../helm-mail/assets/Helm-Logo-8A-mark.png" alt="Helm" width="36" height="36">
-                <div><div class="wb-hm-title">Helm Mail — Ihr deutscher Stabschef</div><div class="wb-hm-sub">Durch und durch deutsch: pünktlich, geordnet, systematisch — Ordnung im Postfach, bis ins letzte Detail.</div></div>
+                <div><div class="wb-hm-title">Helm Mail — Ihr lokal-erster KI-Stabschef für Ihr Postfach</div><div class="wb-hm-sub">Läuft lokal auf Ihrem Mac in geplanten Morgen- &amp; Abend-Digest-Fenstern (Wochenenden frei, optional 15-Min.-Modus auf schnellen Macs) mit BYOK-Cloud-Fallback (Gemini oder Claude).</div></div>
               </div>
               <ul class="wb-hm-list">
-                <li><b>Einrichtung per E-Mail-Gespräch.</b> Helm führt Sie Schritt für Schritt per E-Mail durch das System.</li>
-                <li><b>Sie leiten weiter, Helm übernimmt.</b> Übergeben Sie eine Aufgabe, indem Sie sie weiterleiten oder Helm in CC setzen.</li>
-                <li><b>Nichts geht raus ohne Ihr Ja.</b> Jede Antwort liegt als Entwurf bereit und wartet auf Ihre Freigabe, bevor sie gesendet wird.</li>
-                <li><b>Morgenbriefing um 07:30 Uhr, auf die Minute.</b> Was Ihre Aufmerksamkeit braucht, was warten kann — in genau dieser Reihenfolge. Und Helm fragt immer, was es als Nächstes übernehmen soll.</li>
-                <li><b>Zusammenfassungen und Aufgaben.</b> Lange Verläufe zusammengefasst, mit den herausgezogenen Aufgaben und Fristen.</li>
-                <li><b>Vorbereitung auf Termine.</b> Eine kurze Vorbereitung vor einem wichtigen Termin.</li>
-                <li><b>Wochenbericht am Freitag.</b> Was Helm in dieser Woche für Sie erledigt hat, Punkt für Punkt.</li>
-                <li><b>Ihr lebendes Systemdokument.</b> Eines für jeden Kunden, in jeder Morgen-E-Mail verlinkt; keine Änderung ohne Ihr Wort, niemals.</li>
+                <li><b>Lokal zuerst mit BYOK-Fallback.</b> Erstellt Entwürfe lokal auf Ihrem Mac nach Ihrem Zeitplan; mit Ihrem eigenen Gemini- oder Claude-API-Schlüssel für Wochenenden und Cloud-Fallback.</li>
+                <li><b>Approve Each — nichts geht ohne Ihr Ja raus.</b> Jede Antwort wird vorbereitet und wartet auf Ihre ausdrückliche Freigabe.</li>
+                <li><b>Morgen-Briefing &amp; Abend-Digest.</b> Was Sie braucht und was warten kann — in klarer Reihenfolge nach Ihrem Zeitplan.</li>
+                <li><b>Thread-Zusammenfassungen &amp; Meeting-Briefings.</b> Lange E-Mail-Verläufe kompakt aufbereitet, inklusive Aufgaben, Fristen und Terminvorbereitung.</li>
+                <li><b>Freitags-Wochenbericht &amp; Living System Document.</b> Vollständiger Wochenrückblick plus Ihr persönliches Systemdokument — keine Änderung ohne Ihr Wort.</li>
               </ul>
               <div class="wb-bench-row">
-                <span class="wb-hm-price"><b>10 €/Monat</b> für Gründungsmitglieder, und er bleibt bei 10 €/Monat — keine Erhöhung nach 24 Monaten</span>
-                <a class="btn" style="padding:7px 14px;font-size:12.5px" href="../helm-mail/de/">Zu Helm Mail →</a>
-                <a class="btn" style="padding:7px 14px;font-size:12.5px" href="https://buy.stripe.com/9B614p5F9ekl7ST0BmdUY04?locale=de">14 Tage kostenlos starten</a>
+                <span class="wb-hm-price"><b>10 €/Monat</b> Gründerpreis — dauerhaft festgeschrieben, 14 Tage kostenlos</span>
+                <a class="btn" style="padding:7px 14px;font-size:12.5px" href="../helm-mail/de/">Helm Mail ansehen →</a>
+                <a class="btn" style="padding:7px 14px;font-size:12.5px" href="https://buy.stripe.com/3cI9AV1oT3FH6OP83OdUY00">14 Tage kostenlos starten</a>
               </div>
             </div>
 
@@ -223,7 +221,7 @@
       <div id="catalog-filters" class="filter-bar" role="group" aria-label="Tools nach Bereich filtern"></div>
       <div id="catalog-mount"></div>
       <div class="story-grid" style="margin-top:16px">
-        <div class="plan-card" style="border-left:4px solid var(--orange)">
+        <div class="plan-card" style="border-left:4px solid var(--slate)">
           <span class="chip chip-use-now">Jetzt nutzen · Kostenlos</span>
           <h3>Enge Free Wrap</h3>
           <p style="font-size:13.5px;color:var(--zink)">Bringen Sie Ihr Setup mit — Prompt, Dokumente, Workflow, Tabelle. Enge verpackt es als einfaches Bot-Paket für OpenSandbox und Helm Plus. Kostenlos, ohne Anmeldung, nichts verlässt Ihren Browser.</p>
@@ -270,7 +268,7 @@
         </div>
       </div>
       <div class="story-grid">
-        <div class="plan-card" style="border-left:4px solid var(--orange)">
+        <div class="plan-card" style="border-left:4px solid var(--slate)">
           <span class="chip chip-waitlist">Gründungsmitgliedschaft</span>
           <h3 style="display:flex;align-items:center;gap:10px"><img src="../helm-mail/assets/Helm-Logo-8A-mark.png" alt="" width="32" height="32">Helm Mail</h3>
           <div style="font-size:26px;font-weight:900;color:var(--kreide)">14 Tage kostenlos<span style="font-size:15px;font-weight:600">, dann 10 €/Monat</span></div>
@@ -281,10 +279,10 @@
           <span class="chip chip-use-now">Jetzt nutzen</span>
           <h3>Kostenlose Browser-Tools &amp; Web-Suite</h3>
           <div style="font-size:26px;font-weight:900;color:var(--kreide)">Kostenlos</div>
-          <p style="font-size:13.5px;color:var(--zink)">Alle 67 Katalog-Tools oben inklusive Enge Free Wrap, Startup CFO Lite, Beacon Post-Maxer Lite, Helm Lite und eng Lite (Browser-Version; eigener API-Schlüssel bei KI-Funktionen).</p>
+          <p style="font-size:13.5px;color:var(--zink)">Alle 67 Katalog-Tools oben inklusive Enge Free Wrap, Fuga Lite, Beacon Post-Maxer Lite, Helm Lite und eng Lite (Browser-Version; eigener API-Schlüssel bei KI-Funktionen).</p>
           <a class="btn" href="#tools">Tools nutzen</a>
         </div>
-        <div class="plan-card" style="border-left:4px solid var(--orange)">
+        <div class="plan-card" style="border-left:4px solid var(--slate)">
           <span class="chip chip-preview">Vorschau</span>
           <h3>KI / MCP Werkzeug-Endpunkte</h3>
           <div style="font-size:26px;font-weight:900;color:var(--kreide)">MCP v0.5.1</div>

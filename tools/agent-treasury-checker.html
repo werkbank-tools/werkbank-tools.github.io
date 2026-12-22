@@ -12,7 +12,7 @@
   the Treasury module's receipt style. Built on ACK by Catena, and it
   says so on the page — the name-drop is the point of the tool.
   Black and gold, tokens copied verbatim from the Helm app stylesheet
-  (same :root as prototype/cfo-prototype.html). No backend; all math
+  (same :root as preview/cfo-preview.html). No backend; all math
   is local JavaScript; all data is SAMPLE. English only for now —
   German is a later step.
 -->
@@ -20,8 +20,8 @@
 :root{
  --bg:#06080d;--surface:#0c0f16;--surface-2:#12161f;--surface-3:#181e2b;--hairline:#443520;
  --ink:#f6f2ea;--sub:#c9c3b8;--muted:#969caa;
- --gold:#eea43e;--gold-hover:#f5b454;--gold-soft:#ffd68a;--gold-ink:#0e0b08;
- --line:rgba(238,164,62,.55);--line-soft:#2b2417;--focus:#ffd68a;
+ --slate:#eea43e;--slate-hover:#f5b454;--slate-soft:#A8C0E0;--slate-ink:#0e0b08;
+ --line:rgba(238,164,62,.55);--line-soft:#2b2417;--focus:#A8C0E0;
  --ok:#4ade80;--ok-soft:rgba(74,222,128,.12);--safe:#2dd4bf;--safe-soft:rgba(45,212,191,.12);
  --warn:#f5c26b;--warn-soft:rgba(245,194,107,.13);--bad:#f87171;--bad-soft:rgba(248,113,113,.12);
  --glow:drop-shadow(0 0 12px rgba(245,166,66,.36));
@@ -33,11 +33,11 @@
 html,body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;margin:0}
 .wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}
 header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line-soft);padding-bottom:16px}
-.wm{font-family:var(--fraktur);color:var(--gold-soft);font-size:30px;font-weight:400}
+.wm{font-family:var(--fraktur);color:var(--slate-soft);font-size:30px;font-weight:400}
 header h1{font-size:19px;margin:0;font-weight:600}
-.sample{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--gold-ink);background:var(--gold);border-radius:6px;padding:2px 8px;font-weight:700;letter-spacing:.04em}
+.sample{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--slate-ink);background:var(--slate);border-radius:6px;padding:2px 8px;font-weight:700;letter-spacing:.04em}
 .sub{color:var(--sub);font-size:13.5px;margin-top:2px}
-h2{font-size:16px;margin:26px 0 12px;color:var(--gold-soft);font-weight:600}
+h2{font-size:16px;margin:26px 0 12px;color:var(--slate-soft);font-weight:600}
 .card{background:var(--surface);border:1px solid var(--line-soft);border-radius:13px;padding:16px 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 label{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
@@ -50,26 +50,26 @@ input:focus{border-color:var(--line);outline:2px solid var(--focus);outline-offs
 .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
 .n{font-size:12.5px;color:var(--sub);margin-top:4px}
 .win{border-color:var(--line)}
-.win .big{color:var(--gold-soft)}
+.win .big{color:var(--slate-soft)}
 .save{margin-top:12px;background:var(--ok-soft);border:1px solid transparent;border-radius:13px;padding:14px 18px;font-size:15px}
 .save b{color:var(--ok)}
 pre{background:var(--surface);border:1px solid var(--line-soft);border-radius:13px;padding:16px 18px;font-family:var(--mono);font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;margin:0;color:var(--ink)}
 .btn{font-family:var(--font);font-size:13.5px;border-radius:8px;padding:8px 16px;cursor:pointer;border:1px solid var(--line-soft);background:var(--surface-2);color:var(--ink);margin-top:10px}
 .btn:hover{border-color:var(--line)}
-.btn.gold{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:600}
-.btn.gold:hover{background:var(--gold-hover)}
+.btn.gold{background:var(--slate);color:var(--slate-ink);border-color:var(--slate);font-weight:600}
+.btn.gold:hover{background:var(--slate-hover)}
 .copied{color:var(--ok);font-size:13px;margin-left:10px}
 select{width:100%;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:8px;color:var(--ink);font-family:var(--font);font-size:15px;padding:9px 12px}
-.grade-big{font-size:44px;font-weight:700;color:var(--gold-soft);line-height:1}
+.grade-big{font-size:44px;font-weight:700;color:var(--slate-soft);line-height:1}
 .toggle{display:flex;gap:8px;flex-wrap:wrap}
 .toggle button{font-family:var(--font);font-size:13.5px;border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid var(--line-soft);background:var(--surface-2);color:var(--ink)}
-.toggle button.on{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:600}
+.toggle button.on{background:var(--slate);color:var(--slate-ink);border-color:var(--slate);font-weight:600}
 .rates{font-size:12.5px;color:var(--muted);margin-top:10px}
 footer{margin-top:34px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line-soft);padding-top:14px}
-footer a{color:var(--gold);text-decoration:none}
+footer a{color:var(--slate);text-decoration:none}
 footer a:hover{text-decoration:underline}
 .credit{font-size:14px;color:var(--sub)}
-.credit a{color:var(--gold-soft);font-weight:600;text-decoration:none}
+.credit a{color:var(--slate-soft);font-weight:600;text-decoration:none}
 .credit a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 </style>
