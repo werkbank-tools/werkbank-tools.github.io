@@ -174,7 +174,7 @@ footer a:hover{text-decoration:underline}
 <pre id="receiptText"></pre>
 
 <h2>The desk that runs this for you</h2>
-<p class="credit">The Checker is free and runs in your browser. The full desk — books, agent wallets with this policy built in, and a receipt for every payment — is opening soon as CFO and CFO Plus. <a href="/cfo-waitlist.html">Join the waitlist</a> and hear first when it opens.</p>
+<p class="credit">The Checker is free and runs in your browser. The full desk — books, agent wallets with this policy built in, and a receipt for every payment — is opening soon as Fuga and Fuga Plus. <a href="/cfo-waitlist.html">Join the waitlist</a> and hear first when it opens.</p>
 
 <footer>
   <p class="credit">Built on <a href="https://catena.com" target="_blank" rel="noopener">ACK by Catena</a> — the Agent Commerce Kit: scoped grants, spending policies, and receipts for agent money.</p>
@@ -185,7 +185,7 @@ footer a:hover{text-decoration:underline}
 <script>
 (function(){
   "use strict";
-  var CARD_PCT = 0.029, CARD_FLAT = 0.30, X402_PER = 0.001;
+  var CARD_PCT = 0.029, CARD_FLAT = 0.30, X402_PER = 0.001, X402_FREE = 1000;
   var $ = function(id){ return document.getElementById(id); };
   var els = {
     agent: $("agentName"), buys: $("buys"), perMonth: $("perMonth"), avg: $("avgSize"),
@@ -216,15 +216,18 @@ footer a:hover{text-decoration:underline}
     var count = Math.round(num(els.perMonth.value, 0));
     var avg = num(els.avg.value, 0);
     var spend = count * avg;
+    // No purchase size (cleared, 0, or not a number) means no purchases to pay for: every fee is 0.
+    var hasSpend = avg > 0 && count > 0;
     var cardPer = avg * cardPct + cardFlat;
-    var cardMonthly = cardPer * count, cardYearly = cardMonthly * 12;
-    var xMonthly = X402_PER * count, xYearly = xMonthly * 12;
+    var cardMonthly = hasSpend ? cardPer * count : 0, cardYearly = cardMonthly * 12;
+    // x402 facilitator: the first 1,000 settlements each month are free; only payments above 1,000 are charged.
+    var xMonthly = hasSpend ? X402_PER * Math.max(0, count - X402_FREE) : 0, xYearly = xMonthly * 12;
     var saved = cardMonthly - xMonthly;
 
     function fm(n){ return sym + n.toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2}); }
     document.querySelector(".vs .card .k").textContent = eur ? "By card \u2014 1.5% + \u20ac0.25 per purchase (EEA)" : "By card \u2014 2.9% + $0.30 per purchase";
     els.sepaCard.hidden = !eur; els.eurNote.hidden = !eur;
-    if (eur) { els.sepaMonth.innerHTML = fm(0.35 * count) + " <small>/ month</small>"; }
+    if (eur) { els.sepaMonth.innerHTML = fm(hasSpend ? 0.35 * count : 0) + " <small>/ month</small>"; }
     els.monthlySpend.textContent = fm(spend);
     els.cardMonth.innerHTML = fm(cardMonthly) + " <small>/ month</small>";
     els.cardYear.textContent = fm(cardYearly) + " per year in card fees alone.";

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "base_host": "werkbank-tools.github.io",
   "maintainer": "Ben Krempp (Werkbank Studio)",
-  "last_verified": "2026-12-14",
+  "last_verified": "2026-12-21",
   "policy": {
     "unlisted_apps_and_downloads_excluded_by_default": true,
     "require_separate_release_approval_for_downloads": true,
@@ -699,7 +699,7 @@
       "preview_url": "suite.html#beacon",
       "for_whom_en": "Small-business owners & marketers drafting social posts",
       "for_whom_de": "Betriebe & Marketing für Social-Media-Texte",
-      "produces_en": "18-rule local post score (R1–R18) plus optional AI rewrite with your own key.",
+      "produces_en": "18-rule local post score (R1–R18) plus optional SI rewrite with your own key.",
       "produces_de": "Lokaler 18-Regeln-Check (R1–R18) plus optionales KI-Rewrite mit eigenem Schlüssel.",
       "click_does_en": "Opens Beacon Post-Maxer Lite inside the Free Web Suite.",
       "click_does_de": "Öffnet Beacon Post-Maxer Lite in der kostenlosen Web-Suite.",
@@ -710,7 +710,7 @@
         "no_signup": true,
         "stays_on_device": false,
         "requires_api_key": false,
-        "note_en": "Free · Scorer runs on your device; optional AI rewrite uses your API key",
+        "note_en": "Free · Scorer runs on your device; optional SI rewrite uses your API key",
         "note_de": "Kostenlos · Score läuft lokal; optionales KI-Rewrite nutzt Ihren API-Key"
       },
       "featured_on_bio": false,
@@ -865,7 +865,7 @@
       "mcp_tool": "minijob_2027_cost_bot",
       "rule_check_due": "2027-01-01",
       "owner": "Ben Krempp",
-      "last_verified": "2026-12-14"
+      "last_verified": "2026-12-21"
     },
     {
       "id": "bot-live-docs-context-bot",
@@ -1790,7 +1790,7 @@
       "mcp_tool": "de_erechnung_masterdata_preflight",
       "rule_check_due": "2027-01-01",
       "owner": "Ben Krempp",
-      "last_verified": "2026-12-14"
+      "last_verified": "2026-12-21"
     },
     {
       "id": "bot-de-us-statutory-deadline-fristen",
@@ -1864,7 +1864,7 @@
       "mcp_tool": "brand_locked_chart_social_card_renderer",
       "rule_check_due": "",
       "owner": "Ben Krempp",
-      "last_verified": "2026-12-14"
+      "last_verified": "2026-12-21"
     },
     {
       "id": "bot-pdf_table_form_strict_json_extractor",

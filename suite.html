@@ -10,9 +10,9 @@
 <meta property="og:title" content="Use our free tools — Werkbank">
 <meta property="og:description" content="Working browser tools with truthful per-tool privacy badges. No desktop downloads.">
 <meta property="og:image" content="assets/og/suite.png">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-32.png">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-64.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-180.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
 <link rel="stylesheet" href="assets/wb-type/wb-type.css">
 <link rel="stylesheet" href="assets/wb-brand.css">
 <link rel="stylesheet" href="assets/wb-switches.css">
@@ -31,6 +31,8 @@
 .field input, .field textarea { width:100%; background:#000; color:var(--kreide); border:1.5px solid var(--stahl); border-radius:8px; padding:10px; font-size:14px; font-family:inherit; }
 .result-box { background:#000; border:1.5px solid var(--stahl); border-radius:10px; padding:14px; margin-top:14px; }
 .notice-banner { background:#1A1208; border:1.5px solid var(--orange); border-radius:8px; padding:10px 14px; font-size:13px; color:#FFD5A8; margin-bottom:14px; }
+/* 2026-12-21: longer German chip labels wrap on small phones instead of widening the page. */
+@media (max-width: 480px) { .chip { white-space: normal; max-width: 100%; } }
 .helm-mail-cta { background:var(--graphit); border:2px solid var(--stahl); border-left:4px solid var(--orange); border-radius:12px; padding:22px; margin-top:20px; }
 </style>
 </head>
@@ -48,10 +50,10 @@
       <span class="brand-slogan" data-i18n-en="Use our free tools" data-i18n-de="Nutzen Sie unsere Tools kostenlos">Use our free tools</span>
     </div>
     <nav class="wb-nav-links" aria-label="Primary">
-      <a href="index.html#tools">Tools</a>
-      <a href="suite.html" aria-current="page">Web Suite</a>
-      <a href="links/index.html">Instagram Links</a>
-      <a href="agents.html">Agents</a>
+      <a data-i18n-en="Tools" data-i18n-de="Tools" href="index.html#tools">Tools</a>
+      <a data-i18n-en="Web Suite" data-i18n-de="Web-Suite" href="suite.html" aria-current="page">Web Suite</a>
+      <a data-i18n-en="Instagram Links" data-i18n-de="Instagram-Links" href="links/index.html">Instagram Links</a>
+      <a data-i18n-en="Agents" data-i18n-de="Agenten" href="agents.html">Agents</a>
       <div class="wb-controls">
         <div class="lang-switch" role="group" aria-label="View">
           <button type="button" class="lang-btn active" data-view="human" aria-pressed="true" data-i18n-en="Human" data-i18n-de="Mensch">Human</button>
@@ -78,7 +80,7 @@
   <ul>
     <li><a href="llms.txt" data-i18n-en="Integration guide (llms.txt)" data-i18n-de="Integrationsanleitung">Integration guide (llms.txt)</a></li>
     <li><a href=".well-known/mcp.json" data-i18n-en="MCP server card" data-i18n-de="MCP-Serverkarte">MCP server card</a></li>
-    <li><a href="data/tools-catalog.json">Tool Catalog (JSON)</a></li>
+    <li><a data-i18n-en="Tool Catalog (JSON)" data-i18n-de="Tool-Katalog (JSON)" href="data/tools-catalog.json">Tool Catalog (JSON)</a></li>
     <li><a href="agents.html" data-i18n-en="Agents" data-i18n-de="Agenten">Agents</a></li>
   </ul>
 </section>
@@ -102,7 +104,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <span class="chip chip-use-now">4 verified browser tools</span>
+          <span data-i18n-en="4 verified browser tools" data-i18n-de="4 geprüfte Browser-Tools" class="chip chip-use-now">4 verified browser tools</span>
           <h1 style="font-size:clamp(26px,4vw,38px);font-weight:900;margin-top:8px" data-i18n-en="Use our free tools" data-i18n-de="Nutzen Sie unsere Tools kostenlos">Use our free tools</h1>
           <p data-i18n-en="Free tools that run in your browser. No signup, no downloads." data-i18n-de="Kostenlose Tools, die in Ihrem Browser laufen. Keine Anmeldung, keine Downloads.">Free tools that run in your browser. No signup, no downloads.</p>
         </div>
@@ -117,57 +119,57 @@
 
       <div id="panel-cfo" class="suite-panel active">
         <div class="wb-card-top">
-          <span class="wb-card-for">For founders &amp; operators · Produces runway &amp; break-even math</span>
-          <span class="chip chip-use-now">Use now · 100% on your device · No signup</span>
+          <span data-i18n-en="For founders &amp; operators · Produces runway &amp; break-even math" data-i18n-de="Für Gründer &amp; Selbstständige · Berechnet Runway und Break-even" class="wb-card-for">For founders &amp; operators · Produces runway &amp; break-even math</span>
+          <span data-i18n-en="Use now · 100% on your device · No signup" data-i18n-de="Jetzt nutzen · 100 % auf Ihrem Gerät · Ohne Anmeldung" class="chip chip-use-now">Use now · 100% on your device · No signup</span>
         </div>
         <h2 style="margin:6px 0">Startup CFO Lite</h2>
         <div class="field-grid">
-          <div class="field"><label for="cfo-cash">Cash on hand ($ / €)</label><input id="cfo-cash" type="number" value="48000"></div>
-          <div class="field"><label for="cfo-rev">Monthly revenue</label><input id="cfo-rev" type="number" value="6500"></div>
-          <div class="field"><label for="cfo-burn">Monthly expenses</label><input id="cfo-burn" type="number" value="10500"></div>
+          <div class="field"><label data-i18n-en="Cash on hand ($ / €)" data-i18n-de="Verfügbare Mittel ($ / €)" for="cfo-cash">Cash on hand ($ / €)</label><input id="cfo-cash" type="number" value="48000"></div>
+          <div class="field"><label data-i18n-en="Monthly revenue" data-i18n-de="Monatlicher Umsatz" for="cfo-rev">Monthly revenue</label><input id="cfo-rev" type="number" value="6500"></div>
+          <div class="field"><label data-i18n-en="Monthly expenses" data-i18n-de="Monatliche Ausgaben" for="cfo-burn">Monthly expenses</label><input id="cfo-burn" type="number" value="10500"></div>
         </div>
-        <button type="button" class="btn" id="cfo-calc">Calculate runway</button>
+        <button data-i18n-en="Calculate runway" data-i18n-de="Runway berechnen" type="button" class="btn" id="cfo-calc">Calculate runway</button>
         <div class="result-box" id="cfo-out">Net burn: <strong>4,000 / mo</strong> · Estimated runway: <strong>12.0 months</strong> · Revenue needed to break even: <strong>+4,000 / mo</strong>.</div>
       </div>
 
       <div id="panel-beacon" class="suite-panel">
         <div class="wb-card-top">
-          <span class="wb-card-for">For marketers &amp; small businesses · Produces 18-rule post score</span>
-          <span class="chip chip-use-now">Use now · Scorer local; optional AI uses BYO key</span>
+          <span data-i18n-en="For marketers &amp; small businesses · Produces 18-rule post score" data-i18n-de="Für Marketing &amp; kleine Betriebe · Bewertet Posts nach 18 Regeln" class="wb-card-for">For marketers &amp; small businesses · Produces 18-rule post score</span>
+          <span data-i18n-en="Use now · Scorer local; optional SI uses BYO key" data-i18n-de="Jetzt nutzen · Bewertung lokal; optionale KI mit eigenem API-Schlüssel" class="chip chip-use-now">Use now · Scorer local; optional SI uses BYO key</span>
         </div>
         <h2 style="margin:6px 0">Beacon Post-Maxer Lite</h2>
-        <div class="field"><label for="beacon-text">Draft social post (checked locally in your browser)</label><textarea id="beacon-text" rows="4">Need a clean Kfz repair quote in 2 minutes? Try our free browser calculator — no signup, prints straight to PDF.</textarea></div>
-        <button type="button" class="btn" id="beacon-score" style="margin-top:10px">Score draft</button>
-        <div class="result-box" id="beacon-out">Click <strong>Score draft</strong> to run the local hook, clarity, length, and verb-CTA check.</div>
+        <div class="field"><label data-i18n-en="Draft social post (checked locally in your browser)" data-i18n-de="Social-Media-Entwurf (wird lokal in Ihrem Browser geprüft)" for="beacon-text">Draft social post (checked locally in your browser)</label><textarea id="beacon-text" rows="4">Need a clean Kfz repair quote in 2 minutes? Try our free browser calculator — no signup, prints straight to PDF.</textarea></div>
+        <button data-i18n-en="Score draft" data-i18n-de="Entwurf bewerten" type="button" class="btn" id="beacon-score" style="margin-top:10px">Score draft</button>
+        <div class="result-box" id="beacon-out" data-i18n-html="1" data-i18n-en="Click &lt;strong&gt;Score draft&lt;/strong&gt; to run the local hook, clarity, length, and verb-CTA check." data-i18n-de="Klicken Sie auf &lt;strong&gt;Entwurf bewerten&lt;/strong&gt;, um die lokale Prüfung von Einstieg, Klarheit, Länge und Handlungsaufforderung zu starten.">Click <strong>Score draft</strong> to run the local hook, clarity, length, and verb-CTA check.</div>
       </div>
 
       <div id="panel-helm" class="suite-panel">
         <div class="wb-card-top">
-          <span class="wb-card-for">For founders · Produces structured daily priority brief</span>
-          <span class="chip chip-use-now">Use now · Browser tool · BYO API key or Ollama</span>
+          <span data-i18n-en="For founders · Produces structured daily priority brief" data-i18n-de="Für Gründer · Erstellt ein strukturiertes Tagesbriefing" class="wb-card-for">For founders · Produces structured daily priority brief</span>
+          <span data-i18n-en="Use now · Browser tool · BYO API key or Ollama" data-i18n-de="Jetzt nutzen · Browser-Tool · Eigener API-Schlüssel oder Ollama" class="chip chip-use-now">Use now · Browser tool · BYO API key or Ollama</span>
         </div>
         <h2 style="margin:6px 0">Helm Lite</h2>
-        <div class="notice-banner">Privacy note: Helm Lite runs in your browser without a Werkbank account. If you connect Gemini or OpenAI with your own API key, prompts are sent directly to that provider.</div>
-        <div class="field"><label for="helm-notes">Today's 3 priorities (one per line)</label><textarea id="helm-notes" rows="4">Approve website preview
+        <div data-i18n-en="Privacy note: Helm Lite runs in your browser without a Werkbank account. If you connect Gemini or OpenAI with your own API key, prompts are sent directly to that provider." data-i18n-de="Datenschutzhinweis: Helm Lite läuft in Ihrem Browser ohne Werkbank-Konto. Wenn Sie Gemini oder OpenAI mit Ihrem eigenen API-Schlüssel verbinden, werden die Eingaben direkt an diesen Anbieter gesendet." class="notice-banner">Privacy note: Helm Lite runs in your browser without a Werkbank account. If you connect Gemini or OpenAI with your own API key, prompts are sent directly to that provider.</div>
+        <div class="field"><label data-i18n-en="Today&#x27;s 3 priorities (one per line)" data-i18n-de="Ihre 3 Prioritäten für heute (eine pro Zeile)" for="helm-notes">Today's 3 priorities (one per line)</label><textarea id="helm-notes" rows="4">Approve website preview
 Review bilingual Beacon draft
 Decide on GitHub v1.0.1 release</textarea></div>
-        <button type="button" class="btn" id="helm-format" style="margin-top:10px">Generate structured brief</button>
-        <div class="result-box" id="helm-out">Click <strong>Generate structured brief</strong> to structure your list locally.</div>
+        <button data-i18n-en="Generate structured brief" data-i18n-de="Strukturiertes Briefing erstellen" type="button" class="btn" id="helm-format" style="margin-top:10px">Generate structured brief</button>
+        <div class="result-box" id="helm-out" data-i18n-html="1" data-i18n-en="Click &lt;strong&gt;Generate structured brief&lt;/strong&gt; to structure your list locally." data-i18n-de="Klicken Sie auf &lt;strong&gt;Strukturiertes Briefing erstellen&lt;/strong&gt;, um Ihre Liste lokal zu ordnen.">Click <strong>Generate structured brief</strong> to structure your list locally.</div>
       </div>
 
       <div id="panel-eng" class="suite-panel">
         <div class="wb-card-top">
-          <span class="wb-card-for">For makers · Produces sandboxed HTML/CSS/JS preview &amp; export</span>
-          <span class="chip chip-use-now">Use now · Browser tool · Not a Mac download</span>
+          <span data-i18n-en="For makers · Produces sandboxed HTML/CSS/JS preview &amp; export" data-i18n-de="Für Maker · Erstellt eine abgeschottete HTML/CSS/JS-Vorschau und einen Export" class="wb-card-for">For makers · Produces sandboxed HTML/CSS/JS preview &amp; export</span>
+          <span data-i18n-en="Use now · Browser tool · Not a Mac download" data-i18n-de="Jetzt nutzen · Browser-Tool · Kein Mac-Download" class="chip chip-use-now">Use now · Browser tool · Not a Mac download</span>
         </div>
-        <h2 style="margin:6px 0">eng Lite — Browser HTML Builder</h2>
-        <div class="notice-banner"><strong>Browser tool only (not a Mac app download):</strong> Edit or paste HTML below to preview inside a sandboxed iframe and export a single .html file. Optional AI generation requires your own API key.</div>
-        <div class="field"><label for="eng-code">Single-file HTML snippet</label><textarea id="eng-code" rows="5">&lt;h2 style="font-family:sans-serif;color:#F28C28"&gt;Werkbank eng Lite Sandbox&lt;/h2&gt;&lt;p style="font-family:sans-serif"&gt;Working browser preview — zero downloads.&lt;/p&gt;</textarea></div>
+        <h2 data-i18n-en="eng Lite — Browser HTML Builder" data-i18n-de="eng Lite — HTML-Builder im Browser" style="margin:6px 0">eng Lite — Browser HTML Builder</h2>
+        <div class="notice-banner" data-i18n-html="1" data-i18n-en="&lt;strong&gt;Browser tool only (not a Mac app download):&lt;/strong&gt; Edit or paste HTML below to preview inside a sandboxed iframe and export a single .html file. Optional SI generation requires your own API key." data-i18n-de="&lt;strong&gt;Nur Browser-Tool (kein Download einer Mac-App):&lt;/strong&gt; Bearbeiten Sie unten HTML oder fügen Sie es ein, um es in einem abgeschotteten iframe anzusehen und als einzelne .html-Datei zu exportieren. Die optionale KI-Erzeugung erfordert Ihren eigenen API-Schlüssel."><strong>Browser tool only (not a Mac app download):</strong> Edit or paste HTML below to preview inside a sandboxed iframe and export a single .html file. Optional SI generation requires your own API key.</div>
+        <div class="field"><label data-i18n-en="Single-file HTML snippet" data-i18n-de="HTML-Snippet in einer Datei" for="eng-code">Single-file HTML snippet</label><textarea id="eng-code" rows="5">&lt;h2 style="font-family:sans-serif;color:#F28C28"&gt;Werkbank eng Lite Sandbox&lt;/h2&gt;&lt;p style="font-family:sans-serif"&gt;Working browser preview — zero downloads.&lt;/p&gt;</textarea></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-          <button type="button" class="btn" id="eng-run">Render preview</button>
-          <button type="button" class="btn-ghost" id="eng-dl">Download .html file</button>
+          <button data-i18n-en="Render preview" data-i18n-de="Vorschau anzeigen" type="button" class="btn" id="eng-run">Render preview</button>
+          <button data-i18n-en="Download .html file" data-i18n-de=".html-Datei herunterladen" type="button" class="btn-ghost" id="eng-dl">Download .html file</button>
         </div>
-        <iframe id="eng-frame" title="eng Lite sandboxed preview" sandbox="allow-scripts" style="width:100%;height:170px;border:1.5px solid var(--stahl);border-radius:8px;background:#fff;margin-top:12px"></iframe>
+        <iframe id="eng-frame" title="eng Lite sandboxed preview" data-i18n-title-en="eng Lite sandboxed preview" data-i18n-title-de="Abgeschottete eng-Lite-Vorschau" sandbox="allow-scripts" style="width:100%;height:170px;border:1.5px solid var(--stahl);border-radius:8px;background:#fff;margin-top:12px"></iframe>
       </div>
     </div>
   </section>
@@ -182,8 +184,8 @@ Decide on GitHub v1.0.1 release</textarea></div>
         <a href="index.html">EN</a>
         <a href="de/index.html">DE</a>
         <a href="links/index.html">/links/</a>
-        <a href="data/tools-catalog.json">Tool Catalog (JSON)</a>
-        <a href="agents.html">Agents</a>
+        <a data-i18n-en="Tool Catalog (JSON)" data-i18n-de="Tool-Katalog (JSON)" href="data/tools-catalog.json">Tool Catalog (JSON)</a>
+        <a data-i18n-en="Agents" data-i18n-de="Agenten" href="agents.html">Agents</a>
       </div>
     </div>
   </div>
@@ -213,8 +215,8 @@ document.getElementById('cfo-calc').addEventListener('click', function(){
   var burn = parseFloat(document.getElementById('cfo-burn').value)||0;
   var net = burn - rev;
   var out = document.getElementById('cfo-out');
-  if (net <= 0) { out.innerHTML = 'Cash-flow positive: <strong>+' + Math.abs(net).toLocaleString() + ' / mo</strong> · Infinite runway at current spend.'; }
-  else { out.innerHTML = 'Net burn: <strong>' + net.toLocaleString() + ' / mo</strong> · Estimated runway: <strong>' + (cash/net).toFixed(1) + ' months</strong> · Break-even gap: <strong>+' + net.toLocaleString() + ' / mo</strong>.'; }
+   cfoLast = {cash: cash, net: net};
+  renderCfo();
 
   wbEvent('tool_used_cfo','Event: tool used CFO');
 });
@@ -225,12 +227,14 @@ document.getElementById('beacon-score').addEventListener('click', function(){
   var hasNoFluff = !/\b(game-?changer|revolutionary|synergy|unlock your potential)\b/i.test(txt);
   var score = Math.min(100, (words >= 8 && words <= 45 ? 45 : 25) + (hasVerb ? 30 : 10) + (hasNoFluff ? 25 : 0));
   wbEvent('tool_used_post-maxer','Event: tool used Post-Maxer');
-  document.getElementById('beacon-out').innerHTML = 'Local score: <strong>' + score + '/100</strong> · Words: ' + words + ' · Verb CTA: ' + (hasVerb ? 'Pass' : 'Add a direct verb') + ' · Anti-fluff: ' + (hasNoFluff ? 'Pass' : 'Remove buzzwords');
+  beaconLast = {score: score, words: words, hasVerb: hasVerb, hasNoFluff: hasNoFluff};
+  renderBeacon();
 });
 document.getElementById('helm-format').addEventListener('click', function(){
   var lines = (document.getElementById('helm-notes').value||'').split('\n').map(function(s){return s.trim();}).filter(Boolean);
   wbEvent('tool_used_helm-lite','Event: tool used Helm Lite');
-  document.getElementById('helm-out').innerHTML = '<strong>Daily Brief (' + lines.length + ' items)</strong><ol style="margin:8px 0 0 18px">' + lines.map(function(l){return '<li>' + l.replace(/</g,'&lt;') + '</li>';}).join('') + '</ol>';
+  helmLast = lines;
+  renderHelm();
 });
 function renderEng(){
   document.getElementById('eng-frame').srcdoc = document.getElementById('eng-code').value;
@@ -240,12 +244,59 @@ document.getElementById('eng-dl').addEventListener('click', function(){
   var blob = new Blob([document.getElementById('eng-code').value], {type:'text/html'});
   var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'werkbank-eng-lite-export.html'; a.click();
 });
+
+var wbLang = 'en';
+var cfoLast = null, beaconLast = null, helmLast = null;
+function wbNum(n, d){ return n.toLocaleString(wbLang === 'de' ? 'de-DE' : 'en-US', d === undefined ? {} : {minimumFractionDigits: d, maximumFractionDigits: d}); }
+function setBox(id, html){ var el = document.getElementById(id); el.innerHTML = html; el.removeAttribute('data-i18n-en'); el.removeAttribute('data-i18n-de'); }
+function renderCfo(){
+  var out = document.getElementById('cfo-out');
+  var de = wbLang === 'de';
+  if (!cfoLast) {
+    out.innerHTML = de ? 'Netto-Ausgaben: <strong>4.000 / Monat</strong> · Geschätzte Runway: <strong>12,0 Monate</strong> · Für den Break-even nötiger Umsatz: <strong>+4.000 / Monat</strong>.'
+                       : 'Net burn: <strong>4,000 / mo</strong> · Estimated runway: <strong>12.0 months</strong> · Revenue needed to break even: <strong>+4,000 / mo</strong>.';
+    return;
+  }
+  var net = cfoLast.net, cash = cfoLast.cash;
+  if (net <= 0) { out.innerHTML = de ? 'Positiver Cashflow: <strong>+' + wbNum(Math.abs(net)) + ' / Monat</strong> · Unbegrenzte Runway bei aktuellen Ausgaben.'
+                                     : 'Cash-flow positive: <strong>+' + wbNum(Math.abs(net)) + ' / mo</strong> · Infinite runway at current spend.'; }
+  else { out.innerHTML = de ? 'Netto-Ausgaben: <strong>' + wbNum(net) + ' / Monat</strong> · Geschätzte Runway: <strong>' + wbNum(cash/net, 1) + ' Monate</strong> · Break-even-Lücke: <strong>+' + wbNum(net) + ' / Monat</strong>.'
+                            : 'Net burn: <strong>' + wbNum(net) + ' / mo</strong> · Estimated runway: <strong>' + wbNum(cash/net, 1) + ' months</strong> · Break-even gap: <strong>+' + wbNum(net) + ' / mo</strong>.'; }
+}
+function renderBeacon(){
+  if (!beaconLast) return;
+  var b = beaconLast, de = wbLang === 'de';
+  setBox('beacon-out', de ? 'Lokale Bewertung: <strong>' + b.score + '/100</strong> · Wörter: ' + b.words + ' · Handlungsaufforderung: ' + (b.hasVerb ? 'Bestanden' : 'Fügen Sie ein direktes Verb hinzu') + ' · Ohne Floskeln: ' + (b.hasNoFluff ? 'Bestanden' : 'Entfernen Sie Schlagworte')
+                          : 'Local score: <strong>' + b.score + '/100</strong> · Words: ' + b.words + ' · Verb CTA: ' + (b.hasVerb ? 'Pass' : 'Add a direct verb') + ' · Anti-fluff: ' + (b.hasNoFluff ? 'Pass' : 'Remove buzzwords'));
+}
+function renderHelm(){
+  if (!helmLast) return;
+  var lines = helmLast, de = wbLang === 'de';
+  setBox('helm-out', '<strong>' + (de ? 'Tagesbriefing (' + lines.length + ' Punkte)' : 'Daily Brief (' + lines.length + ' items)') + '</strong><ol style="margin:8px 0 0 18px">' + lines.map(function(l){return '<li>' + l.replace(/</g,'&lt;') + '</li>';}).join('') + '</ol>');
+}
+function applySuiteLang(l){
+  wbLang = l;
+  document.querySelectorAll('[data-i18n-en]').forEach(function(el){
+    var v = el.getAttribute(l==='de'?'data-i18n-de':'data-i18n-en');
+    if (v === null) return;
+    if (el.hasAttribute('data-i18n-html')) el.innerHTML = v; else el.textContent = v;
+  });
+  document.querySelectorAll('[data-i18n-title-en]').forEach(function(el){ el.title = el.getAttribute(l==='de'?'data-i18n-title-de':'data-i18n-title-en'); });
+  var tb = document.querySelector('header [data-toggle]');
+  if (tb) {
+    if (l === 'de') { tb.setAttribute('data-label-dark', '☀ Hell'); tb.setAttribute('data-label-light', '☾ Dunkel'); }
+    else { tb.removeAttribute('data-label-dark'); tb.removeAttribute('data-label-light'); }
+    var light = document.documentElement.getAttribute('data-theme') === 'light';
+    tb.textContent = light ? (tb.getAttribute('data-label-light') || '☾ Dark') : (tb.getAttribute('data-label-dark') || '☀ Light');
+  }
+  renderCfo(); renderBeacon(); renderHelm();
+}
 document.querySelectorAll('[data-set-lang]').forEach(function(b){
   b.addEventListener('click', function(){
     var l = b.getAttribute('data-set-lang');
     document.documentElement.lang = l;
     document.querySelectorAll('[data-set-lang]').forEach(function(x){ x.classList.toggle('active', x === b); });
-    document.querySelectorAll('[data-i18n-en]').forEach(function(el){ el.textContent = el.getAttribute(l==='de'?'data-i18n-de':'data-i18n-en'); });
+    applySuiteLang(l);
   });
 });
 renderEng();
