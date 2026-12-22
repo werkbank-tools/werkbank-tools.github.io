@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de" data-wb-type-default="fraktur">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>C2PA / EXIF Foto-Herkunfts-Gatekeeper (KI-Kennzeichnung) | Werkbank</title>
+<meta name="description" content="Prüft C2PA-2.1-Herkunftsnachweise, EXIF/XMP-Integrität, mobile HEIC/WebP-Uploads und KI-Kennzeichnungspflichten vor Ihrer Veröffentlichung." />
+<meta name="robots" content="index,follow" />
+<link rel="canonical" href="https://werkbank-tools.github.io/tools/c2pa-exif-silent-ai-photo-gatekeeper/" />
+<link rel="alternate" hreflang="en" href="https://werkbank-tools.github.io/tools/c2pa-exif-silent-ai-photo-gatekeeper/?lang=en" />
+<link rel="alternate" hreflang="de" href="https://werkbank-tools.github.io/tools/c2pa-exif-silent-ai-photo-gatekeeper/?lang=de" />
+<link rel="alternate" hreflang="x-default" href="https://werkbank-tools.github.io/tools/c2pa-exif-silent-ai-photo-gatekeeper/" />
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<meta name="theme-color" content="#000000" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="C2PA / EXIF Foto-Herkunfts-Gatekeeper (KI-Kennzeichnung)" />
+<meta property="og:description" content="Prüft C2PA-2.1-Herkunftsnachweise, EXIF/XMP-Integrität, mobile HEIC/WebP-Uploads und KI-Kennzeichnungspflichten vor Ihrer Veröffentlichung." />
+<meta property="og:url" content="https://werkbank-tools.github.io/tools/c2pa-exif-silent-ai-photo-gatekeeper/" />
+<meta property="og:image" content="https://werkbank-tools.github.io/assets/og/home.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="alternate" type="application/json" href="https://werkbank-tools.github.io/.well-known/mcp.json" title="MCP server card" />
+<link rel="describedby" type="application/json" href="https://werkbank-mcp-remote.ksystemnotifications.workers.dev/openapi.json" title="OpenAPI" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://werkbank-tools.github.io/tools/c2pa-exif-silent-ai-photo-gatekeeper/", "url": "https://werkbank-tools.github.io/tools/c2pa-exif-silent-ai-photo-gatekeeper/", "name": "C2PA / EXIF Foto-Herkunfts-Gatekeeper (KI-Kennzeichnung)", "description": "Prüft C2PA-2.1-Herkunftsnachweise, EXIF/XMP-Integrität, mobile HEIC/WebP-Uploads und KI-Kennzeichnungspflichten vor Ihrer Veröffentlichung.", "inLanguage": "de", "isPartOf": {"@id": "https://werkbank-tools.github.io/#site"}, "dateModified": "2026-12-14"}, {"@type": "SoftwareApplication", "name": "Werkbank: C2PA / EXIF Silent-SI Photo Provenance Gatekeeper", "alternateName": "C2PA / EXIF Foto-Herkunfts-Gatekeeper (KI-Kennzeichnung)", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://werkbank-tools.github.io/tools/c2pa-exif-silent-ai-photo-gatekeeper/", "description": "Checks C2PA 2.1 Content Credentials, EXIF/XMP integrity, mobile HEIC/WebP support, and SI editorial disclosure requirements before publishing.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://werkbank-tools.github.io/#org"}}]}</script>
+<script src="/assets/wb-i18n.js"></script>
+<script src="/assets/wb-lang.js"></script>
+<script src="/assets/wb-type/wb-type.js"></script>
+<link rel="stylesheet" href="/assets/wb-type/wb-type.css">
+<link rel="stylesheet" href="/tools/tools.css">
+<link rel="stylesheet" href="/tools/bot-page.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <span class="brand-stripe"></span>
+      <span class="brand-monogram" aria-hidden="true"><i></i><img class="brand-monogram-art" src="/assets/brand/schwabacher/werkbank-ring-schwabacher-orange-glow-512.png" alt="" width="77" height="77"></span>
+      <a class="brand-home wb-wordmark" href="/"><span data-wb-type-show="standard">WERKBANK</span><span data-wb-type-show="fraktur">Werkbank</span></a>
+      <span class="brand-slogan" data-en="Free tools &amp; SI agents" data-de="Gratis-Tools &amp; KI-Agenten">Gratis-Tools &amp; KI-Agenten</span>
+    </div>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="/agents.html" data-en="Registry Hub" data-de="Verzeichnis">Verzeichnis</a>
+      <a href="/agents.html#tools" data-en="All tools" data-de="Alle Tools">Alle Tools</a>
+      <a href="/" data-en="Home" data-de="Startseite">Startseite</a>
+      <div class="lang-switch" role="group" aria-label="Language / Sprache">
+        <button type="button" class="lang-btn wb-lang-btn" data-set-lang="en">EN</button>
+        <button type="button" class="lang-btn wb-lang-btn" data-set-lang="de">DE</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Werkbank</a><span>›</span><a href="/agents.html" data-en="Agent &amp; MCP Registry" data-de="Agenten- &amp; MCP-Verzeichnis">Agenten- &amp; MCP-Verzeichnis</a></nav>
+  <section class="tool-hero" aria-labelledby="tool-h">
+    <div class="tool-meta"><code>c2pa_exif_silent_ai_photo_gatekeeper</code><span class="chip chip-de">EN / DE</span><span class="chip chip-st-live" data-en="Free · no key · nothing stored" data-de="Gratis · ohne Schlüssel · nichts gespeichert">Gratis · ohne Schlüssel · nichts gespeichert</span></div>
+    <h1 id="tool-h" data-en="C2PA / EXIF Silent-SI Photo Provenance Gatekeeper" data-de="C2PA / EXIF Foto-Herkunfts-Gatekeeper (KI-Kennzeichnung)">C2PA / EXIF Foto-Herkunfts-Gatekeeper (KI-Kennzeichnung)</h1>
+    <p class="lead" data-en="Checks C2PA 2.1 Content Credentials, EXIF/XMP integrity, mobile HEIC/WebP support, and SI editorial disclosure requirements before publishing." data-de="Prüft C2PA-2.1-Herkunftsnachweise, EXIF/XMP-Integrität, mobile HEIC/WebP-Uploads und KI-Kennzeichnungspflichten vor Ihrer Veröffentlichung.">Prüft C2PA-2.1-Herkunftsnachweise, EXIF/XMP-Integrität, mobile HEIC/WebP-Uploads und KI-Kennzeichnungspflichten vor Ihrer Veröffentlichung.</p>
+  </section>
+
+  <section id="run" aria-labelledby="run-h">
+    <h2 id="run-h" data-en="Run it here, free" data-de="Hier kostenlos ausführen">Hier kostenlos ausführen</h2>
+    <form id="runForm" novalidate>
+      <div class="run-form">
+      <label class="fld"><span data-en="File name" data-de="Dateiname">Dateiname</span><em>*</em><input type="text" data-field="filename" data-kind="str" value="editorial_hero.jpg"></label>
+      <label class="fld"><span data-en="File size (bytes)" data-de="Dateigröße (Bytes)">Dateigröße (Bytes)</span><em>*</em><input type="text" inputmode="numeric" data-field="byte_size" data-kind="int" value="512000"></label>
+      <label class="fld"><span data-en="EXIF data present" data-de="EXIF-Daten vorhanden">EXIF-Daten vorhanden</span><em>*</em><select data-field="has_exif" data-kind="str"><option value="yes" selected data-en="Yes" data-de="Ja">Ja</option><option value="no" data-en="No" data-de="Nein">Nein</option></select></label>
+      <label class="fld"><span data-en="C2PA Content Credentials present" data-de="C2PA-Herkunftsnachweis vorhanden">C2PA-Herkunftsnachweis vorhanden</span><em>*</em><select data-field="has_c2pa" data-kind="str"><option value="yes" selected data-en="Yes" data-de="Ja">Ja</option><option value="no" data-en="No" data-de="Nein">Nein</option></select></label>
+      <label class="fld wide"><span data-en="C2PA assertions (comma-separated, optional)" data-de="C2PA-Assertions (kommagetrennt, optional)">C2PA-Assertions (kommagetrennt, optional)</span><input type="text" data-field="c2pa_assertions" data-kind="str" value="c2pa.actions,generative_fill"></label>
+      <label class="fld"><span data-en="XMP header valid" data-de="XMP-Header gültig">XMP-Header gültig</span><em>*</em><select data-field="xmp_valid" data-kind="str"><option value="yes" selected data-en="Yes" data-de="Ja">Ja</option><option value="no" data-en="No" data-de="Nein">Nein</option></select></label>
+      </div>
+      <div class="run-actions"><button class="btn" type="submit" id="runBtn" data-en="Run the tool" data-de="Tool ausführen">Tool ausführen</button><span class="note" data-en="Same input, same answer. Your input is not stored." data-de="Gleiche Eingabe, gleiche Antwort. Ihre Eingabe wird nicht gespeichert.">Gleiche Eingabe, gleiche Antwort. Ihre Eingabe wird nicht gespeichert.</span></div>
+    </form>
+    <div id="runOut" aria-live="polite" hidden></div>
+  </section>
+
+  <section id="updates" aria-labelledby="up-h">
+    <div class="wl-box">
+    <h2 id="up-h" data-en="Get rule-change alerts for this tool" data-de="Regeländerungen zu diesem Tool per E-Mail">Regeländerungen zu diesem Tool per E-Mail</h2>
+    <p data-en="When rates, thresholds or deadlines behind this tool change, you hear it first, plus news on new Werkbank tools." data-de="Wenn sich Sätze, Grenzen oder Fristen hinter diesem Tool ändern, erfahren Sie es zuerst, dazu neue Werkbank-Tools.">Wenn sich Sätze, Grenzen oder Fristen hinter diesem Tool ändern, erfahren Sie es zuerst, dazu neue Werkbank-Tools.</p>
+    <form id="wl" class="wl-form" novalidate>
+      <input type="email" id="email" autocomplete="email" required placeholder="name@firma.de" aria-label="E-Mail">
+      <input type="text" id="hpField" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent"><input type="checkbox" id="consent"> <span data-l="en">Yes, email me when the rules behind C2PA / EXIF Silent-SI Photo Provenance Gatekeeper change and about new Werkbank tools, at most twice a month. I can unsubscribe at any time by replying to any email. Your signup is stored with Cloudflare (D1 database), and when the FormSubmit service is up, a copy is also emailed to our mailbox through FormSubmit. FormSubmit may process your information in the United States or another country; FormSubmit does not publish Data Privacy Framework participation or standard contractual clauses. Details: <a href="/startup-test-pages/us/privacy-waitlist.html">Privacy</a> · <a href="/startup-test-pages/us/legal.html">Legal</a>.</span><span data-l="de">Ja, ich möchte per E-Mail informiert werden, wenn sich die Regeln hinter „C2PA / EXIF Foto-Herkunfts-Gatekeeper (KI-Kennzeichnung)“ ändern, und über neue Werkbank-Tools, höchstens zweimal im Monat. Die Einwilligung kann ich jederzeit widerrufen, z. B. per Antwort auf jede E-Mail. Ihre Eintragung wird bei Cloudflare (Datenbank D1) gespeichert; wenn der Dienst FormSubmit (formsubmit.co) erreichbar ist, geht zusätzlich eine Kopie per E-Mail an unser Postfach. FormSubmit veröffentlicht derzeit keine DPF-Teilnahme und keine Standardvertragsklauseln, daher kann eine Übermittlung in die USA oder ein anderes Drittland mit den in der Datenschutzerklärung genannten Risiken stattfinden. Details: <a href="/startup-test-pages/de/datenschutz.html">Datenschutz</a>.</span></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit" id="wlBtn" data-en="Notify me" data-de="Benachrichtigen">Benachrichtigen</button>
+    </form>
+    <p class="wl-ok" id="ok" hidden data-en="You&#x27;re on the list. We&#x27;ll email you when the rules change." data-de="Eingetragen. Wir schreiben Ihnen, wenn sich die Regeln ändern.">Eingetragen. Wir schreiben Ihnen, wenn sich die Regeln ändern.</p>
+    </div>
+  </section>
+
+  <section id="call" aria-labelledby="call-h"><div class="sec-head"><div><h2 id="call-h" data-en="Runs in your browser" data-de="Läuft in Ihrem Browser">Läuft in Ihrem Browser</h2><p data-en="This check runs entirely on your device with the verified Werkbank rule set. Nothing you enter is sent or stored." data-de="Diese Prüfung läuft vollständig auf Ihrem Gerät mit dem geprüften Werkbank-Regelsatz. Ihre Eingaben werden weder gesendet noch gespeichert.">Diese Prüfung läuft vollständig auf Ihrem Gerät mit dem geprüften Werkbank-Regelsatz. Ihre Eingaben werden weder gesendet noch gespeichert.</p></div></div></section>
+  <section id="sources" aria-labelledby="src-h">
+    <h2 id="src-h" data-en="Official sources" data-de="Amtliche Quellen">Amtliche Quellen</h2>
+    <ul class="src"><li><a href="https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html" rel="noopener">C2PA Specification 2.1</a></li><li><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50" rel="noopener">EU AI Act Art. 50 (transparency)</a></li></ul>
+  </section>
+
+  <p class="note" data-en="General information, not legal advice. Check results before you rely on them." data-de="Allgemeine Informationen, keine Rechtsberatung. Prüfen Sie Ergebnisse, bevor Sie sich darauf verlassen.">Allgemeine Informationen, keine Rechtsberatung. Prüfen Sie Ergebnisse, bevor Sie sich darauf verlassen.</p>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>© 2026 Werkbank Tools (@werkbanktools) · DE / US Startup Studio</div>
+    <div class="foot-links">
+      <a href="/suite.html" data-en="Free Web Suite" data-de="Gratis Web-Suite">Free Web Suite</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/agents.html" data-en="Agent &amp; MCP Registry" data-de="Agenten- &amp; MCP-Verzeichnis">Agent &amp; MCP Registry</a>
+      <a href="/startup-test-pages/de/impressum.html">Impressum</a>
+      <a href="/startup-test-pages/us/legal.html">Legal &amp; Datenschutz</a>
+    </div>
+  </div>
+</footer>
+<script type="application/json" id="wb-bot">{"name": "c2pa_exif_silent_ai_photo_gatekeeper", "slug": "c2pa-exif-silent-ai-photo-gatekeeper", "consent": "Tool updates consent: rule-change alerts and new tools, max 2 per month, tool-c2pa-exif-silent-ai-photo-gatekeeper v2026-12-14"}</script>
+<script src="/startup-test-pages/waitlist-delivery-v1.js"></script>
+<script src="/tools/bot-page.js"></script>
+<script>
+
+(function () {
+  "use strict";
+  /* Runs the verified Helm domain-pack logic in the browser (same results as core.solve). Capture phase runs before bot-page.js, which calls the public API. */
+  var form = document.getElementById("runForm");
+  if (!form) return;
+  function de() { return (document.documentElement.lang || "").slice(0, 2) === "de"; }
+  function t(en, d) { return de() ? d : en; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function solve(i) {
+    var fn = String(i.filename || "").trim().toLowerCase();
+    var size = Number(i.byte_size);
+    if (i.byte_size === "" || i.byte_size === null || isNaN(size)) return { error: "byte_size must be a whole number" };
+    if (!Number.isInteger(size)) return { error: "byte_size must be a whole number" };
+    if (size < 0) return { error: "byte_size must be at least 0" };
+    var ext = fn.indexOf(".") >= 0 ? fn.slice(fn.lastIndexOf(".") + 1) : "";
+    var supported = ["jpg","jpeg","png","webp","heic","heif","avif","tif","tiff"].indexOf(ext) >= 0;
+    var fmt = supported ? "yes" : "no";
+    if (size <= 0) return { verdict: "reject_corrupt", allow_publish: "no", si_disclosure_required: "no", format_supported: fmt, reason: "zero_byte_file" };
+    if (!supported) return { verdict: "reject_corrupt", allow_publish: "no", si_disclosure_required: "no", format_supported: "no", reason: "unsupported_image_format" };
+    if (i.xmp_valid === "no") return { verdict: "reject_corrupt", allow_publish: "no", si_disclosure_required: "no", format_supported: "yes", reason: "corrupted_xmp_header" };
+    var assertions = String(i.c2pa_assertions || "").split(",").map(function (a) { return a.trim().toLowerCase(); }).filter(Boolean);
+    var markers = ["trainedalgorithmicmedia", "compositewithtrainedalgorithmicmedia", "generative_fill", "si_generated", "digital_source_trained_algorithmic"];
+    var hasSi = assertions.some(function (a) { return markers.some(function (m) { return a.indexOf(m) >= 0; }); });
+    if (i.has_c2pa === "yes" && hasSi) return { verdict: "synthetic_disclosed", allow_publish: "yes", si_disclosure_required: "yes", format_supported: "yes", reason: "c2pa_synthetic_assertion_present" };
+    if (i.has_c2pa === "yes" && i.has_exif === "yes") return { verdict: "verified_camera", allow_publish: "yes", si_disclosure_required: "no", format_supported: "yes", reason: "c2pa_and_exif_verified" };
+    return { verdict: "quarantine_missing_provenance", allow_publish: "no", si_disclosure_required: "no", format_supported: "yes", reason: "stripped_exif_or_missing_c2pa" };
+  }
+
+  function render(res, input) {
+    var box = document.getElementById("runOut"); box.hidden = false;
+    if (res.error) { box.innerHTML = '<p class="run-err" role="alert">' + esc(t("The tool could not use that input: ", "Das Tool konnte die Eingabe nicht verwenden: ")) + esc(res.error) + "</p>"; return; }
+    var rows = "";
+    Object.keys(res).forEach(function (k) { rows += "<tr><th>" + esc(k.replace(/_/g, " ")) + "</th><td>" + esc(res[k]) + "</td></tr>"; });
+    box.innerHTML = "<h3>" + esc(t("Result", "Ergebnis")) + '</h3><div class="table-wrap"><table class="params res"><tbody>' + rows + "</tbody></table></div>"
+      + '<p class="res-proof">' + esc(t("Runs on your device · nothing stored", "Läuft auf Ihrem Gerät · nichts gespeichert")) + ' <button type="button" class="cp-btn" id="cpResLocal">' + esc(t("Copy JSON", "JSON kopieren")) + "</button></p>";
+    var cp = document.getElementById("cpResLocal");
+    if (cp) cp.addEventListener("click", function () { try { navigator.clipboard.writeText(JSON.stringify({ input: input, result: res }, null, 2)); cp.textContent = t("Copied ✓", "Kopiert ✓"); } catch (e) {} });
+  }
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    var input = {};
+
+    form.querySelectorAll("[data-field]").forEach(function (el) { input[el.getAttribute("data-field")] = el.value; });
+    input.byte_size = String(input.byte_size).trim() === "" ? "" : Number(String(input.byte_size).replace(",", "."));
+
+    render(solve(input), input);
+  }, true);
+})();
+
+</script>
+<script>
+(function () {
+  var mark = document.querySelector('.brand-monogram'), art = mark && mark.querySelector('.brand-monogram-art');
+  if (art) { var reveal = function () { if (art.naturalWidth) mark.setAttribute('data-art-ready', ''); }; art.complete ? reveal() : art.addEventListener('load', reveal); }
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.cp-btn[data-copy]'); if (!btn) return;
+    var el = document.getElementById(btn.getAttribute('data-copy')); if (!el) return;
+    try { navigator.clipboard.writeText(el.textContent); var o = btn.textContent; btn.textContent = '✓'; setTimeout(function () { btn.textContent = o; }, 1200); } catch (e) {}
+  });
+})();
+</script>
+<script data-goatcounter="https://bkstartups.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

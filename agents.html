@@ -143,6 +143,10 @@
   .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
   .foot-links a { color: var(--zink); }
   .foot-links a:hover, .foot-links a[aria-current] { color: var(--orange); }
+
+  /* 2026-12-21 mobile fix: long tool ids in the related-tools list must wrap instead of widening the page. */
+  .rel-grid, .rel-grid > * { min-width: 0; max-width: 100%; }
+  a.rel, a.rel code, a.rel span { overflow-wrap: anywhere; word-break: break-word; }
 </style>
 </head>
 <body>

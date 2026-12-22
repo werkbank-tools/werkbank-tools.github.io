@@ -57,6 +57,10 @@ body { padding-bottom: env(safe-area-inset-bottom, 16px); }
 .bio-claim { font-size: 11.5px; color: var(--zink); }
 .bio-all { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
 .bio-foot { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--stahl); font-size: 11.5px; color: var(--zink); text-align: center; }
+
+/* 2026-12-21 mobile fix: keep the language and font switches inside the header on phones. */
+.bio-top { flex-wrap: wrap; }
+.bio-top .wb-controls { flex-wrap: wrap; justify-content: flex-end; max-width: 100%; }
 </style>
 </head>
 <body>

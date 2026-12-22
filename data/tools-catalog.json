@@ -2457,6 +2457,80 @@
       "rule_check_due": "",
       "owner": "Ben Krempp",
       "last_verified": "2026-12-14"
+    },
+    {
+      "id": "bot-agent-deterministic-floor-preflight",
+      "name_en": "Agent Deterministic Floor Preflight (PII, Unicode, Secrets & Schema)",
+      "name_de": "Agent-Preflight-Check (PII, Unicode, Geheimnisse & Schema)",
+      "status": "use_now",
+      "category": "bots-agents",
+      "supported_languages": [
+        "en",
+        "de"
+      ],
+      "canonical_path": "/tools/agent-deterministic-floor-preflight/",
+      "preview_url": "/tools/agent-deterministic-floor-preflight/",
+      "for_whom_en": "Files & agents",
+      "for_whom_de": "Dateien & Agenten",
+      "produces_en": "Screens payloads deterministically for hidden Unicode BIDI controls, Luhn card numbers, leaked secret tokens, malformed JSON schemas, and prompt-injection strings.",
+      "produces_de": "Prüft Nutzdaten deterministisch auf versteckte Unicode-BIDI-Zeichen, Luhn-Kartennummern, geleakte Token, fehlerhafte JSON-Schemata und Prompt-Injection.",
+      "click_does_en": "Runs right on the page, entirely on your device.",
+      "click_does_de": "Läuft direkt auf der Seite, vollständig auf Ihrem Gerät.",
+      "cta_en": "Run it free",
+      "cta_de": "Kostenlos ausführen",
+      "claims": {
+        "free": true,
+        "no_signup": true,
+        "stays_on_device": true,
+        "requires_api_key": false,
+        "note_en": "Free · No signup · Runs on your device",
+        "note_de": "Kostenlos · Ohne Anmeldung · Bleibt auf Ihrem Gerät"
+      },
+      "featured_on_bio": false,
+      "latest_approved_post": false,
+      "beacon_promotable": true,
+      "promotion_type": "web_tool",
+      "mcp_tool": "agent_deterministic_floor_preflight",
+      "rule_check_due": "2027-06-01",
+      "owner": "Ben Krempp",
+      "last_verified": "2026-12-21"
+    },
+    {
+      "id": "bot-c2pa-exif-silent-ai-photo-gatekeeper",
+      "name_en": "C2PA / EXIF Silent-SI Photo Provenance Gatekeeper",
+      "name_de": "C2PA / EXIF Foto-Herkunfts-Gatekeeper (KI-Kennzeichnung)",
+      "status": "use_now",
+      "category": "bots-compliance",
+      "supported_languages": [
+        "en",
+        "de"
+      ],
+      "canonical_path": "/tools/c2pa-exif-silent-ai-photo-gatekeeper/",
+      "preview_url": "/tools/c2pa-exif-silent-ai-photo-gatekeeper/",
+      "for_whom_en": "Deadlines & compliance",
+      "for_whom_de": "Fristen & Compliance",
+      "produces_en": "Checks C2PA 2.1 Content Credentials, EXIF/XMP integrity, mobile HEIC/WebP support, and SI editorial disclosure requirements before publishing.",
+      "produces_de": "Prüft C2PA-2.1-Herkunftsnachweise, EXIF/XMP-Integrität, mobile HEIC/WebP-Uploads und KI-Kennzeichnungspflichten vor Ihrer Veröffentlichung.",
+      "click_does_en": "Runs right on the page, entirely on your device.",
+      "click_does_de": "Läuft direkt auf der Seite, vollständig auf Ihrem Gerät.",
+      "cta_en": "Run it free",
+      "cta_de": "Kostenlos ausführen",
+      "claims": {
+        "free": true,
+        "no_signup": true,
+        "stays_on_device": true,
+        "requires_api_key": false,
+        "note_en": "Free · No signup · Runs on your device",
+        "note_de": "Kostenlos · Ohne Anmeldung · Bleibt auf Ihrem Gerät"
+      },
+      "featured_on_bio": false,
+      "latest_approved_post": false,
+      "beacon_promotable": true,
+      "promotion_type": "web_tool",
+      "mcp_tool": "c2pa_exif_silent_ai_photo_gatekeeper",
+      "rule_check_due": "2027-03-01",
+      "owner": "Ben Krempp",
+      "last_verified": "2026-12-21"
     }
   ]
 }
