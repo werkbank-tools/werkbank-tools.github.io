@@ -651,8 +651,8 @@
     },
     {
       "id": "suite-cfo-lite",
-      "name_en": "Fuga Lite",
-      "name_de": "Fuga Lite",
+      "name_en": "Startup CFO Lite",
+      "name_de": "Startup CFO Lite",
       "status": "use_now",
       "category": "suite",
       "supported_languages": [
@@ -665,8 +665,8 @@
       "for_whom_de": "Gründer & Selbstständige für Liquiditätsplanung",
       "produces_en": "Instant burn-rate, runway months, and break-even scenarios.",
       "produces_de": "Sofortige Burn-Rate-, Runway- und Break-even-Szenarien.",
-      "click_does_en": "Opens Fuga Lite inside the Free Web Suite.",
-      "click_does_de": "Öffnet Fuga Lite in der kostenlosen Web-Suite.",
+      "click_does_en": "Opens Startup CFO Lite inside the Free Web Suite.",
+      "click_does_de": "Öffnet Startup CFO Lite in der kostenlosen Web-Suite.",
       "cta_en": "Calculate runway",
       "cta_de": "Runway berechnen",
       "claims": {

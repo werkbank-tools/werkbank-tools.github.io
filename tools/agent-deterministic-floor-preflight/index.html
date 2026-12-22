@@ -10,8 +10,8 @@
 <link rel="alternate" hreflang="en" href="https://werkbank-tools.github.io/tools/agent-deterministic-floor-preflight/?lang=en" />
 <link rel="alternate" hreflang="de" href="https://werkbank-tools.github.io/tools/agent-deterministic-floor-preflight/?lang=de" />
 <link rel="alternate" hreflang="x-default" href="https://werkbank-tools.github.io/tools/agent-deterministic-floor-preflight/" />
-<link rel="icon" href="/favicon.ico?v=3" sizes="any">
-<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png?v=3">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png?v=2">
 <meta name="theme-color" content="#000000" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Agent-Preflight-Check (PII, Unicode, Geheimnisse &amp; Schema)" />
@@ -34,7 +34,7 @@
   <div class="wrap nav">
     <div class="brand">
       <span class="brand-stripe"></span>
-      <span class="brand-monogram" aria-hidden="true"><i></i><img class="brand-monogram-art" src="/favicon.svg?v=3" alt="" width="38" height="38"></span>
+      <span class="brand-monogram" aria-hidden="true"><i></i><img class="brand-monogram-art" src="/favicon.svg?v=2" alt="" width="77" height="77"></span>
       <a class="brand-home wb-wordmark" href="/"><span data-wb-type-show="standard">WERKBANK</span><span data-wb-type-show="fraktur">Werkbank</span></a>
       <span class="brand-slogan" data-en="Free tools &amp; SI agents" data-de="Gratis-Tools &amp; KI-Agenten">Gratis-Tools &amp; KI-Agenten</span>
     </div>
@@ -157,7 +157,7 @@
       try { obj = JSON.parse(text); } catch (e) { ok = false; }
       if (!ok) { jsonValid = "no"; findings.push("malformed_json"); }
       else if (obj === null || typeof obj !== "object" || Array.isArray(obj)) { jsonValid = "no"; findings.push("json_not_object"); }
-      else if (reqKeys.some(function (k) { return !Object.preview.hasOwnProperty.call(obj, k); })) { jsonValid = "no"; findings.push("missing_schema_key"); }
+      else if (reqKeys.some(function (k) { return !Object.prototype.hasOwnProperty.call(obj, k); })) { jsonValid = "no"; findings.push("missing_schema_key"); }
       else jsonValid = "yes";
     }
     return { status: findings.length ? "block" : "pass", finding_count: findings.length, unicode_risk: uni ? "yes" : "no",

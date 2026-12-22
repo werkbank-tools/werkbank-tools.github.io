@@ -1,4 +1,4 @@
-/* Werkbank Shared Shell Behavior (Logo glow reveal, white/slate mark toggle, UTM/lang forwarding) */
+/* Werkbank Shared Shell Behavior (Logo glow reveal, white/orange mark toggle, UTM/lang forwarding) */
 (function () {
   function initMonogram() {
     document.querySelectorAll('.brand-monogram').forEach(function (mark) {
@@ -13,9 +13,9 @@
       if (mark.tagName === 'BUTTON' && !mark.hasAttribute('data-wb-mark-bound')) {
         mark.setAttribute('data-wb-mark-bound', '1');
         mark.addEventListener('click', function () {
-          var isSlate = mark.getAttribute('data-mark-color') !== 'slate';
-          mark.setAttribute('data-mark-color', isSlate ? 'slate' : 'white');
-          mark.setAttribute('aria-pressed', String(isSlate));
+          var isOrange = mark.getAttribute('data-mark-color') !== 'orange';
+          mark.setAttribute('data-mark-color', isOrange ? 'orange' : 'white');
+          mark.setAttribute('aria-pressed', String(isOrange));
         });
       }
     });

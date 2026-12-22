@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fuga &amp; Fuga Plus — Waitlist</title>
 <!--
-  Waitlist page for CFO / Fuga. LIVE version, deployed 2026-12-19
+  Waitlist page for CFO / CFO Plus. LIVE version, deployed 2026-12-19
   on Ben's order. Built from the local draft cfo-waitlist.html in the
-  project preview folder (flush-out item W1, 2026-12-18) with the
+  project prototype folder (flush-out item W1, 2026-12-18) with the
   draft markings removed and the form wired to the same Werkbank
   waitlist endpoint the Helm waitlist uses
   (werkbank-forms.ksystemnotifications.workers.dev/submit, idea
@@ -15,10 +15,10 @@
 
   Pattern: the Helm Plus waitlist pattern — waitlist + price only.
   No description of what the product does. PRICING APPROVED by Ben
-  2026-12-19: CFO $149/month, Fuga $349/month, flat only
+  2026-12-19: CFO $149/month, CFO Plus $349/month, flat only
   (PRICING.md). This staged copy carries the approved prices; the
   LIVE page still says "Price to be announced" until Ben gives a
-  deploy go for this update. Names CFO / Fuga are working
+  deploy go for this update. Names CFO / CFO Plus are working
   names; Ben has not picked the final name.
 
   Black-and-gold tokens copied verbatim from cfo-app.html (the Helm
@@ -28,8 +28,8 @@
 :root{
  --bg:#06080d;--surface:#0c0f16;--surface-2:#12161f;--surface-3:#181e2b;--hairline:#443520;
  --ink:#f6f2ea;--sub:#c9c3b8;--muted:#969caa;
- --slate:#eea43e;--slate-hover:#f5b454;--slate-soft:#A8C0E0;--slate-ink:#0e0b08;
- --line:rgba(238,164,62,.55);--line-soft:#2b2417;--focus:#A8C0E0;
+ --gold:#eea43e;--gold-hover:#f5b454;--gold-soft:#ffd68a;--gold-ink:#0e0b08;
+ --line:rgba(238,164,62,.55);--line-soft:#2b2417;--focus:#ffd68a;
  --ok:#4ade80;--ok-soft:rgba(74,222,128,.12);--bad:#f87171;
  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -39,17 +39,17 @@
 html,body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;margin:0}
 .wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}
 header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line-soft);padding-bottom:16px}
-.wm{font-family:var(--fraktur);color:var(--slate-soft);font-size:30px;font-weight:400}
+.wm{font-family:var(--fraktur);color:var(--gold-soft);font-size:30px;font-weight:400}
 header h1{font-size:19px;margin:0;font-weight:600}
 .sub{color:var(--sub);font-size:13.5px;margin-top:2px}
-h2{font-size:16px;margin:26px 0 12px;color:var(--slate-soft);font-weight:600}
+h2{font-size:16px;margin:26px 0 12px;color:var(--gold-soft);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .plan-card{background:var(--surface);border:1px solid var(--line-soft);border-radius:13px;padding:18px}
 .plan-card h3{font-size:17px;margin:10px 0 6px;font-weight:600}
 .price{font-size:26px;font-weight:700}
 .price small{font-size:14px;color:var(--sub);font-weight:600}
 .plan-card p{font-size:13.5px;color:var(--sub);margin:8px 0 0}
-.chip{display:inline-block;font-family:var(--mono);font-size:11px;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--slate-soft);letter-spacing:.04em}
+.chip{display:inline-block;font-family:var(--mono);font-size:11px;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--gold-soft);letter-spacing:.04em}
 .card{background:var(--surface);border:1px solid var(--line-soft);border-radius:13px;padding:16px 18px}
 label{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
 input,select{width:100%;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:8px;color:var(--ink);font-family:var(--font);font-size:15px;padding:9px 12px}
@@ -57,15 +57,15 @@ input:focus,select:focus{border-color:var(--line);outline:2px solid var(--focus)
 .field{margin-bottom:12px}
 .btn{font-family:var(--font);font-size:13.5px;border-radius:8px;padding:9px 18px;cursor:pointer;border:1px solid var(--line-soft);background:var(--surface-2);color:var(--ink)}
 .btn:hover{border-color:var(--line)}
-.btn.gold{background:var(--slate);color:var(--slate-ink);border-color:var(--slate);font-weight:600}
-.btn.gold:hover{background:var(--slate-hover)}
+.btn.gold{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:600}
+.btn.gold:hover{background:var(--gold-hover)}
 .btn:disabled{opacity:.6;cursor:wait}
 .note{font-size:13.5px;color:var(--sub);margin-top:12px}
 .joined{background:var(--ok-soft);border:1px solid transparent;border-radius:13px;padding:14px 18px;font-size:15px;margin-top:12px}
 .joined b{color:var(--ok)}
 .consent{display:flex;gap:8px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:13px;color:var(--sub);margin:2px 0 12px}
 .consent input{width:auto;margin-top:2px}
-.consent a{color:var(--slate-soft)}
+.consent a{color:var(--gold-soft)}
 .err{color:var(--bad);font-size:13.5px;min-height:1.2em;margin:0 0 8px}
 .hp{position:absolute;left:-9999px;top:-9999px;height:1px;width:1px;overflow:hidden}
 footer{margin-top:34px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line-soft);padding-top:14px}
@@ -125,7 +125,7 @@ footer{margin-top:34px;color:var(--muted);font-size:12.5px;border-top:1px solid 
 </div>
 
 <footer>
-  Joining the waitlist is non-binding and charges nothing. The free <a href="/tools/agent-treasury-checker.html" style="color:var(--slate-soft)">Agent Treasury Checker</a> is live today.
+  Joining the waitlist is non-binding and charges nothing. The free <a href="/tools/agent-treasury-checker.html" style="color:var(--gold-soft)">Agent Treasury Checker</a> is live today.
 </footer>
 </div>
 

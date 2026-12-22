@@ -1,21 +1,22 @@
-/* Werkbank Shared Brand Design System (Slate Dark Standard)
-   True OLED Jet Black (#000000) + Slate Dark Surfaces (#080A0E / #121722) + Crisp White Type + Slate Accents (#7E94B8 / #A8C0E0)
+/* Werkbank Shared Brand Design System (2026-12-13 Preview)
+   True OLED Jet Black + Dark Steel Cards + White Type + Werkbank Orange
+   Logo reference: Desktop Werkbank Header Logo Preview -> Orange Prototype (52px circle, 77px glow art, white baseline + orange bar)
    Typography: assets/wb-type/wb-type.css (Moderne Fette Schwabacher UNZ1A + WBFrakturFixes.ttf) */
 
 :root {
-  --slate: #7E94B8;
-  --slate-hi: #A8C0E0;
+  --orange: #F28C28;
+  --orange-hi: #FF9F40;
   --black: #000000;
-  --graphit: #080A0E;
-  --graphit-2: #121722;
-  --stahl: #262F40;
-  --stahl-hi: #4A5A75;
+  --graphit: #0A0B0D;
+  --graphit-2: #111317;
+  --stahl: #22262E;
+  --stahl-hi: #343B47;
   --zink: #A8B0BC;
-  --kreide: #FFFFFF;
-  --ink-dark: #000000;
-  --green: #638D7B;
-  --green-deep: #0B1612;
-  --slate-deep: #121722;
+  --kreide: #F5F7FA;
+  --rost: #120D08;
+  --green: #4DB87A;
+  --green-deep: #0E1B14;
+  --amber-deep: #1E150A;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,16 +30,16 @@ body {
   overflow-x: hidden;
 }
 
-a { color: var(--slate); text-decoration: none; }
+a { color: var(--orange); text-decoration: none; }
 a:hover { text-decoration: underline; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
-  outline: 2px dashed var(--slate);
+  outline: 2px dashed var(--orange);
   outline-offset: 2px;
 }
 
 .skip-link {
   position: absolute; left: -9999px; top: 8px;
-  background: var(--slate); color: var(--ink-dark);
+  background: var(--orange); color: var(--rost);
   padding: 8px 14px; border-radius: 6px; font-weight: 800; z-index: 200;
 }
 .skip-link:focus { left: 12px; }
@@ -78,40 +79,73 @@ header.wb-header > .wrap.wb-nav {
   width: 6px;
   height: 22px;
   border-radius: 2px;
-  background: var(--slate);
+  background: var(--orange);
   flex: none;
 }
-/* Clean Slate rounded-square W header mark (38x38, #262F40 border intact, zero circle mask) */
+/* Exact Orange Prototype full-size 52px circle & W geometry; white baseline with controlled glow */
 .brand-monogram {
-  width: 38px;
-  height: 38px;
+  width: 52px;
+  height: 22px;
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   flex: none;
   border: 0;
   padding: 0;
   background: none;
   appearance: none;
-  border-radius: 9px;
-  overflow: hidden;
+  overflow: visible;
   cursor: pointer;
   --mark-ink: #ffffff;
 }
-.brand-monogram[data-mark-color="slate"] { --mark-ink: var(--slate-hi); }
-.brand-monogram:focus-visible { outline: 2px dashed var(--slate-hi); outline-offset: 2px; }
+.brand-monogram[data-mark-color="orange"] { --mark-ink: var(--orange); }
+.brand-monogram:focus-visible { outline: none; }
+.brand-monogram:focus-visible::after { outline: 2px dashed var(--mark-ink); outline-offset: 2px; }
 .brand-monogram-art {
-  display: block;
+  display: none;
   pointer-events: none;
-  width: 38px;
-  height: 38px;
-  max-width: 38px;
-  border-radius: 9px;
-  object-fit: contain;
+  position: absolute;
+  z-index: 1;
+  width: 77px;
+  max-width: none;
+  height: 77px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 75%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 75%, transparent 100%);
 }
-.brand-monogram i { display: none; }
-.brand-monogram::after { display: none; }
+.brand-monogram[data-art-ready] .brand-monogram-art { display: block; }
+.brand-monogram[data-art-ready] i { visibility: hidden; }
+.brand-monogram[data-art-ready]::after { border-color: transparent; }
+.brand-monogram[data-mark-color="white"] .brand-monogram-art {
+  filter: grayscale(1) brightness(1.5) contrast(1.06);
+}
+.brand-monogram i {
+  display: block;
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--mark-ink);
+  -webkit-mask: var(--wb-w-mask) center/contain no-repeat;
+  mask: var(--wb-w-mask) center/contain no-repeat;
+  pointer-events: none;
+}
+.brand-monogram::after {
+  content: "";
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  box-sizing: border-box;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--mark-ink);
+  border-radius: 50%;
+}
 .brand-home {
   color: var(--kreide);
   text-decoration: none;
@@ -162,8 +196,8 @@ header.wb-header > .wrap.wb-nav {
   line-height: 1;
 }
 .lang-btn.active {
-  background: var(--slate);
-  color: var(--ink-dark);
+  background: var(--orange);
+  color: var(--rost);
 }
 .wb-font-switch [data-wb-type-value="fraktur"] {
   font-size: 15px;
@@ -217,17 +251,17 @@ header.wb-header > .wrap.wb-nav {
 .chip-use-now {
   background: var(--green-deep);
   color: var(--green);
-  border: 1px solid rgba(99, 141, 123, 0.4);
+  border: 1px solid rgba(77, 184, 122, 0.4);
 }
 .chip-preview {
-  background: var(--slate-deep);
-  color: #A8C0E0;
-  border: 1px solid rgba(126, 148, 184, 0.45);
+  background: var(--amber-deep);
+  color: #FFC675;
+  border: 1px solid rgba(242, 140, 40, 0.45);
 }
 .chip-waitlist {
-  background: rgba(126, 148, 184, 0.14);
-  color: var(--slate);
-  border: 1px solid rgba(126, 148, 184, 0.45);
+  background: rgba(242, 140, 40, 0.14);
+  color: var(--orange);
+  border: 1px solid rgba(242, 140, 40, 0.45);
 }
 .chip-muted {
   background: var(--black);
@@ -244,9 +278,9 @@ html[data-wb-type="fraktur"] :is(main, footer) :is(.chip, .meta-line, small) {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: var(--slate);
-  color: var(--ink-dark);
-  border: 2px solid var(--slate);
+  background: var(--orange);
+  color: var(--rost);
+  border: 2px solid var(--orange);
   padding: 11px 18px;
   min-height: 44px;
   border-radius: 8px;
@@ -256,7 +290,7 @@ html[data-wb-type="fraktur"] :is(main, footer) :is(.chip, .meta-line, small) {
   text-decoration: none;
   transition: background 0.15s, border-color 0.15s;
 }
-.btn:hover { background: var(--slate-hi); border-color: var(--slate-hi); text-decoration: none; }
+.btn:hover { background: var(--orange-hi); border-color: var(--orange-hi); text-decoration: none; }
 
 .btn-ghost {
   display: inline-flex;
@@ -275,7 +309,7 @@ html[data-wb-type="fraktur"] :is(main, footer) :is(.chip, .meta-line, small) {
   text-decoration: none;
   transition: border-color 0.15s, color 0.15s;
 }
-.btn-ghost:hover { border-color: var(--slate); color: var(--slate); text-decoration: none; }
+.btn-ghost:hover { border-color: var(--orange); color: var(--orange); text-decoration: none; }
 
 /* ---- Shared Sections & Cards ---- */
 section.wb-sec {
@@ -301,7 +335,7 @@ section.wb-sec {
 .wb-card {
   background: var(--graphit);
   border: 2px solid var(--stahl);
-  border-left: 4px solid var(--slate);
+  border-left: 4px solid var(--orange);
   border-radius: 10px;
   padding: 18px;
   display: flex;
@@ -309,7 +343,7 @@ section.wb-sec {
   gap: 10px;
   transition: border-color 0.15s;
 }
-.wb-card:hover { border-color: var(--stahl-hi); border-left-color: var(--slate); }
+.wb-card:hover { border-color: var(--stahl-hi); border-left-color: var(--orange); }
 .wb-card.is-waitlist { border-left-color: var(--stahl-hi); }
 .wb-card-top {
   display: flex;
@@ -323,7 +357,7 @@ section.wb-sec {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--slate);
+  color: var(--orange);
 }
 .wb-card h3 { font-size: 17px; font-weight: 800; line-height: 1.25; color: var(--kreide); }
 .wb-card p { font-size: 13.5px; color: var(--zink); line-height: 1.5; }
@@ -367,7 +401,7 @@ footer.wb-footer {
   flex-wrap: wrap;
 }
 .foot-links a { color: var(--zink); }
-.foot-links a:hover { color: var(--slate); }
+.foot-links a:hover { color: var(--orange); }
 .foot-note {
   margin-top: 12px;
   font-size: 12px;
