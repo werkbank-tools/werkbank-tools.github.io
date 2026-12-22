@@ -47,23 +47,34 @@
       <a class="setup-back-link" href="../key/">&larr; Zurück zu Schritt 3</a>
     </div>
     <div class="setup-bar" role="progressbar" aria-valuenow="4" aria-valuemin="1" aria-valuemax="8" aria-label="Schritt 4 von 8"><i style="width:50%"></i></div>
-    <h1>Möchten Sie eine <span class="accent">Reserve?</span></h1>
-    <p class="setup-lead">Optional, und die meisten nutzen es. Zwei Schlüssel — ein Haupt-Assistent und eine Reserve — damit ein Nutzungslimit Ihre Post nie verstummen lässt.</p>
+    <h1>Ihre <span class="accent">Reserve-Schlüssel.</span></h1>
+    <p class="setup-lead">Optional — und die meisten hinterlegen alle ihre Schlüssel. Fügen Sie beliebig viele Reserve-API-Schlüssel in fester Reihenfolge hinzu, damit ein Nutzungslimit Ihre Post nie verstummen lässt.</p>
     <div class="setup-card hot">
-      <strong data-main-brain>Claude</strong> — gewählt &middot; <strong>Haupt-Assistent</strong><br>
-      <span style="color:var(--text-dim)"><span data-backup-brain>Gemini</span> — optional &middot; wäre die Reserve</span>
+      <strong data-main-brain>Claude</strong> — gewählt &middot; <strong>Haupt-Assistent</strong>
+      <div id="hmChainPreview" class="setup-chain-preview">Reserve #1: Gemini</div>
     </div>
-    <label class="setup-lbl" for="hmBackupKey">Ihr <span data-backup-brain>Gemini</span>-Schlüssel</label>
-    <input id="hmBackupKey" class="setup-input" type="password" autocomplete="off" spellcheck="false" placeholder="AIza••••••••••••••••••••">
-    <button id="hmBackupKeyBtn" type="button" class="btn-primary setup-btn-full"><span data-backup-brain>Gemini</span> als Reserve hinzufügen</button>
+    <div id="hmBackupList" class="setup-backup-list" aria-live="polite"></div>
+    <button id="hmAddBackupBtn" type="button" class="btn-secondary setup-btn-full">+ Weiteren Reserve-Schlüssel hinzufügen</button>
+    <button id="hmBackupKeyBtn" type="button" class="btn-primary setup-btn-full">Reserve-Schlüssel prüfen</button>
     <div id="hmBackupStatus" class="setup-status" role="status" aria-live="polite"></div>
-    <a class="btn-secondary setup-btn-full" href="../connect/">Weiter zu Schritt 5 &rarr;</a>
+    <div class="setup-card">
+      <strong>Alle API-Schlüssel aufgebraucht — SMS-Warnung.</strong> Wenn jeder Schlüssel in Ihrer Kette sein Nutzungslimit erreicht, schickt Helm Ihnen sofort eine SMS sowie einen Hinweis im Briefing.
+      <div class="setup-toggle-row">
+        <span>SMS-Warnung, wenn alle Schlüssel leer sind</span>
+        <button id="hmSmsAlertToggle" type="button" class="setup-toggle-btn" aria-pressed="true">SMS-Warnung: ein</button>
+      </div>
+      <label class="setup-lbl" for="hmSmsPhone" style="margin-top:12px;">Mobilnummer für SMS-Warnung (optional)</label>
+      <input id="hmSmsPhone" class="setup-input" type="tel" autocomplete="tel" placeholder="+49 170 0000000">
+      <div class="setup-sms-sample"><strong>Beispiel-SMS:</strong> &bdquo;Alle Helm-Mail-API-Schlüssel haben ihr Nutzungslimit erreicht — bitte einen Schlüssel ergänzen oder aufladen.&ldquo;</div>
+      <p class="setup-note" style="margin-top:8px;">Vorschau-Einstellung — wird gespeichert, sobald der verschlüsselte Schlüsseltresor live geht. Schlüssel werden nie im Browser gespeichert.</p>
+    </div>
+    <a id="hmBackupContinue" class="btn-primary setup-btn-full" href="../connect/">Weiter zu Schritt 5 &rarr;</a>
     <a id="hmSkipBackup" class="setup-skip-link" href="../connect/">Erstmal überspringen</a>
     <div class="setup-card">
       <strong>Wechseln per einer E-Mail.</strong> <span data-main-brain>Claude</span>-Kontingent fast aufgebraucht? Schreiben Sie Helm &bdquo;nutze jetzt <span data-backup-brain>Gemini</span> — mein Kontingent wird knapp&ldquo;, und Helm wechselt und bestätigt. Umgekehrt genauso.<br><br>
-      <strong>Automatische Reserve.</strong> Fällt Ihr Hauptschlüssel aus oder ist aufgebraucht, wechselt Helm selbstständig zur Reserve und meldet es im nächsten Briefing. Jederzeit abschaltbar.
+      <strong>Automatische Reserve.</strong> Fällt Ihr Hauptschlüssel aus oder ist aufgebraucht, geht Helm Ihre Reserve-Liste der Reihe nach durch und meldet es im nächsten Briefing. Jederzeit abschaltbar.
       <div class="setup-toggle-row">
-        <span>Automatischer Wechsel bei Ausfall</span>
+        <span>Automatischer Wechsel entlang der Reserve-Liste</span>
         <button id="hmAutoBackupToggle" type="button" class="setup-toggle-btn" aria-pressed="true">Automatische Reserve: ein</button>
       </div>
     </div>

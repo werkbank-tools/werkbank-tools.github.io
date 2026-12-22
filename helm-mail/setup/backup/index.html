@@ -47,23 +47,34 @@
       <a class="setup-back-link" href="../key/">&larr; Back to Step 3</a>
     </div>
     <div class="setup-bar" role="progressbar" aria-valuenow="4" aria-valuemin="1" aria-valuemax="8" aria-label="Step 4 of 8"><i style="width:50%"></i></div>
-    <h1>Want a <span class="accent">backup brain?</span></h1>
-    <p class="setup-lead">Optional, and most people do it. Two keys, one main and one backup, so a usage limit never silences your mail.</p>
+    <h1>Add your <span class="accent">backup keys.</span></h1>
+    <p class="setup-lead">Optional, and most people stack every key they have. Add as many backup API keys as you want in failover order, so a usage limit never silences your mail.</p>
     <div class="setup-card hot">
-      <strong data-main-brain>Claude</strong> — selected &middot; <strong>main</strong><br>
-      <span style="color:var(--text-dim)"><span data-backup-brain>Gemini</span> — optional &middot; would be the backup</span>
+      <strong data-main-brain>Claude</strong> — selected &middot; <strong>main</strong>
+      <div id="hmChainPreview" class="setup-chain-preview">Backup #1: Gemini</div>
     </div>
-    <label class="setup-lbl" for="hmBackupKey">Your <span data-backup-brain>Gemini</span> key</label>
-    <input id="hmBackupKey" class="setup-input" type="password" autocomplete="off" spellcheck="false" placeholder="AIza••••••••••••••••••••">
-    <button id="hmBackupKeyBtn" type="button" class="btn-primary setup-btn-full">Add <span data-backup-brain>Gemini</span> as backup</button>
+    <div id="hmBackupList" class="setup-backup-list" aria-live="polite"></div>
+    <button id="hmAddBackupBtn" type="button" class="btn-secondary setup-btn-full">+ Add another backup key</button>
+    <button id="hmBackupKeyBtn" type="button" class="btn-primary setup-btn-full">Check backup keys</button>
     <div id="hmBackupStatus" class="setup-status" role="status" aria-live="polite"></div>
-    <a class="btn-secondary setup-btn-full" href="../connect/">Continue to Step 5 &rarr;</a>
+    <div class="setup-card">
+      <strong>All API keys exhausted — SMS alert.</strong> If every key in your chain reaches its usage limit, Helm sends you a text message right away plus a digest notice, so you never miss a beat.
+      <div class="setup-toggle-row">
+        <span>Text / SMS alert when all keys run out</span>
+        <button id="hmSmsAlertToggle" type="button" class="setup-toggle-btn" aria-pressed="true">SMS alert: on</button>
+      </div>
+      <label class="setup-lbl" for="hmSmsPhone" style="margin-top:12px;">Mobile number for SMS alert (optional)</label>
+      <input id="hmSmsPhone" class="setup-input" type="tel" autocomplete="tel" placeholder="+1 (555) 010-0199">
+      <div class="setup-sms-sample"><strong>Example text:</strong> &ldquo;All Helm Mail API keys have reached their usage limit — add or top up a key to resume.&rdquo;</div>
+      <p class="setup-note" style="margin-top:8px;">Preview preference only — saved to your account once the encrypted key vault goes live. Keys are never stored in your browser.</p>
+    </div>
+    <a id="hmBackupContinue" class="btn-primary setup-btn-full" href="../connect/">Continue to Step 5 &rarr;</a>
     <a id="hmSkipBackup" class="setup-skip-link" href="../connect/">Skip for now</a>
     <div class="setup-card">
       <strong>Switching is one email.</strong> Low on <span data-main-brain>Claude</span> usage? Mail Helm &ldquo;use <span data-backup-brain>Gemini</span> now — I&rsquo;m low on usage&rdquo; and it switches and confirms. Same the other way.<br><br>
-      <strong>Auto-backup.</strong> If your main key fails or runs dry, Helm falls back to the backup on its own and tells you in the next digest. Turn it off anytime.
+      <strong>Auto-backup.</strong> If your main key fails or runs dry, Helm steps down your backup chain in order and tells you in the next digest. Turn it off anytime.
       <div class="setup-toggle-row">
-        <span>Automatic fallback on key failure</span>
+        <span>Automatic failover down your backup list</span>
         <button id="hmAutoBackupToggle" type="button" class="setup-toggle-btn" aria-pressed="true">Auto-backup: on</button>
       </div>
     </div>
