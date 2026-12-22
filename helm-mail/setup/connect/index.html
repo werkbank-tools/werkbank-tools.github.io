@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Helm Mail setup — Step 5 of 8: Connect your mail | Werkbank</title>
+<meta name="description" content="Forward your inbox or CC Helm on messages you want handled.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050608">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Helm Mail setup — Step 5 of 8: Connect your mail | Werkbank">
+<meta property="og:description" content="Forward your inbox or CC Helm on messages you want handled.">
+<meta property="og:image" content="https://werkbank-tools.github.io/helm-mail/assets/Helm-Champagne-Spokes.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png?v=2">
+<link rel="stylesheet" href="../../assets/helm-mail.css">
+<link rel="stylesheet" href="../../assets/helm-mail-setup.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="hm-header">
+  <div class="wrap hm-nav">
+    <a class="hm-brand" href="../../" aria-label="Helm Mail home">
+      <picture>
+        <source srcset="../../assets/Helm-Champagne-Spokes-128.webp" type="image/webp">
+        <img class="hm-brand-logo" src="../../assets/Helm-Champagne-Spokes-128.png" alt="Helm" width="32" height="32">
+      </picture>
+      <span class="hm-brand-text">
+        <span class="hm-brand-name">HELM MAIL</span>
+        <span class="hm-brand-sub">Werkbank &middot; SI Chief of Staff</span>
+      </span>
+    </a>
+    <div class="hm-header-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a class="lang-btn active" href="./" aria-current="page">EN</a>
+        <a class="lang-btn" href="../../de/setup/connect/">DE</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="setup-wrap">
+  <div class="setup-col">
+    <div class="setup-top-row">
+      <span class="eyebrow-pill" style="margin:0;">Setup &middot; Step 5 of 8</span>
+      <a class="setup-back-link" href="../backup/">&larr; Back to Step 4</a>
+    </div>
+    <div class="setup-bar" role="progressbar" aria-valuenow="5" aria-valuemin="1" aria-valuemax="8" aria-label="Step 5 of 8"><i style="width:63%"></i></div>
+    <h1>Connect <span class="accent">your mail.</span></h1>
+    <p class="setup-lead">Helm only reads what reaches it — never your whole inbox behind your back. Send your mail to Helm one of two ways. Most people forward.</p>
+    <div class="setup-card">
+      <ul class="setup-bl">
+        <li><strong>Forward your inbox.</strong> One setting in your mail app sends a copy of everything to Helm. Set it once, forget it.</li>
+        <li><strong>Or CC Helm.</strong> Add your Helm address to any mail you want handled. Nothing else reaches Helm.</li>
+      </ul>
+    </div>
+    <div class="setup-lbl">Your Helm address</div>
+    <div class="setup-field setup-field-ro">
+      <span>yourname@helm.cool</span>
+      <span class="setup-field-tag">Assigned on activation</span>
+    </div>
+    <button id="hmShowClicksBtn" type="button" class="btn-primary setup-btn-full" aria-expanded="false" aria-controls="hmClicksGuide">Show me the clicks for Gmail</button>
+    <div id="hmClicksGuide" class="setup-card" hidden>
+      <div class="setup-tabs" role="tablist" aria-label="Mail providers">
+        <button type="button" class="setup-tab active" role="tab" aria-selected="true" data-mail-tab="gmail">Gmail</button>
+        <button type="button" class="setup-tab" role="tab" aria-selected="false" data-mail-tab="outlook">Outlook</button>
+        <button type="button" class="setup-tab" role="tab" aria-selected="false" data-mail-tab="apple">Apple Mail</button>
+      </div>
+      <div class="setup-panel active" data-mail-panel="gmail">
+        <ol>
+          <li>Open Gmail &rarr; <strong>Settings (gear)</strong> &rarr; <strong>See all settings</strong>.</li>
+          <li>Click <strong>Forwarding and POP/IMAP</strong> &rarr; <strong>Add a forwarding address</strong>.</li>
+          <li>Enter your personal Helm address and confirm the verification email Helm forwards back to you.</li>
+          <li>Select <strong>Forward a copy of incoming mail</strong> and keep Gmail&rsquo;s copy in the inbox, then click <strong>Save Changes</strong>.</li>
+        </ol>
+      </div>
+      <div class="setup-panel" data-mail-panel="outlook">
+        <ol>
+          <li>Open Outlook &rarr; <strong>Settings (gear)</strong> &rarr; <strong>Mail</strong> &rarr; <strong>Forwarding</strong>.</li>
+          <li>Turn on <strong>Enable forwarding</strong> and enter your personal Helm address.</li>
+          <li>Check <strong>Keep a copy of forwarded messages</strong> and click <strong>Save</strong>.</li>
+        </ol>
+      </div>
+      <div class="setup-panel" data-mail-panel="apple">
+        <ol>
+          <li>Open <strong>icloud.com/mail</strong> &rarr; <strong>Settings (gear)</strong> &rarr; <strong>Mail Forwarding</strong>.</li>
+          <li>Check <strong>Forward my email to</strong> and enter your personal Helm address.</li>
+          <li>Leave <strong>Delete messages after forwarding</strong> unchecked so your inbox keeps every copy.</li>
+        </ol>
+      </div>
+      <div class="setup-brief-box">
+        <strong>Guided click-through brief:</strong> &ldquo;Help me add a forwarding address in my mail settings to my personal Helm Mail address, keep a copy in my own inbox, and do not send any email or change any other setting.&rdquo;
+      </div>
+    </div>
+    <a class="btn-secondary setup-btn-full" href="../routing/">Continue to Step 6 &rarr;</a>
+    <p class="setup-note">Outlook and Apple Mail are there too. Want it guided? A GPT with screen control can click through it with you — Helm hands you the exact brief to give it.</p>
+    <div class="setup-card"><strong>Proof, not promises:</strong> the moment your first forwarded mail lands, Helm says so. No test word, no connection — Helm tells you that too, and what to fix.</div>
+  </div>
+</main>
+
+<footer class="hm-footer">
+  <div class="wrap">
+    <div class="foot-bottom" style="margin-top:0;">
+      <p class="foot-note">WERKBANK STUDIO &middot; DE / US &middot; Maintainer: Ben Krempp.</p>
+      <div class="foot-links">
+        <a href="/startup-test-pages/us/legal.html">Legal</a>
+        <a href="/startup-test-pages/us/privacy-waitlist.html">Privacy</a>
+        <a href="/startup-test-pages/de/impressum.html">Impressum</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/helm-mail-setup.js"></script>
+<script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

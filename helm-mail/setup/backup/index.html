@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Helm Mail setup — Step 4 of 8: Backup brain | Werkbank</title>
+<meta name="description" content="Optionally add a second key as your backup brain with email switching and auto-backup.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050608">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Helm Mail setup — Step 4 of 8: Backup brain | Werkbank">
+<meta property="og:description" content="Optionally add a second key as your backup brain with email switching and auto-backup.">
+<meta property="og:image" content="https://werkbank-tools.github.io/helm-mail/assets/Helm-Champagne-Spokes.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png?v=2">
+<link rel="stylesheet" href="../../assets/helm-mail.css">
+<link rel="stylesheet" href="../../assets/helm-mail-setup.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="hm-header">
+  <div class="wrap hm-nav">
+    <a class="hm-brand" href="../../" aria-label="Helm Mail home">
+      <picture>
+        <source srcset="../../assets/Helm-Champagne-Spokes-128.webp" type="image/webp">
+        <img class="hm-brand-logo" src="../../assets/Helm-Champagne-Spokes-128.png" alt="Helm" width="32" height="32">
+      </picture>
+      <span class="hm-brand-text">
+        <span class="hm-brand-name">HELM MAIL</span>
+        <span class="hm-brand-sub">Werkbank &middot; SI Chief of Staff</span>
+      </span>
+    </a>
+    <div class="hm-header-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a class="lang-btn active" href="./" aria-current="page">EN</a>
+        <a class="lang-btn" href="../../de/setup/backup/">DE</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="setup-wrap">
+  <div class="setup-col">
+    <div class="setup-top-row">
+      <span class="eyebrow-pill" style="margin:0;">Setup &middot; Step 4 of 8</span>
+      <a class="setup-back-link" href="../key/">&larr; Back to Step 3</a>
+    </div>
+    <div class="setup-bar" role="progressbar" aria-valuenow="4" aria-valuemin="1" aria-valuemax="8" aria-label="Step 4 of 8"><i style="width:50%"></i></div>
+    <h1>Want a <span class="accent">backup brain?</span></h1>
+    <p class="setup-lead">Optional, and most people do it. Two keys, one main and one backup, so a usage limit never silences your mail.</p>
+    <div class="setup-card hot">
+      <strong data-main-brain>Claude</strong> — selected &middot; <strong>main</strong><br>
+      <span style="color:var(--text-dim)"><span data-backup-brain>Gemini</span> — optional &middot; would be the backup</span>
+    </div>
+    <label class="setup-lbl" for="hmBackupKey">Your <span data-backup-brain>Gemini</span> key</label>
+    <input id="hmBackupKey" class="setup-input" type="password" autocomplete="off" spellcheck="false" placeholder="AIza••••••••••••••••••••">
+    <button id="hmBackupKeyBtn" type="button" class="btn-primary setup-btn-full">Add <span data-backup-brain>Gemini</span> as backup</button>
+    <div id="hmBackupStatus" class="setup-status" role="status" aria-live="polite"></div>
+    <a class="btn-secondary setup-btn-full" href="../connect/">Continue to Step 5 &rarr;</a>
+    <a id="hmSkipBackup" class="setup-skip-link" href="../connect/">Skip for now</a>
+    <div class="setup-card">
+      <strong>Switching is one email.</strong> Low on <span data-main-brain>Claude</span> usage? Mail Helm &ldquo;use <span data-backup-brain>Gemini</span> now — I&rsquo;m low on usage&rdquo; and it switches and confirms. Same the other way.<br><br>
+      <strong>Auto-backup.</strong> If your main key fails or runs dry, Helm falls back to the backup on its own and tells you in the next digest. Turn it off anytime.
+      <div class="setup-toggle-row">
+        <span>Automatic fallback on key failure</span>
+        <button id="hmAutoBackupToggle" type="button" class="setup-toggle-btn" aria-pressed="true">Auto-backup: on</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="hm-footer">
+  <div class="wrap">
+    <div class="foot-bottom" style="margin-top:0;">
+      <p class="foot-note">WERKBANK STUDIO &middot; DE / US &middot; Maintainer: Ben Krempp.</p>
+      <div class="foot-links">
+        <a href="/startup-test-pages/us/legal.html">Legal</a>
+        <a href="/startup-test-pages/us/privacy-waitlist.html">Privacy</a>
+        <a href="/startup-test-pages/de/impressum.html">Impressum</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/helm-mail-setup.js"></script>
+<script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

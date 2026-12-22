@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Helm Mail Einrichtung — Schritt 5 von 8: Post verbinden | Werkbank</title>
+<meta name="description" content="Leiten Sie Ihr Postfach weiter oder setzen Sie Helm ins CC bei Nachrichten, die erledigt werden sollen.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050608">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Helm Mail Einrichtung — Schritt 5 von 8: Post verbinden | Werkbank">
+<meta property="og:description" content="Leiten Sie Ihr Postfach weiter oder setzen Sie Helm ins CC bei Nachrichten, die erledigt werden sollen.">
+<meta property="og:image" content="https://werkbank-tools.github.io/helm-mail/assets/Helm-Champagne-Spokes.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png?v=2">
+<link rel="stylesheet" href="../../../assets/helm-mail.css">
+<link rel="stylesheet" href="../../../assets/helm-mail-setup.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+
+<header class="hm-header">
+  <div class="wrap hm-nav">
+    <a class="hm-brand" href="../../" aria-label="Helm Mail Startseite">
+      <picture>
+        <source srcset="../../../assets/Helm-Champagne-Spokes-128.webp" type="image/webp">
+        <img class="hm-brand-logo" src="../../../assets/Helm-Champagne-Spokes-128.png" alt="Helm" width="32" height="32">
+      </picture>
+      <span class="hm-brand-text">
+        <span class="hm-brand-name">HELM MAIL</span>
+        <span class="hm-brand-sub">Werkbank &middot; KI-Stabschef</span>
+      </span>
+    </a>
+    <div class="hm-header-right">
+      <div class="lang-switch" role="group" aria-label="Sprache">
+        <a class="lang-btn" href="../../../setup/connect/">EN</a>
+        <a class="lang-btn active" href="./" aria-current="page">DE</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="setup-wrap">
+  <div class="setup-col">
+    <div class="setup-top-row">
+      <span class="eyebrow-pill" style="margin:0;">Einrichtung &middot; Schritt 5 von 8</span>
+      <a class="setup-back-link" href="../backup/">&larr; Zurück zu Schritt 4</a>
+    </div>
+    <div class="setup-bar" role="progressbar" aria-valuenow="5" aria-valuemin="1" aria-valuemax="8" aria-label="Schritt 5 von 8"><i style="width:63%"></i></div>
+    <h1>Verbinden Sie <span class="accent">Ihre Post.</span></h1>
+    <p class="setup-lead">Helm liest nur, was bei ihm ankommt — niemals heimlich Ihr gesamtes Postfach. Sie leiten Ihre Post auf einem von zwei Wegen an Helm weiter. Die meisten nutzen Weiterleitung.</p>
+    <div class="setup-card">
+      <ul class="setup-bl">
+        <li><strong>Postfach weiterleiten.</strong> Eine Einstellung in Ihrem E-Mail-Programm schickt eine Kopie von allem an Helm. Einmal eingerichtet, fertig.</li>
+        <li><strong>Oder Helm ins CC setzen.</strong> Fügen Sie Ihre Helm-Adresse bei jeder Mail hinzu, die erledigt werden soll. Nichts anderes erreicht Helm.</li>
+      </ul>
+    </div>
+    <div class="setup-lbl">Ihre Helm-Adresse</div>
+    <div class="setup-field setup-field-ro">
+      <span>ihrname@helm.cool</span>
+      <span class="setup-field-tag">Bei Aktivierung zugewiesen</span>
+    </div>
+    <button id="hmShowClicksBtn" type="button" class="btn-primary setup-btn-full" aria-expanded="false" aria-controls="hmClicksGuide">Klick-Anleitung für Gmail zeigen</button>
+    <div id="hmClicksGuide" class="setup-card" hidden>
+      <div class="setup-tabs" role="tablist" aria-label="E-Mail-Anbieter">
+        <button type="button" class="setup-tab active" role="tab" aria-selected="true" data-mail-tab="gmail">Gmail</button>
+        <button type="button" class="setup-tab" role="tab" aria-selected="false" data-mail-tab="outlook">Outlook</button>
+        <button type="button" class="setup-tab" role="tab" aria-selected="false" data-mail-tab="apple">Apple Mail</button>
+      </div>
+      <div class="setup-panel active" data-mail-panel="gmail">
+        <ol>
+          <li>Öffnen Sie Gmail &rarr; <strong>Einstellungen (Zahnrad)</strong> &rarr; <strong>Alle Einstellungen aufrufen</strong>.</li>
+          <li>Klicken Sie auf <strong>Weiterleitung und POP/IMAP</strong> &rarr; <strong>Weiterleitungsadresse hinzufügen</strong>.</li>
+          <li>Tragen Sie Ihre persönliche Helm-Adresse ein und bestätigen Sie die Bestätigungsmail, die Helm an Sie zurückleitet.</li>
+          <li>Wählen Sie <strong>Kopie eingehender E-Mails weiterleiten</strong>, behalten Sie eine Kopie im Posteingang und klicken Sie auf <strong>Änderungen speichern</strong>.</li>
+        </ol>
+      </div>
+      <div class="setup-panel" data-mail-panel="outlook">
+        <ol>
+          <li>Öffnen Sie Outlook &rarr; <strong>Einstellungen (Zahnrad)</strong> &rarr; <strong>E-Mail</strong> &rarr; <strong>Weiterleitung</strong>.</li>
+          <li>Aktivieren Sie <strong>Weiterleitung aktivieren</strong> und tragen Sie Ihre persönliche Helm-Adresse ein.</li>
+          <li>Setzen Sie das Häkchen bei <strong>Kopie der weitergeleiteten Nachrichten behalten</strong> und klicken Sie auf <strong>Speichern</strong>.</li>
+        </ol>
+      </div>
+      <div class="setup-panel" data-mail-panel="apple">
+        <ol>
+          <li>Öffnen Sie <strong>icloud.com/mail</strong> &rarr; <strong>Einstellungen (Zahnrad)</strong> &rarr; <strong>E-Mail-Weiterleitung</strong>.</li>
+          <li>Aktivieren Sie <strong>Meine E-Mails weiterleiten an</strong> und tragen Sie Ihre persönliche Helm-Adresse ein.</li>
+          <li>Lassen Sie <strong>Nachrichten nach dem Weiterleiten löschen</strong> deaktiviert, damit alle Kopien in Ihrem Postfach bleiben.</li>
+        </ol>
+      </div>
+      <div class="setup-brief-box">
+        <strong>Briefing für geführte Klicks:</strong> &bdquo;Hilf mir, in meinen E-Mail-Einstellungen eine Weiterleitung an meine persönliche Helm-Mail-Adresse einzurichten, eine Kopie in meinem Postfach zu behalten und sonst keine E-Mail zu senden oder andere Einstellungen zu ändern.&ldquo;
+      </div>
+    </div>
+    <a class="btn-secondary setup-btn-full" href="../routing/">Weiter zu Schritt 6 &rarr;</a>
+    <p class="setup-note">Outlook und Apple Mail sind ebenfalls dabei. Lieber geführt? Ein GPT mit Bildschirmsteuerung kann die Klicks mit Ihnen durchgehen — Helm gibt Ihnen dafür das genaue Briefing.</p>
+    <div class="setup-card"><strong>Beweis statt Versprechen:</strong> Sobald Ihre erste weitergeleitete Mail ankommt, meldet Helm es. Kommt nichts an, gibt es keine Verbindung — auch das sagt Helm Ihnen, samt dem Schritt zur Lösung.</div>
+  </div>
+</main>
+
+<footer class="hm-footer">
+  <div class="wrap">
+    <div class="foot-bottom" style="margin-top:0;">
+      <p class="foot-note">WERKBANK STUDIO &middot; DE / US &middot; Verantwortlich: Ben Krempp.</p>
+      <div class="foot-links">
+        <a href="/startup-test-pages/de/impressum.html">Impressum</a>
+        <a href="/startup-test-pages/de/datenschutz.html">Datenschutz</a>
+        <a href="/startup-test-pages/us/legal.html">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../../../assets/helm-mail-setup.js"></script>
+<script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
