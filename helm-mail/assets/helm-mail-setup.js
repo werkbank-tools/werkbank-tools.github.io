@@ -1,6 +1,69 @@
 (function () {
   var STORAGE_KEY = 'hm_setup_prefs_v2';
 
+  var API_BASE = 'https://api.helm.cool';
+  var TOKEN_KEY = 'hm_setup_session_token';
+
+  function initSetupToken() {
+    try {
+      var params = new URLSearchParams(window.location.search || '');
+      var urlTok = (params.get('token') || '').trim();
+      if (urlTok) {
+        sessionStorage.setItem(TOKEN_KEY, urlTok);
+        params.delete('token');
+        var cleanSearch = params.toString();
+        var cleanUrl = window.location.pathname + (cleanSearch ? '?' + cleanSearch : '') + window.location.hash;
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, cleanUrl);
+        }
+        return urlTok;
+      }
+      return (sessionStorage.getItem(TOKEN_KEY) || '').trim();
+    } catch (e) {
+      return '';
+    }
+  }
+
+  var setupToken = initSetupToken();
+
+  function callVaultApi(method, path, bodyObj) {
+    if (!setupToken || typeof fetch !== 'function') {
+      return Promise.reject(new Error('no_live_session'));
+    }
+    var opts = {
+      method: method,
+      headers: {
+        'Authorization': 'Bearer ' + setupToken
+      }
+    };
+    if (bodyObj !== undefined) {
+      opts.headers['Content-Type'] = 'application/json';
+      opts.body = JSON.stringify(bodyObj);
+    }
+    return fetch(API_BASE + path, opts).then(function (resp) {
+      return resp.json().then(function (data) {
+        return { status: resp.status, ok: resp.ok, data: data };
+      });
+    });
+  }
+
+  // Hydrate non-sensitive preferences from /api/keys/status when a live setup session exists
+  if (setupToken) {
+    callVaultApi('GET', '/api/keys/status').then(function (res) {
+      if (res.ok && res.data && res.data.ok) {
+        var patch = {
+          autoBackup: !!res.data.auto_backup,
+          smsAlertOn: !!res.data.sms_alert_enabled
+        };
+        if (res.data.main_provider === 'claude' || res.data.main_provider === 'gemini') {
+          patch.mainBrain = res.data.main_provider;
+        }
+        savePrefs(patch);
+      }
+    }).catch(function () {});
+  }
+
+
   function loadPrefs() {
     try {
       var raw = sessionStorage.getItem(STORAGE_KEY);
@@ -83,6 +146,44 @@
           : 'Paste your ' + mainName + ' key first — or click Continue below to preview the rest of setup.';
         return;
       }
+      mainKeyInput.value = '';
+      if (setupToken) {
+        keyStatus.textContent = lang === 'de'
+          ? 'Prüfe Ihren ' + mainName + '-Schlüssel über den verschlüsselten Tresor …'
+          : 'Testing your ' + mainName + ' key via the encrypted vault…';
+        callVaultApi('POST', '/api/keys/test', { provider: prefs.mainBrain, api_key: val })
+          .then(function (res) {
+            if (res.ok && res.data && res.data.ok) {
+              return callVaultApi('POST', '/api/keys/save', {
+                keys: [{ provider: prefs.mainBrain, api_key: val, label: 'Main', last_test_ok: true }],
+                preferred_main_provider: prefs.mainBrain
+              }).then(function () {
+                keyStatus.classList.remove('is-warn');
+                keyStatus.textContent = lang === 'de'
+                  ? mainName + '-Schlüssel geprüft und verschlüsselt im Tresor gespeichert (' + (res.data.mask || '••••') + ').'
+                  : mainName + ' key verified and saved encrypted in your vault (' + (res.data.mask || '••••') + ').';
+              });
+            }
+            keyStatus.classList.add('is-warn');
+            keyStatus.textContent = (res.data && res.data.detail) || (lang === 'de'
+              ? 'Schlüsselprüfung fehlgeschlagen — bitte prüfen Sie den Schlüssel.'
+              : 'Key check failed — please double-check this key.');
+          })
+          .catch(function () {
+            if (val.indexOf(prefix) === 0 && val.length >= 16) {
+              keyStatus.classList.remove('is-warn');
+              keyStatus.textContent = lang === 'de'
+                ? 'Format passt zu ' + mainName + '. Der Cloud-Tresor ist noch nicht erreichbar — Ihr Schlüssel wurde im Browser nicht gespeichert.'
+                : 'Format looks right for ' + mainName + '. Cloud vault is not reachable yet — your key was not saved in your browser.';
+            } else {
+              keyStatus.classList.add('is-warn');
+              keyStatus.textContent = lang === 'de'
+                ? 'Hinweis: ' + mainName + '-Schlüssel beginnen normalerweise mit „' + prefix + '“. Kein Schlüssel wurde im Browser gespeichert.'
+                : 'Note: ' + mainName + ' keys usually start with "' + prefix + '". No key was saved in your browser.';
+            }
+          });
+        return;
+      }
       if (val.indexOf(prefix) === 0 && val.length >= 16) {
         keyStatus.textContent = lang === 'de'
           ? 'Format passt zu ' + mainName + '. Der verschlüsselte Schlüsseltresor und der Live-Testaufruf gehen in Kürze online — Ihr Schlüssel wurde von dieser Seite weder gesendet noch gespeichert.'
@@ -93,7 +194,6 @@
           ? 'Hinweis: ' + mainName + '-Schlüssel beginnen normalerweise mit „' + prefix + '“. Ihr Schlüssel wurde weder gesendet noch gespeichert. Sie können den Ablauf unten trotzdem weitergehen.'
           : 'Note: ' + mainName + ' keys usually start with "' + prefix + '". Your key was not sent or saved. You can still continue through the setup steps below.';
       }
-      mainKeyInput.value = '';
     });
   }
 
@@ -209,17 +309,50 @@
         var inputs = backupListEl.querySelectorAll('[data-backup-key-input]');
         var checked = 0;
         var formatNotes = [];
+        var liveKeys = [];
         inputs.forEach(function (inp, idx) {
           var val = (inp.value || '').trim();
           if (!val) return;
           checked++;
           var prov = rows[idx] || 'gemini';
           var prefix = keyHint(prov);
+          liveKeys.push({ provider: prov, api_key: val, label: 'Backup #' + (idx + 1) });
           if (val.indexOf(prefix) !== 0 || val.length < 16) {
             formatNotes.push((lang === 'de' ? 'Reserve #' : 'Backup #') + (idx + 1) + ' (' + brainLabel(prov) + ': ' + prefix + '...)');
           }
           inp.value = '';
         });
+        if (setupToken && liveKeys.length > 0) {
+          var curPrefs = loadPrefs();
+          backupStatus.className = 'setup-status is-visible';
+          backupStatus.textContent = lang === 'de'
+            ? 'Speichere ' + liveKeys.length + ' Reserve-Schlüssel verschlüsselt im Tresor …'
+            : 'Saving ' + liveKeys.length + ' backup key(s) into your encrypted vault…';
+          callVaultApi('POST', '/api/keys/save', {
+            keys: liveKeys,
+            auto_backup: !!curPrefs.autoBackup,
+            sms_alert_enabled: !!curPrefs.smsAlertOn,
+            sms_phone: curPrefs.smsPhone || ''
+          }).then(function (res) {
+            if (res.ok && res.data && res.data.ok) {
+              backupStatus.classList.remove('is-warn');
+              backupStatus.textContent = lang === 'de'
+                ? liveKeys.length + ' Reserve-Schlüssel verschlüsselt gespeichert. Automatische Reserve und SMS-Einstellung aktiv.'
+                : liveKeys.length + ' backup key(s) saved encrypted in your vault. Auto-backup and SMS alert settings updated.';
+            } else {
+              backupStatus.classList.add('is-warn');
+              backupStatus.textContent = (res.data && res.data.error) || (lang === 'de'
+                ? 'Speichern im Tresor fehlgeschlagen — bitte später erneut versuchen.'
+                : 'Vault save failed — please try again shortly.');
+            }
+          }).catch(function () {
+            backupStatus.classList.remove('is-warn');
+            backupStatus.textContent = lang === 'de'
+              ? checked + ' Reserve-Schlüssel geprüft. Der Cloud-Tresor ist noch nicht erreichbar — keine Schlüssel im Browser gespeichert.'
+              : checked + ' backup key(s) checked. Cloud vault is not reachable yet — no keys were saved in your browser.';
+          });
+          return;
+        }
         backupStatus.className = 'setup-status is-visible';
         if (checked === 0) {
           backupStatus.classList.add('is-warn');
