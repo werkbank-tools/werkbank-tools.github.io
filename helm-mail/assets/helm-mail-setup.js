@@ -155,13 +155,21 @@
           .then(function (res) {
             if (res.ok && res.data && res.data.ok) {
               return callVaultApi('POST', '/api/keys/save', {
+                scope: 'primary',
                 keys: [{ provider: prefs.mainBrain, api_key: val, label: 'Main', last_test_ok: true }],
                 preferred_main_provider: prefs.mainBrain
-              }).then(function () {
-                keyStatus.classList.remove('is-warn');
-                keyStatus.textContent = lang === 'de'
-                  ? mainName + '-Schlüssel geprüft und verschlüsselt im Tresor gespeichert (' + (res.data.mask || '••••') + ').'
-                  : mainName + ' key verified and saved encrypted in your vault (' + (res.data.mask || '••••') + ').';
+              }).then(function (saveRes) {
+                if (saveRes.ok && saveRes.data && saveRes.data.ok) {
+                  keyStatus.classList.remove('is-warn');
+                  keyStatus.textContent = lang === 'de'
+                    ? mainName + '-Schlüssel geprüft und verschlüsselt im Tresor gespeichert (' + (res.data.mask || '••••') + ').'
+                    : mainName + ' key verified and saved encrypted in your vault (' + (res.data.mask || '••••') + ').';
+                } else {
+                  keyStatus.classList.add('is-warn');
+                  keyStatus.textContent = (saveRes.data && (saveRes.data.detail || saveRes.data.error)) || (lang === 'de'
+                    ? 'Schlüssel geprüft, aber das Speichern im Tresor ist fehlgeschlagen — bitte öffnen Sie Ihren persönlichen Einrichtungslink aus der Willkommens-E-Mail und versuchen Sie es erneut.'
+                    : 'Key verified, but saving to your vault failed — please open the personal setup link from your welcome email and try again.');
+                }
               });
             }
             keyStatus.classList.add('is-warn');
@@ -186,8 +194,8 @@
       }
       if (val.indexOf(prefix) === 0 && val.length >= 16) {
         keyStatus.textContent = lang === 'de'
-          ? 'Format passt zu ' + mainName + '. Der verschlüsselte Schlüsseltresor und der Live-Testaufruf gehen in Kürze online — Ihr Schlüssel wurde von dieser Seite weder gesendet noch gespeichert.'
-          : 'Format looks right for ' + mainName + '. Encrypted vault storage and the live test call are coming online shortly — your key was not sent or saved by this browser page.';
+          ? 'Format passt zu ' + mainName + '. Um Ihren Schlüssel verschlüsselt in Ihrem KI-Tresor zu speichern, öffnen Sie bitte Ihren persönlichen Einrichtungslink aus der Willkommens-E-Mail. Dieser Schlüssel wurde hier nicht gespeichert.'
+          : 'Format looks right for ' + mainName + '. To save your key encrypted in your SI vault, open the personal setup link from your welcome email. Nothing was saved from this preview page.';
       } else {
         keyStatus.classList.add('is-warn');
         keyStatus.textContent = lang === 'de'
@@ -328,12 +336,17 @@
           backupStatus.textContent = lang === 'de'
             ? 'Speichere ' + liveKeys.length + ' Reserve-Schlüssel verschlüsselt im Tresor …'
             : 'Saving ' + liveKeys.length + ' backup key(s) into your encrypted vault…';
-          callVaultApi('POST', '/api/keys/save', {
+          var backupPayload = {
+            scope: 'backups',
             keys: liveKeys,
             auto_backup: !!curPrefs.autoBackup,
-            sms_alert_enabled: !!curPrefs.smsAlertOn,
-            sms_phone: curPrefs.smsPhone || ''
-          }).then(function (res) {
+            sms_alert_enabled: !!curPrefs.smsAlertOn
+          };
+          var trimmedPhone = (curPrefs.smsPhone || '').trim();
+          if (trimmedPhone) {
+            backupPayload.sms_phone = trimmedPhone;
+          }
+          callVaultApi('POST', '/api/keys/save', backupPayload).then(function (res) {
             if (res.ok && res.data && res.data.ok) {
               backupStatus.classList.remove('is-warn');
               backupStatus.textContent = lang === 'de'
@@ -363,8 +376,8 @@
         }
         if (formatNotes.length === 0) {
           backupStatus.textContent = lang === 'de'
-            ? checked + ' Reserve-Schlüssel geprüft (Format passt). Der verschlüsselte Schlüsseltresor geht in Kürze online — Ihre Schlüssel wurden weder gesendet noch gespeichert.'
-            : checked + ' backup key(s) checked (format looks right). Encrypted vault storage is coming online shortly — your keys were not sent or saved.';
+            ? checked + ' Reserve-Schlüssel geprüft (Format passt). Um diese verschlüsselt in Ihrem KI-Tresor zu speichern, öffnen Sie bitte Ihren persönlichen Einrichtungslink aus der Willkommens-E-Mail. Hier wurde nichts gespeichert.'
+            : checked + ' backup key(s) checked (format looks right). To save them encrypted in your SI vault, open the personal setup link from your welcome email. Nothing was saved from this preview page.';
         } else {
           backupStatus.classList.add('is-warn');
           backupStatus.textContent = lang === 'de'
@@ -418,9 +431,32 @@
       renderSmsToggle();
     });
   }
-  if (step4Continue && smsPhoneInput) {
-    step4Continue.addEventListener('click', function () {
-      savePrefs({ smsPhone: (smsPhoneInput.value || '').trim() });
+  if (step4Continue) {
+    step4Continue.addEventListener('click', function (ev) {
+      var phoneVal = smsPhoneInput ? (smsPhoneInput.value || '').trim() : (loadPrefs().smsPhone || '').trim();
+      savePrefs({ smsPhone: phoneVal });
+      if (setupToken) {
+        var curPrefs = loadPrefs();
+        var settingsPayload = {
+          scope: 'settings',
+          auto_backup: !!curPrefs.autoBackup,
+          sms_alert_enabled: !!curPrefs.smsAlertOn
+        };
+        if (phoneVal) {
+          settingsPayload.sms_phone = phoneVal;
+        }
+        var targetHref = step4Continue.getAttribute('href');
+        if (targetHref) {
+          ev.preventDefault();
+          callVaultApi('POST', '/api/keys/save', settingsPayload)
+            .catch(function () {})
+            .finally(function () {
+              window.location.href = targetHref;
+            });
+        } else {
+          callVaultApi('POST', '/api/keys/save', settingsPayload).catch(function () {});
+        }
+      }
     });
   }
 
