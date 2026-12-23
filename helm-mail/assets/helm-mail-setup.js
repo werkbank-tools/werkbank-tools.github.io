@@ -823,6 +823,9 @@
           doneH1.innerHTML = lang === 'de'
             ? 'Sie sind <span class="accent">eingerichtet.</span>'
             : 'You&rsquo;re <span class="accent">set up.</span>';
+          document.title = lang === 'de'
+            ? 'Helm Mail Einrichtung — Schritt 8 von 8: Eingerichtet | Werkbank'
+            : 'Helm Mail setup — Step 8 of 8: You\'re set up | Werkbank';
         }
       }
       if (doneLead && (kst || sst)) {
