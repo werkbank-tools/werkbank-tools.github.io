@@ -18,7 +18,7 @@
       if (new URL(url).origin !== 'https://checkout.stripe.com') throw Error();
       location.assign(url);
     } catch {
-      if (window.confirm('Der Gründungspreis bleibt bei 10,00 € im Monat. Die ersten 14 Tage sind kostenlos. Bitte wählen Sie bei Stripe EUR und prüfen Sie vor dem Start, dass 10,00 € pro Monat angezeigt werden. Weiter zu Stripe?')) location.assign(payment);
+      if (window.confirm('Der Gründungspreis bleibt bei 10,00 € im Monat. Die ersten 14 Tage sind kostenlos. Weiter zu Stripe?')) location.assign(payment);
     } finally {
       link.removeAttribute('aria-busy');
       busy = false;
