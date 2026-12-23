@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ihr Helm | Helm Mail</title>
+<meta name="description" content="Ihre Helm-Mail-Startseite: Berichte, wartende Entwürfe, Postfächer und Schlüssel auf einen Blick — und der Weg zu Hilfe, Mein Konto und Freigaben.">
+<link rel="stylesheet" href="../../assets/helm-mail.css">
+<link rel="stylesheet" href="../../assets/helm-mail-setup.css">
+</head>
+<body>
+
+<header class="hm-header">
+  <div class="wrap hm-nav">
+    <a class="hm-brand" href="../../" aria-label="Helm Mail Startseite">
+      <picture>
+        <source srcset="../../assets/Helm-Champagne-Spokes-128.webp" type="image/webp">
+        <img class="hm-brand-logo" src="../../assets/Helm-Champagne-Spokes-128.png" alt="Helm" width="32" height="32">
+      </picture>
+      <span class="hm-brand-text">
+        <span class="hm-brand-name">HELM MAIL</span>
+        <span class="hm-brand-sub">Werkbank &middot; KI-Stabschef</span>
+      </span>
+    </a>
+    <div class="hm-header-right">
+      <div class="lang-switch" role="group" aria-label="Sprache">
+        <a class="lang-btn" href="../../home/">EN</a>
+        <a class="lang-btn active" href="./" aria-current="page">DE</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="setup-wrap">
+  <div class="setup-col">
+    <h1>Ihr <span class="accent">Helm.</span></h1>
+    <p class="setup-lead">Alles auf einen Blick — dasselbe Bild, das Helm Ihnen in einer Status-E-Mail gibt, auf einer Seite, die immer aktuell ist.</p>
+
+    <div class="setup-card" id="hmNoToken">
+      <div class="t t-champagne">Öffnen Sie diese Seite über Ihren persönlichen Link</div>
+      <p style="margin:8px 0 0;">Diese Seite zeigt Ihren eigenen Helm-Mail-Stand. Sie öffnen sie über den persönlichen Link in Ihrer Willkommens-E-Mail — denselben Link wie bei der Einrichtung. Ohne ihn weiß Helm nicht, welches Konto es zeigen soll, und zeigt von niemandem etwas.</p>
+      <p style="margin:8px 0 0;">Von hier aus, sobald Sie drin sind: <a href="../hilfe/">Hilfe</a> &middot; <a href="../konto/">Mein Konto</a> &middot; <a href="../freigaben/">Freigaben</a></p>
+    </div>
+
+    <div id="hmHome" hidden>
+      <div class="setup-card">
+        <div class="t t-champagne">Auf einen Blick</div>
+        <div id="hmGlance" style="margin-top:6px;">Ihr Helm lädt&hellip;</div>
+      </div>
+
+      <div class="setup-card" id="hmSetupCard" hidden>
+        <div class="t t-champagne">Schließen Sie Ihre Einrichtung ab</div>
+        <p style="margin:8px 0 0;">Ihre Einrichtung ist noch nicht abgeschlossen. Machen Sie dort weiter, wo Sie aufgehört haben — Helm hat sich Ihre Stelle gemerkt.</p>
+        <p style="margin:10px 0 0;"><a class="btn-primary" href="../setup/">Einrichtung fortsetzen</a></p>
+      </div>
+
+      <div class="setup-card">
+        <div class="t t-champagne">Freigaben</div>
+        <p style="margin:8px 0 0;" id="hmApprovalsLine">Entwürfe, die auf Ihr Ja warten.</p>
+        <p style="margin:10px 0 0;"><a class="btn-primary" href="../freigaben/">Freigaben öffnen</a></p>
+      </div>
+
+      <div class="setup-card">
+        <div class="t t-champagne">Mein Konto</div>
+        <p style="margin:8px 0 0;">Postfächer, Weiterleitung, Schlüssel, Sprache, Berichtszeiten und Ihr Abonnement.</p>
+        <p style="margin:10px 0 0;"><a class="btn-secondary" href="../konto/">Mein Konto öffnen</a></p>
+      </div>
+
+      <div class="setup-card">
+        <div class="t t-champagne">Hilfe</div>
+        <p style="margin:8px 0 0;">Post kommt nicht an, ein Schlüssel geht nicht mehr, ein Bericht blieb aus — die Lösungen, direkt auf der Seite.</p>
+        <p style="margin:10px 0 0;"><a class="btn-secondary" href="../hilfe/">Hilfe öffnen</a></p>
+      </div>
+
+      <p class="setup-note">Ihre Bibliothek: <a href="../library-builder/">Bibliothek-Builder</a> &middot; Helm Mail von Werkbank &middot; Lächerlich systematisiert, damit Sie es nicht sein müssen.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="hm-footer">
+  <div class="wrap">
+    <div class="foot-bottom" style="margin-top:0;">
+      <p class="foot-note">WERKBANK STUDIO &middot; DE / US &middot; Verantwortlich: Ben Krempp.</p>
+      <div class="foot-links">
+        <a href="/helm-mail/de/start/">Ihr Helm</a>
+        <a href="/helm-mail/de/hilfe/">Hilfe</a>
+        <a href="/helm-mail/de/konto/">Mein Konto</a>
+        <a href="/helm-mail/de/freigaben/">Freigaben</a>
+        <a href="/helm-mail/de/impressum/">Impressum</a>
+        <a href="/helm-mail/de/datenschutz/">Datenschutz</a>
+        <a href="/helm-mail/legal/">Legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var API = 'https://api.helm.cool';
+  var qs = new URLSearchParams(location.search);
+  var tok = qs.get('token') || '';
+  if (tok) {
+    try { sessionStorage.setItem('hm_setup_session_token', tok); } catch (e) {}
+    try { history.replaceState({}, '', location.pathname); } catch (e) {}
+  } else {
+    try { tok = sessionStorage.getItem('hm_setup_session_token') || ''; } catch (e) {}
+  }
+  if (!tok) return;
+  document.getElementById('hmNoToken').hidden = true;
+  document.getElementById('hmHome').hidden = false;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  fetch(API + '/api/my/summary', { headers: { 'Authorization': 'Bearer ' + tok } })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var g = document.getElementById('hmGlance');
+      if (!d || !d.ok) { g.textContent = 'Helm konnte Ihren Stand gerade nicht laden. Ihre Berichte sind davon nicht betroffen — versuchen Sie es gleich noch einmal.'; return; }
+      var lines = [];
+      lines.push('Ihre Helm-Adresse: <strong>' + esc(d.helm_address || '—') + '</strong>');
+      lines.push('Berichte: Morgenbericht ' + esc(d.morning_brief_time || '07:00') + ' &middot; Abendbericht ' + esc(d.evening_brief_time || '21:00'));
+      var conn = d.connected_inboxes || [];
+      lines.push('Verbundenes Postfach: ' + (conn.length ? conn.map(esc).join(', ') : 'noch keines'));
+      if ((d.pending_inboxes || []).length) lines.push('Wartet noch auf Bestätigung: ' + d.pending_inboxes.map(esc).join(', ') + ' — siehe <a href="../hilfe/">Hilfe</a>');
+      lines.push(d.main_key_ok ? 'KI-Schlüssel: geprüft und funktionsfähig.' : (d.key_saved ? 'KI-Schlüssel: gespeichert, aber der letzte Test ging nicht durch — beheben Sie es in der <a href="../hilfe/">Hilfe</a>.' : 'KI-Schlüssel: noch nicht verbunden.'));
+      lines.push('Entwürfe, die auf Ihr Ja warten: <strong>' + (d.drafts_waiting || 0) + '</strong>');
+      g.innerHTML = lines.join('<br>');
+      document.getElementById('hmApprovalsLine').textContent = d.drafts_waiting ? (d.drafts_waiting + (d.drafts_waiting === 1 ? ' Entwurf wartet' : ' Entwürfe warten') + ' auf Ihr Ja.') : 'Gerade wartet nichts. Neue Entwürfe erscheinen hier, sobald Helm einen schreibt.';
+      if (!d.setup_complete) document.getElementById('hmSetupCard').hidden = false;
+    })
+    .catch(function () {
+      document.getElementById('hmGlance').textContent = 'Helm konnte Ihren Stand gerade nicht laden. Ihre Berichte sind davon nicht betroffen — versuchen Sie es gleich noch einmal.';
+    });
+})();
+</script>
+<script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

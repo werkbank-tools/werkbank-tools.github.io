@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Helm | Helm Mail</title>
+<meta name="description" content="Your Helm Mail home: briefs, waiting drafts, inboxes and keys at a glance — and the way to Help, My account and Approvals.">
+<link rel="stylesheet" href="../assets/helm-mail.css">
+<link rel="stylesheet" href="../assets/helm-mail-setup.css">
+</head>
+<body>
+
+<header class="hm-header">
+  <div class="wrap hm-nav">
+    <a class="hm-brand" href="../" aria-label="Helm Mail home">
+      <picture>
+        <source srcset="../assets/Helm-Champagne-Spokes-128.webp" type="image/webp">
+        <img class="hm-brand-logo" src="../assets/Helm-Champagne-Spokes-128.png" alt="Helm" width="32" height="32">
+      </picture>
+      <span class="hm-brand-text">
+        <span class="hm-brand-name">HELM MAIL</span>
+        <span class="hm-brand-sub">Werkbank &middot; SI Chief of Staff</span>
+      </span>
+    </a>
+    <div class="hm-header-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a class="lang-btn active" href="./" aria-current="page">EN</a>
+        <a class="lang-btn" href="../de/start/">DE</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="setup-wrap">
+  <div class="setup-col">
+    <h1>Your <span class="accent">Helm.</span></h1>
+    <p class="setup-lead">Everything at a glance — the same picture Helm gives you in a status email, on a page that is always current.</p>
+
+    <div class="setup-card" id="hmNoToken">
+      <div class="t t-champagne">Open this page from your personal link</div>
+      <p style="margin:8px 0 0;">This page shows your own Helm Mail state, so it opens from the personal link in your welcome email — the same link you used for setup. Without it, Helm cannot know which account to show, and shows nothing about anyone.</p>
+      <p style="margin:8px 0 0;">From here, once you are in: <a href="../help/">Help</a> &middot; <a href="../account/">My account</a> &middot; <a href="../approvals/">Approvals</a></p>
+    </div>
+
+    <div id="hmHome" hidden>
+      <div class="setup-card">
+        <div class="t t-champagne">At a glance</div>
+        <div id="hmGlance" style="margin-top:6px;">Loading your Helm&hellip;</div>
+      </div>
+
+      <div class="setup-card" id="hmSetupCard" hidden>
+        <div class="t t-champagne">Finish your setup</div>
+        <p style="margin:8px 0 0;">Your setup is not complete yet. Pick it up where you left off — Helm kept your place.</p>
+        <p style="margin:10px 0 0;"><a class="btn-primary" href="../setup/">Continue setup</a></p>
+      </div>
+
+      <div class="setup-card">
+        <div class="t t-champagne">Approvals</div>
+        <p style="margin:8px 0 0;" id="hmApprovalsLine">Drafts waiting for your yes.</p>
+        <p style="margin:10px 0 0;"><a class="btn-primary" href="../approvals/">Open Approvals</a></p>
+      </div>
+
+      <div class="setup-card">
+        <div class="t t-champagne">My account</div>
+        <p style="margin:8px 0 0;">Inboxes, routing, keys, language, brief times and your subscription.</p>
+        <p style="margin:10px 0 0;"><a class="btn-secondary" href="../account/">Open My account</a></p>
+      </div>
+
+      <div class="setup-card">
+        <div class="t t-champagne">Help</div>
+        <p style="margin:8px 0 0;">Mail not arriving, a key stopped working, a brief did not come — the fixes, on the page.</p>
+        <p style="margin:10px 0 0;"><a class="btn-secondary" href="../help/">Open Help</a></p>
+      </div>
+
+      <p class="setup-note">Your library: <a href="../library-builder/">Library builder</a> &middot; Helm Mail by Werkbank &middot; Ridiculously systematized, so you don&rsquo;t have to be.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="hm-footer">
+  <div class="wrap">
+    <div class="foot-bottom" style="margin-top:0;">
+      <p class="foot-note">WERKBANK STUDIO &middot; DE / US &middot; Maintainer: Ben Krempp.</p>
+      <div class="foot-links">
+        <a href="/helm-mail/home/">Your Helm</a>
+        <a href="/helm-mail/help/">Help</a>
+        <a href="/helm-mail/account/">My account</a>
+        <a href="/helm-mail/approvals/">Approvals</a>
+        <a href="/helm-mail/legal/">Legal</a>
+        <a href="/helm-mail/privacy/">Privacy</a>
+        <a href="/helm-mail/de/impressum/">Impressum</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var API = 'https://api.helm.cool';
+  var qs = new URLSearchParams(location.search);
+  var tok = qs.get('token') || '';
+  if (tok) {
+    try { sessionStorage.setItem('hm_setup_session_token', tok); } catch (e) {}
+    try { history.replaceState({}, '', location.pathname); } catch (e) {}
+  } else {
+    try { tok = sessionStorage.getItem('hm_setup_session_token') || ''; } catch (e) {}
+  }
+  if (!tok) return;
+  document.getElementById('hmNoToken').hidden = true;
+  document.getElementById('hmHome').hidden = false;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  fetch(API + '/api/my/summary', { headers: { 'Authorization': 'Bearer ' + tok } })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var g = document.getElementById('hmGlance');
+      if (!d || !d.ok) { g.textContent = 'Helm could not load your state just now. Your briefs are unaffected — try this page again in a moment.'; return; }
+      var lines = [];
+      lines.push('Your Helm address: <strong>' + esc(d.helm_address || '—') + '</strong>');
+      lines.push('Briefs: morning ' + esc(d.morning_brief_time || '07:00') + ' &middot; evening ' + esc(d.evening_brief_time || '21:00'));
+      var conn = d.connected_inboxes || [];
+      lines.push('Inboxes connected: ' + (conn.length ? conn.map(esc).join(', ') : 'none yet'));
+      if ((d.pending_inboxes || []).length) lines.push('Still waiting to confirm: ' + d.pending_inboxes.map(esc).join(', ') + ' — see <a href="../help/">Help</a>');
+      lines.push(d.main_key_ok ? 'SI key: verified and working.' : (d.key_saved ? 'SI key: saved, but its last test did not pass — fix it in <a href="../help/">Help</a>.' : 'SI key: not connected yet.'));
+      lines.push('Drafts waiting for your yes: <strong>' + (d.drafts_waiting || 0) + '</strong>');
+      g.innerHTML = lines.join('<br>');
+      document.getElementById('hmApprovalsLine').textContent = d.drafts_waiting ? (d.drafts_waiting + (d.drafts_waiting === 1 ? ' draft is' : ' drafts are') + ' waiting for your yes.') : 'Nothing waiting right now. New drafts appear here the moment Helm writes one.';
+      if (!d.setup_complete) document.getElementById('hmSetupCard').hidden = false;
+    })
+    .catch(function () {
+      document.getElementById('hmGlance').textContent = 'Helm could not load your state just now. Your briefs are unaffected — try this page again in a moment.';
+    });
+})();
+</script>
+<script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
