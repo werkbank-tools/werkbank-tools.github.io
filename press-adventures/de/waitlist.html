@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press Adventures — auf die Warteliste</title>
+<style>
+  :root{--slate:#232a33;--slate2:#2c3540;--ink:#e9e4d8;--muted:#a7b0ba;
+    --gold:#c9a227;--gold2:#e6c65c;--line:#48525e}
+  *{box-sizing:border-box}
+  body{margin:0;background:#171c22;color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:620px;margin:0 auto;padding:32px 20px 50px}
+  .brand{font-family:Georgia,serif;font-size:21px}.brand em{color:var(--gold);font-style:normal}
+  .lang{margin-top:10px;font-size:13px;color:var(--muted)}
+  .lang a{color:var(--gold2);text-decoration:none}
+  h1{font-family:Georgia,serif;font-weight:600;font-size:30px;line-height:1.25;color:var(--gold2);margin:20px 0 8px}
+  .muted{color:var(--muted);font-size:14.5px;line-height:1.6}
+  form{background:var(--slate);border:1px solid var(--gold);border-radius:16px;padding:20px;margin-top:22px}
+  label{display:block;font-size:13px;color:var(--muted);margin:16px 0 6px}
+  label:first-of-type{margin-top:4px}
+  input[type=email]{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);
+    background:var(--slate2);color:var(--ink);font-size:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);background:var(--slate2);color:var(--ink);border-radius:20px;
+    padding:8px 13px;font-size:13.5px;cursor:pointer;user-select:none}
+  .chip.on{border-color:var(--gold);color:var(--gold2)}
+  button.join{width:100%;margin-top:22px;background:var(--gold);color:#1c1710;font-weight:700;
+    border:none;border-radius:11px;padding:14px;font-size:16px;cursor:pointer}
+  .fine{font-size:12px;color:var(--muted);line-height:1.55;margin-top:14px}
+  .done{display:none;background:var(--slate);border:1px solid var(--gold);border-radius:16px;padding:22px;margin-top:22px;text-align:center}
+  .done h2{font-family:Georgia,serif;color:var(--gold2);margin:0 0 8px}
+  .btn{display:inline-block;background:transparent;color:var(--gold2);border:1px solid var(--gold);
+    border-radius:11px;padding:11px 18px;font-size:14.5px;text-decoration:none;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Press <em>Adventures</em></div>
+  <div class="lang"><a href="../waitlist.html">English</a> · Deutsch · <a href="index.html">Startseite</a></div>
+  <h1>Auf die Warteliste</h1>
+  <p class="muted">Geschichten-Spiele, die ihr gemeinsam spielt — gebt einen Tisch, Freunde spielen kostenlos,
+  und jede und jeder kann eine Welt bauen und sie einstecken. Gastgeber €29.95/Monat, Flagship €39.95/Monat,
+  Gäste für immer kostenlos, etwa 14 Tage Probezeit für Gastgeber zum Start, niemals Züge oder Credits. Die ersten 100 Menschen, die einen Tisch geben würden,
+  sind Gründungsgastgeber: beim Start zuerst dabei, Startpreise festgeschrieben, solange ihr bleibt.</p>
+
+  <form id="wl" onsubmit="return join(event)">
+    <label for="email">Eure E-Mail</label>
+    <input type="email" id="email" required placeholder="ihr@beispiel.de">
+
+    <label>Ich würde am liebsten …</label>
+    <div class="chips" data-field="role">
+      <span class="chip on" data-v="host">Einen Tisch geben</span>
+      <span class="chip" data-v="guest">Als Gast spielen</span>
+      <span class="chip" data-v="creator">Pakete bauen</span>
+      <span class="chip" data-v="parent">Für meine Kinder geben</span>
+    </div>
+
+    <label>Sprache</label>
+    <div class="chips" data-field="lang">
+      <span class="chip" data-v="en">English</span>
+      <span class="chip on" data-v="de">Deutsch</span>
+    </div>
+
+    <label>Erstes Paket, das ich spielen würde</label>
+    <div class="chips" data-field="first">
+      <span class="chip" data-v="holmes">Holmes</span>
+      <span class="chip" data-v="fantasy">Klassisches Fantasy (nur für Erwachsene)</span>
+      <span class="chip" data-v="grimm">Grimm &amp; Andersen</span>
+      <span class="chip" data-v="oz">Oz</span>
+      <span class="chip" data-v="dracula">Dracula (nur für Erwachsene)</span>
+      <span class="chip" data-v="austen">Stolz &amp; Vorurteil</span>
+      <span class="chip" data-v="own">Mein eigenes</span>
+    </div>
+
+    <button class="join" type="submit">Auf die Warteliste</button>
+    <p class="fine">Eine Bestätigungs-E-Mail, dann Stille, bis es echte Neuigkeiten gibt — einen Starttermin,
+    eine Gründungsöffnung oder ein erstes Spiel zum Ausprobieren. Keine Tropf-Kampagne, kein Verkauf eurer Adresse.
+    Wenn Adventures nicht zustande kommt, sagen wir es euch ehrlich und löschen die Liste.</p>
+  </form>
+
+  <div class="done" id="done">
+    <h2>Ihr seid auf der Liste.</h2>
+    <p class="muted">Wir schreiben, sobald es echte Neuigkeiten gibt. Habt ihr die kostenlose Szene noch nicht gespielt?
+    Sie endet mitten im Fall — fair gewarnt.</p>
+    <a class="btn" href="play.html">▶ Die kostenlose Eröffnungsszene spielen</a>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// ANMELDEZIEL — von Ben am 2026-12-22 entschieden: das K-Systems-
+// (Werkbank-)Postfach, über FormSubmits AJAX-Endpunkt. Anmeldungen
+// kommen dort als E-Mail an und werden wöchentlich nach Rolle /
+// Sprache / erstem Paket gegen die Wartelisten-Schwellen gezählt
+// (WAITLIST-PLAN.md §4). Derselbe Endpunkt wie die englische Seite.
+// ============================================================
+var ENDPOINT = "https://formsubmit.co/ajax/ksystemnotifications@gmail.com";
+
+var params = new URLSearchParams(location.search);
+var SRC = params.get('src') || 'direct';
+function pick(group, v){
+  document.querySelectorAll('[data-field="'+group+'"] .chip').forEach(function(c){
+    c.classList.toggle('on', c.getAttribute('data-v')===v);
+  });
+}
+if(params.get('first')) pick('first', params.get('first'));
+if(params.get('role')) pick('role', params.get('role'));
+if(params.get('lang')) pick('lang', params.get('lang'));
+
+document.querySelectorAll('.chips').forEach(function(g){
+  g.addEventListener('click', function(e){
+    if(e.target.classList.contains('chip')){
+      g.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('on'); });
+      e.target.classList.add('on');
+    }
+  });
+});
+function val(field){
+  var el = document.querySelector('[data-field="'+field+'"] .chip.on');
+  return el ? el.getAttribute('data-v') : '';
+}
+function join(e){
+  e.preventDefault();
+  var data = {
+    email: document.getElementById('email').value,
+    role: val('role'), lang: val('lang'), first: val('first'),
+    src: SRC, at: new Date().toISOString(),
+    _subject: 'Press Adventures waitlist signup',
+    _template: 'table', _captcha: 'false'
+  };
+  function done(){
+    document.getElementById('wl').style.display='none';
+    document.getElementById('done').style.display='block';
+  }
+  if(ENDPOINT){
+    fetch(ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(data) }).then(done).catch(done);
+  } else {
+    var list = JSON.parse(localStorage.getItem('press-adventures-waitlist') || '[]');
+    list.push(data);
+    localStorage.setItem('press-adventures-waitlist', JSON.stringify(list));
+    done();
+  }
+  return false;
+}
+</script>
+</body>
+</html>

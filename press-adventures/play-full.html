@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press Adventures — Holmes: The Case of the Missing Heir (the full case)</title>
+<style>
+  :root{--slate:#232a33;--slate2:#2c3540;--slate3:#37414e;--ink:#e9e4d8;--muted:#a7b0ba;
+    --gold:#c9a227;--gold2:#e6c65c;--line:#48525e;--good:#8fc97f;--bad:#d98a7f}
+  *{box-sizing:border-box}
+  body{margin:0;background:#171c22;color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:640px;margin:0 auto;padding:26px 18px 46px}
+  .brand{font-family:Georgia,serif;font-size:20px}.brand em{color:var(--gold);font-style:normal}
+  .lang{margin-top:8px;font-size:13px;color:var(--muted)}
+  .lang a{color:var(--gold2);text-decoration:none}
+  .nav{margin-top:6px;font-size:13px;color:var(--muted)}
+  .nav a{color:var(--gold2);text-decoration:none}
+  .where{color:var(--muted);font-size:12px;letter-spacing:.08em;margin:18px 0 10px}
+  .narr{background:var(--slate2);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;
+    padding:14px 16px;font-size:15.5px;line-height:1.65;white-space:pre-line}
+  .choices{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+  .choice{text-align:left;background:var(--slate3);color:var(--ink);border:1px solid var(--line);
+    border-radius:11px;padding:12px 14px;font-size:14.5px;cursor:pointer;width:100%}
+  .choice:hover{border-color:var(--gold)}
+  .choice.locked{opacity:.45;cursor:default}
+  .choice.travel{background:var(--slate2)}
+  .dice{display:none;margin-top:12px;background:var(--slate);border:1px dashed var(--gold);
+    border-radius:11px;padding:10px 13px;font-size:13.5px;line-height:1.5}
+  .ok{color:var(--good)}.no{color:var(--bad)}
+  .panel{margin-top:18px;background:var(--slate);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+  .panel h3{margin:0 0 6px;font-family:Georgia,serif;font-size:14.5px;color:var(--gold2)}
+  .stat{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid var(--line)}
+  .stat:last-child{border-bottom:none}
+  .rec{font-size:13px;padding:5px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+  .rec:last-child{border-bottom:none}
+  .rec .st{color:var(--muted)}
+  .rec .st.done{color:var(--good)}
+  .end{display:none;margin-top:20px;background:var(--slate);border:1px solid var(--gold);border-radius:16px;padding:20px;text-align:center}
+  .end h2{font-family:Georgia,serif;color:var(--gold2);margin:0 0 8px;font-size:22px}
+  .end p{line-height:1.6;margin:0}
+  .btn{display:block;background:var(--gold);color:#1c1710;font-weight:700;border-radius:11px;
+    padding:13px;font-size:15.5px;text-decoration:none;margin-top:14px}
+  .btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+  .fine{font-size:12px;color:var(--muted);line-height:1.55}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Press <em>Adventures</em></div>
+  <div class="lang">English · <a href="de/index.html">Deutsch</a></div>
+  <div class="nav"><a href="index.html">Home</a> · <a href="play.html">The free opening scene</a> · <a href="create.html">For creators</a> · <a href="kids.html">For parents</a> · <a href="pricing.html">Pricing</a> · <a href="waitlist.html">Join the waitlist</a></div>
+  <p class="fine" style="margin-top:8px">The <b>full case</b> of <b>Holmes: The Case of the Missing Heir</b> —
+  all eight scenes of the Holmes example pack, playable end to end. The free scene stops at shelf four;
+  this one does not. The engine below holds every number — health, items, clues, flags, dice.
+  The narrator only tells the story. Every roll is open. Travel runs through the Bloomsbury Cab Rank,
+  and the case is won or lost at Friday’s will reading, on whatever you are carrying when you walk in.</p>
+
+  <div class="where" id="where"></div>
+  <div class="narr" id="narr"></div>
+  <div class="dice" id="dice"></div>
+  <div class="choices" id="choices"></div>
+
+  <div class="panel">
+    <h3>Your investigator — held by the engine</h3>
+    <div class="stat"><span>Health</span><b id="s-health">10 / 10</b></div>
+    <div class="stat"><span>Persuasion · Observation · Deduction · Grit</span><b id="s-stats">3 · 4 · 3 · 2</b></div>
+    <div class="stat"><span>Items</span><b id="s-items">—</b></div>
+    <div class="stat"><span>Clues found</span><b id="s-clues">0</b></div>
+  </div>
+
+  <div class="panel">
+    <h3>Case record — held by the engine</h3>
+    <div id="s-record"></div>
+  </div>
+
+  <div class="end" id="end">
+    <h2 id="end-title">The case is closed.</h2>
+    <p id="end-text"></p>
+    <a class="btn" href="waitlist.html?first=holmes">Join the waitlist — be at the first table</a>
+    <a class="btn ghost" href="play-full.html">Play the full case again</a>
+    <a class="btn ghost" href="play.html">Back to the free opening scene</a>
+    <p class="fine" style="margin-top:12px">Hosts $29.95/mo · Flagship $39.95/mo · guests free forever · the first 100 hosts are Founding Hosts.</p>
+  </div>
+</div>
+
+<script>
+// ---- The engine: all state lives here, in code. The narration is text; the numbers are not. ----
+// Same engine pattern as play.html: d20 + stat against the pack's target, rolled in the open (the pack's own dice rule, rules.txt).
+var S = { health:10, items:[], itemIds:{}, clues:0, flags:{} };
+var STATS = { persuasion:3, observation:4, deduction:3, grit:2 };
+var drawerHurt = false;
+
+function rollD20(){ return 1+Math.floor(Math.random()*20); }
+
+function showDice(stat, target, roll, success, note){
+  var d = document.getElementById('dice');
+  d.style.display='block';
+  d.innerHTML = '🎲 <b>Check: ' + stat + '</b> — rolled ' + roll + ' + ' + STATS[stat] +
+    ' = ' + (roll+STATS[stat]) + ' vs ' + target + ' · ' +
+    (success ? '<span class="ok"><b>Success</b></span>' : '<span class="no"><b>Not this time</b></span>') +
+    (note ? '<br>' + note : '');
+}
+function hideDice(){ document.getElementById('dice').style.display='none'; }
+function noteDice(html){
+  var d = document.getElementById('dice');
+  d.style.display='block'; d.innerHTML = html;
+}
+
+function flag(n){ return !!S.flags[n]; }
+function setFlag(n){ S.flags[n]=true; }
+function setFlagClue(n){ if(!S.flags[n]){ S.flags[n]=true; S.clues++; } render(); }
+function hasItem(id){ return !!S.itemIds[id]; }
+function giveItem(id, label){ if(!S.itemIds[id]){ S.itemIds[id]=true; S.items.push(label); } render(); }
+
+var RECORD = [
+  ['case-accepted','Case accepted'],
+  ['will-story-heard','“The paper is wrong” — heard from Mrs Wexford'],
+  ['codicil-suspected','The codicil’s signature doubted'],
+  ['station-lead-known','Station lead known (the midnight cab)'],
+  ['ticket-stub-found','Torn ticket stub found'],
+  ['box-location-known','Deed box located — shelf four'],
+  ['lestrade-will-attend','Lestrade promised to attend the reading'],
+  ['thomas-found','Thomas Wexford found'],
+  ['deed-box','Deed box in the party’s hands','item'],
+  ['original-will','Original will in the party’s hands','item'],
+  ['heir-returned','The heir stood at the reading'],
+  ['forgery-proven','The forgery proven in the open'],
+  ['case-solved','Case solved']
+];
+
+function render(){
+  document.getElementById('s-health').textContent = S.health + ' / 10';
+  document.getElementById('s-stats').textContent =
+    STATS.persuasion + ' · ' + STATS.observation + ' · ' + STATS.deduction + ' · ' + STATS.grit;
+  document.getElementById('s-items').textContent = S.items.length ? S.items.join(' · ') : '—';
+  document.getElementById('s-clues').textContent = S.clues;
+  var html='';
+  RECORD.forEach(function(r){
+    var done = r[2]==='item' ? hasItem(r[0]) : flag(r[0]);
+    html += '<div class="rec"><span>' + r[1] + '</span><span class="st' + (done?' done':'') + '">' +
+      (done ? '✓ held' : '—') + '</span></div>';
+  });
+  html += '<div class="rec"><span>Quest: Find Thomas Wexford</span><span class="st' +
+    (flag('thomas-found')?' done':'') + '">' +
+    (flag('thomas-found') ? '✓ done — Observation +1' : (flag('case-accepted') ? 'open' : 'not started')) + '</span></div>';
+  html += '<div class="rec"><span>Quest: Prove the Codicil False</span><span class="st' +
+    (flag('forgery-proven')?' done':'') + '">' +
+    (flag('forgery-proven') ? '✓ done — Deduction +1' : (flag('codicil-suspected') ? 'open' : 'not started')) + '</span></div>';
+  document.getElementById('s-record').innerHTML = html;
+}
+
+function scene(where, text, choices){
+  document.getElementById('where').textContent = where;
+  document.getElementById('narr').textContent = text;
+  var box = document.getElementById('choices'); box.innerHTML='';
+  choices.forEach(function(c){
+    var b = document.createElement('button');
+    b.className = 'choice' + (c.locked ? ' locked' : '') + (c.travel ? ' travel' : '');
+    b.textContent = c.label;
+    if(!c.locked){ b.onclick = c.go; }
+    box.appendChild(b);
+  });
+  render();
+  window.scrollTo(0,0);
+}
+
+function check(stat, target, onWin, onLose, winNote, loseNote){
+  var r = rollD20(), ok = (r + STATS[stat]) >= target;
+  showDice(stat, target, r, ok, ok ? winNote : loseNote);
+  setTimeout(ok ? onWin : onLose, 650);
+}
+
+// ============================================================
+// SCENE 1 — The Client at Baker Street (221B Baker Street)
+// ============================================================
+function start(){
+  scene('SCENE 1 OF 8 · 221B BAKER STREET · TUESDAY MORNING',
+    'Mrs Eleanor Wexford sits by the fire with her gloves still on, too anxious to take tea.\n\n' +
+    'Her son Thomas has been missing for three days. The will reading is on Friday. ' +
+    'And Sherlock Holmes is out of London.\n\n' +
+    'Watson turns to you: “The case is yours, in Holmes’s name. Starting now.”',
+    [
+      { label:'Question Mrs Wexford gently', go:function(){
+          check('persuasion', 10, s1QuestionWin, s1QuestionLose,
+            'She steadies herself — and remembers something.',
+            'Her voice closes like a door. Watson steps in, kindly, and you learn nothing more.');
+        }},
+      { label:'Accept the case at once', go:s1Accept }
+    ]);
+}
+function s1QuestionWin(){
+  setFlagClue('will-story-heard');
+  scene('221B BAKER STREET',
+    '“He kept saying one sentence, all Sunday night,” Mrs Wexford says.\n\n' +
+    '“‘The paper is wrong, Mother. The paper is wrong.’”\n\n' +
+    'Watson looks up sharply. A paper — a will, a codicil, a document someone altered.',
+    [ { label:'Accept the case, and take it to the streets', go:s1Accept } ]);
+}
+function s1QuestionLose(){
+  scene('221B BAKER STREET',
+    'Mrs Wexford thanks you too often and says nothing more of use. Grief keeps its own counsel.\n\n' +
+    'Watson walks you to the door. “Whatever Thomas did, he did it from his study — and someone ' +
+    'drove him from that house on Sunday night. The cab rank will know.”',
+    [ { label:'Accept the case, and take it to the streets', go:s1Accept } ]);
+}
+function s1Accept(){
+  setFlag('case-accepted'); hideDice();
+  scene('221B BAKER STREET',
+    'The case is accepted, in Holmes’s name. Watson hands you the house key Mrs Wexford pressed on him ' +
+    'and one piece of advice: “Every journey in London starts at the cab rank. So does this one.”\n\n' +
+    'The quest is open: find Thomas Wexford before Friday.',
+    [ { label:'To the Bloomsbury Cab Rank', go:cabRank, travel:true } ]);
+}
+
+// ============================================================
+// SCENE 5 (the hub) — The Cabmen Remember (Bloomsbury Cab Rank)
+// Every journey starts here; the rank is also a scene of its own.
+// ============================================================
+function cabRank(){
+  hideDice();
+  var lead = flag('station-lead-known');
+  var text = 'A row of drivers, a cold wind, and the best memories in London for who rode where. ' +
+    'The rank speaks as one; whichever driver steps forward, the story is the rank’s.\n\n' +
+    (lead
+      ? 'The rank has told its story: a midnight fare on Sunday — a young gentleman, no luggage but one ' +
+        'heavy deed box — “St Pancras, and drive the long way round.” Every road in this case now runs ' +
+        'through that station.'
+      : 'No one has asked the rank about Sunday night yet. Drivers remember fares better than their own dinners — if someone asks.');
+  var choices = [];
+  if(!lead){
+    choices.push({ label:'Ask about Sunday night at Wexford House', go:function(){
+      check('persuasion', 10, cabAskWin, cabAskLose,
+        'A driver steps forward. He has been waiting to be asked.',
+        'Shrugs, and the wind. No one steps forward — not yet.');
+    }});
+    choices.push({ label:'Wait out the cold for the right driver to come off shift', go:function(){
+      check('grit', 11, cabWaitWin, cabWaitLose,
+        'Cold earns what questions could not. The right driver comes off shift.',
+        'The cold wins this round. Your hands are numb and the rank is silent.');
+    }});
+  } else {
+    choices.push({ label:'Thank the rank — the lead is St Pancras', locked:true });
+  }
+  choices.push({ label:'🚖 Travel: Hargreaves and Son — the solicitor', go:sceneSolicitor, travel:true });
+  choices.push({ label:'🚖 Travel: Wexford House — Thomas’s study', go:sceneStudy, travel:true });
+  choices.push({ label:'🚖 Travel: Scotland Yard — Inspector Lestrade', go:sceneYard, travel:true });
+  choices.push({ label:'🚖 Travel: St Pancras — the left-luggage office', go:sceneLuggage, travel:true });
+  choices.push({ label:'🚖 Travel: St Pancras — the platforms (look for Thomas)', go:sceneThomas, travel:true });
+  choices.push({ label:'🛋 Rest at 221B Baker Street (heal 2; a closed office reopens next morning)', go:sceneRest, travel:true });
+  choices.push({ label:'⚖ Declare the party ready — Friday, the will reading', go:sceneReading, travel:true });
+  scene('SCENE 5 OF 8 · BLOOMSBURY CAB RANK', text, choices);
+}
+function cabAskWin(){
+  setFlagClue('station-lead-known');
+  scene('BLOOMSBURY CAB RANK',
+    'A driver remembers a midnight fare: a young gentleman, no luggage but one heavy deed box, ' +
+    'carried like it mattered — “St Pancras, and told me to drive round the long way, like he was ' +
+    'watching behind us.”\n\nStation lead known. Thomas went to St Pancras himself, carrying the box.',
+    [ { label:'Work the case from the rank', go:cabRank } ]);
+}
+function cabAskLose(){
+  scene('BLOOMSBURY CAB RANK',
+    'A row of shrugs. The rank has a memory, but it opens for patience or for the right question — ' +
+    'try again, or earn it the slow way, or work another scene and come back.',
+    [ { label:'Stay at the rank', go:cabRank } ]);
+}
+function cabWaitWin(){
+  setFlagClue('station-lead-known');
+  scene('BLOOMSBURY CAB RANK',
+    'An hour of cold, and then the right driver comes off shift with the same memory, earned the slow way: ' +
+    'midnight, Wexford House, one heavy deed box, St Pancras by the long way round.\n\nStation lead known.',
+    [ { label:'Work the case from the rank', go:cabRank } ]);
+}
+function cabWaitLose(){
+  scene('BLOOMSBURY CAB RANK',
+    'The cold gets into your coat and stays there. No driver comes off shift, and the rank keeps its counsel. ' +
+    'A warm room and another attempt will cost nothing but time.',
+    [ { label:'Stay at the rank', go:cabRank } ]);
+}
+function sceneRest(){
+  hideDice();
+  var healed = Math.min(10, S.health + 2);
+  var wasClosed = flag('luggage-closed');
+  S.health = healed; setFlag('rested');
+  if(wasClosed){ S.flags['luggage-closed']=false; }
+  render();
+  scene('221B BAKER STREET · A FULL NIGHT’S REST',
+    'A fire, a night’s sleep, and Watson’s landlady’s breakfast. The engine restores 2 health' +
+    (wasClosed ? '; the night passes, and the left-luggage office reopens in the morning, its alarm forgotten.' : '.') +
+    '\n\nHealth is now ' + S.health + ' / 10.',
+    [ { label:'Back to the Bloomsbury Cab Rank', go:cabRank, travel:true } ]);
+}
+
+// ============================================================
+// SCENE 2 — The Solicitor’s Story (Hargreaves and Son)
+// ============================================================
+function solicitorChoices(){
+  return [
+    { label:'Study the codicil copy he shows you', go:function(){
+        check('observation', 12, solStudyWin, solStudyLose,
+          'One signature shakes. Thirty years of documents say it should not.',
+          'Correct, bound, sealed — and somehow nothing learned.');
+      }},
+    { label:'Press him on where Thomas went that night', go:function(){
+        check('persuasion', 13, solPressWin, solPressLose,
+          'A slip — and he hears himself make it.',
+          'Complete legal sentences. Every one of them a wall.');
+      }},
+    { label:'Accuse him outright (without proof, this ends the interview for good)', go:solAccuse },
+    { label:'Leave — back to the Bloomsbury Cab Rank', go:cabRank, travel:true }
+  ];
+}
+function sceneSolicitor(){
+  hideDice();
+  if(flag('solicitor-closed')){
+    scene('SCENE 2 OF 8 · HARGREAVES AND SON',
+      'The clerk’s smile is professional and final. Mr Hargreaves is not receiving the party — ' +
+      'not today, not on this case. An accusation without proof closed this door, and it stays closed. ' +
+      'The case must be proven from paper and people elsewhere.',
+      [ { label:'Back to the Bloomsbury Cab Rank', go:cabRank, travel:true } ]);
+    return;
+  }
+  scene('SCENE 2 OF 8 · HARGREAVES AND SON · CHANCERY LANE',
+    'Hargreaves receives you in the strong-room office, corrects your wording twice in the first minute, ' +
+    'and explains the codicil as a sad necessity: if Thomas does not appear on Friday, the trust takes ' +
+    'the estate.\n\nHe answers every question — and somehow says nothing.',
+    solicitorChoices());
+}
+function solStudyWin(){
+  setFlagClue('codicil-suspected');
+  scene('HARGREAVES AND SON',
+    'The codicil copy, under your eye at last: the signature’s hand shakes only on the codicil — ' +
+    'nowhere else in thirty years of documents.\n\nA man’s hand does not learn to shake for one page. ' +
+    'The codicil is suspected. The quest is open: prove the codicil false. Suspicion is not proof — ' +
+    'proof is the original will, wherever Thomas hid it.',
+    solicitorChoices());
+}
+function solStudyLose(){
+  scene('HARGREAVES AND SON',
+    'He lets you look — a solicitor with nothing to hide, or one who knows exactly what a copy cannot show. ' +
+    'The hand, the seal, the wording: all correct, all smooth. If there is a flaw, it is not surrendering itself today.',
+    solicitorChoices());
+}
+function solPressWin(){
+  setFlagClue('station-lead-known');
+  scene('HARGREAVES AND SON',
+    'Pressed once too often, he lets it slip: a cab was called to the house at midnight — ' +
+    'then wishes aloud that he had not said it.\n\nStation lead known, from the solicitor’s own mouth. ' +
+    'He knows more about that night than a keeper of wills should.',
+    solicitorChoices());
+}
+function solPressLose(){
+  scene('HARGREAVES AND SON',
+    '“The firm does not speculate on its clients’ movements.” A complete legal sentence, and the end of that road — for now.',
+    solicitorChoices());
+}
+function solAccuse(){
+  hideDice(); setFlag('solicitor-closed');
+  scene('HARGREAVES AND SON',
+    'You accuse him outright, with suspicion for evidence. He rises, polite and permanent: the interview ' +
+    'is over, and this scene closes and cannot be reopened.\n\nWatson, outside, is gentle about it: ' +
+    '“Holmes accuses with proof in his hand. We will have to earn ours elsewhere.”',
+    [ { label:'Back to the Bloomsbury Cab Rank', go:cabRank, travel:true } ]);
+}
+
+// ============================================================
+// SCENE 3 — Thomas’s Study (Wexford House)
+// ============================================================
+function studyChoices(){
+  var ch = [
+    { label:'Search the desk', go:function(){
+        check('observation', 11, studyDeskWin, studySearchLose,
+          'Under the blotter: something torn, kept flat like it mattered.',
+          'Squared books and empty drawers. Nothing kept — except by the window.');
+      }},
+    { label:'Examine the damp carpet and the window', go:function(){
+        check('deduction', 12, studyWindowWin, studyWindowLose,
+          'You reason it out in the open, the way Holmes would insist.',
+          'Damp carpet, a window, rain on Sunday — the shape is there and will not settle.');
+      }},
+    { label:'Try the locked drawer by force', go:function(){
+        check('grit', 12, studyForceWin, studyForceLose,
+          'The drawer gives — letters, and a railway timetable.',
+          'A splintered edge, a stinging hand — and the drawer stays shut.');
+      }},
+    { label:'Leave — back to the Bloomsbury Cab Rank', go:cabRank, travel:true }
+  ];
+  return ch;
+}
+function sceneStudy(){
+  hideDice();
+  scene('SCENE 3 OF 8 · WEXFORD HOUSE · THOMAS’S STUDY',
+    'The study is tidy in the way of a man who tidied it before leaving: books squared, desk cleared, ' +
+    'one drawer locked and the key gone. The carpet by the window is still damp at the edges.',
+    studyChoices());
+}
+function studyDeskWin(){
+  giveItem('torn-ticket-stub','Torn ticket stub'); setFlagClue('ticket-stub-found');
+  scene('WEXFORD HOUSE · THOMAS’S STUDY',
+    'Half of a left-luggage ticket, torn across the number.\n\n' +
+    'Thomas checked something in — somewhere with a left-luggage office — and kept his half of the ticket ' +
+    'hidden under his blotter. Men who are taken do not hide their own tickets.',
+    studyChoices());
+}
+function studySearchLose(){
+  scene('WEXFORD HOUSE · THOMAS’S STUDY',
+    'Squared books and empty drawers. If Thomas kept anything here, the desk is not giving it up to a quick hand. ' +
+    'The window, the carpet, the locked drawer — the room still has more to say.',
+    studyChoices());
+}
+function studyWindowWin(){
+  setFlagClue('window-reasoned');
+  scene('WEXFORD HOUSE · THOMAS’S STUDY',
+    'You reason it out in the open, the way Holmes would insist:\n\n' +
+    'The carpet is damp only at the window. It rained Sunday night. Thomas left by that window, ' +
+    'in the rain — carrying one heavy box.\n\nHe was not taken. He carried something away.',
+    studyChoices());
+}
+function studyWindowLose(){
+  scene('WEXFORD HOUSE · THOMAS’S STUDY',
+    'Damp at the edges, dry at the door. Rain, a window, a man gone by morning — the facts sit in a row ' +
+    'and refuse, for the moment, to become a conclusion. Holmes would say the data are not yet enough. ' +
+    'Another look, or another scene, may supply the missing one.',
+    studyChoices());
+}
+function studyForceWin(){
+  setFlag('drawer-opened'); setFlagClue('station-lead-known');
+  scene('WEXFORD HOUSE · THOMAS’S STUDY',
+    'The drawer opens on letters and a railway timetable — the St Pancras page folded down, hard, ' +
+    'by a man marking the only page that mattered to him.\n\nStation lead known. Whatever Thomas carried ' +
+    'away, he carried it to St Pancras.',
+    studyChoices());
+}
+function studyForceLose(){
+  if(!drawerHurt){ drawerHurt = true; S.health = Math.max(1, S.health - 1); }
+  render();
+  scene('WEXFORD HOUSE · THOMAS’S STUDY',
+    'The drawer edge splinters; your hand pays for it (−1 health, once — the edge has no more to teach you) ' +
+    'and the lock holds. The drawer stays shut. A subtler road — the desk, the window — is still open.',
+    studyChoices());
+}
+
+// ============================================================
+// SCENE 4 — The Inspector’s Pride (Scotland Yard)
+// ============================================================
+function yardChoices(){
+  return [
+    { label: flag('ticket-stub-found')
+        ? 'Show Lestrade the torn ticket stub'
+        : 'Show Lestrade the torn ticket stub (you don’t have it — search the desk at Wexford House)',
+      locked: !flag('ticket-stub-found'), go:yardStub },
+    { label: flag('codicil-suspected')
+        ? 'Lay out the codicil doubt before him'
+        : 'Lay out the codicil doubt (you don’t have it yet — study the codicil at Hargreaves and Son)',
+      locked: !flag('codicil-suspected'), go:function(){
+        check('deduction', 12, yardCodicilWin, yardCodicilLose,
+          'Evidence, laid in a row. Lestrade goes quiet — then reaches for paper.',
+          'Doubt is not evidence. Lestrade shakes his head, not unkindly.');
+      }},
+    { label:'Ask what the Yard knows, in general', go:yardGeneral },
+    { label:'Leave — back to the Bloomsbury Cab Rank', go:cabRank, travel:true }
+  ];
+}
+function sceneYard(){
+  hideDice();
+  scene('SCENE 4 OF 8 · SCOTLAND YARD · INSPECTOR LESTRADE',
+    'Lestrade is brisk: no body, no ransom, no report of harm — in the Yard’s book, a young man who has ' +
+    'gone visiting. He warms only to evidence.',
+    yardChoices());
+}
+function yardStub(){
+  hideDice(); setFlagClue('station-lead-known');
+  scene('SCOTLAND YARD',
+    'The torn stub changes the room. Lestrade concedes the point completely and shares the Yard’s one ' +
+    'loose end: a St Pancras porter was questioned and released on Monday, and the Yard thought no more ' +
+    'of it.\n\nStation lead known — and a porter at St Pancras is suddenly a person worth finding.',
+    yardChoices());
+}
+function yardCodicilWin(){
+  setFlagClue('lestrade-will-attend');
+  scene('SCOTLAND YARD',
+    'Ink, seal and a shaking hand, laid out in order. Lestrade agrees, in writing, to attend the will ' +
+    'reading on Friday if the party sends word.\n\nA policeman’s authority is now yours to spend — ' +
+    'at the reading, or sooner: a left-luggage clerk honours a policeman’s paper as he honours a ticket.',
+    yardChoices());
+}
+function yardCodicilLose(){
+  scene('SCOTLAND YARD',
+    '“A shaky signature and a missing heir make a story, not a case.” He is not wrong — yet. ' +
+    'The doubt needs the original will beside the codicil before it becomes proof. Come back with more, ' +
+    'or win his attendance another way: evidence is the only key this man respects.',
+    yardChoices());
+}
+function yardGeneral(){
+  hideDice();
+  scene('SCOTLAND YARD',
+    '“No report of harm, no ransom note, no body — and a family solicitor who telephoned us twice to ' +
+    'ask whether the boy had turned up.” He watches your face as he says the last part. “Twice.”',
+    yardChoices());
+}
+
+// ============================================================
+// SCENE 6 — The Left-Luggage Office (St Pancras Station)
+// ============================================================
+function luggageChoices(){
+  var ch = [];
+  ch.push({ label: flag('ticket-stub-found')
+      ? 'Show Billy the torn ticket stub'
+      : 'Show Billy the torn ticket stub (you don’t have it — search the desk at Wexford House)',
+    locked: !flag('ticket-stub-found'), go:lugStub });
+  ch.push({ label: flag('thomas-found')
+      ? 'Collect the box on Thomas’s own word — he sent you'
+      : 'Collect the box on the owner’s word (Thomas has not been found yet)',
+    locked: !flag('thomas-found'), go:lugCollectThomas });
+  ch.push({ label: flag('lestrade-will-attend')
+      ? 'Collect the box on Lestrade’s written authority'
+      : 'Collect the box on a policeman’s authority (Lestrade has not promised it — Scotland Yard)',
+    locked: !flag('lestrade-will-attend'), go:lugCollectLestrade });
+  if(!hasItem('deed-box')){
+    ch.push({ label:'Take the box without ticket, word or authority', go:lugTakeFail });
+  }
+  ch.push({ label:'To the platforms — look for Thomas among the porters', go:sceneThomas, travel:true });
+  ch.push({ label:'Leave — back to the Bloomsbury Cab Rank', go:cabRank, travel:true });
+  return ch;
+}
+function sceneLuggage(){
+  hideDice();
+  if(flag('luggage-closed')){
+    scene('SCENE 6 OF 8 · ST PANCRAS STATION · THE LEFT-LUGGAGE OFFICE — CLOSED TO YOU',
+      'The office is shut to the party for the rest of the day; Billy’s alarm saw to that, and Billy ' +
+      'is still telling the story. Railway pride needs a night to cool.\n\nRest at Baker Street, ' +
+      'and come back in the morning.',
+      [
+        { label:'🛋 Rest at 221B Baker Street until morning', go:sceneRest, travel:true },
+        { label:'Back to the Bloomsbury Cab Rank', go:cabRank, travel:true }
+      ]);
+    return;
+  }
+  if(hasItem('deed-box')){
+    scene('SCENE 6 OF 8 · ST PANCRAS STATION · THE LEFT-LUGGAGE OFFICE',
+      'Shelf four stands empty, and Billy tells every new customer about the investigators who collected ' +
+      'the heavy box properly — ticket, word and authority all in order. The deed box is in the party’s ' +
+      'hands. What is inside it belongs to the will reading.',
+      [
+        { label:'To the platforms — look for Thomas among the porters', go:sceneThomas, travel:true },
+        { label:'Back to the Bloomsbury Cab Rank', go:cabRank, travel:true }
+      ]);
+    return;
+  }
+  scene('SCENE 6 OF 8 · ST PANCRAS STATION · THE LEFT-LUGGAGE OFFICE',
+    'Shelves of boxes, a brass-railed counter, and Billy Carter — who is delighted to finally be asked ' +
+    'about the box he has been wondering about for three days.\n\n“Railway rules,” he says, proud of them. ' +
+    '“I can’t release a box without the ticket, the owner’s word, or a policeman’s authority.”\n\n' +
+    'Note what the rules actually say: the stub alone finds the box. Handing it over takes the owner’s ' +
+    'word — or the Yard’s.',
+    luggageChoices());
+}
+function lugStub(){
+  hideDice(); setFlagClue('box-location-known');
+  scene('ST PANCRAS STATION · THE LEFT-LUGGAGE OFFICE',
+    'Billy matches your torn half against his book by its shape and ink. He goes still.\n\n' +
+    '“That’s the one,” he says quietly. “Shelf four. Heavy as a deed box, it was. He told me to mind it ' +
+    'special — like whatever’s inside could ruin somebody.”\n\nThe box is located. It is not yet yours: ' +
+    'Billy’s rules want the owner’s word, or a policeman’s authority, before shelf four empties.',
+    luggageChoices());
+}
+function lugCollectThomas(){
+  hideDice(); setFlag('box-location-known'); giveItem('deed-box','Deed box');
+  scene('ST PANCRAS STATION · THE LEFT-LUGGAGE OFFICE',
+    'Thomas’s word, carried from the man himself, is the one key Billy trusts above his book. ' +
+    'He hands the deed box over at once, both hands, like a ceremony.\n\nThe deed box is yours. ' +
+    'Its contents are for Friday, at the table, in front of witnesses.',
+    luggageChoices());
+}
+function lugCollectLestrade(){
+  hideDice(); setFlag('box-location-known'); giveItem('deed-box','Deed box');
+  scene('ST PANCRAS STATION · THE LEFT-LUGGAGE OFFICE',
+    'Billy reads Lestrade’s written authority twice, salutes the paper, and hands the box over.\n\n' +
+    'The deed box is yours. Its contents are for Friday, at the table, in front of witnesses.',
+    luggageChoices());
+}
+function lugTakeFail(){
+  hideDice(); setFlag('luggage-closed');
+  scene('ST PANCRAS STATION · THE LEFT-LUGGAGE OFFICE',
+    'You reach for the box with none of the three keys. Billy raises the station alarm with great ' +
+    'satisfaction, porters arrive at a run, and the office closes to the party for the rest of the day.\n\n' +
+    'Nothing is lost but a day. Rest at Baker Street; the office reopens in the morning, and Billy’s ' +
+    'rules will be exactly where you left them.',
+    [
+      { label:'🛋 Rest at 221B Baker Street until morning', go:sceneRest, travel:true },
+      { label:'Back to the Bloomsbury Cab Rank', go:cabRank, travel:true }
+    ]);
+}
+
+// ============================================================
+// SCENE 7 — Tom Wicks (St Pancras Station, the platforms)
+// ============================================================
+function thomasChoices(){
+  var spotted = flag('thomas-spotted');
+  return [
+    { label:'Search the platforms for a porter matching Thomas’s description', go:function(){
+        check('observation', 12, thomasSearchWin, thomasSearchLose,
+          'Right age, right build — wrong hands for a porter.',
+          'Steam, crowds, a hundred porters. No gentleman’s hands among them — this time.');
+      }},
+    { label: flag('ticket-stub-found')
+        ? 'Hold the torn ticket stub openly, where the porters can see it'
+        : 'Hold the torn ticket stub openly (you don’t have it — search the desk at Wexford House)',
+      locked: !flag('ticket-stub-found'), go:thomasStubShown },
+    { label:'Call out that you come from his mother, Eleanor', go:thomasMotherName },
+    { label: spotted
+        ? 'Persuade him: you act for Holmes, and for his mother'
+        : 'Persuade him (find him first — search the platforms, show the stub, or use his mother’s name)',
+      locked: !spotted, go:function(){
+        check('persuasion', 11, thomasPersuadeWin, thomasPersuadeLose,
+          'In a porters’ bothy, with the door shut, he sets the box of his secret down.',
+          'He shakes his head and melts back into the crowd of porters.');
+      }},
+    { label:'Approach a porter at random and ask for Tom Wicks', go:thomasApproachBlind },
+    { label:'To the left-luggage office', go:sceneLuggage, travel:true },
+    { label:'Leave — back to the Bloomsbury Cab Rank', go:cabRank, travel:true }
+  ];
+}
+function sceneThomas(){
+  hideDice();
+  if(flag('thomas-found')){
+    scene('SCENE 7 OF 8 · ST PANCRAS STATION · THE PLATFORMS',
+      'Thomas is found, and the platforms are only platforms again. He is waiting on word from the party: ' +
+      'collect the box on his word at the left-luggage office, and bring him home to Friday’s reading.',
+      [
+        { label:'To the left-luggage office — collect the box on his word', go:sceneLuggage, travel:true },
+        { label:'Back to the Bloomsbury Cab Rank', go:cabRank, travel:true }
+      ]);
+    return;
+  }
+  scene('SCENE 7 OF 8 · ST PANCRAS STATION · TOM WICKS',
+    'The platforms are full of porters, and one of them has a gentleman’s hands. He is working the ' +
+    'departure side under the name Tom Wicks, close enough to watch the left-luggage office, far ' +
+    'enough to run.\n\nHe will run, the first time the party approaches — unless you come with ' +
+    'evidence, or with his mother’s name.',
+    thomasChoices());
+}
+function thomasSearchWin(){
+  setFlag('thomas-spotted');
+  scene('ST PANCRAS STATION · THE PLATFORMS',
+    'There — by the booked-cab description: right age, right build, wrong hands for a porter. ' +
+    'He has seen you seeing him. Approach carefully: evidence, or his mother’s name, or a persuader’s ' +
+    'best manner. A stranger’s grab will only teach him to run faster.',
+    thomasChoices());
+}
+function thomasSearchLose(){
+  scene('ST PANCRAS STATION · THE PLATFORMS',
+    'Porters, steam, departures. If Tom Wicks is here, he is better hidden than your eye today. ' +
+    'The stub shown openly might do what searching cannot — a man guards what he loves by watching ' +
+    'who asks after it.',
+    thomasChoices());
+}
+function thomasStubShown(){
+  hideDice(); setFlag('thomas-spotted');
+  scene('ST PANCRAS STATION · THE PLATFORMS',
+    'You hold the torn stub openly, and a porter stops mid-stride. A stranger could not be holding ' +
+    'that stub honestly — Thomas left its other half in a book he trusts.\n\nHe does not run. He waits, ' +
+    'one hand still on his barrow, to hear whether you are friend or errand-boy.',
+    thomasChoices());
+}
+function thomasMotherName(){
+  hideDice(); setFlag('thomas-spotted');
+  scene('ST PANCRAS STATION · THE PLATFORMS',
+    '“Tom Wicks — your mother Eleanor sent us. She has not slept since Sunday.”\n\n' +
+    'The porter’s shoulders change. A man can outrun investigators; he cannot outrun that sentence. ' +
+    'He stays to listen.',
+    thomasChoices());
+}
+function thomasApproachBlind(){
+  hideDice();
+  scene('ST PANCRAS STATION · THE PLATFORMS',
+    'The porter you ask goes blank — and over his shoulder, a younger man with a gentleman’s hands ' +
+    'sets down his barrow and is gone into the steam before you cross the platform.\n\nHe ran, exactly ' +
+    'as warned. He will be back on shift — a man guarding a box does not abandon his post for long — ' +
+    'but next time, come with evidence, or with his mother’s name.',
+    thomasChoices());
+}
+function thomasPersuadeWin(){
+  var first = !flag('thomas-found');
+  setFlagClue('thomas-found'); giveItem('left-luggage-ticket','Left-luggage ticket — Thomas’s half');
+  if(first){ STATS.observation += 1; }
+  render();
+  scene('ST PANCRAS STATION · A PORTERS’ BOTHY, DOOR SHUT',
+    'He tells the whole truth in a porters’ bothy with the door shut: the codicil is forged, the ' +
+    'original will is in the deed box on shelf four, and he has been hiding in plain sight to guard it.\n\n' +
+    'He presses his half of the left-luggage ticket into your hand. “Take the box on my word. ' +
+    'Then come and fetch me for Friday — I am done hiding.”\n\n' +
+    'Quest complete: Find Thomas Wexford. The lesson stays with the investigator — Observation +1.',
+    [
+      { label:'To the left-luggage office — collect the box on his word', go:sceneLuggage, travel:true },
+      { label:'Back to the Bloomsbury Cab Rank', go:cabRank, travel:true }
+    ]);
+}
+function thomasPersuadeLose(){
+  scene('ST PANCRAS STATION · THE PLATFORMS',
+    '“Holmes’s name is easy to borrow.” He is gone between two trains — but a man guarding a box ' +
+    'returns to his post. Rest, gather another proof, and try him again; the bothy door will open ' +
+    'for the right words.',
+    thomasChoices());
+}
+
+// ============================================================
+// SCENE 8 — The Will Reading (Hargreaves and Son, Friday)
+// ============================================================
+function sceneReading(){
+  hideDice();
+  var lines = [];
+  lines.push('Friday, ten o’clock. This scene opens only because the party declares itself ready; ' +
+    'whoever you have found, and whatever you are carrying, decides the ending.');
+  lines.push('');
+  lines.push('Thomas found: ' + (flag('thomas-found') ? 'yes — he will stand in the room.' : 'no — the room will hold an empty chair.'));
+  lines.push('Deed box held: ' + (hasItem('deed-box') ? 'yes — unopened, as it should be.' : 'no — shelf four keeps its secret.'));
+  lines.push('Lestrade attending: ' + (flag('lestrade-will-attend') ? 'yes — his written promise was won.' : 'no.'));
+  lines.push('Codicil suspected: ' + (flag('codicil-suspected') ? 'yes — suspicion, ready to become proof if the original will is in your hands.' : 'no.'));
+  lines.push('');
+  lines.push('You can still turn back. Once the reading begins, it concludes.');
+  scene('SCENE 8 OF 8 · HARGREAVES AND SON · THE WILL READING · FRIDAY',
+    lines.join('\n'),
+    [
+      { label:'Not ready — back to the Bloomsbury Cab Rank', go:cabRank, travel:true },
+      { label:'Begin the will reading', go:readingBegin }
+    ]);
+}
+function readingBegin(){
+  hideDice();
+  var text = 'The room fills: Hargreaves at the head of the table, Mrs Wexford by the window' +
+    (flag('lestrade-will-attend') ? ', Inspector Lestrade at the door, hat in hand, exactly as promised' : '') + '.\n\n';
+  var choices = [];
+  if(flag('thomas-found')){
+    setFlag('heir-returned');
+    text += 'And then Thomas Wexford walks in — alive, unharmed, and standing in the room the codicil ' +
+      'said he would never enter. The heir has returned. Hargreaves looks at him the way a man looks ' +
+      'at a signature he cannot explain.\n\n';
+  } else {
+    text += 'Thomas’s chair stands empty. The codicil’s condition — the heir absent at the reading — ' +
+      'is, so far, simply true.\n\n';
+  }
+  if(hasItem('deed-box')){
+    text += 'The deed box sits on the table where you set it, unopened, in front of witnesses.';
+    choices.push({ label:'Open the deed box at the table', go:readingOpenBox });
+  } else {
+    text += 'There is no deed box on the table. Whatever it holds, it holds it still on shelf four.';
+    choices.push({ label:'Let the reading conclude', go:readingEnd });
+  }
+  choices.push({ label:'Let the reading conclude', go:readingEnd });
+  render();
+  scene('HARGREAVES AND SON · THE WILL READING', text, choices);
+}
+function readingOpenBox(){
+  hideDice(); giveItem('original-will','Original will');
+  scene('HARGREAVES AND SON · THE WILL READING',
+    'The deed box opens at the table, in front of witnesses: papers, a seal — and the original will, ' +
+    'in Mr Wexford’s true hand, leaving everything to his son.\n\n' +
+    'Two documents now exist in one room. Lay the codicil beside the original, and let the room compare them.',
+    [
+      { label:'Lay the codicil beside the original will — demonstrate the forgery', go:function(){
+          check('deduction', 12, readingProveWin, readingProveLose,
+            'Seal, ink and hand, in the open, in front of witnesses.',
+            'Hargreaves objects to a detail, smoothly. The room hesitates.');
+        }},
+      { label:'Let the reading conclude without the demonstration', go:readingEnd }
+    ]);
+}
+function readingProveWin(){
+  var first = !flag('forgery-proven');
+  setFlagClue('forgery-proven');
+  if(first){ STATS.deduction += 1; }
+  render();
+  scene('HARGREAVES AND SON · THE WILL READING',
+    'Seal, ink and hand, demonstrated in the open: the codicil’s signature shakes because it was traced, ' +
+    'and the original’s does not. The forgery is proven in front of witnesses.\n\n' +
+    'Hargreaves looks at the two documents for a long moment, and then, in one complete legal sentence, confesses.\n\n' +
+    'Quest complete: Prove the Codicil False. The lesson stays with the investigator — Deduction +1.',
+    [ { label:'Let the reading conclude', go:readingEnd } ]);
+}
+function readingProveLose(){
+  scene('HARGREAVES AND SON · THE WILL READING',
+    'Hargreaves objects — a seal’s angle, an ink’s age — and the room, which wants certainty, hesitates. ' +
+    'The two documents are still side by side on the table. Holmes would simply begin the demonstration ' +
+    'again, slower. The chair will allow it — once more, as many times as the party’s nerve holds — ' +
+    'or the reading can conclude on what stands.',
+    [
+      { label:'Demonstrate the forgery again, slower', go:function(){
+          check('deduction', 12, readingProveWin, readingProveLose,
+            'Seal, ink and hand, in the open, in front of witnesses.',
+            'Hargreaves objects to a detail, smoothly. The room hesitates.');
+        }},
+      { label:'Let the reading conclude', go:readingEnd }
+    ]);
+}
+function readingEnd(){
+  hideDice();
+  var heir = flag('heir-returned') || flag('thomas-found');
+  var proven = flag('forgery-proven');
+  var title, head, text;
+  if(heir && proven){
+    setFlag('case-solved');
+    title = 'CASE SOLVED';
+    head = 'The estate is Thomas’s.';
+    text = 'The heir returned and the forgery proven: the estate is Thomas’s, the trust is dissolved ' +
+      'before it begins, and Watson, that evening at Baker Street, writes the case up in his notebook ' +
+      'under the name the party chose for it.\n\nEvery roll that got you here stands in the case record ' +
+      'below, held by the engine — nothing was narrated into being.';
+  } else if(heir && !proven){
+    title = 'HALF-WON';
+    head = 'Thomas is home. The paper is unproven.';
+    text = 'The reading ends with Thomas found but the forgery unproven: the estate is held in dispute, ' +
+      'Thomas is home, and the case closes half-won — Watson’s notebook calls it unfinished business, ' +
+      'and so does Mrs Wexford’s gratitude.\n\nThe road not taken is in the record: the original will, ' +
+      'laid beside the codicil, is what turns suspicion into proof.';
+  } else {
+    title = 'THE TRUST TAKES THE HOUSE';
+    head = 'Failed honestly, in the open.';
+    text = 'The reading ends with the heir absent and the forgery unproven: the trust takes the house ' +
+      'on Friday, and the notebook entry is three lines long. The party has failed honestly, in the ' +
+      'open, with every roll recorded — and London, as Watson remarks, will have other cases.\n\n' +
+      'The case record below shows exactly where the road turned. Play it again and take the other one.';
+  }
+  render();
+  document.getElementById('where').textContent = 'HARGREAVES AND SON · THE WILL READING CONCLUDES';
+  document.getElementById('narr').textContent = text;
+  document.getElementById('choices').innerHTML = '';
+  var e = document.getElementById('end');
+  document.getElementById('end-title').textContent = title + ' — ' + head;
+  document.getElementById('end-text').textContent =
+    'At a real table, this is where the host’s table-talk begins — and where Press Adventures opens. ' +
+    'The rest of the shelf (Oz, Grimm & Andersen, Pride & Prejudice, Dracula — adults only, classic fantasy — adults only) is played ' +
+    'the same way: the engine keeps the truth, the narrator tells the story, guests play free.';
+  e.style.display = 'block';
+  window.scrollTo(0,0);
+}
+
+start();
+</script>
+</body>
+</html>

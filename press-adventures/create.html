@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press Adventures — the Creator Door: build a pack, plug it in free, keep 70%</title>
+<style>
+  :root{--slate:#232a33;--slate2:#2c3540;--ink:#e9e4d8;--muted:#a7b0ba;
+    --gold:#c9a227;--gold2:#e6c65c;--line:#48525e}
+  *{box-sizing:border-box}
+  body{margin:0;background:#171c22;color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:660px;margin:0 auto;padding:34px 20px 50px}
+  .brand{font-family:Georgia,serif;font-size:21px;text-align:center}.brand em{color:var(--gold);font-style:normal}
+  .nav{margin-top:10px;font-size:13px;color:var(--muted);text-align:center}
+  .nav a{color:var(--gold2);text-decoration:none}
+  h1{font-family:Georgia,serif;font-weight:600;font-size:34px;line-height:1.2;color:var(--gold2);margin:26px 0 12px;text-align:center}
+  h2{font-family:Georgia,serif;font-weight:600;font-size:22px;line-height:1.3;color:var(--gold2);margin:30px 0 10px}
+  .lede{font-size:17px;line-height:1.6;text-align:center}
+  p,li{font-size:15px;line-height:1.65}
+  .muted{color:var(--muted);font-size:14.5px;line-height:1.65}
+  .btn{display:block;max-width:420px;margin:14px auto 0;background:var(--gold);color:#1c1710;
+    font-weight:700;border-radius:12px;padding:15px;font-size:16.5px;text-decoration:none;text-align:center}
+  .btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+  .card{background:var(--slate);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:16px}
+  .card.gold{border-color:var(--gold)}
+  .card b.head{display:block;font-family:Georgia,serif;color:var(--gold2);margin-bottom:6px;font-size:16px}
+  .files{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .file{background:var(--slate2);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+  .file b{display:block;color:var(--gold2);font-family:monospace;font-size:14px;margin-bottom:4px}
+  .file span{font-size:13px;color:var(--muted);line-height:1.5}
+  .steps{margin:8px 0 0;padding-left:22px}
+  .steps li{margin-bottom:8px}
+  .prow{display:flex;justify-content:space-between;gap:14px;font-size:14.5px;padding:7px 0;border-bottom:1px solid var(--line)}
+  .prow:last-child{border-bottom:none}
+  .fine{font-size:12px;color:var(--muted);line-height:1.55}
+  blockquote{margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--gold);background:var(--slate2);
+    border-radius:0 12px 12px 0;font-size:15px;line-height:1.65}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Press <em>Adventures</em></div>
+  <div class="nav"><a href="index.html">Home</a> · <a href="play.html">Play the free scene</a> · <a href="kids.html">For parents</a> · <a href="pricing.html">Pricing</a> · <a href="waitlist.html?role=creator">Join as a creator</a> · <a href="de/index.html">Deutsch</a></div>
+
+  <h1>You bring the world. Your GPT can write it. Press runs it.</h1>
+  <p class="lede">This is the Creator Door. Anyone can build an Adventure Pack — a complete
+  story game in a folder of plain text — plug it into Press Adventures free, run it at
+  their own table, and, if it passes review, sell it on the public shelf and keep 70%.</p>
+
+  <a class="btn" href="waitlist.html?role=creator">Join the waitlist as a creator</a>
+  <a class="btn ghost" href="play.html">First, play the free Holmes scene</a>
+
+  <h2>What a pack is</h2>
+  <p>An Adventure Pack is one folder of plain-text files. No code, no scripts, nothing
+  that runs on its own. Press's engine reads the folder and runs the game at a table:
+  it holds every score, item, flag and dice roll in its own records, so the story
+  stays true from the first scene to the last. The narrator only tells the story and
+  plays the people in it — the narrator never holds the numbers.</p>
+  <p>A pack has four parts, plus a manifest that names them:</p>
+
+  <div class="files">
+    <div class="file"><b>pack.txt</b><span>The manifest: the pack's name, its author, its languages, who may play it, and its rights row — one line for every source it draws on, for the United States and Germany separately. No rights row, no plug-in.</span></div>
+    <div class="file"><b>world.txt</b><span>The world: the places and how they connect, the people who live there and what they want and know, and the background truth that is always true in this place.</span></div>
+    <div class="file"><b>rules.txt</b><span>The rules: the character numbers, the die, what counts as success, how a fight runs — or that there is none — and what success earns. Written only with the spec's allowed actions.</span></div>
+    <div class="file"><b>narrator.txt</b><span>The narrator: the voice of the telling, how it plays each person, and the pack's own hard lines. It holds no numbers, no possessions and no facts that must stay true — those live in the engine, or nowhere.</span></div>
+    <div class="file"><b>content.txt</b><span>The content: the starting situation — playable in the first five minutes — the scenes and their exits, and any quests, each with a start flag and a done flag the engine can check.</span></div>
+    <div class="file"><b>assets/ (optional)</b><span>Pictures and sounds, if the pack wants them. Every file is named on its own line in pack.txt, described in plain words, with every word in it written out and its own rights line. A pack must play in full with every asset removed.</span></div>
+  </div>
+
+  <h2>The spec, in plain words</h2>
+  <div class="card">
+    <b class="head">Five files, twelve actions, nothing else runs</b>
+    <p style="margin:0">The rules and the scenes may only use the spec's closed list of
+    twelve actions — roll a check, move the party, give or take an item, set or test a
+    remembered fact (a flag), and the rest of that short list. If a pack needs something
+    the list cannot do, the creator writes it as a wish — a <i>wants:</i> line in
+    pack.txt — and Press decides whether the engine grows that action for everyone.
+    The pack never invents its own action. That closed list is the fence that makes a
+    stranger's pack safe to run for a family Press has never met: what a pack can do
+    is known before it ever reaches a table.</p>
+  </div>
+  <div class="card">
+    <b class="head">You are responsible for your pack — GPT help included</b>
+    <p style="margin:0">Press expects packs built with a creator's own GPT, and welcomes
+    them. The pack's manifest says, in the creator's own words, whether a model helped
+    draft it — and that the creator personally checked the finished files. That note is
+    a record, not a penalty. What Press does not accept is an unchecked pack, and
+    “my GPT wrote it” is never an answer to a rights or safety failure. On submission
+    the creator confirms it in one plain sentence: <i>I have checked this pack, I hold
+    the rights my rights row claims, and I am responsible for what is in it.</i></p>
+  </div>
+  <div class="card">
+    <b class="head">Your rights stay yours</b>
+    <p style="margin:0">Submitting a pack licenses Press to host it, run it and — for
+    public packs — offer it to hosts. It never assigns the pack to Press. Press licenses
+    packs; it never takes them. You can withdraw a pack at any time: it leaves the
+    shelf for new tables at once, and tables already playing it get their campaign
+    export and a window to finish, so no family is stranded mid-story.</p>
+  </div>
+
+  <h2>How the door works</h2>
+  <ol class="steps">
+    <li><b>Build against the spec.</b> Start from the template pack and the Holmes example pack — the two worked models — and check the finished folder against the spec's own checklist before you submit.</li>
+    <li><b>Automatic checks run first.</b> Code checks the layout, the manifest, the rights row, the closed action list, that the narrator holds no state, that every place connects and every scene has an exit, and the rest of the published list. No human sees a pack that fails them; you get each failure back in plain words, with the file and line that caused it, to fix. A pack that fails is not punished or listed anywhere — it simply does not plug in yet.</li>
+    <li><b>Private shelf, straight away.</b> A pack that passes is valid, and a valid pack runs at your own table immediately, with no human review. Running it is covered by your own host plan, the way running any pack is.</li>
+    <li><b>Public shelf, by human review.</b> If you ask for the public shelf, a person at Press reviews the pack on top of the automatic checks: the rights facts hold up, the start plays in the first five minutes, the story can actually be finished, the content matches its age line, and the language reads as written in that language. The answer is approved, changes requested — each change named, and your queue place kept for one resubmission — or refused, with each reason named. There is no paid fast lane: money never buys a faster or kinder review. If the queue slows, you are shown a real number of packs ahead of you, never left on a silent hold.</li>
+    <li><b>The Kids shelf is a separate, higher gate.</b> A pack is never on it by its creator's say-so. Kids-eligible is granted by Press review only, pack version by pack version, against the full Kids Fence, with a second reviewer. A private pack can never run in Kids mode.</li>
+  </ol>
+
+  <h2>What it costs, and what you keep</h2>
+  <div class="card gold">
+    <div class="prow"><span>Plug a pack into your own table</span><b>Free</b></div>
+    <div class="prow"><span>Submit a pack for the public shelf</span><b>Free — Press carries the review cost</b></div>
+    <div class="prow"><span>Monthly creator fee</span><b>None. Ever.</b></div>
+    <div class="prow"><span>Your price for your pack</span><b>You set it — free to $49, one price, paid once</b></div>
+    <div class="prow"><span>When your pack sells</span><b>You keep 70% of what is left after the payment charge</b></div>
+    <div class="prow"><span>How you are paid</span><b>In money, once you reach $25</b></div>
+  </div>
+  <p>A pack is a finished thing, so it is sold the finished-thing way: one price, paid
+  once, and the host who bought it owns it in their library — they never buy it again,
+  even if their hosting plan pauses. You earn when your pack <b>sells</b>, not each time
+  it is played: Press takes no share of running, and there is no pay-per-play pool you
+  cannot check. A popular free pack earns nothing from Press, and the pack page says so
+  before you price at $0 — free is a choice, never a surprise. You may reprice future
+  sales; a host who already bought your pack never pays a difference.</p>
+
+  <h2>It has already happened once: the Night Ferry</h2>
+  <p>This door is not a promise on paper only. In Press's own plug-in walkthrough, a
+  fresh GPT was handed nothing but the platform's papers — the spec, the template pack,
+  the Holmes example, this door's rules and the reviewer's checklist — and, in one
+  sitting, with no Press person in the room, it chose its own idea and built a complete,
+  valid pack from them:</p>
+  <blockquote>
+    <b>The Night Ferry — The Missing Lantern.</b> A one-night family pack for 2–4 players.
+    A river ferry cannot make its last crossing without its signal lantern; the party
+    searches the boat and the riverbank, questions the crew kindly, and finds the lantern
+    where the apprentice moved it to save it from the rain. Four places joined through
+    the ferry deck, three named people, five scenes, two quests, nine flags, no fighting.
+    It used seven of the twelve allowed actions and invented none.
+  </blockquote>
+  <p>The checks then did what checks are for. The pack passed the spec's own checklist
+  and all of the door's automatic checks — and that same self-check caught one real
+  fault in its first draft, a quest reward that handed out the lantern a second time.
+  The draft was fixed before it reached the door. That is the honest shape of this
+  door: the papers carried a fresh GPT from a blank template to a checked pack in one
+  sitting, and the checklist caught its author's own mistake on the way.</p>
+  <p class="muted">One honest limit, stated the way the walkthrough states it: that run
+  was Press's own tooling working under a fresh-GPT discipline — papers only, every
+  stumble logged. An outside creator's GPT, meeting the papers cold, is the next proof,
+  and the walkthrough says so. The stumbles that run did find were all at the seams
+  between the papers, and the spec has since been tidied to close them.</p>
+
+  <h2>Bring a world of your own</h2>
+  <p>Creators are counted separately on the waitlist, because a shelf with no creators
+  is just six Press worlds. Join as a creator and you will hear when the door opens,
+  what the founding creator terms are, and when the template and example packs are
+  ready to build from.</p>
+
+  <a class="btn" href="waitlist.html?role=creator">Join the waitlist — role: creator</a>
+  <a class="btn ghost" href="index.html">Back to Press Adventures</a>
+
+  <p class="fine" style="margin-top:22px">Press Adventures is being built now; nothing on
+  this page is a live offer to submit or sell a pack today. Prices and terms are exactly
+  as decided in the platform's papers: plugging in is free, public-shelf review is free,
+  and a creator keeps 70% of net when a pack sells. Guests at any table play free, and
+  Press never sells turns, credits or energy.</p>
+</div>
+</body>
+</html>

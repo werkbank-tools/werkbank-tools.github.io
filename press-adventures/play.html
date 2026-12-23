@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press Adventures — play the free opening scene</title>
+<style>
+  :root{--slate:#232a33;--slate2:#2c3540;--slate3:#37414e;--ink:#e9e4d8;--muted:#a7b0ba;
+    --gold:#c9a227;--gold2:#e6c65c;--line:#48525e;--good:#8fc97f;--bad:#d98a7f}
+  *{box-sizing:border-box}
+  body{margin:0;background:#171c22;color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:640px;margin:0 auto;padding:26px 18px 46px}
+  .brand{font-family:Georgia,serif;font-size:20px}.brand em{color:var(--gold);font-style:normal}
+  .lang{margin-top:8px;font-size:13px;color:var(--muted)}
+  .lang a{color:var(--gold2);text-decoration:none}
+  .where{color:var(--muted);font-size:12px;letter-spacing:.08em;margin:18px 0 10px}
+  .narr{background:var(--slate2);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;
+    padding:14px 16px;font-size:15.5px;line-height:1.65;white-space:pre-line}
+  .choices{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+  .choice{text-align:left;background:var(--slate3);color:var(--ink);border:1px solid var(--line);
+    border-radius:11px;padding:12px 14px;font-size:14.5px;cursor:pointer;width:100%}
+  .choice:hover{border-color:var(--gold)}
+  .choice.locked{opacity:.45;cursor:default}
+  .dice{display:none;margin-top:12px;background:var(--slate);border:1px dashed var(--gold);
+    border-radius:11px;padding:10px 13px;font-size:13.5px;line-height:1.5}
+  .ok{color:var(--good)}.no{color:var(--bad)}
+  .panel{margin-top:18px;background:var(--slate);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+  .panel h3{margin:0 0 6px;font-family:Georgia,serif;font-size:14.5px;color:var(--gold2)}
+  .stat{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid var(--line)}
+  .stat:last-child{border-bottom:none}
+  .end{display:none;margin-top:20px;background:var(--slate);border:1px solid var(--gold);border-radius:16px;padding:20px;text-align:center}
+  .end h2{font-family:Georgia,serif;color:var(--gold2);margin:0 0 8px;font-size:22px}
+  .btn{display:block;background:var(--gold);color:#1c1710;font-weight:700;border-radius:11px;
+    padding:13px;font-size:15.5px;text-decoration:none;margin-top:14px}
+  .btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+  .fine{font-size:12px;color:var(--muted);line-height:1.55}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Press <em>Adventures</em></div>
+  <div class="lang">English · <a href="de/play.html">Deutsch</a> · <a href="index.html">Home</a></div>
+  <p class="fine" style="margin-top:8px">The free opening scene of <b>Holmes: The Case of the Missing Heir</b>.
+  The engine below holds every number — health, items, clues, dice. The narrator only tells the story.</p>
+
+  <div class="where" id="where"></div>
+  <div class="narr" id="narr"></div>
+  <div class="dice" id="dice"></div>
+  <div class="choices" id="choices"></div>
+
+  <div class="panel">
+    <h3>Your investigator — held by the engine</h3>
+    <div class="stat"><span>Health</span><b id="s-health">10 / 10</b></div>
+    <div class="stat"><span>Persuasion · Observation · Deduction · Grit</span><b>3 · 4 · 3 · 2</b></div>
+    <div class="stat"><span>Items</span><b id="s-items">—</b></div>
+    <div class="stat"><span>Clues found</span><b id="s-clues">0</b></div>
+  </div>
+
+  <div class="end" id="end">
+    <h2>The box is on shelf four.</h2>
+    <p style="line-height:1.6;margin:0">What is in Thomas Wexford's deed box? Why did he run —
+    and who changed the will?<br>The rest of the case is played at a table, with your friends,
+    when Press Adventures opens.</p>
+    <a class="btn" href="waitlist.html?first=holmes">Join the waitlist — be at the first table</a>
+    <a class="btn ghost" href="play-full.html">Play the full case — all eight scenes</a>
+    <a class="btn ghost" href="play.html">Play the scene again</a>
+    <p class="fine" style="margin-top:12px">Hosts $29.95/mo · guests free forever · the first 100 hosts are Founding Hosts.</p>
+  </div>
+</div>
+
+<script>
+// ---- The engine: all state lives here, in code. The narration is text; the numbers are not. ----
+var S = { health:10, items:[], clues:0, flags:{} };
+var STATS = { persuasion:3, observation:4, deduction:3, grit:2 };
+
+function rollD20(){ return 1+Math.floor(Math.random()*20); }
+
+function showDice(stat, target, roll, success, note){
+  var d = document.getElementById('dice');
+  d.style.display='block';
+  d.innerHTML = '🎲 <b>Check: ' + stat + '</b> — rolled ' + roll + ' + ' + STATS[stat] +
+    ' = ' + (roll+STATS[stat]) + ' vs ' + target + ' · ' +
+    (success ? '<span class="ok"><b>Success</b></span>' : '<span class="no"><b>Not this time</b></span>') +
+    (note ? '<br>' + note : '');
+}
+
+function render(){
+  document.getElementById('s-health').textContent = S.health + ' / 10';
+  document.getElementById('s-items').textContent = S.items.length ? S.items.join(' · ') : '—';
+  document.getElementById('s-clues').textContent = S.clues;
+}
+
+function scene(where, text, choices){
+  document.getElementById('where').textContent = where;
+  document.getElementById('narr').textContent = text;
+  var box = document.getElementById('choices'); box.innerHTML='';
+  choices.forEach(function(c){
+    var b = document.createElement('button');
+    b.className = 'choice' + (c.locked ? ' locked' : '');
+    b.textContent = c.label;
+    if(!c.locked){ b.onclick = c.go; }
+    box.appendChild(b);
+  });
+  render();
+  window.scrollTo(0,0);
+}
+
+function check(stat, target, onWin, onLose, winNote, loseNote){
+  var r = rollD20(), ok = (r + STATS[stat]) >= target;
+  showDice(stat, target, r, ok, ok ? winNote : loseNote);
+  setTimeout(ok ? onWin : onLose, 650);
+}
+
+// ---- The case (from the Holmes example pack, scenes 1 and 3, ending at the left-luggage office) ----
+function start(){
+  scene('221B BAKER STREET · TUESDAY MORNING',
+    'Mrs Eleanor Wexford sits by the fire with her gloves still on, too anxious to take tea.\n\n' +
+    'Her son Thomas has been missing for three days. The will reading is on Friday. ' +
+    'And Sherlock Holmes is out of London.\n\n' +
+    'Watson turns to you: "The case is yours, in Holmes\'s name. Starting now."',
+    [
+      { label:'Question Mrs Wexford gently', go:function(){
+          check('persuasion', 10, sceneStudy_afterQuestion, sceneStudy_afterFail,
+            'She steadies herself — and remembers something.',
+            'Her voice closes like a door. Watson steps in, kindly, and you learn nothing more.');
+        }},
+      { label:'Accept the case at once, and start with Thomas\'s study', go:function(){
+          S.flags['case-accepted']=true;
+          document.getElementById('dice').style.display='none';
+          sceneStudy();
+        }}
+    ]);
+}
+
+function sceneStudy_afterQuestion(){
+  S.flags['will-story-heard']=true; S.clues++;
+  scene('221B BAKER STREET',
+    '"He kept saying one sentence, all Sunday night," Mrs Wexford says.\n\n' +
+    '"\'The paper is wrong, Mother. The paper is wrong.\'"\n\n' +
+    'Watson looks up sharply. A paper — a will, a codicil, a document someone altered.',
+    [ { label:'Go to Wexford House — Thomas\'s study', go:sceneStudy } ]);
+}
+
+function sceneStudy_afterFail(){
+  scene('221B BAKER STREET',
+    'Mrs Wexford thanks you too often and says nothing more of use. Grief keeps its own counsel.\n\n' +
+    'Watson walks you to the door. "His study, then. Whatever Thomas did, he did it from that room."',
+    [ { label:'Go to Wexford House — Thomas\'s study', go:sceneStudy } ]);
+}
+
+function sceneStudy(){
+  scene('WEXFORD HOUSE · THOMAS\'S STUDY',
+    'The study is tidy in the way of a man who tidied it before leaving: books squared, desk cleared, ' +
+    'one drawer locked and the key gone. The carpet by the window is still damp at the edges.',
+    [
+      { label:'Search the desk', go:function(){
+          check('observation', 11, studyDeskWin, studyWindow,
+            'Under the blotter: something torn, kept flat like it mattered.',
+            'Squared books and empty drawers. Nothing kept — except by the window.');
+        }},
+      { label:'Examine the damp carpet and the window', go:studyWindow }
+    ]);
+}
+
+function studyDeskWin(){
+  S.items.push('Torn ticket stub'); S.flags['ticket-stub-found']=true; S.clues++;
+  scene('WEXFORD HOUSE · THOMAS\'S STUDY',
+    'Half of a left-luggage ticket, torn across the number.\n\n' +
+    'Thomas checked something in — somewhere with a left-luggage office — and kept his half of the ticket ' +
+    'hidden under his blotter. Men who are taken do not hide their own tickets.',
+    [
+      { label:'Examine the damp carpet and the window', go:studyWindow },
+      { label:'Straight to St Pancras — the left-luggage office', go:sceneLuggage }
+    ]);
+}
+
+function studyWindow(){
+  scene('WEXFORD HOUSE · THOMAS\'S STUDY',
+    'You reason it out in the open, the way Holmes would insist:\n\n' +
+    'The carpet is damp only at the window. It rained Sunday night. Thomas left by that window, ' +
+    'in the rain — carrying one heavy box.\n\n' +
+    'He was not taken. He carried something away.',
+    [ { label:'To St Pancras — the left-luggage office', go:sceneLuggage } ]);
+}
+
+function sceneLuggage(){
+  var hasStub = !!S.flags['ticket-stub-found'];
+  scene('ST PANCRAS STATION · THE LEFT-LUGGAGE OFFICE',
+    'Shelves of boxes, a brass-railed counter, and Billy Carter — who is delighted to finally be asked ' +
+    'about the box he has been wondering about for three days.\n\n' +
+    '"Railway rules," he says, proud of them. "I can\'t release a box without the ticket, ' +
+    'the owner\'s word, or a policeman\'s authority."',
+    [
+      { label: hasStub ? 'Show him the torn ticket stub' : 'Show him the torn ticket stub (you don\'t have it — search the desk at Wexford House)',
+        locked: !hasStub,
+        go:function(){
+          S.flags['box-location-known']=true;
+          document.getElementById('dice').style.display='none';
+          document.getElementById('choices').innerHTML='';
+          document.getElementById('where').textContent='ST PANCRAS STATION · SHELF FOUR';
+          document.getElementById('narr').textContent =
+            'Billy matches your torn half against his book by its shape and ink. He goes still.\n\n' +
+            '"That\'s the one," he says quietly. "Shelf four. Heavy as a deed box, it was. ' +
+            'He told me to mind it special — like whatever\'s inside could ruin somebody."';
+          document.getElementById('end').style.display='block';
+          render();
+        }},
+      { label:'Ask whose box it is', go:function(){
+          document.getElementById('dice').style.display='block';
+          document.getElementById('dice').innerHTML =
+            'Billy shakes his head, almost apologetic. "Owner\'s name is in the book, and the book ' +
+            'stays shut till I see a ticket." <b>The ticket is the road in.</b>';
+        }}
+    ]);
+}
+
+start();
+</script>
+</body>
+</html>

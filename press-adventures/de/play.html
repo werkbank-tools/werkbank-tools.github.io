@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press Adventures — die kostenlose Eröffnungsszene spielen</title>
+<style>
+  :root{--slate:#232a33;--slate2:#2c3540;--slate3:#37414e;--ink:#e9e4d8;--muted:#a7b0ba;
+    --gold:#c9a227;--gold2:#e6c65c;--line:#48525e;--good:#8fc97f;--bad:#d98a7f}
+  *{box-sizing:border-box}
+  body{margin:0;background:#171c22;color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:640px;margin:0 auto;padding:26px 18px 46px}
+  .brand{font-family:Georgia,serif;font-size:20px}.brand em{color:var(--gold);font-style:normal}
+  .lang{margin-top:8px;font-size:13px;color:var(--muted)}
+  .lang a{color:var(--gold2);text-decoration:none}
+  .where{color:var(--muted);font-size:12px;letter-spacing:.08em;margin:18px 0 10px}
+  .narr{background:var(--slate2);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;
+    padding:14px 16px;font-size:15.5px;line-height:1.65;white-space:pre-line}
+  .choices{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+  .choice{text-align:left;background:var(--slate3);color:var(--ink);border:1px solid var(--line);
+    border-radius:11px;padding:12px 14px;font-size:14.5px;cursor:pointer;width:100%}
+  .choice:hover{border-color:var(--gold)}
+  .choice.locked{opacity:.45;cursor:default}
+  .dice{display:none;margin-top:12px;background:var(--slate);border:1px dashed var(--gold);
+    border-radius:11px;padding:10px 13px;font-size:13.5px;line-height:1.5}
+  .ok{color:var(--good)}.no{color:var(--bad)}
+  .panel{margin-top:18px;background:var(--slate);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+  .panel h3{margin:0 0 6px;font-family:Georgia,serif;font-size:14.5px;color:var(--gold2)}
+  .stat{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid var(--line)}
+  .stat:last-child{border-bottom:none}
+  .end{display:none;margin-top:20px;background:var(--slate);border:1px solid var(--gold);border-radius:16px;padding:20px;text-align:center}
+  .end h2{font-family:Georgia,serif;color:var(--gold2);margin:0 0 8px;font-size:22px}
+  .btn{display:block;background:var(--gold);color:#1c1710;font-weight:700;border-radius:11px;
+    padding:13px;font-size:15.5px;text-decoration:none;margin-top:14px}
+  .btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+  .fine{font-size:12px;color:var(--muted);line-height:1.55}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Press <em>Adventures</em></div>
+  <div class="lang"><a href="../play.html">English</a> · Deutsch · <a href="index.html">Startseite</a></div>
+  <p class="fine" style="margin-top:8px">Die kostenlose Eröffnungsszene von <b>Holmes: Der Fall des verschlossenen Wartesaals</b>.
+  Die Maschine unten hält jede Zahl — Gesundheit, Gegenstände, Hinweise, Würfel. Der Erzähler erzählt nur die Geschichte.</p>
+
+  <div class="where" id="where"></div>
+  <div class="narr" id="narr"></div>
+  <div class="dice" id="dice"></div>
+  <div class="choices" id="choices"></div>
+
+  <div class="panel">
+    <h3>Euer Ermittler — von der Maschine gehalten</h3>
+    <div class="stat"><span>Gesundheit</span><b id="s-health">10 / 10</b></div>
+    <div class="stat"><span>Beobachtung · Schlussfolgerung · Überredung · Standhaftigkeit</span><b>+4 · +2 · +2 · +0</b></div>
+    <div class="stat"><span>Gegenstände</span><b id="s-items">—</b></div>
+    <div class="stat"><span>Hinweise gefunden</span><b id="s-clues">0</b></div>
+  </div>
+
+  <div class="end" id="end">
+    <h2>Der Koffer steht auf Regal vier.</h2>
+    <p style="line-height:1.6;margin:0">Was ist in Edmund Harts Signalkoffer? Wer hat ihn vertauscht —
+    und warum?<br>Der Rest des Falls wird an einem Tisch gespielt, mit euren Freunden,
+    wenn Press Adventures öffnet.</p>
+    <a class="btn" href="waitlist.html?first=holmes">Auf die Warteliste — am ersten Tisch dabei sein</a>
+    <a class="btn ghost" href="play.html">Die Szene noch einmal spielen</a>
+    <p class="fine" style="margin-top:12px">Gastgeber €29.95/Monat · Gäste für immer kostenlos · die ersten 100 Gastgeber sind Gründungsgastgeber.</p>
+  </div>
+</div>
+
+<script>
+// ---- Die Maschine: der gesamte Zustand steht hier, im Code. Die Erzählung ist Text; die Zahlen sind es nicht. ----
+// Regeln aus dem deutschen Holmes-Paket (walkthrough-german-holmes-pack/de/rules.txt):
+// ein d20 + Wert, Erfolg bei der Zielzahl oder darüber. Werte: ein Wert +4, zwei Werte +2, der übrige +0.
+var S = { health:10, items:[], clues:0, flags:{} };
+var STATS = { observation:4, deduction:2, persuasion:2, grit:0 };
+var NAMES = { observation:'Beobachtung', deduction:'Schlussfolgerung', persuasion:'Überredung', grit:'Standhaftigkeit' };
+
+function rollD20(){ return 1+Math.floor(Math.random()*20); }
+
+function showDice(stat, target, roll, success, note){
+  var d = document.getElementById('dice');
+  d.style.display='block';
+  d.innerHTML = '🎲 <b>Probe: ' + NAMES[stat] + '</b> — gewürfelt ' + roll + ' + ' + STATS[stat] +
+    ' = ' + (roll+STATS[stat]) + ' gegen ' + target + ' · ' +
+    (success ? '<span class="ok"><b>Erfolg</b></span>' : '<span class="no"><b>Nicht diesmal</b></span>') +
+    (note ? '<br>' + note : '');
+}
+
+function render(){
+  document.getElementById('s-health').textContent = S.health + ' / 10';
+  document.getElementById('s-items').textContent = S.items.length ? S.items.join(' · ') : '—';
+  document.getElementById('s-clues').textContent = S.clues;
+}
+
+function scene(where, text, choices){
+  document.getElementById('where').textContent = where;
+  document.getElementById('narr').textContent = text;
+  var box = document.getElementById('choices'); box.innerHTML='';
+  choices.forEach(function(c){
+    var b = document.createElement('button');
+    b.className = 'choice' + (c.locked ? ' locked' : '');
+    b.textContent = c.label;
+    if(!c.locked){ b.onclick = c.go; }
+    box.appendChild(b);
+  });
+  render();
+  window.scrollTo(0,0);
+}
+
+function check(stat, target, onWin, onLose, winNote, loseNote){
+  var r = rollD20(), ok = (r + STATS[stat]) >= target;
+  showDice(stat, target, r, ok, ok ? winNote : loseNote);
+  setTimeout(ok ? onWin : onLose, 650);
+}
+
+// ---- Der Fall (aus dem deutschen Holmes-Paket, Szenen 1, 2 und 5, Ende in der Gepäckaufbewahrung) ----
+function start(){
+  scene('221B BAKER STREET · MITTWOCHMORGEN',
+    'Clara Bell sitzt aufrecht am Feuer, einen schwarzen Koffer auf den Knien — den Koffer, den ihr Vater ' +
+    'gestern aus Paddington nach Hause trug, leer bis auf braunes Papier.\n\n' +
+    'Die Investoren kommen am Freitag. Und Sherlock Holmes ist nicht in London.\n\n' +
+    'Watson wendet sich an euch: „Der Fall gehört euch, in Holmes’ Namen. Von jetzt an.“',
+    [
+      { label:'Den leeren Koffer genau untersuchen', go:function(){
+          check('observation', 11, caseExamined, caseExaminedFail,
+            'Ihr bestätigt Claras Buch-Tatsachen am Gegenstand selbst.',
+            'Der Koffer gibt nichts preis — schwarz, glatt, leer. Der Wartesaal muss sprechen.');
+        }},
+      { label:'Den Fall sofort annehmen und im Wartesaal erster Klasse beginnen', go:function(){
+          S.flags['case-accepted']=true;
+          document.getElementById('dice').style.display='none';
+          sceneWaitingRoom();
+        }}
+    ]);
+}
+
+function caseExamined(){
+  S.flags['case-accepted']=true; S.flags['label-noticed']=true; S.clues++;
+  scene('221B BAKER STREET',
+    'Kein Kratzer. Keine Marke. Eine Auskleidung aus braunem Papier — und ein Gewicht, das kein ' +
+    'Messingmodell je hatte.\n\n' +
+    'Der echte Koffer, sagt Clara, hat eine zerkratzte Messingecke und eine Marke, die auf 7 endet. ' +
+    'Dieser hier hat keins von beiden. Es gab zwei Koffer.',
+    [ { label:'Nach Paddington — in den Wartesaal erster Klasse', go:sceneWaitingRoom } ]);
+}
+
+function caseExaminedFail(){
+  S.flags['case-accepted']=true;
+  scene('221B BAKER STREET',
+    'Der Koffer bleibt stumm: schwarz, unzerkratzt, mit braunem Papier ausgelegt.\n\n' +
+    '„Dann eben der Raum, in dem er stand“, sagt Watson. „Zehn Minuten lang, am Dienstagnachmittag.“',
+    [ { label:'Nach Paddington — in den Wartesaal erster Klasse', go:sceneWaitingRoom } ]);
+}
+
+function sceneWaitingRoom(){
+  scene('PADDINGTON · WARTESAAL ERSTER KLASSE',
+    'Edmund Hart führt euch Schritt für Schritt durch seine zehn Minuten und gibt sich bei jedem Schritt ' +
+    'selbst die Schuld: der Sessel am Feuer, der Koffer daneben, der beschäftigte Tee-Junge, der Weg zum ' +
+    'Erfrischungsraum — und die Rückkehr zu einem Koffer, der sich ein wenig zu leicht anfühlte.',
+    [
+      { label:'Sessel und Teppich am Feuer durchsuchen', go:function(){
+          check('observation', 11, waitingRoomWin, waitingRoomReason,
+            'Unter der Sesselkante: etwas Abgerissenes, das dort nicht hingehört.',
+            'Nichts unter dem Sessel. Aber der Raum selbst hat noch etwas zu sagen.');
+        }},
+      { label:'Aus dem Raum selbst schließen — eine Tür, vom Tresen aus gesehen', go:waitingRoomReason }
+    ]);
+}
+
+function waitingRoomWin(){
+  S.items.push('Abgerissene Markenecke'); S.flags['label-noticed']=true; S.clues++;
+  scene('PADDINGTON · WARTESAAL ERSTER KLASSE',
+    'Eine abgerissene Ecke einer Gepäckmarke, unter der Kante des Sessels — und ihre gedruckte Nummer ' +
+    'endet auf 7.\n\n' +
+    'Jemand hat hier eine Marke abgerissen. Und Marken gehören zu einem Buch — dem Buch der Gepäckaufbewahrung.',
+    [
+      { label:'Aus dem Raum selbst schließen', go:waitingRoomReason },
+      { label:'Geradewegs zur Gepäckaufbewahrung', go:sceneLuggage }
+    ]);
+}
+
+function waitingRoomReason(){
+  S.flags['swap-understood']=true;
+  scene('PADDINGTON · WARTESAAL ERSTER KLASSE',
+    'Ihr sagt es offen, so wie Holmes es verlangen würde:\n\n' +
+    'Der Raum war nie gegen ein Vertauschen versiegelt. Er war nur gegen einen Fremden versiegelt — ' +
+    'und kein Fremder war nötig.\n\n' +
+    'Wer den Koffer vertauschte, trug den echten zwei Minuten weit weg: in die Gepäckaufbewahrung, ' +
+    'wo eine Marke ihn sicher und stumm aufbewahrt.',
+    [ { label:'Zur Gepäckaufbewahrung — Samuel Pitts Buch', go:sceneLuggage } ]);
+}
+
+function luggageReveal(){
+  S.flags['case-location-known']=true;
+  document.getElementById('dice').style.display='none';
+  document.getElementById('choices').innerHTML='';
+  document.getElementById('where').textContent='PADDINGTON · GEPÄCKAUFBEWAHRUNG · REGAL VIER';
+  document.getElementById('narr').textContent =
+    'Pitt gleicht alles mit seinem Buch ab — nach Nummer, nach Riss, nach Schluss. Er wird still.\n\n' +
+    '„Marke 2147“, sagt er leise. „Schwarzer Koffer, Messingecke zerkratzt. Abgegeben um zehn vor vier ' +
+    'von einem jungen Herrn, der passend zahlte und nicht auf eine Quittung wartete. Regal vier.“';
+  document.getElementById('end').style.display='block';
+  render();
+}
+
+function sceneLuggage(){
+  var hasCorner = S.items.indexOf('Abgerissene Markenecke') >= 0;
+  var hasSwap = !!S.flags['swap-understood'];
+  var choices = [
+      { label: hasCorner ? 'Ihm die abgerissene Markenecke zeigen' : 'Ihm die abgerissene Markenecke zeigen (ihr habt sie nicht — durchsucht den Sessel im Wartesaal)',
+        locked: !hasCorner,
+        go:luggageReveal }
+  ];
+  if(hasSwap){
+    choices.push({ label:'Den Tausch vollständig darlegen, Schritt für Schritt', go:function(){
+        check('deduction', 12, luggageReveal, sceneLuggage,
+          'Pitt nickt langsam — das Buch wird als Beweis behandelt, nicht als Klatsch.',
+          'Pitt schüttelt den Kopf. „Fast. Aber das Buch will den ganzen Schluss.“ Versucht es noch einmal.');
+      }});
+  }
+  choices.push({ label:'Fragen, wessen Koffer auf Regal vier steht', go:function(){
+      document.getElementById('dice').style.display='block';
+      document.getElementById('dice').innerHTML =
+        'Pitt schüttelt fast entschuldigend den Kopf. „Der Name steht im Buch, und das Buch ' +
+        'bleibt zu, bis ich eine Marke sehe.“ <b>Die Marke ist der Weg hinein.</b>';
+    }});
+  scene('PADDINGTON · GEPÄCKAUFBEWAHRUNG',
+    'Regale voller Koffer hinter einem Messinggeländer — und Samuel Pitt, der sein Buch öffnet, bevor ihr ' +
+    'eure Erklärung beendet habt, denn sein Buch ist die Erklärung.\n\n' +
+    '„Dienstagnachmittag steht in meiner sorgfältigen Hand“, sagt er. „Aber das Buch bleibt zu, ' +
+    'bis ich eine Marke sehe — oder einen Schluss, der es verdient.“',
+    choices);
+}
+
+start();
+</script>
+</body>
+</html>
