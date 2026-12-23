@@ -101,7 +101,15 @@
       <div id="hmInboxStatus" class="setup-status" role="status" aria-live="polite"></div>
       <ul id="hmInboxList" class="setup-bl"></ul>
     </div>
-<a class="btn-secondary setup-btn-full" href="../routing/">Continue to Step 6 &rarr;</a>
+<div class="setup-card">
+      <div class="t t-champagne">Build your library with a GPT</div>
+      <p style="margin:8px 0 0;">Don&rsquo;t type your answers one by one. Copy this brief into any GPT, answer its questions there, and paste its one big answer back to Helm — or use the guided <a href="/helm-mail/library-builder/">Library builder</a> instead.</p>
+      <details style="margin-top:10px;"><summary>The brief — copy it whole</summary>
+      <pre data-brief-text style="white-space:pre-wrap; margin-top:8px;">You are building my Personal Chief of Staff Library for Helm Mail. Interview me, then produce ONE big answer I paste back to Helm. Ask me, a few at a time: routing email Helm writes to; language (German / German-American / straight English, per inbox); inboxes to manage and what each is for; who may email me, who matters; what to watch first (invoices, requests, deadlines); tone, Sie or Du; same-day acknowledgement yes/no; prices and standard replies; appointment rules; invoice terms; never-do list; morning brief time; ping rules (instant urgent, rest in brief); calendar Apple/Google, family birthdays and emails; anything else Helm should know. Then output the big answer in sections: Routing, Language, Inboxes, People, Watch, Tone, Prices, Appointments, Invoices, Never, Brief, Pings, Calendar/Family, Other. My exact words where I gave them.</pre>
+      <p style="margin:10px 0 0;"><button class="btn-secondary" type="button" data-copy-brief>Copy the brief</button></p>
+      </details>
+    </div>
+    <a class="btn-secondary setup-btn-full" href="../routing/">Continue to Step 6 &rarr;</a>
     <p class="setup-note">Outlook and Apple Mail are there too. Want it guided? A GPT with screen control can click through it with you — Helm hands you the exact brief to give it.</p>
     <div class="setup-card"><strong>Proof, not promises:</strong> the moment your first forwarded mail lands, Helm says so. No test word, no connection — Helm tells you that too, and what to fix.</div>
     <div class="setup-card" id="hmConnectFix">
@@ -124,13 +132,29 @@
       <div class="foot-links">
         <a href="/helm-mail/legal/">Legal</a>
         <a href="/helm-mail/privacy/">Privacy</a>
-        <a href="/helm-mail/impressum/">Impressum</a>
+        <a href="/helm-mail/de/impressum/">Impressum</a>
       </div>
     </div>
   </div>
 </footer>
 
 <script src="../../assets/helm-mail-setup.js"></script>
+<script>
+document.querySelectorAll('[data-copy-brief]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var pre = btn.closest('.setup-card').querySelector('[data-brief-text]');
+    var done = function () { btn.textContent = btn.textContent.replace(/^(Copy|Brief)\b.*$/, '') || btn.textContent; btn.textContent = (document.documentElement.lang || '').indexOf('de') === 0 ? 'Kopiert ✓' : 'Copied ✓'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(pre.textContent).then(done).catch(function () { done(); });
+    } else {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      try { document.execCommand('copy'); } catch (e) {}
+      done();
+    }
+  });
+});
+</script>
 <script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

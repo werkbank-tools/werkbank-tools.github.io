@@ -42,6 +42,14 @@
       <p style="margin:8px 0 0;">Von hier aus, sobald Sie drin sind: <a href="../hilfe/">Hilfe</a> &middot; <a href="../konto/">Mein Konto</a> &middot; <a href="../freigaben/">Freigaben</a></p>
     </div>
 
+    <div class="setup-card">
+      <div class="t t-champagne">Link verloren?</div>
+      <p style="margin:8px 0 0;">Falls die Willkommens-E-Mail weg ist: Tragen Sie die E-Mail-Adresse ein, mit der Sie Helm Mail gekauft haben. Helm sendet einen neuen persönlichen Link an genau diese Adresse. Die Antwort auf dieser Seite ist immer dieselbe — damit niemand prüfen kann, wer Kunde ist.</p>
+      <label class="setup-lbl" for="hmRecoverEmail">Die E-Mail-Adresse Ihres Kaufs</label>
+      <input id="hmRecoverEmail" class="setup-input" type="email" autocomplete="email" placeholder="name@beispiel.de">
+      <p style="margin:10px 0 0;"><button id="hmRecoverBtn" class="btn-secondary" type="button">Neuen Link per E-Mail senden</button></p>
+      <div id="hmRecoverStatus" class="setup-status" role="status" aria-live="polite"></div>
+    </div>
     <div id="hmHome" hidden>
       <div class="setup-card">
         <div class="t t-champagne">Auf einen Blick</div>
@@ -117,6 +125,7 @@
       var lines = [];
       lines.push('Ihre Helm-Adresse: <strong>' + esc(d.helm_address || '—') + '</strong>');
       lines.push('Berichte: Morgenbericht ' + esc(d.morning_brief_time || '07:00') + ' &middot; Abendbericht ' + esc(d.evening_brief_time || '21:00'));
+      if (d.briefs_paused_until) lines.push('Berichte sind <strong>pausiert</strong>' + (d.briefs_paused_until === 'indefinite' ? ' — bis Sie sie in Mein Konto wieder einschalten.' : ' — bis ' + esc(d.briefs_paused_until) + '.'));
       var conn = d.connected_inboxes || [];
       lines.push('Verbundenes Postfach: ' + (conn.length ? conn.map(esc).join(', ') : 'noch keines'));
       if ((d.pending_inboxes || []).length) lines.push('Wartet noch auf Bestätigung: ' + d.pending_inboxes.map(esc).join(', ') + ' — siehe <a href="../hilfe/">Hilfe</a>');
@@ -129,6 +138,39 @@
     .catch(function () {
       document.getElementById('hmGlance').textContent = 'Helm konnte Ihren Stand gerade nicht laden. Ihre Berichte sind davon nicht betroffen — versuchen Sie es gleich noch einmal.';
     });
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('hmRecoverBtn');
+  var input = document.getElementById('hmRecoverEmail');
+  var status = document.getElementById('hmRecoverStatus');
+  if (!btn || !input || !status) return;
+  var de = (document.documentElement.lang || '').toLowerCase().indexOf('de') === 0;
+  btn.addEventListener('click', function () {
+    var v = (input.value || '').trim();
+    status.className = 'setup-status is-visible';
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) {
+      status.classList.add('is-warn');
+      status.textContent = de ? 'Bitte tragen Sie eine gültige E-Mail-Adresse ein.' : 'Please enter a valid email address.';
+      return;
+    }
+    btn.disabled = true;
+    status.classList.remove('is-warn');
+    status.textContent = de ? 'Einen Moment …' : 'One moment…';
+    fetch('https://api.helm.cool/api/link/recover', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: v })
+    }).then(function () {
+      status.textContent = de
+        ? 'Falls diese Adresse zu einem Helm-Mail-Konto gehört, ist ein neuer Link dorthin unterwegs. Das kann ein paar Minuten dauern — prüfen Sie auch Ihren Spam-Ordner.'
+        : 'If that address belongs to a Helm Mail account, a fresh link is on its way to it. It can take a few minutes — check your spam folder too.';
+    }).catch(function () {
+      status.classList.add('is-warn');
+      status.textContent = de ? 'Gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.' : 'Not reachable right now. Please try again in a moment.';
+    }).finally(function () { btn.disabled = false; });
+  });
 })();
 </script>
 <script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

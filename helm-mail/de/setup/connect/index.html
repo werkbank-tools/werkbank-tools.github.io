@@ -101,7 +101,15 @@
       <div id="hmInboxStatus" class="setup-status" role="status" aria-live="polite"></div>
       <ul id="hmInboxList" class="setup-bl"></ul>
     </div>
-<a class="btn-secondary setup-btn-full" href="../routing/">Weiter zu Schritt 6 &rarr;</a>
+<div class="setup-card">
+      <div class="t t-champagne">Ihre Bibliothek mit einem GPT aufbauen</div>
+      <p style="margin:8px 0 0;">Tippen Sie Ihre Antworten nicht einzeln ein. Kopieren Sie diesen Brief in einen beliebigen GPT, beantworten Sie seine Fragen dort und senden Sie seine eine große Antwort an Helm zurück — oder nutzen Sie stattdessen den geführten <a href="/helm-mail/de/library-builder/">Bibliothek-Builder</a>.</p>
+      <details style="margin-top:10px;"><summary>Der Brief — vollständig kopieren</summary>
+      <pre data-brief-text style="white-space:pre-wrap; margin-top:8px;">Aufgabe: meine Persönliche Stabschef-Bibliothek für Helm Mail aufbauen. Befrage mich und erstelle dann EINE große Antwort, die ich an Helm zurücksende. Frage mich, ein paar Fragen auf einmal: Ziel-E-Mail, an die Helm schreibt; Sprache (Deutsch / Deutsch-Amerikanisch / reines Englisch, je Postfach); Postfächer, die Helm verwalten soll, und wofür jedes da ist; wer mir schreiben darf, wer wichtig ist; worauf Helm zuerst achten soll (Rechnungen, Anfragen, Fristen); Ton und Anredeform (förmlich oder vertraut); Bestätigung am selben Tag ja/nein; Preise und Standardantworten; Terminregeln; Rechnungsbedingungen; Niemals-Liste; Zeit für den Morgenbericht; Ping-Regeln (Dringendes sofort, Rest im Bericht); Kalender Apple/Google, Familiengeburtstage und E-Mails; alles andere, was Helm wissen sollte. Gib die große Antwort dann in Abschnitten aus: Zieladresse, Sprache, Postfächer, Personen, Beobachtung, Ton, Preise, Termine, Rechnungen, Niemals, Bericht, Pings, Kalender/Familie, Sonstiges. Meine genauen Worte, wo ich sie gegeben habe.</pre>
+      <p style="margin:10px 0 0;"><button class="btn-secondary" type="button" data-copy-brief>Brief kopieren</button></p>
+      </details>
+    </div>
+    <a class="btn-secondary setup-btn-full" href="../routing/">Weiter zu Schritt 6 &rarr;</a>
     <p class="setup-note">Outlook und Apple Mail sind ebenfalls dabei. Lieber geführt? Ein GPT mit Bildschirmsteuerung kann die Klicks mit Ihnen durchgehen — Helm gibt Ihnen dafür das genaue Briefing.</p>
     <div class="setup-card"><strong>Beweis statt Versprechen:</strong> Sobald Ihre erste weitergeleitete Mail ankommt, meldet Helm es. Kommt nichts an, gibt es keine Verbindung — auch das sagt Helm Ihnen, samt dem Schritt zur Lösung.</div>
     <div class="setup-card" id="hmConnectFix">
@@ -131,6 +139,22 @@
 </footer>
 
 <script src="../../../assets/helm-mail-setup.js"></script>
+<script>
+document.querySelectorAll('[data-copy-brief]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var pre = btn.closest('.setup-card').querySelector('[data-brief-text]');
+    var done = function () { btn.textContent = btn.textContent.replace(/^(Copy|Brief)\b.*$/, '') || btn.textContent; btn.textContent = (document.documentElement.lang || '').indexOf('de') === 0 ? 'Kopiert ✓' : 'Copied ✓'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(pre.textContent).then(done).catch(function () { done(); });
+    } else {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      try { document.execCommand('copy'); } catch (e) {}
+      done();
+    }
+  });
+});
+</script>
 <script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

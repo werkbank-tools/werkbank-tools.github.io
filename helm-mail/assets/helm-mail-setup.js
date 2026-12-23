@@ -53,6 +53,17 @@
     });
   }
 
+  function withTimeout(promise, ms) {
+    // A hung request must never look like a dead button: race every
+    // long call against a clock and let the caller answer in words.
+    return Promise.race([
+      promise,
+      new Promise(function (_, reject) {
+        setTimeout(function () { reject(new Error('timeout')); }, ms);
+      })
+    ]);
+  }
+
   function loadPrefs() {
     try {
       var raw = sessionStorage.getItem(STORAGE_KEY);
@@ -128,8 +139,14 @@
       }).catch(function () { return null; })
     : Promise.resolve(null);
 
-  // Step 2: Choose main brain
+  // Step 2: Choose main brain — the kept choice shows as the gold
+  // (primary) button, so going back never looks like starting over.
   document.querySelectorAll('[data-pick-brain]').forEach(function (btn) {
+    if (btn.getAttribute('data-pick-brain') === prefs.mainBrain) {
+      btn.classList.remove('btn-secondary');
+      btn.classList.add('btn-primary');
+      btn.setAttribute('aria-current', 'true');
+    }
     btn.addEventListener('click', function () {
       var picked = btn.getAttribute('data-pick-brain');
       if (picked === 'claude' || picked === 'gemini') {
@@ -201,7 +218,7 @@
       keyStatus.textContent = lang === 'de'
         ? 'Prüfe Ihren ' + mainName + '-Schlüssel mit einem echten Testaufruf …'
         : 'Testing your ' + mainName + ' key with a real provider check…';
-      callVaultApi('POST', '/api/keys/test', { provider: prefs.mainBrain, api_key: val })
+      withTimeout(callVaultApi('POST', '/api/keys/test', { provider: prefs.mainBrain, api_key: val }), 20000)
         .then(function (res) {
           if (res.ok && res.data && res.data.ok) {
             return callVaultApi('POST', '/api/keys/save', {
@@ -237,8 +254,8 @@
           mainKeyVerified = false;
           keyStatus.classList.add('is-warn');
           keyStatus.textContent = lang === 'de'
-            ? 'Der Schlüsseltresor ist gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.'
-            : 'The key vault is not reachable right now. Please try again in a moment.';
+            ? 'Die Prüfung hat zu lange gedauert oder der Tresor ist nicht erreichbar. Ihr Schlüssel wurde nicht gespeichert — bitte versuchen Sie es noch einmal.'
+            : 'The check took too long, or the vault is not reachable. Your key was not saved — please try again.';
         });
     });
   }
@@ -498,10 +515,17 @@
         var targetHref = step4Continue.getAttribute('href');
         if (targetHref) {
           ev.preventDefault();
-          callVaultApi('POST', '/api/keys/save', {
+          if (backupStatus) {
+            backupStatus.className = 'setup-status is-visible';
+            backupStatus.classList.remove('is-warn');
+            backupStatus.textContent = lang === 'de'
+              ? 'Speichere Ihre Reserve-Einstellung …'
+              : 'Saving your backup setting…';
+          }
+          withTimeout(callVaultApi('POST', '/api/keys/save', {
             scope: 'settings',
             auto_backup: !!curPrefs.autoBackup
-          }).catch(function () {}).finally(function () {
+          }), 4000).catch(function () {}).finally(function () {
             window.location.href = targetHref;
           });
         }
@@ -733,6 +757,54 @@
     });
   }
 
+  // Step 7: Finish gate — with a personal link, Helm checks what is
+  // actually proven (key verified + inbox connected) before the done
+  // page may say "set up". Blocked means words, never silence.
+  var finishBtn = document.getElementById('hmFinishBtn');
+  var finishStatus = document.getElementById('hmFinishStatus');
+  var finishWarned = false;
+  if (finishBtn) {
+    finishBtn.addEventListener('click', function (ev) {
+      if (!setupToken || finishWarned) return;
+      ev.preventDefault();
+      var targetHref = finishBtn.getAttribute('href');
+      Promise.all([keysStatusPromise, setupStatusPromise]).then(function (pair) {
+        var kst = pair[0];
+        var sst = pair[1];
+        if (!kst && !sst) {
+          // Verification itself is unreachable: say so, and let the
+          // customer through on a second click — the done page will
+          // show only what is proven.
+          finishWarned = true;
+          if (finishStatus) {
+            finishStatus.className = 'setup-status is-visible is-warn';
+            finishStatus.textContent = lang === 'de'
+              ? 'Helm konnte Ihren Stand gerade nicht prüfen. Tippen Sie erneut auf „Abschließen“, um fortzufahren — die letzte Seite zeigt dann nur, was wirklich bestätigt ist.'
+              : 'Helm could not verify your status just now. Tap finish again to continue anyway — the last page will show only what is actually proven.';
+          }
+          return;
+        }
+        var keys = kst && Array.isArray(kst.keys) ? kst.keys : [];
+        var mainOk = keys.some(function (k) { return Number(k.priority) === 0 && k.last_test_ok === true; });
+        var connected = sst && Array.isArray(sst.connected_inboxes) ? sst.connected_inboxes : [];
+        var missing = [];
+        if (!mainOk) missing.push(lang === 'de' ? 'Haupt-Schlüssel (Schritt 3)' : 'main key (Step 3)');
+        if (!connected.length) missing.push(lang === 'de' ? 'verbundenes Postfach (Schritt 5)' : 'connected inbox (Step 5)');
+        if (missing.length) {
+          if (finishStatus) {
+            finishStatus.className = 'setup-status is-visible is-warn';
+            finishStatus.textContent = lang === 'de'
+              ? 'Noch nicht bewiesen: ' + missing.join(' und ') + '. Die Test-Mail kann so noch nicht ankommen — gehen Sie zu dem Schritt zurück und holen Sie es nach, oder tippen Sie erneut, um trotzdem abzuschließen.'
+              : 'Not proven yet: ' + missing.join(' and ') + '. The test mail cannot arrive like this — go back to that step and finish it, or tap again to finish anyway.';
+          }
+          finishWarned = true;
+          return;
+        }
+        window.location.href = targetHref;
+      });
+    });
+  }
+
   // Step 8: Done summary — ONLY true server-verified statements, NO SMS promise
   var summaryBrains = document.getElementById('hmDoneBrains');
   var summaryMail = document.getElementById('hmDoneMail');
@@ -742,6 +814,17 @@
     Promise.all([keysStatusPromise, setupStatusPromise]).then(function (pair) {
       var kst = pair[0];
       var sst = pair[1];
+      var doneH1 = document.getElementById('hmDoneH1');
+      if (doneH1 && kst && sst) {
+        var _keys0 = Array.isArray(kst.keys) ? kst.keys : [];
+        var _main0 = _keys0.some(function (k) { return Number(k.priority) === 0 && k.last_test_ok === true; });
+        var _conn0 = Array.isArray(sst.connected_inboxes) ? sst.connected_inboxes : [];
+        if (_main0 && _conn0.length) {
+          doneH1.innerHTML = lang === 'de'
+            ? 'Sie sind <span class="accent">eingerichtet.</span>'
+            : 'You&rsquo;re <span class="accent">set up.</span>';
+        }
+      }
       if (doneLead && (kst || sst)) {
         doneLead.textContent = lang === 'de'
           ? 'Dies ist Ihr aktueller, bestätigter Stand — jede Zeile ist jederzeit per E-Mail änderbar.'

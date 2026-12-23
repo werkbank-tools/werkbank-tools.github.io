@@ -57,7 +57,8 @@
     <div class="setup-card hot">
       <strong style="color:var(--gold-bright)">So sieht der Erfolg aus:</strong> Ihre Antwort kommt an, und Helm meldet sich eine Minute später — über <strong data-main-brain>Claude</strong>, Ihren Haupt-Assistenten, mit Ihrem Schlüssel. Dieselbe Runde klappt auch mit der Reserve: Schreiben Sie &bdquo;nutze jetzt <span data-backup-brain>Gemini</span>&ldquo; und probieren Sie es erneut.
     </div>
-    <a class="btn-primary setup-btn-full" href="../done/">Hat geklappt — Einrichtung abschließen</a>
+    <a id="hmFinishBtn" class="btn-primary setup-btn-full" href="../done/">Hat geklappt — Einrichtung abschließen</a>
+    <div id="hmFinishStatus" class="setup-status" role="status" aria-live="polite"></div>
     <button id="hmResendTestBtn" type="button" class="setup-skip-link">Nichts angekommen — Test erneut senden</button>
     <div id="hmResendStatus" class="setup-status" role="status" aria-live="polite"></div>
     <div class="setup-card" id="hmTestFix">

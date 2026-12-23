@@ -54,6 +54,14 @@
       <strong>This page needs your personal link.</strong> Open it from the link in your welcome email and it shows your real account. Without that link it cannot see — or change — anything.
     </div>
 
+    <div class="setup-card">
+      <div class="t t-champagne">Lost your link?</div>
+      <p style="margin:8px 0 0;">If the welcome email is gone: enter the email address you bought Helm Mail with. Helm sends a fresh personal link to that very address. This page answers the same way whatever you type — so nobody can use it to check who is a customer.</p>
+      <label class="setup-lbl" for="hmRecoverEmail">The email you bought with</label>
+      <input id="hmRecoverEmail" class="setup-input" type="email" autocomplete="email" placeholder="you@example.com">
+      <p style="margin:10px 0 0;"><button id="hmRecoverBtn" class="btn-secondary" type="button">Email me a fresh link</button></p>
+      <div id="hmRecoverStatus" class="setup-status" role="status" aria-live="polite"></div>
+    </div>
     <div id="hmAccount" hidden>
       <div class="setup-card">
         <strong>Your Helm address</strong>
@@ -115,6 +123,21 @@
       </div>
 
       <div class="setup-card">
+        <div class="t t-champagne">Pause your briefs</div>
+        <p style="margin:8px 0 0;" id="hmPauseState">Your briefs are running.</p>
+        <label class="setup-lbl" for="hmPauseDate">Pause until this date</label>
+        <input id="hmPauseDate" class="setup-input" type="date">
+        <p style="margin:10px 0 0;"><button id="hmPauseDateBtn" class="btn-secondary" type="button">Pause until this date</button> <button id="hmPauseIndefBtn" class="btn-secondary" type="button">Pause until I switch back on</button></p>
+        <p style="margin:10px 0 0;" id="hmResumeWrap" hidden><button id="hmResumeBtn" class="btn-primary" type="button">Resume my briefs</button></p>
+        <div id="hmPauseStatus" class="setup-status" role="status" aria-live="polite"></div>
+      </div>
+      <div class="setup-card">
+        <div class="t t-champagne">Your data</div>
+        <p style="margin:8px 0 0;">Everything Helm holds about your account — settings, inboxes, brief times and key status (masks only, never keys themselves) — as one file to download.</p>
+        <p style="margin:10px 0 0;"><button id="hmExportBtn" class="btn-secondary" type="button">Download my data (JSON)</button></p>
+        <div id="hmExportStatus" class="setup-status" role="status" aria-live="polite"></div>
+      </div>
+      <div class="setup-card">
         <strong>Subscription</strong>
         <p style="margin:8px 0 0;" id="hmSubText">Helm Mail — founding price, 14 days free, then $10/month forever. No rise after 24 months; the founding price is locked.</p>
         <p style="margin:8px 0 0;" id="hmSubLinkWrap" hidden><a id="hmSubLink" href="#" rel="noopener">Manage or cancel your subscription</a></p>
@@ -140,7 +163,7 @@
         <a href="/helm-mail/approvals/">Approvals</a>
         <a href="/helm-mail/legal/">Legal</a>
         <a href="/helm-mail/privacy/">Privacy</a>
-        <a href="/helm-mail/impressum/">Impressum</a>
+        <a href="/helm-mail/de/impressum/">Impressum</a>
       </div>
     </div>
   </div>
@@ -332,6 +355,102 @@
         st.textContent = 'Those settings could not be saved (' + esc((res.data && res.data.error) || 'error') + ').';
       }
     }).catch(function () { st.classList.add('is-warn'); st.textContent = 'The settings could not be saved. Try again.'; });
+  });
+  var DEFLAG = (document.documentElement.lang || '').toLowerCase().indexOf('de') === 0;
+
+  // Pause + export (2026-12-23)
+  var pauseState = document.getElementById('hmPauseState');
+  var pauseStatus = document.getElementById('hmPauseStatus');
+  var resumeWrap = document.getElementById('hmResumeWrap');
+  function renderPause(until) {
+    if (!pauseState) return;
+    if (until === 'indefinite') {
+      pauseState.textContent = DEFLAG ? 'Ihre Berichte sind pausiert — bis Sie sie wieder einschalten.' : 'Your briefs are paused — until you switch them back on.';
+    } else if (until) {
+      pauseState.textContent = DEFLAG ? ('Ihre Berichte sind pausiert — bis ' + until + '.') : ('Your briefs are paused — until ' + until + '.');
+    } else {
+      pauseState.textContent = DEFLAG ? 'Ihre Berichte laufen.' : 'Your briefs are running.';
+    }
+    if (resumeWrap) resumeWrap.hidden = !until;
+  }
+  function setPause(value) {
+    if (pauseStatus) { pauseStatus.className = 'setup-status is-visible'; pauseStatus.classList.remove('is-warn'); pauseStatus.textContent = DEFLAG ? 'Speichere …' : 'Saving…'; }
+    api('POST', '/api/my/preferences', { briefs_paused_until: value }).then(function (res) {
+      if (res.ok && res.data && res.data.ok) {
+        renderPause(res.data.briefs_paused_until || null);
+        if (pauseStatus) pauseStatus.textContent = DEFLAG ? 'Gespeichert.' : 'Saved.';
+      } else if (pauseStatus) {
+        pauseStatus.classList.add('is-warn');
+        pauseStatus.textContent = DEFLAG ? 'Das hat nicht geklappt — bitte versuchen Sie es noch einmal.' : 'That did not save — please try again.';
+      }
+    }).catch(function () {
+      if (pauseStatus) { pauseStatus.classList.add('is-warn'); pauseStatus.textContent = DEFLAG ? 'Gerade nicht erreichbar.' : 'Not reachable right now.'; }
+    });
+  }
+  if (pauseState) {
+    api('GET', '/api/my/preferences').then(function (res) {
+      if (res.ok && res.data) renderPause(res.data.briefs_paused_until || null);
+    }).catch(function () {});
+    var pd = document.getElementById('hmPauseDate');
+    document.getElementById('hmPauseDateBtn').addEventListener('click', function () {
+      if (!pd || !pd.value) {
+        if (pauseStatus) { pauseStatus.className = 'setup-status is-visible is-warn'; pauseStatus.textContent = DEFLAG ? 'Bitte wählen Sie zuerst ein Datum.' : 'Please pick a date first.'; }
+        return;
+      }
+      setPause(pd.value);
+    });
+    document.getElementById('hmPauseIndefBtn').addEventListener('click', function () { setPause('indefinite'); });
+    document.getElementById('hmResumeBtn').addEventListener('click', function () { setPause(null); });
+  }
+  var exportBtn = document.getElementById('hmExportBtn');
+  if (exportBtn) {
+    exportBtn.addEventListener('click', function () {
+      var st = document.getElementById('hmExportStatus');
+      if (st) { st.className = 'setup-status is-visible'; st.classList.remove('is-warn'); st.textContent = DEFLAG ? 'Ihre Datei wird erstellt …' : 'Preparing your file…'; }
+      fetch(API_BASE + '/api/my/export', { headers: { 'Authorization': 'Bearer ' + token } })
+        .then(function (r) { if (!r.ok) throw new Error('bad'); return r.blob(); })
+        .then(function (blob) {
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'helm-mail-my-data.json';
+          document.body.appendChild(a); a.click(); a.remove();
+          if (st) st.textContent = DEFLAG ? 'Heruntergeladen.' : 'Downloaded.';
+        })
+        .catch(function () { if (st) { st.classList.add('is-warn'); st.textContent = DEFLAG ? 'Der Download hat nicht geklappt — bitte versuchen Sie es noch einmal.' : 'The download did not work — please try again.'; } });
+    });
+  }
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('hmRecoverBtn');
+  var input = document.getElementById('hmRecoverEmail');
+  var status = document.getElementById('hmRecoverStatus');
+  if (!btn || !input || !status) return;
+  var de = (document.documentElement.lang || '').toLowerCase().indexOf('de') === 0;
+  btn.addEventListener('click', function () {
+    var v = (input.value || '').trim();
+    status.className = 'setup-status is-visible';
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) {
+      status.classList.add('is-warn');
+      status.textContent = de ? 'Bitte tragen Sie eine gültige E-Mail-Adresse ein.' : 'Please enter a valid email address.';
+      return;
+    }
+    btn.disabled = true;
+    status.classList.remove('is-warn');
+    status.textContent = de ? 'Einen Moment …' : 'One moment…';
+    fetch('https://api.helm.cool/api/link/recover', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: v })
+    }).then(function () {
+      status.textContent = de
+        ? 'Falls diese Adresse zu einem Helm-Mail-Konto gehört, ist ein neuer Link dorthin unterwegs. Das kann ein paar Minuten dauern — prüfen Sie auch Ihren Spam-Ordner.'
+        : 'If that address belongs to a Helm Mail account, a fresh link is on its way to it. It can take a few minutes — check your spam folder too.';
+    }).catch(function () {
+      status.classList.add('is-warn');
+      status.textContent = de ? 'Gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.' : 'Not reachable right now. Please try again in a moment.';
+    }).finally(function () { btn.disabled = false; });
   });
 })();
 </script>

@@ -58,6 +58,14 @@
       <strong>Soll diese Seite Ihr eigenes Konto prüfen?</strong> Öffnen Sie sie über den persönlichen Link in Ihrer Willkommens-E-Mail. Dann zeigt Helm hier Ihre Postfächer, Ihren Schlüssel und Ihre Berichtszeiten — und die Lösungen unten wirken auf Ihr echtes Konto. Ohne diesen Link zeigt die Seite dieselben Anleitungen, kann Ihren Status aber nicht sehen.
     </div>
 
+    <div class="setup-card">
+      <div class="t t-champagne">Link verloren?</div>
+      <p style="margin:8px 0 0;">Falls die Willkommens-E-Mail weg ist: Tragen Sie die E-Mail-Adresse ein, mit der Sie Helm Mail gekauft haben. Helm sendet einen neuen persönlichen Link an genau diese Adresse. Die Antwort auf dieser Seite ist immer dieselbe — damit niemand prüfen kann, wer Kunde ist.</p>
+      <label class="setup-lbl" for="hmRecoverEmail">Die E-Mail-Adresse Ihres Kaufs</label>
+      <input id="hmRecoverEmail" class="setup-input" type="email" autocomplete="email" placeholder="name@beispiel.de">
+      <p style="margin:10px 0 0;"><button id="hmRecoverBtn" class="btn-secondary" type="button">Neuen Link per E-Mail senden</button></p>
+      <div id="hmRecoverStatus" class="setup-status" role="status" aria-live="polite"></div>
+    </div>
     <div class="setup-card" id="hmFixMail">
       <strong>Ihre Post erreicht Helm nicht? So beheben Sie es selbst:</strong>
       <ol class="setup-bl">
@@ -130,6 +138,14 @@
       <strong>Abrechnung oder Kündigung?</strong>
       <p style="margin:8px 0 0;">Ihr Abonnement steht in <a href="../konto/">Mein Konto</a> — Status und der Link zum Verwalten oder Kündigen.</p>
     </div>
+    <div class="setup-card">
+          <div class="t t-champagne">Ihre Bibliothek mit einem GPT aufbauen</div>
+          <p style="margin:8px 0 0;">Tippen Sie Ihre Antworten nicht einzeln ein. Kopieren Sie diesen Brief in einen beliebigen GPT, beantworten Sie seine Fragen dort und senden Sie seine eine große Antwort an Helm zurück — oder nutzen Sie stattdessen den geführten <a href="/helm-mail/de/library-builder/">Bibliothek-Builder</a>.</p>
+          <details style="margin-top:10px;"><summary>Der Brief — vollständig kopieren</summary>
+          <pre data-brief-text style="white-space:pre-wrap; margin-top:8px;">Aufgabe: meine Persönliche Stabschef-Bibliothek für Helm Mail aufbauen. Befrage mich und erstelle dann EINE große Antwort, die ich an Helm zurücksende. Frage mich, ein paar Fragen auf einmal: Ziel-E-Mail, an die Helm schreibt; Sprache (Deutsch / Deutsch-Amerikanisch / reines Englisch, je Postfach); Postfächer, die Helm verwalten soll, und wofür jedes da ist; wer mir schreiben darf, wer wichtig ist; worauf Helm zuerst achten soll (Rechnungen, Anfragen, Fristen); Ton und Anredeform (förmlich oder vertraut); Bestätigung am selben Tag ja/nein; Preise und Standardantworten; Terminregeln; Rechnungsbedingungen; Niemals-Liste; Zeit für den Morgenbericht; Ping-Regeln (Dringendes sofort, Rest im Bericht); Kalender Apple/Google, Familiengeburtstage und E-Mails; alles andere, was Helm wissen sollte. Gib die große Antwort dann in Abschnitten aus: Zieladresse, Sprache, Postfächer, Personen, Beobachtung, Ton, Preise, Termine, Rechnungen, Niemals, Bericht, Pings, Kalender/Familie, Sonstiges. Meine genauen Worte, wo ich sie gegeben habe.</pre>
+          <p style="margin:10px 0 0;"><button class="btn-secondary" type="button" data-copy-brief>Brief kopieren</button></p>
+          </details>
+        </div>
   </div>
 </main>
 
@@ -262,6 +278,55 @@
       keyStatus.classList.add('is-warn');
       keyStatus.textContent = 'Die Prüfung konnte nicht abgeschlossen werden. Nichts wurde gespeichert.';
     });
+  });
+})();
+</script>
+<script>
+document.querySelectorAll('[data-copy-brief]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var pre = btn.closest('.setup-card').querySelector('[data-brief-text]');
+    var done = function () { btn.textContent = btn.textContent.replace(/^(Copy|Brief)\b.*$/, '') || btn.textContent; btn.textContent = (document.documentElement.lang || '').indexOf('de') === 0 ? 'Kopiert ✓' : 'Copied ✓'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(pre.textContent).then(done).catch(function () { done(); });
+    } else {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      try { document.execCommand('copy'); } catch (e) {}
+      done();
+    }
+  });
+});
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('hmRecoverBtn');
+  var input = document.getElementById('hmRecoverEmail');
+  var status = document.getElementById('hmRecoverStatus');
+  if (!btn || !input || !status) return;
+  var de = (document.documentElement.lang || '').toLowerCase().indexOf('de') === 0;
+  btn.addEventListener('click', function () {
+    var v = (input.value || '').trim();
+    status.className = 'setup-status is-visible';
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) {
+      status.classList.add('is-warn');
+      status.textContent = de ? 'Bitte tragen Sie eine gültige E-Mail-Adresse ein.' : 'Please enter a valid email address.';
+      return;
+    }
+    btn.disabled = true;
+    status.classList.remove('is-warn');
+    status.textContent = de ? 'Einen Moment …' : 'One moment…';
+    fetch('https://api.helm.cool/api/link/recover', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: v })
+    }).then(function () {
+      status.textContent = de
+        ? 'Falls diese Adresse zu einem Helm-Mail-Konto gehört, ist ein neuer Link dorthin unterwegs. Das kann ein paar Minuten dauern — prüfen Sie auch Ihren Spam-Ordner.'
+        : 'If that address belongs to a Helm Mail account, a fresh link is on its way to it. It can take a few minutes — check your spam folder too.';
+    }).catch(function () {
+      status.classList.add('is-warn');
+      status.textContent = de ? 'Gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.' : 'Not reachable right now. Please try again in a moment.';
+    }).finally(function () { btn.disabled = false; });
   });
 })();
 </script>

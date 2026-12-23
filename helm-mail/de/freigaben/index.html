@@ -144,11 +144,11 @@
         render(Array.isArray(res.data.tasks) ? res.data.tasks : []);
       } else {
         status.className = 'setup-status is-visible is-warn';
-        status.innerHTML = 'Ihre Entwürfe konnten nicht geladen werden. Diese Seite braucht Ihren persönlichen Link &mdash; öffnen Sie die Freigaben über den Link in Ihrer Willkommens-E-Mail; ohne diesen Link kann sie kein Konto sehen. Die <a href="/helm-mail/de/hilfe/">Hilfe</a> zeigt, wie Sie wieder hereinkommen.';
+        status.textContent = 'Ihre Entwürfe konnten nicht geladen werden. Laden Sie die Seite neu und versuchen Sie es erneut.';
       }
     }).catch(function () {
       status.className = 'setup-status is-visible is-warn';
-      status.innerHTML = 'Ihre Entwürfe konnten nicht geladen werden. Diese Seite braucht Ihren persönlichen Link &mdash; öffnen Sie die Freigaben über den Link in Ihrer Willkommens-E-Mail; ohne diesen Link kann sie kein Konto sehen. Die <a href="/helm-mail/de/hilfe/">Hilfe</a> zeigt, wie Sie wieder hereinkommen.';
+      status.textContent = 'Ihre Entwürfe konnten nicht geladen werden. Laden Sie die Seite neu und versuchen Sie es erneut.';
     });
   }
   list.addEventListener('click', function (ev) {

@@ -42,6 +42,14 @@
       <p style="margin:8px 0 0;">From here, once you are in: <a href="../help/">Help</a> &middot; <a href="../account/">My account</a> &middot; <a href="../approvals/">Approvals</a></p>
     </div>
 
+    <div class="setup-card">
+      <div class="t t-champagne">Lost your link?</div>
+      <p style="margin:8px 0 0;">If the welcome email is gone: enter the email address you bought Helm Mail with. Helm sends a fresh personal link to that very address. This page answers the same way whatever you type — so nobody can use it to check who is a customer.</p>
+      <label class="setup-lbl" for="hmRecoverEmail">The email you bought with</label>
+      <input id="hmRecoverEmail" class="setup-input" type="email" autocomplete="email" placeholder="you@example.com">
+      <p style="margin:10px 0 0;"><button id="hmRecoverBtn" class="btn-secondary" type="button">Email me a fresh link</button></p>
+      <div id="hmRecoverStatus" class="setup-status" role="status" aria-live="polite"></div>
+    </div>
     <div id="hmHome" hidden>
       <div class="setup-card">
         <div class="t t-champagne">At a glance</div>
@@ -88,7 +96,7 @@
         <a href="/helm-mail/approvals/">Approvals</a>
         <a href="/helm-mail/legal/">Legal</a>
         <a href="/helm-mail/privacy/">Privacy</a>
-        <a href="/helm-mail/impressum/">Impressum</a>
+        <a href="/helm-mail/de/impressum/">Impressum</a>
       </div>
     </div>
   </div>
@@ -117,6 +125,7 @@
       var lines = [];
       lines.push('Your Helm address: <strong>' + esc(d.helm_address || '—') + '</strong>');
       lines.push('Briefs: morning ' + esc(d.morning_brief_time || '07:00') + ' &middot; evening ' + esc(d.evening_brief_time || '21:00'));
+      if (d.briefs_paused_until) lines.push('Briefs are <strong>paused</strong>' + (d.briefs_paused_until === 'indefinite' ? ' until you switch them back on in My account.' : ' until ' + esc(d.briefs_paused_until) + '.'));
       var conn = d.connected_inboxes || [];
       lines.push('Inboxes connected: ' + (conn.length ? conn.map(esc).join(', ') : 'none yet'));
       if ((d.pending_inboxes || []).length) lines.push('Still waiting to confirm: ' + d.pending_inboxes.map(esc).join(', ') + ' — see <a href="../help/">Help</a>');
@@ -129,6 +138,39 @@
     .catch(function () {
       document.getElementById('hmGlance').textContent = 'Helm could not load your state just now. Your briefs are unaffected — try this page again in a moment.';
     });
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('hmRecoverBtn');
+  var input = document.getElementById('hmRecoverEmail');
+  var status = document.getElementById('hmRecoverStatus');
+  if (!btn || !input || !status) return;
+  var de = (document.documentElement.lang || '').toLowerCase().indexOf('de') === 0;
+  btn.addEventListener('click', function () {
+    var v = (input.value || '').trim();
+    status.className = 'setup-status is-visible';
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) {
+      status.classList.add('is-warn');
+      status.textContent = de ? 'Bitte tragen Sie eine gültige E-Mail-Adresse ein.' : 'Please enter a valid email address.';
+      return;
+    }
+    btn.disabled = true;
+    status.classList.remove('is-warn');
+    status.textContent = de ? 'Einen Moment …' : 'One moment…';
+    fetch('https://api.helm.cool/api/link/recover', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: v })
+    }).then(function () {
+      status.textContent = de
+        ? 'Falls diese Adresse zu einem Helm-Mail-Konto gehört, ist ein neuer Link dorthin unterwegs. Das kann ein paar Minuten dauern — prüfen Sie auch Ihren Spam-Ordner.'
+        : 'If that address belongs to a Helm Mail account, a fresh link is on its way to it. It can take a few minutes — check your spam folder too.';
+    }).catch(function () {
+      status.classList.add('is-warn');
+      status.textContent = de ? 'Gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.' : 'Not reachable right now. Please try again in a moment.';
+    }).finally(function () { btn.disabled = false; });
+  });
 })();
 </script>
 <script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

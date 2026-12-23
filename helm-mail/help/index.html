@@ -58,6 +58,14 @@
       <strong>Want this page to check your own account?</strong> Open it from the personal link in your welcome email. Helm then shows your inboxes, your key, and your brief times here — and the fixes below work on your real account. Without that link, this page shows the same instructions, but it cannot see your status.
     </div>
 
+    <div class="setup-card">
+      <div class="t t-champagne">Lost your link?</div>
+      <p style="margin:8px 0 0;">If the welcome email is gone: enter the email address you bought Helm Mail with. Helm sends a fresh personal link to that very address. This page answers the same way whatever you type — so nobody can use it to check who is a customer.</p>
+      <label class="setup-lbl" for="hmRecoverEmail">The email you bought with</label>
+      <input id="hmRecoverEmail" class="setup-input" type="email" autocomplete="email" placeholder="you@example.com">
+      <p style="margin:10px 0 0;"><button id="hmRecoverBtn" class="btn-secondary" type="button">Email me a fresh link</button></p>
+      <div id="hmRecoverStatus" class="setup-status" role="status" aria-live="polite"></div>
+    </div>
     <div class="setup-card" id="hmFixMail">
       <strong>Mail is not reaching Helm? Fix it yourself:</strong>
       <ol class="setup-bl">
@@ -130,6 +138,14 @@
       <strong>Billing or cancellation?</strong>
       <p style="margin:8px 0 0;">Your subscription lives in <a href="../account/">My account</a> — status, and the manage or cancel link.</p>
     </div>
+    <div class="setup-card">
+          <div class="t t-champagne">Build your library with a GPT</div>
+          <p style="margin:8px 0 0;">Don&rsquo;t type your answers one by one. Copy this brief into any GPT, answer its questions there, and paste its one big answer back to Helm — or use the guided <a href="/helm-mail/library-builder/">Library builder</a> instead.</p>
+          <details style="margin-top:10px;"><summary>The brief — copy it whole</summary>
+          <pre data-brief-text style="white-space:pre-wrap; margin-top:8px;">You are building my Personal Chief of Staff Library for Helm Mail. Interview me, then produce ONE big answer I paste back to Helm. Ask me, a few at a time: routing email Helm writes to; language (German / German-American / straight English, per inbox); inboxes to manage and what each is for; who may email me, who matters; what to watch first (invoices, requests, deadlines); tone, Sie or Du; same-day acknowledgement yes/no; prices and standard replies; appointment rules; invoice terms; never-do list; morning brief time; ping rules (instant urgent, rest in brief); calendar Apple/Google, family birthdays and emails; anything else Helm should know. Then output the big answer in sections: Routing, Language, Inboxes, People, Watch, Tone, Prices, Appointments, Invoices, Never, Brief, Pings, Calendar/Family, Other. My exact words where I gave them.</pre>
+          <p style="margin:10px 0 0;"><button class="btn-secondary" type="button" data-copy-brief>Copy the brief</button></p>
+          </details>
+        </div>
   </div>
 </main>
 
@@ -144,7 +160,7 @@
         <a href="/helm-mail/approvals/">Approvals</a>
         <a href="/helm-mail/legal/">Legal</a>
         <a href="/helm-mail/privacy/">Privacy</a>
-        <a href="/helm-mail/impressum/">Impressum</a>
+        <a href="/helm-mail/de/impressum/">Impressum</a>
       </div>
     </div>
   </div>
@@ -262,6 +278,55 @@
       keyStatus.classList.add('is-warn');
       keyStatus.textContent = 'The test could not be completed. Nothing was saved.';
     });
+  });
+})();
+</script>
+<script>
+document.querySelectorAll('[data-copy-brief]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var pre = btn.closest('.setup-card').querySelector('[data-brief-text]');
+    var done = function () { btn.textContent = btn.textContent.replace(/^(Copy|Brief)\b.*$/, '') || btn.textContent; btn.textContent = (document.documentElement.lang || '').indexOf('de') === 0 ? 'Kopiert ✓' : 'Copied ✓'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(pre.textContent).then(done).catch(function () { done(); });
+    } else {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      try { document.execCommand('copy'); } catch (e) {}
+      done();
+    }
+  });
+});
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('hmRecoverBtn');
+  var input = document.getElementById('hmRecoverEmail');
+  var status = document.getElementById('hmRecoverStatus');
+  if (!btn || !input || !status) return;
+  var de = (document.documentElement.lang || '').toLowerCase().indexOf('de') === 0;
+  btn.addEventListener('click', function () {
+    var v = (input.value || '').trim();
+    status.className = 'setup-status is-visible';
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) {
+      status.classList.add('is-warn');
+      status.textContent = de ? 'Bitte tragen Sie eine gültige E-Mail-Adresse ein.' : 'Please enter a valid email address.';
+      return;
+    }
+    btn.disabled = true;
+    status.classList.remove('is-warn');
+    status.textContent = de ? 'Einen Moment …' : 'One moment…';
+    fetch('https://api.helm.cool/api/link/recover', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: v })
+    }).then(function () {
+      status.textContent = de
+        ? 'Falls diese Adresse zu einem Helm-Mail-Konto gehört, ist ein neuer Link dorthin unterwegs. Das kann ein paar Minuten dauern — prüfen Sie auch Ihren Spam-Ordner.'
+        : 'If that address belongs to a Helm Mail account, a fresh link is on its way to it. It can take a few minutes — check your spam folder too.';
+    }).catch(function () {
+      status.classList.add('is-warn');
+      status.textContent = de ? 'Gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.' : 'Not reachable right now. Please try again in a moment.';
+    }).finally(function () { btn.disabled = false; });
   });
 })();
 </script>
