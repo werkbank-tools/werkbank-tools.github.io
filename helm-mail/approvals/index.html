@@ -144,11 +144,11 @@
         render(Array.isArray(res.data.tasks) ? res.data.tasks : []);
       } else {
         status.className = 'setup-status is-visible is-warn';
-        status.textContent = 'Your drafts could not be loaded. Reload the page to try again.';
+        status.innerHTML = 'Your drafts could not be loaded. This page needs your personal link &mdash; open Approvals from the link in your welcome email; without that link it cannot see any account. <a href="/helm-mail/help/">Help</a> shows how to get back in.';
       }
     }).catch(function () {
       status.className = 'setup-status is-visible is-warn';
-      status.textContent = 'Your drafts could not be loaded. Reload the page to try again.';
+      status.innerHTML = 'Your drafts could not be loaded. This page needs your personal link &mdash; open Approvals from the link in your welcome email; without that link it cannot see any account. <a href="/helm-mail/help/">Help</a> shows how to get back in.';
     });
   }
   list.addEventListener('click', function (ev) {
