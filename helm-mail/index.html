@@ -452,12 +452,7 @@
   try { localStorage.setItem('wb_ab_v', v); sessionStorage.setItem('wb_ab_v', v); } catch (e) {}
   window.__wbAbVariant = v;
 
-  var h1 = document.getElementById('ab-headline');
-  var sub = document.getElementById('ab-sub');
-  if (v === 'b' && h1 && sub) {
-    h1.innerHTML = 'Your <span class="accent">German chief of staff</span> for email.';
-    sub.textContent = 'Build your own custom email system — with customer service replies, urgent pings, and morning and evening briefs built in, plus seamless handoffs from your GPTs.';
-  }
+  // A/B headline test ended: every visitor keeps the original headline and subheadline.
 
   if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) {
     var d = document.getElementById('buckets-drawer');

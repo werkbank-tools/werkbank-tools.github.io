@@ -452,12 +452,7 @@
   try { localStorage.setItem('wb_ab_v', v); sessionStorage.setItem('wb_ab_v', v); } catch (e) {}
   window.__wbAbVariant = v;
 
-  var h1 = document.getElementById('ab-headline');
-  var sub = document.getElementById('ab-sub');
-  if (v === 'b' && h1 && sub) {
-    h1.innerHTML = 'Ihr deutscher <span class="accent">KI-Stabschef</span> für Ihr Postfach.';
-    sub.textContent = 'Bauen Sie Ihr eigenes E-Mail-System — mit Kundenservice-Antworten, dringenden Pings sowie Morgen- und Abendbriefings ab Werk und nahtlosen Übergaben aus Ihren GPTs.';
-  }
+  // A/B headline test ended: every visitor keeps the original headline and subheadline.
 
   if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) {
     var d = document.getElementById('buckets-drawer');
