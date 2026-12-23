@@ -57,8 +57,8 @@
     </div>
     <div class="setup-lbl">Ihre Helm-Adresse</div>
     <div class="setup-field setup-field-ro">
-      <span>ihrname@helm.cool</span>
-      <span class="setup-field-tag">Bei Aktivierung zugewiesen</span>
+      <span id="hmHelmAddress">ihrname@helm.cool</span>
+      <span class="setup-field-tag" id="hmHelmAddressTag">Bei Aktivierung zugewiesen</span>
     </div>
     <button id="hmShowClicksBtn" type="button" class="btn-primary setup-btn-full" aria-expanded="false" aria-controls="hmClicksGuide">Klick-Anleitung für Gmail zeigen</button>
     <div id="hmClicksGuide" class="setup-card" hidden>
@@ -93,7 +93,15 @@
         <strong>Briefing für geführte Klicks:</strong> &bdquo;Hilf mir, in meinen E-Mail-Einstellungen eine Weiterleitung an meine persönliche Helm-Mail-Adresse einzurichten, eine Kopie in meinem Postfach zu behalten und sonst keine E-Mail zu senden oder andere Einstellungen zu ändern.&ldquo;
       </div>
     </div>
-    <a class="btn-secondary setup-btn-full" href="../routing/">Weiter zu Schritt 6 &rarr;</a>
+        <div class="setup-card" id="hmMoreInboxes">
+      <strong>Mehr als ein Postfach?</strong> Verbinden Sie jedes Postfach mit derselben Helm-Adresse oben. Post, die von einem dieser Postf&auml;cher weitergeleitet wird, wird in Ihrem einen Helm-Konto bearbeitet und bleibt von allen anderen Kunden getrennt.
+      <label class="setup-lbl" for="hmExtraInbox">Weiteres Postfach hinzuf&uuml;gen</label>
+      <input id="hmExtraInbox" class="setup-input" type="email" autocomplete="email" placeholder="zweites-postfach@example.com">
+      <button id="hmAddInboxBtn" type="button" class="btn-secondary setup-btn-full">Dieses Postfach hinzuf&uuml;gen</button>
+      <div id="hmInboxStatus" class="setup-status" role="status" aria-live="polite"></div>
+      <ul id="hmInboxList" class="setup-bl"></ul>
+    </div>
+<a class="btn-secondary setup-btn-full" href="../routing/">Weiter zu Schritt 6 &rarr;</a>
     <p class="setup-note">Outlook und Apple Mail sind ebenfalls dabei. Lieber geführt? Ein GPT mit Bildschirmsteuerung kann die Klicks mit Ihnen durchgehen — Helm gibt Ihnen dafür das genaue Briefing.</p>
     <div class="setup-card"><strong>Beweis statt Versprechen:</strong> Sobald Ihre erste weitergeleitete Mail ankommt, meldet Helm es. Kommt nichts an, gibt es keine Verbindung — auch das sagt Helm Ihnen, samt dem Schritt zur Lösung.</div>
     <div class="setup-card" id="hmConnectFix">

@@ -511,9 +511,39 @@
   if (resendBtn && resendStatus) {
     resendBtn.addEventListener('click', function () {
       resendStatus.className = 'setup-status is-visible';
-      resendStatus.textContent = lang === 'de'
-        ? 'Der Live-Testversand startet automatisch, sobald Ihr persönliches Helm-Postfach bereitgestellt ist. Sie können die Einrichtung unten abschließen.'
-        : 'Live test-mail dispatch activates automatically once your personal Helm mailbox is provisioned. You can finish walking through setup below.';
+      if (!setupToken) {
+        resendStatus.classList.add('is-warn');
+        resendStatus.textContent = lang === 'de'
+          ? '\u00d6ffnen Sie die Einrichtung \u00fcber den pers\u00f6nlichen Link in Ihrer Willkommens-E-Mail, damit Helm die Test-Mail erneut senden kann. Pr\u00fcfen Sie au\u00dferdem die Punkte unten.'
+          : 'Open setup from the personal link in your welcome email so Helm can resend the test mail. Also check the points below.';
+        return;
+      }
+      resendBtn.disabled = true;
+      resendStatus.textContent = lang === 'de' ? 'Helm sendet die Test-Mail erneut\u2026' : 'Helm is resending the test mail\u2026';
+      callVaultApi('POST', '/api/setup/test-mail', {}).then(function (res) {
+        resendBtn.disabled = false;
+        var d = res.data || {};
+        if (res.ok && d.ok && d.dry_run) {
+          resendStatus.classList.add('is-warn');
+          resendStatus.textContent = lang === 'de'
+            ? 'Die Test-Mail wurde vorbereitet, aber der Versand ist gerade im Testmodus. Pr\u00fcfen Sie die Punkte unten.'
+            : 'The test mail was prepared, but sending is currently in test mode. Check the points below.';
+        } else if (res.ok && d.ok) {
+          resendStatus.classList.remove('is-warn');
+          resendStatus.textContent = lang === 'de'
+            ? 'Die Test-Mail wurde erneut an ' + (d.to || 'Ihre Zieladresse') + ' gesendet. Pr\u00fcfen Sie auch Ihren Spam-Ordner.'
+            : 'The test mail was sent again to ' + (d.to || 'your routing address') + '. Check your spam folder too.';
+        } else {
+          resendStatus.classList.add('is-warn');
+          resendStatus.textContent = lang === 'de'
+            ? 'Die Test-Mail konnte nicht gesendet werden' + (d.error === 'routing_must_be_your_own_inbox' ? ': Die Zieladresse muss eines Ihrer verbundenen Postf\u00e4cher sein.' : '. Pr\u00fcfen Sie die Punkte unten.')
+            : 'The test mail could not be sent' + (d.error === 'routing_must_be_your_own_inbox' ? ': the routing address has to be one of your connected inboxes.' : '. Check the points below.');
+        }
+      }).catch(function () {
+        resendBtn.disabled = false;
+        resendStatus.classList.add('is-warn');
+        resendStatus.textContent = lang === 'de' ? 'Gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.' : 'Not reachable right now. Please try again in a moment.';
+      });
     });
   }
 
@@ -541,5 +571,87 @@
         : 'no backup keys yet';
       summaryBrains.innerHTML = '<strong>' + mainName + '</strong> — main &middot; ' + backupDescEn + ' (' + autoTextEn + ').<br>' + smsLineEn + '<br>Switch anytime by email: &ldquo;use ' + backupName + ' now.&rdquo;';
     }
+  }
+
+  // Step 5: show the customer's real Helm address + manage additional inboxes (setup session only)
+  var helmAddrEl = document.getElementById('hmHelmAddress');
+  var helmAddrTag = document.getElementById('hmHelmAddressTag');
+  var inboxList = document.getElementById('hmInboxList');
+  function renderInboxes(d) {
+    if (helmAddrEl && d && d.helm_address) {
+      helmAddrEl.textContent = d.helm_address;
+      if (helmAddrTag) helmAddrTag.textContent = lang === 'de' ? 'Ihre pers\u00f6nliche Adresse' : 'Your personal address';
+    }
+    if (inboxList && d) {
+      var items = [];
+      (d.connected_inboxes || []).forEach(function (a) {
+        items.push('<li>' + escapeHtml(a) + (lang === 'de' ? ' \u2014 verbunden' : ' \u2014 connected') + '</li>');
+      });
+      (d.pending_inboxes || []).forEach(function (a) {
+        items.push('<li>' + escapeHtml(a) + (lang === 'de' ? ' \u2014 wartet auf Best\u00e4tigung' : ' \u2014 waiting for confirmation') + '</li>');
+      });
+      inboxList.innerHTML = items.join('');
+    }
+  }
+  function escapeHtml(t) {
+    return String(t || '').replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  if ((helmAddrEl || inboxList) && setupToken) {
+    callVaultApi('GET', '/api/setup/status').then(function (res) {
+      if (res.ok && res.data && res.data.ok) renderInboxes(res.data);
+    }).catch(function () {});
+  }
+  var addInboxBtn = document.getElementById('hmAddInboxBtn');
+  var extraInbox = document.getElementById('hmExtraInbox');
+  var inboxStatus = document.getElementById('hmInboxStatus');
+  if (addInboxBtn && extraInbox && inboxStatus) {
+    addInboxBtn.addEventListener('click', function () {
+      var addr = (extraInbox.value || '').trim();
+      inboxStatus.className = 'setup-status is-visible';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(addr)) {
+        inboxStatus.classList.add('is-warn');
+        inboxStatus.textContent = lang === 'de' ? 'Bitte tragen Sie eine g\u00fcltige E-Mail-Adresse ein.' : 'Please enter a valid email address.';
+        return;
+      }
+      if (!setupToken) {
+        inboxStatus.classList.add('is-warn');
+        inboxStatus.textContent = lang === 'de'
+          ? '\u00d6ffnen Sie die Einrichtung \u00fcber den pers\u00f6nlichen Link in Ihrer Willkommens-E-Mail. Danach k\u00f6nnen Sie hier weitere Postf\u00e4cher hinzuf\u00fcgen.'
+          : 'Open setup from the personal link in your welcome email. Then you can add more inboxes here.';
+        return;
+      }
+      callVaultApi('POST', '/api/setup/inboxes', { action: 'add', address: addr }).then(function (res) {
+        var d = res.data || {};
+        if (res.ok && d.ok) {
+          renderInboxes(d);
+          inboxStatus.classList.remove('is-warn');
+          if (d.status === 'already_connected') {
+            inboxStatus.textContent = lang === 'de' ? addr + ' ist bereits verbunden.' : addr + ' is already connected.';
+          } else {
+            inboxStatus.textContent = lang === 'de'
+              ? 'Fast geschafft: Senden Sie von ' + addr + ' eine E-Mail mit dem Text \u201ePostfach best\u00e4tigen\u201c an ' + (d.helm_address || 'Ihre Helm-Adresse') + '. Richten Sie danach in ' + addr + ' die Weiterleitung an Ihre Helm-Adresse ein.'
+              : 'Almost done: from ' + addr + ', send an email saying "confirm inbox" to ' + (d.helm_address || 'your Helm address') + '. Then set up forwarding in ' + addr + ' to your Helm address.';
+          }
+        } else {
+          inboxStatus.classList.add('is-warn');
+          inboxStatus.textContent = lang === 'de'
+            ? 'Diese Adresse kann Ihrem Konto nicht hinzugef\u00fcgt werden. Bitte pr\u00fcfen Sie die Adresse.'
+            : 'That address cannot be added to your account. Please check the address.';
+        }
+      }).catch(function () {
+        inboxStatus.classList.add('is-warn');
+        inboxStatus.textContent = lang === 'de' ? 'Gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.' : 'Not reachable right now. Please try again in a moment.';
+      });
+    });
+  }
+
+  // Step 6: save the routing address to the customer's account
+  if (routingNext && routingInput && setupToken) {
+    routingNext.addEventListener('click', function () {
+      var v = (routingInput.value || '').trim();
+      if (v) callVaultApi('POST', '/api/setup/routing', { routing_email: v }).catch(function () {});
+    });
   }
 })();

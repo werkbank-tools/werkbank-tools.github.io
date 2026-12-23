@@ -57,8 +57,8 @@
     </div>
     <div class="setup-lbl">Your Helm address</div>
     <div class="setup-field setup-field-ro">
-      <span>yourname@helm.cool</span>
-      <span class="setup-field-tag">Assigned on activation</span>
+      <span id="hmHelmAddress">yourname@helm.cool</span>
+      <span class="setup-field-tag" id="hmHelmAddressTag">Assigned on activation</span>
     </div>
     <button id="hmShowClicksBtn" type="button" class="btn-primary setup-btn-full" aria-expanded="false" aria-controls="hmClicksGuide">Show me the clicks for Gmail</button>
     <div id="hmClicksGuide" class="setup-card" hidden>
@@ -93,7 +93,15 @@
         <strong>Guided click-through brief:</strong> &ldquo;Help me add a forwarding address in my mail settings to my personal Helm Mail address, keep a copy in my own inbox, and do not send any email or change any other setting.&rdquo;
       </div>
     </div>
-    <a class="btn-secondary setup-btn-full" href="../routing/">Continue to Step 6 &rarr;</a>
+        <div class="setup-card" id="hmMoreInboxes">
+      <strong>More than one inbox?</strong> Connect each inbox to the same Helm address above. Mail forwarded from any of them is handled in your one Helm account, and it stays separate from every other customer.
+      <label class="setup-lbl" for="hmExtraInbox">Add another inbox</label>
+      <input id="hmExtraInbox" class="setup-input" type="email" autocomplete="email" placeholder="second-inbox@example.com">
+      <button id="hmAddInboxBtn" type="button" class="btn-secondary setup-btn-full">Add this inbox</button>
+      <div id="hmInboxStatus" class="setup-status" role="status" aria-live="polite"></div>
+      <ul id="hmInboxList" class="setup-bl"></ul>
+    </div>
+<a class="btn-secondary setup-btn-full" href="../routing/">Continue to Step 6 &rarr;</a>
     <p class="setup-note">Outlook and Apple Mail are there too. Want it guided? A GPT with screen control can click through it with you — Helm hands you the exact brief to give it.</p>
     <div class="setup-card"><strong>Proof, not promises:</strong> the moment your first forwarded mail lands, Helm says so. No test word, no connection — Helm tells you that too, and what to fix.</div>
     <div class="setup-card" id="hmConnectFix">
