@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Helm Mail — My account | Werkbank</title>
+<meta name="description" content="Your Helm Mail account: connected inboxes, keys, routing address, language, brief times, subscription.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050608">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Helm Mail — My account">
+<meta property="og:description" content="Manage your Helm Mail account in the browser.">
+<meta property="og:image" content="https://werkbank-tools.github.io/helm-mail/assets/Helm-Champagne-Spokes.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png?v=2">
+<link rel="stylesheet" href="../assets/helm-mail.css">
+<link rel="stylesheet" href="../assets/helm-mail-setup.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="hm-header">
+  <div class="wrap hm-nav">
+    <a class="hm-brand" href="../" aria-label="Helm Mail home">
+      <picture>
+        <source srcset="../assets/Helm-Champagne-Spokes-128.webp" type="image/webp">
+        <img class="hm-brand-logo" src="../assets/Helm-Champagne-Spokes-128.png" alt="Helm" width="32" height="32">
+      </picture>
+      <span class="hm-brand-text">
+        <span class="hm-brand-name">HELM MAIL</span>
+        <span class="hm-brand-sub">Werkbank &middot; SI Chief of Staff</span>
+      </span>
+    </a>
+    <div class="hm-header-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a class="lang-btn active" href="./" aria-current="page">EN</a>
+        <a class="lang-btn" href="../de/konto/">DE</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="setup-wrap">
+  <div class="setup-col">
+    <div class="setup-top-row">
+      <span class="eyebrow-pill" style="margin:0;">My account</span>
+      <a class="setup-back-link" href="../">&larr; Back to Helm Mail</a>
+    </div>
+    <h1>Your account, <span class="accent">your settings.</span></h1>
+    <p class="setup-lead">Everything about your Helm Mail in one place — inboxes, keys, language, brief times, subscription.</p>
+    <p class="setup-note"><a href="../help/">Help</a> &middot; <a href="../approvals/">Approvals</a> &middot; <a href="../library-builder/">Library builder</a></p>
+
+    <div class="setup-card" id="hmNoTokenCard">
+      <strong>This page needs your personal link.</strong> Open it from the link in your welcome email and it shows your real account. Without that link it cannot see — or change — anything.
+    </div>
+
+    <div id="hmAccount" hidden>
+      <div class="setup-card">
+        <strong>Your Helm address</strong>
+        <div class="setup-field setup-field-ro" style="margin-top:8px;">
+          <span id="hmHelmAddress">—</span>
+        </div>
+        <p style="margin:10px 0 0;">Mail forwarded to this address is what Helm reads. It stays separate from every other customer.</p>
+      </div>
+
+      <div class="setup-card">
+        <strong>Connected inboxes</strong>
+        <ul class="setup-bl" id="hmInboxList"></ul>
+        <label class="setup-lbl" for="hmExtraInbox">Add another inbox</label>
+        <input id="hmExtraInbox" class="setup-input" type="email" autocomplete="email" placeholder="second-inbox@example.com">
+        <button id="hmAddInboxBtn" type="button" class="btn-secondary setup-btn-full">Add this inbox</button>
+        <div id="hmInboxStatus" class="setup-status" role="status" aria-live="polite"></div>
+        <p class="setup-note">A new inbox counts only after that inbox sends &ldquo;confirm inbox&rdquo; to your Helm address — proof it is yours.</p>
+      </div>
+
+      <div class="setup-card">
+        <strong>Routing address</strong>
+        <p style="margin:8px 0 0;">Briefs and Helm&rsquo;s answers go here. It must be one of your connected inboxes.</p>
+        <label class="setup-lbl" for="hmRouting">Deliver my briefs to</label>
+        <select id="hmRouting" class="setup-input"></select>
+        <button id="hmRoutingBtn" type="button" class="btn-secondary setup-btn-full">Save routing address</button>
+        <div id="hmRoutingStatus" class="setup-status" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="setup-card">
+        <strong>Keys</strong>
+        <ul class="setup-bl" id="hmKeyList"></ul>
+        <label class="setup-lbl" for="hmKeyProvider">Replace a key</label>
+        <select id="hmKeyProvider" class="setup-input">
+          <option value="claude">Claude — main key</option>
+          <option value="gemini">Gemini — main key</option>
+          <option value="backup-claude">Claude — backup key</option>
+          <option value="backup-gemini">Gemini — backup key</option>
+        </select>
+        <label class="setup-lbl" for="hmKeyInput">New key</label>
+        <input id="hmKeyInput" class="setup-input" type="password" autocomplete="off" placeholder="Paste the new key">
+        <button id="hmKeyBtn" type="button" class="btn-primary setup-btn-full">Test and replace this key</button>
+        <div id="hmKeyStatus" class="setup-status" role="status" aria-live="polite"></div>
+        <p class="setup-note">Helm tests every new key with a real provider call before saving it. A failing key is never saved.</p>
+      </div>
+
+      <div class="setup-card">
+        <strong>Language and brief times</strong>
+        <label class="setup-lbl" for="hmLanguage">Language</label>
+        <select id="hmLanguage" class="setup-input">
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+        </select>
+        <label class="setup-lbl" for="hmMorning">Morning brief</label>
+        <input id="hmMorning" class="setup-input" type="time">
+        <label class="setup-lbl" for="hmEvening">Evening brief</label>
+        <input id="hmEvening" class="setup-input" type="time">
+        <button id="hmPrefsBtn" type="button" class="btn-primary setup-btn-full">Save language and times</button>
+        <div id="hmPrefsStatus" class="setup-status" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="setup-card">
+        <strong>Subscription</strong>
+        <p style="margin:8px 0 0;" id="hmSubText">Helm Mail — founding price, 14 days free, then $10/month forever. No rise after 24 months; the founding price is locked.</p>
+        <p style="margin:8px 0 0;" id="hmSubLinkWrap" hidden><a id="hmSubLink" href="#" rel="noopener">Manage or cancel your subscription</a></p>
+        <p class="setup-note" id="hmSubNote">Questions about billing? The <a href="../help/">Help page</a> covers the fixes; cancellation is always yours, in one click, no email needed once the manage link is live here.</p>
+      </div>
+
+      <div class="setup-card">
+        <strong>Your library</strong>
+        <p style="margin:8px 0 0;">The answers Helm gives your customers come from your library. Build and update it in the <a href="../library-builder/">Library builder</a>.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="hm-footer">
+  <div class="wrap">
+    <div class="foot-bottom" style="margin-top:0;">
+      <p class="foot-note">WERKBANK STUDIO &middot; DE / US &middot; Maintainer: Ben Krempp.</p>
+      <div class="foot-links">
+        <a href="/helm-mail/help/">Help</a>
+        <a href="/helm-mail/account/">My account</a>
+        <a href="/helm-mail/approvals/">Approvals</a>
+        <a href="/helm-mail/legal/">Legal</a>
+        <a href="/helm-mail/privacy/">Privacy</a>
+        <a href="/helm-mail/de/impressum/">Impressum</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var API_BASE = 'https://api.helm.cool';
+  var TOKEN_KEY = 'hm_setup_session_token';
+  function initToken() {
+    try {
+      var params = new URLSearchParams(window.location.search || '');
+      var t = (params.get('token') || '').trim();
+      if (t) {
+        sessionStorage.setItem(TOKEN_KEY, t);
+        params.delete('token');
+        var q = params.toString();
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname + (q ? '?' + q : '') + window.location.hash);
+        }
+        return t;
+      }
+      return (sessionStorage.getItem(TOKEN_KEY) || '').trim();
+    } catch (e) { return ''; }
+  }
+  var token = initToken();
+  function api(method, path, body) {
+    if (!token) return Promise.reject(new Error('no_token'));
+    var opts = { method: method, headers: { 'Authorization': 'Bearer ' + token } };
+    if (body !== undefined) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+    return fetch(API_BASE + path, opts).then(function (r) {
+      return r.json().then(function (d) { return { ok: r.ok, data: d }; });
+    });
+  }
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  if (!token) return;
+  var account = document.getElementById('hmAccount');
+  var noToken = document.getElementById('hmNoTokenCard');
+  var routingSel = document.getElementById('hmRouting');
+
+  function renderStatus(st) {
+    if (!st) return;
+    document.getElementById('hmHelmAddress').textContent = st.helm_address || '—';
+    var conn = Array.isArray(st.connected_inboxes) ? st.connected_inboxes : [];
+    var pend = Array.isArray(st.pending_inboxes) ? st.pending_inboxes : [];
+    var items = conn.map(function (a) { return '<li>' + esc(a) + ' — connected</li>'; });
+    pend.forEach(function (a) { items.push('<li>' + esc(a) + ' — waiting for its &ldquo;confirm inbox&rdquo; email</li>'); });
+    if (!items.length) items.push('<li>No inbox connected yet.</li>');
+    document.getElementById('hmInboxList').innerHTML = items.join('');
+    routingSel.innerHTML = conn.map(function (a) {
+      return '<option value="' + esc(a) + '"' + (a === st.routing_email ? ' selected' : '') + '>' + esc(a) + '</option>';
+    }).join('');
+    if (st.morning_brief_time) document.getElementById('hmMorning').value = st.morning_brief_time;
+    if (st.evening_brief_time) document.getElementById('hmEvening').value = st.evening_brief_time;
+  }
+  function renderKeys(ks) {
+    if (!ks || !Array.isArray(ks.keys)) return;
+    var names = { claude: 'Claude', gemini: 'Gemini' };
+    var items = ks.keys.map(function (k) {
+      var role = Number(k.priority) === 0 ? 'Main key' : 'Backup key';
+      return '<li><strong>' + role + ':</strong> ' + esc(names[k.provider] || k.provider || '') + (k.mask ? ' (' + esc(k.mask) + ')' : '') + ' — ' + (k.last_test_ok ? 'verified' : 'not verified') + '</li>';
+    });
+    if (!items.length) items.push('<li>No key saved yet.</li>');
+    document.getElementById('hmKeyList').innerHTML = items.join('');
+  }
+  function loadAll() {
+    return Promise.all([
+      api('GET', '/api/setup/status').catch(function () { return null; }),
+      api('GET', '/api/keys/status').catch(function () { return null; }),
+      api('GET', '/api/my/preferences').catch(function () { return null; })
+    ]).then(function (res) {
+      var st = res[0] && res[0].data && res[0].data.ok ? res[0].data : null;
+      if (!st) return;
+      noToken.hidden = true;
+      account.hidden = false;
+      renderStatus(st);
+      renderKeys(res[1] && res[1].data && res[1].data.ok ? res[1].data : null);
+      var prefs = res[2] && res[2].data && res[2].data.ok ? res[2].data : null;
+      if (prefs) {
+        if (prefs.language) document.getElementById('hmLanguage').value = prefs.language;
+        if (prefs.morning_brief_time) document.getElementById('hmMorning').value = prefs.morning_brief_time;
+        if (prefs.evening_brief_time) document.getElementById('hmEvening').value = prefs.evening_brief_time;
+        if (prefs.subscription_portal_url) {
+          document.getElementById('hmSubLink').href = prefs.subscription_portal_url;
+          document.getElementById('hmSubLinkWrap').hidden = false;
+          document.getElementById('hmSubNote').hidden = true;
+        }
+      }
+    });
+  }
+  loadAll();
+
+  document.getElementById('hmAddInboxBtn').addEventListener('click', function () {
+    var addr = (document.getElementById('hmExtraInbox').value || '').trim();
+    var st = document.getElementById('hmInboxStatus');
+    st.className = 'setup-status is-visible';
+    if (!addr) { st.classList.add('is-warn'); st.textContent = 'Enter the inbox address first.'; return; }
+    api('POST', '/api/setup/inboxes', { action: 'add', address: addr }).then(function (res) {
+      if (res.ok && res.data && res.data.ok) {
+        st.classList.remove('is-warn');
+        st.textContent = 'Almost done: from ' + addr + ', send an email saying "confirm inbox" to your Helm address. Then set up forwarding in ' + addr + ' to your Helm address.';
+        document.getElementById('hmExtraInbox').value = '';
+        renderStatus(res.data);
+      } else {
+        st.classList.add('is-warn');
+        st.textContent = 'That inbox could not be added (' + esc((res.data && res.data.error) || 'error') + ').';
+      }
+    }).catch(function () { st.classList.add('is-warn'); st.textContent = 'The inbox could not be added. Try again.'; });
+  });
+
+  document.getElementById('hmRoutingBtn').addEventListener('click', function () {
+    var st = document.getElementById('hmRoutingStatus');
+    st.className = 'setup-status is-visible';
+    api('POST', '/api/setup/routing', { routing_email: routingSel.value }).then(function (res) {
+      if (res.ok && res.data && res.data.ok) {
+        st.classList.remove('is-warn');
+        st.textContent = 'Saved. Your briefs now go to ' + routingSel.value + '.';
+      } else {
+        st.classList.add('is-warn');
+        st.textContent = 'That address could not be saved — the routing address must be one of your connected inboxes.';
+      }
+    }).catch(function () { st.classList.add('is-warn'); st.textContent = 'The routing address could not be saved. Try again.'; });
+  });
+
+  var keyBtn = document.getElementById('hmKeyBtn');
+  keyBtn.addEventListener('click', function () {
+    var keyInput = document.getElementById('hmKeyInput');
+    var sel = document.getElementById('hmKeyProvider').value;
+    var st = document.getElementById('hmKeyStatus');
+    var val = (keyInput.value || '').trim();
+    keyInput.value = '';
+    st.className = 'setup-status is-visible';
+    if (!val) { st.classList.add('is-warn'); st.textContent = 'Paste the new key first.'; return; }
+    var isBackup = sel.indexOf('backup-') === 0;
+    var provider = isBackup ? sel.slice(7) : sel;
+    keyBtn.disabled = true;
+    st.classList.remove('is-warn');
+    st.textContent = 'Testing the new key with a real provider call…';
+    api('POST', '/api/keys/test', { provider: provider, api_key: val }).then(function (res) {
+      if (!(res.ok && res.data && res.data.ok)) {
+        keyBtn.disabled = false;
+        st.classList.add('is-warn');
+        st.textContent = 'That key failed its test. Nothing was saved.';
+        return null;
+      }
+      var payload = isBackup
+        ? { scope: 'backups', keys: [{ provider: provider, api_key: val, label: 'Backup', last_test_ok: true }] }
+        : { scope: 'primary', keys: [{ provider: provider, api_key: val, label: 'Main', last_test_ok: true }], preferred_main_provider: provider };
+      return api('POST', '/api/keys/save', payload);
+    }).then(function (saveRes) {
+      if (!saveRes) return;
+      keyBtn.disabled = false;
+      if (saveRes.ok && saveRes.data && saveRes.data.ok) {
+        st.classList.remove('is-warn');
+        st.textContent = 'Key verified and saved encrypted.';
+        loadAll();
+      } else {
+        st.classList.add('is-warn');
+        st.textContent = 'The key tested fine but could not be saved. Your old key is still in place.';
+      }
+    }).catch(function () {
+      keyBtn.disabled = false;
+      st.classList.add('is-warn');
+      st.textContent = 'The test could not be completed. Nothing was saved.';
+    });
+  });
+
+  document.getElementById('hmPrefsBtn').addEventListener('click', function () {
+    var st = document.getElementById('hmPrefsStatus');
+    st.className = 'setup-status is-visible';
+    var body = {
+      language: document.getElementById('hmLanguage').value,
+      morning_brief_time: document.getElementById('hmMorning').value,
+      evening_brief_time: document.getElementById('hmEvening').value
+    };
+    if (!body.morning_brief_time) delete body.morning_brief_time;
+    if (!body.evening_brief_time) delete body.evening_brief_time;
+    api('POST', '/api/my/preferences', body).then(function (res) {
+      if (res.ok && res.data && res.data.ok) {
+        st.classList.remove('is-warn');
+        st.textContent = 'Saved. Language and brief times are updated.';
+        renderStatus(res.data);
+      } else {
+        st.classList.add('is-warn');
+        st.textContent = 'Those settings could not be saved (' + esc((res.data && res.data.error) || 'error') + ').';
+      }
+    }).catch(function () { st.classList.add('is-warn'); st.textContent = 'The settings could not be saved. Try again.'; });
+  });
+})();
+</script>
+<script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

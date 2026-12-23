@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Helm Mail — Hilfe: Probleme und Lösungen | Werkbank</title>
+<meta name="description" content="Helm-Mail-Probleme selbst beheben: Post erreicht Helm nicht, zweites Postfach wartet, Schlüssel funktioniert nicht mehr, Bericht ist nicht angekommen.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050608">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Helm Mail — Hilfe: Probleme und Lösungen">
+<meta property="og:description" content="Fehlerbehebung für Helm-Mail-Kunden im Browser — ganz ohne E-Mail-Gespräch.">
+<meta property="og:image" content="https://werkbank-tools.github.io/helm-mail/assets/Helm-Champagne-Spokes.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png?v=2">
+<link rel="stylesheet" href="../../assets/helm-mail.css">
+<link rel="stylesheet" href="../../assets/helm-mail-setup.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<header class="hm-header">
+  <div class="wrap hm-nav">
+    <a class="hm-brand" href="../../" aria-label="Helm Mail Startseite">
+      <picture>
+        <source srcset="../../assets/Helm-Champagne-Spokes-128.webp" type="image/webp">
+        <img class="hm-brand-logo" src="../../assets/Helm-Champagne-Spokes-128.png" alt="Helm" width="32" height="32">
+      </picture>
+      <span class="hm-brand-text">
+        <span class="hm-brand-name">HELM MAIL</span>
+        <span class="hm-brand-sub">Werkbank &middot; KI-Stabschef</span>
+      </span>
+    </a>
+    <div class="hm-header-right">
+      <div class="lang-switch" role="group" aria-label="Sprache">
+        <a class="lang-btn" href="../../help/">EN</a>
+        <a class="lang-btn active" href="./" aria-current="page">DE</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="setup-wrap">
+  <div class="setup-col">
+    <div class="setup-top-row">
+      <span class="eyebrow-pill" style="margin:0;">Hilfe</span>
+      <a class="setup-back-link" href="../">&larr; Zurück zu Helm Mail</a>
+    </div>
+    <h1>Probleme, <span class="accent">hier behoben.</span></h1>
+    <p class="setup-lead">Die meisten Helm-Mail-Probleme sind in fünf Minuten gelöst, und die Lösung steht auf dieser Seite — ganz ohne E-Mail-Gespräch.</p>
+    <p class="setup-note"><a href="../konto/">Mein Konto</a> &middot; <a href="../freigaben/">Freigaben</a> &middot; <a href="../setup/">Einrichtung</a></p>
+
+    <div class="setup-card" id="hmLiveCard" hidden>
+      <strong>Ihre Helm Mail, gerade jetzt:</strong>
+      <ul class="setup-bl" id="hmLiveList"></ul>
+    </div>
+    <div class="setup-card" id="hmNoTokenCard">
+      <strong>Soll diese Seite Ihr eigenes Konto prüfen?</strong> Öffnen Sie sie über den persönlichen Link in Ihrer Willkommens-E-Mail. Dann zeigt Helm hier Ihre Postfächer, Ihren Schlüssel und Ihre Berichtszeiten — und die Lösungen unten wirken auf Ihr echtes Konto. Ohne diesen Link zeigt die Seite dieselben Anleitungen, kann Ihren Status aber nicht sehen.
+    </div>
+
+    <div class="setup-card" id="hmFixMail">
+      <strong>Ihre Post erreicht Helm nicht? So beheben Sie es selbst:</strong>
+      <ol class="setup-bl">
+        <li><strong>Adresse prüfen.</strong> Die Weiterleitung muss auf Ihre persönliche Helm-Adresse aus Ihrer Willkommens-E-Mail zeigen (&bdquo;Ihre private Helm-Mail-Adresse ist bereit&ldquo;). Eine allgemeine oder vertippte Adresse erreicht niemanden.</li>
+        <li><strong>Weiterleitung prüfen.</strong> Prüfen Sie, dass die Weiterleitung auf genau diese Helm-Adresse zeigt und eingeschaltet ist, nicht nur eingetragen.</li>
+        <li><strong>Nur Gmail:</strong> Gmail sendet vor dem Weiterleiten einen Bestätigungscode an die Weiterleitungsadresse. Die Weiterleitung bleibt aus, bis dieser Code bestätigt ist.</li>
+        <li><strong>Eine Test-Mail senden.</strong> Senden Sie von einer anderen Adresse eine kurze E-Mail an Ihr eigenes Postfach. Wenn Sie Helm ins CC setzen statt weiterzuleiten, setzen Sie Ihre Helm-Adresse ins CC.</li>
+        <li><strong>Immer noch nichts?</strong> Prüfen Sie Ihren Spam-Ordner auf Post von Helm, entfernen Sie dann die Weiterleitungsadresse, tragen Sie sie neu ein und wiederholen Sie diese Schritte.</li>
+      </ol>
+      <p style="margin:14px 0 6px;"><strong>Weiterleitung, Programm für Programm:</strong></p>
+      <p style="margin:0 0 4px;"><strong>Gmail</strong></p>
+      <ol class="setup-bl">
+        <li>Öffnen Sie Gmail &rarr; <strong>Einstellungen (Zahnrad)</strong> &rarr; <strong>Alle Einstellungen anzeigen</strong>.</li>
+        <li>Klicken Sie auf <strong>Weiterleitung und POP/IMAP</strong> &rarr; <strong>Weiterleitungsadresse hinzufügen</strong>.</li>
+        <li>Tragen Sie Ihre persönliche Helm-Adresse ein und bestätigen Sie die Bestätigungs-E-Mail, die Helm an Sie zurückleitet.</li>
+        <li>Wählen Sie <strong>Eingehende E-Mails weiterleiten</strong>, behalten Sie Gmails Kopie im Posteingang und klicken Sie auf <strong>Änderungen speichern</strong>.</li>
+      </ol>
+      <p style="margin:10px 0 4px;"><strong>Outlook</strong></p>
+      <ol class="setup-bl">
+        <li>Öffnen Sie Outlook &rarr; <strong>Einstellungen (Zahnrad)</strong> &rarr; <strong>E-Mail</strong> &rarr; <strong>Weiterleitung</strong>.</li>
+        <li>Schalten Sie <strong>Weiterleitung aktivieren</strong> ein und tragen Sie Ihre persönliche Helm-Adresse ein.</li>
+        <li>Setzen Sie den Haken bei <strong>Kopie weitergeleiteter Nachrichten behalten</strong> und klicken Sie auf <strong>Speichern</strong>.</li>
+      </ol>
+      <p style="margin:10px 0 4px;"><strong>Apple Mail</strong></p>
+      <ol class="setup-bl">
+        <li>Öffnen Sie <strong>icloud.com/mail</strong> &rarr; <strong>Einstellungen (Zahnrad)</strong> &rarr; <strong>E-Mail-Weiterleitung</strong>.</li>
+        <li>Setzen Sie den Haken bei <strong>Meine E-Mails weiterleiten an</strong> und tragen Sie Ihre persönliche Helm-Adresse ein.</li>
+        <li>Lassen Sie <strong>Nachrichten nach Weiterleitung löschen</strong> ohne Haken, damit Ihr Postfach jede Kopie behält.</li>
+      </ol>
+    </div>
+
+    <div class="setup-card" id="hmFixInbox">
+      <strong>Ein zweites Postfach wartet noch?</strong>
+      <p style="margin:8px 0 0;">Ein zweites Postfach zählt erst, wenn es selbst beweist, dass es Ihnen gehört: Senden Sie aus dem zweiten Postfach eine E-Mail mit dem Text <strong>&bdquo;Postfach bestätigen&ldquo;</strong> an Ihre Helm-Adresse. Richten Sie danach in diesem Postfach die Weiterleitung an Ihre Helm-Adresse ein. Bis diese E-Mail ankommt, zeigt das Postfach als wartend — das ist Absicht, damit niemand ein fremdes Postfach anhängen kann.</p>
+    </div>
+
+    <div class="setup-card" id="hmFixKey">
+      <strong>Ein Schlüssel funktioniert nicht mehr?</strong>
+      <p style="margin:8px 0 0;">Prüfen und ersetzen Sie ihn hier. Helm prüft den neuen Schlüssel zuerst mit einem echten Testaufruf beim Anbieter — ein Schlüssel, der durchfällt, wird niemals gespeichert.</p>
+      <label class="setup-lbl" for="hmKeyProvider">Welcher Schlüssel?</label>
+      <select id="hmKeyProvider" class="setup-input">
+        <option value="claude">Claude — Hauptschlüssel</option>
+        <option value="gemini">Gemini — Hauptschlüssel</option>
+        <option value="backup-claude">Claude — Reserveschlüssel</option>
+        <option value="backup-gemini">Gemini — Reserveschlüssel</option>
+      </select>
+      <label class="setup-lbl" for="hmKeyInput">Neuer Schlüssel</label>
+      <input id="hmKeyInput" class="setup-input" type="password" autocomplete="off" placeholder="Neuen Schlüssel einfügen">
+      <button id="hmKeyBtn" type="button" class="btn-primary setup-btn-full">Schlüssel prüfen und ersetzen</button>
+      <div id="hmKeyStatus" class="setup-status" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="setup-card" id="hmFixBrief">
+      <strong>Ein Bericht ist nicht angekommen?</strong>
+      <ol class="setup-bl">
+        <li><strong>Ist Ihr Postfach verbunden?</strong> Die Weiterleitung muss eingeschaltet sein (siehe die erste Lösung oben). Keine weitergeleitete Post, kein Bericht.</li>
+        <li><strong>Ist Ihr Schlüssel geprüft?</strong> Ein gestoppter Schlüssel stoppt die Berichte. Prüfen Sie ihn oben in der Schlüssel-Lösung erneut.</li>
+        <li><strong>Ist die Zieladresse das Postfach, das Sie lesen?</strong> Berichte gehen an Ihre Zieladresse — prüfen Sie sie in <a href="../konto/">Mein Konto</a>.</li>
+        <li><strong>Wann ist der nächste fällig?</strong> Ihre Zeiten für Morgenbericht und Abendbericht stehen in <a href="../konto/">Mein Konto</a> — und oben auf dieser Seite, wenn Sie sie über Ihren persönlichen Link öffnen.</li>
+        <li><strong>Spam prüfen.</strong> Suchen Sie in Spam oder Junk nach Post von Ihrer Helm-Adresse und markieren Sie sie einmal als kein Spam.</li>
+      </ol>
+    </div>
+
+    <div class="setup-card">
+      <strong>Ein Entwurf wartet auf Ihr Ja?</strong>
+      <p style="margin:8px 0 0;">Entwürfe senden sich niemals selbst. Lesen und entscheiden Sie im Browser: <a href="../freigaben/">Freigaben öffnen</a>.</p>
+    </div>
+
+    <div class="setup-card">
+      <strong>Abrechnung oder Kündigung?</strong>
+      <p style="margin:8px 0 0;">Ihr Abonnement steht in <a href="../konto/">Mein Konto</a> — Status und der Link zum Verwalten oder Kündigen.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="hm-footer">
+  <div class="wrap">
+    <div class="foot-bottom" style="margin-top:0;">
+      <p class="foot-note">WERKBANK STUDIO &middot; DE / US &middot; Maintainer: Ben Krempp.</p>
+      <div class="foot-links">
+        <a href="/helm-mail/de/hilfe/">Hilfe</a>
+        <a href="/helm-mail/de/konto/">Mein Konto</a>
+        <a href="/helm-mail/de/freigaben/">Freigaben</a>
+        <a href="/helm-mail/legal/">Legal</a>
+        <a href="/helm-mail/privacy/">Privacy</a>
+        <a href="/helm-mail/de/impressum/">Impressum</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var API_BASE = 'https://api.helm.cool';
+  var TOKEN_KEY = 'hm_setup_session_token';
+  function initToken() {
+    try {
+      var params = new URLSearchParams(window.location.search || '');
+      var t = (params.get('token') || '').trim();
+      if (t) {
+        sessionStorage.setItem(TOKEN_KEY, t);
+        params.delete('token');
+        var q = params.toString();
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname + (q ? '?' + q : '') + window.location.hash);
+        }
+        return t;
+      }
+      return (sessionStorage.getItem(TOKEN_KEY) || '').trim();
+    } catch (e) { return ''; }
+  }
+  var token = initToken();
+  function api(method, path, body) {
+    if (!token) return Promise.reject(new Error('no_token'));
+    var opts = { method: method, headers: { 'Authorization': 'Bearer ' + token } };
+    if (body !== undefined) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+    return fetch(API_BASE + path, opts).then(function (r) {
+      return r.json().then(function (d) { return { ok: r.ok, data: d }; });
+    });
+  }
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  var liveCard = document.getElementById('hmLiveCard');
+  var liveList = document.getElementById('hmLiveList');
+  var noTokenCard = document.getElementById('hmNoTokenCard');
+  if (token) {
+    Promise.all([
+      api('GET', '/api/setup/status').catch(function () { return null; }),
+      api('GET', '/api/keys/status').catch(function () { return null; })
+    ]).then(function (res) {
+      var st = res[0] && res[0].data && res[0].data.ok ? res[0].data : null;
+      var ks = res[1] && res[1].data && res[1].data.ok ? res[1].data : null;
+      if (!st) return;
+      noTokenCard.hidden = true;
+      var items = [];
+      if (st.helm_address) items.push('<li><strong>Ihre Helm-Adresse:</strong> ' + esc(st.helm_address) + '</li>');
+      var conn = Array.isArray(st.connected_inboxes) ? st.connected_inboxes : [];
+      items.push('<li><strong>Verbundene Postfächer:</strong> ' + (conn.length ? esc(conn.join(', ')) : 'noch keine') + '</li>');
+      var pend = Array.isArray(st.pending_inboxes) ? st.pending_inboxes : [];
+      if (pend.length) items.push('<li><strong>Wartende Postfächer:</strong> ' + esc(pend.join(', ')) + ' — jedes zählt, sobald es &bdquo;Postfach bestätigen&ldquo; an Ihre Helm-Adresse sendet.</li>');
+      if (ks && Array.isArray(ks.keys)) {
+        var main = ks.keys.filter(function (k) { return Number(k.priority) === 0; })[0];
+        items.push('<li><strong>Hauptschlüssel:</strong> ' + (main && main.last_test_ok ? 'geprüft und funktionsfähig' : 'nicht geprüft — unten in der Schlüssel-Lösung erneut prüfen') + '</li>');
+      }
+      if (st.routing_email) items.push('<li><strong>Zieladresse:</strong> ' + esc(st.routing_email) + '</li>');
+      if (st.morning_brief_time) items.push('<li><strong>Nächste Berichte:</strong> Morgenbericht ' + esc(st.morning_brief_time) + ' Uhr' + (st.evening_brief_time ? ', Abendbericht ' + esc(st.evening_brief_time) + ' Uhr' : '') + '</li>');
+      liveList.innerHTML = items.join('');
+      liveCard.hidden = false;
+    });
+  }
+  var keyBtn = document.getElementById('hmKeyBtn');
+  var keyInput = document.getElementById('hmKeyInput');
+  var keyProv = document.getElementById('hmKeyProvider');
+  var keyStatus = document.getElementById('hmKeyStatus');
+  keyBtn.addEventListener('click', function () {
+    var val = (keyInput.value || '').trim();
+    keyInput.value = '';
+    keyStatus.className = 'setup-status is-visible';
+    if (!token) {
+      keyStatus.classList.add('is-warn');
+      keyStatus.textContent = 'Öffnen Sie diese Seite über den persönlichen Link in Ihrer Willkommens-E-Mail, dann können Sie Ihren Schlüssel hier prüfen und ersetzen.';
+      return;
+    }
+    if (!val) {
+      keyStatus.classList.add('is-warn');
+      keyStatus.textContent = 'Fügen Sie zuerst den neuen Schlüssel ein.';
+      return;
+    }
+    var sel = keyProv.value;
+    var isBackup = sel.indexOf('backup-') === 0;
+    var provider = isBackup ? sel.slice(7) : sel;
+    keyBtn.disabled = true;
+    keyStatus.classList.remove('is-warn');
+    keyStatus.textContent = 'Prüfe den neuen Schlüssel mit einem echten Testaufruf …';
+    api('POST', '/api/keys/test', { provider: provider, api_key: val }).then(function (res) {
+      if (!(res.ok && res.data && res.data.ok)) {
+        keyBtn.disabled = false;
+        keyStatus.classList.add('is-warn');
+        keyStatus.textContent = 'Dieser Schlüssel ist durch die Prüfung gefallen (' + esc((res.data && (res.data.detail || res.data.error)) || 'Prüfung fehlgeschlagen') + '). Nichts wurde gespeichert — Ihr alter Schlüssel bleibt bestehen.';
+        return null;
+      }
+      var payload = isBackup
+        ? { scope: 'backups', keys: [{ provider: provider, api_key: val, label: 'Reserve', last_test_ok: true }] }
+        : { scope: 'primary', keys: [{ provider: provider, api_key: val, label: 'Hauptschlüssel', last_test_ok: true }], preferred_main_provider: provider };
+      return api('POST', '/api/keys/save', payload);
+    }).then(function (saveRes) {
+      if (!saveRes) return;
+      keyBtn.disabled = false;
+      if (saveRes.ok && saveRes.data && saveRes.data.ok) {
+        keyStatus.classList.remove('is-warn');
+        keyStatus.textContent = 'Schlüssel geprüft und verschlüsselt gespeichert. Helm läuft mit dem neuen Schlüssel.';
+      } else {
+        keyStatus.classList.add('is-warn');
+        keyStatus.textContent = 'Der Schlüssel war in Ordnung, konnte aber nicht gespeichert werden (' + esc((saveRes.data && (saveRes.data.detail || saveRes.data.error)) || 'Speichern fehlgeschlagen') + '). Ihr alter Schlüssel bleibt bestehen.';
+      }
+    }).catch(function () {
+      keyBtn.disabled = false;
+      keyStatus.classList.add('is-warn');
+      keyStatus.textContent = 'Die Prüfung konnte nicht abgeschlossen werden. Nichts wurde gespeichert.';
+    });
+  });
+})();
+</script>
+<script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

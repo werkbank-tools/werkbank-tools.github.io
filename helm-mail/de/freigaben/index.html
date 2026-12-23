@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Helm Mail — Freigaben: Entwürfe warten auf Ihr Ja | Werkbank</title>
+<meta name="description" content="Lesen Sie die Entwürfe, die Helm für Sie geschrieben hat, sehen Sie die Original-E-Mail und geben Sie jeden Entwurf im Browser frei oder überspringen Sie ihn. Nichts sendet sich ohne Ihr Ja.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050608">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Helm Mail — Freigaben">
+<meta property="og:description" content="Entwurf zuerst, immer: Geben Sie Helms Entwürfe im Browser frei oder überspringen Sie sie.">
+<meta property="og:image" content="https://werkbank-tools.github.io/helm-mail/assets/Helm-Champagne-Spokes.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png?v=2">
+<link rel="stylesheet" href="../../assets/helm-mail.css">
+<link rel="stylesheet" href="../../assets/helm-mail-setup.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<header class="hm-header">
+  <div class="wrap hm-nav">
+    <a class="hm-brand" href="../../" aria-label="Helm Mail Startseite">
+      <picture>
+        <source srcset="../../assets/Helm-Champagne-Spokes-128.webp" type="image/webp">
+        <img class="hm-brand-logo" src="../../assets/Helm-Champagne-Spokes-128.png" alt="Helm" width="32" height="32">
+      </picture>
+      <span class="hm-brand-text">
+        <span class="hm-brand-name">HELM MAIL</span>
+        <span class="hm-brand-sub">Werkbank &middot; KI-Stabschef</span>
+      </span>
+    </a>
+    <div class="hm-header-right">
+      <div class="lang-switch" role="group" aria-label="Sprache">
+        <a class="lang-btn" href="../../approvals/">EN</a>
+        <a class="lang-btn active" href="./" aria-current="page">DE</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="setup-wrap">
+  <div class="setup-col">
+    <div class="setup-top-row">
+      <span class="eyebrow-pill" style="margin:0;">Freigaben</span>
+      <a class="setup-back-link" href="../">&larr; Zurück zu Helm Mail</a>
+    </div>
+    <h1>Entwürfe warten <span class="accent">auf Ihr Ja.</span></h1>
+    <p class="setup-lead">Entwurf zuerst, immer. Helm hat diese Antworten geschrieben und nichts gesendet. Lesen Sie die Original-E-Mail, lesen Sie den Entwurf — dann freigeben oder überspringen. Ihr Ja ist der einzige Sende-Knopf, den es gibt.</p>
+    <p class="setup-note"><a href="../hilfe/">Hilfe</a> &middot; <a href="../konto/">Mein Konto</a></p>
+
+    <div class="setup-card" id="hmNoTokenCard">
+      <strong>Diese Seite braucht Ihren persönlichen Link.</strong> Öffnen Sie sie über den Link in Ihrer Willkommens-E-Mail, dann zeigt sie Ihre wartenden Entwürfe — nur Ihre. Ohne diesen Link kann sie kein Konto sehen.
+    </div>
+
+    <div id="hmListWrap" hidden>
+      <div class="setup-status" id="hmListStatus" role="status" aria-live="polite"></div>
+      <div id="hmList"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="hm-footer">
+  <div class="wrap">
+    <div class="foot-bottom" style="margin-top:0;">
+      <p class="foot-note">WERKBANK STUDIO &middot; DE / US &middot; Maintainer: Ben Krempp.</p>
+      <div class="foot-links">
+        <a href="/helm-mail/de/hilfe/">Hilfe</a>
+        <a href="/helm-mail/de/konto/">Mein Konto</a>
+        <a href="/helm-mail/de/freigaben/">Freigaben</a>
+        <a href="/helm-mail/legal/">Legal</a>
+        <a href="/helm-mail/privacy/">Privacy</a>
+        <a href="/helm-mail/de/impressum/">Impressum</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var API_BASE = 'https://api.helm.cool';
+  var TOKEN_KEY = 'hm_setup_session_token';
+  function initToken() {
+    try {
+      var params = new URLSearchParams(window.location.search || '');
+      var t = (params.get('token') || '').trim();
+      if (t) {
+        sessionStorage.setItem(TOKEN_KEY, t);
+        params.delete('token');
+        var q = params.toString();
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname + (q ? '?' + q : '') + window.location.hash);
+        }
+        return t;
+      }
+      return (sessionStorage.getItem(TOKEN_KEY) || '').trim();
+    } catch (e) { return ''; }
+  }
+  var token = initToken();
+  function api(method, path, body) {
+    if (!token) return Promise.reject(new Error('no_token'));
+    var opts = { method: method, headers: { 'Authorization': 'Bearer ' + token } };
+    if (body !== undefined) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+    return fetch(API_BASE + path, opts).then(function (r) {
+      return r.json().then(function (d) { return { ok: r.ok, data: d }; });
+    });
+  }
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function nl(t) { return esc(t).replace(/\n/g, '<br>'); }
+  if (!token) return;
+  var wrap = document.getElementById('hmListWrap');
+  var list = document.getElementById('hmList');
+  var status = document.getElementById('hmListStatus');
+  document.getElementById('hmNoTokenCard').hidden = true;
+  wrap.hidden = false;
+
+  function render(tasks) {
+    if (!tasks.length) {
+      list.innerHTML = '<div class="setup-card"><strong>Nichts wartet.</strong><p style="margin:8px 0 0;">Gerade wartet kein Entwurf auf Ihr Ja. Neue Post, für die Helm einen Entwurf schreibt, erscheint hier.</p></div>';
+      return;
+    }
+    list.innerHTML = tasks.map(function (t) {
+      return '<div class="setup-card" data-task="' + esc(t.id) + '">'
+        + '<strong>' + esc(t.subject || '(kein Betreff)') + '</strong>'
+        + '<p class="setup-note" style="margin:6px 0;">Von: ' + esc(t.sender || '') + (t.source_inbox ? ' &middot; über Postfach: ' + esc(t.source_inbox) : '') + '</p>'
+        + '<details><summary>Die Original-E-Mail</summary><p style="margin:8px 0 0;">' + nl(t.body || '') + '</p></details>'
+        + '<p style="margin:12px 0 4px;"><strong>Helms Antwort-Entwurf:</strong></p>'
+        + '<p style="margin:0;">' + nl(t.draft_reply || '') + '</p>'
+        + '<button type="button" class="btn-primary setup-btn-full" data-decide="approved" data-id="' + esc(t.id) + '">Freigeben und senden</button>'
+        + '<button type="button" class="btn-secondary setup-btn-full" data-decide="skipped" data-id="' + esc(t.id) + '">Diesen Entwurf überspringen</button>'
+        + '<div class="setup-status" data-task-status role="status" aria-live="polite"></div>'
+        + '</div>';
+    }).join('');
+  }
+  function load() {
+    api('GET', '/api/my/tasks').then(function (res) {
+      if (res.ok && res.data && res.data.ok) {
+        render(Array.isArray(res.data.tasks) ? res.data.tasks : []);
+      } else {
+        status.className = 'setup-status is-visible is-warn';
+        status.textContent = 'Ihre Entwürfe konnten nicht geladen werden. Laden Sie die Seite neu und versuchen Sie es erneut.';
+      }
+    }).catch(function () {
+      status.className = 'setup-status is-visible is-warn';
+      status.textContent = 'Ihre Entwürfe konnten nicht geladen werden. Laden Sie die Seite neu und versuchen Sie es erneut.';
+    });
+  }
+  list.addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('[data-decide]') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-id');
+    var decision = btn.getAttribute('data-decide');
+    var card = btn.closest('.setup-card');
+    var st = card ? card.querySelector('[data-task-status]') : null;
+    var buttons = card ? card.querySelectorAll('button') : [];
+    buttons.forEach(function (b) { b.disabled = true; });
+    if (st) { st.className = 'setup-status is-visible'; st.textContent = decision === 'approved' ? 'Wird gesendet …' : 'Wird übersprungen …'; }
+    api('POST', '/api/my/tasks/decide', { task_id: Number(id), decision: decision }).then(function (res) {
+      if (res.ok && res.data && res.data.ok) {
+        if (st) { st.classList.remove('is-warn'); st.textContent = decision === 'approved' ? 'Gesendet. Helm hat diese Antwort verschickt.' : 'Übersprungen. Nichts wurde gesendet.'; }
+        setTimeout(load, 900);
+      } else {
+        buttons.forEach(function (b) { b.disabled = false; });
+        if (st) { st.classList.add('is-warn'); st.textContent = 'Das hat nicht geklappt (' + esc((res.data && res.data.error) || 'Fehler') + '). Der Entwurf ist unverändert.'; }
+      }
+    }).catch(function () {
+      buttons.forEach(function (b) { b.disabled = false; });
+      if (st) { st.classList.add('is-warn'); st.textContent = 'Das hat nicht geklappt. Der Entwurf ist unverändert.'; }
+    });
+  });
+  load();
+})();
+</script>
+<script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
