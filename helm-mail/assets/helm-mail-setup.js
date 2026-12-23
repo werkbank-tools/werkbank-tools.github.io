@@ -1,8 +1,14 @@
 (function () {
   var STORAGE_KEY = 'hm_setup_prefs_v2';
-
   var API_BASE = 'https://api.helm.cool';
   var TOKEN_KEY = 'hm_setup_session_token';
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function escapeHtml(t) {
+    return String(t || '').replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
 
   function initSetupToken() {
     try {
@@ -47,23 +53,6 @@
     });
   }
 
-  // Hydrate non-sensitive preferences from /api/keys/status when a live setup session exists
-  if (setupToken) {
-    callVaultApi('GET', '/api/keys/status').then(function (res) {
-      if (res.ok && res.data && res.data.ok) {
-        var patch = {
-          autoBackup: !!res.data.auto_backup,
-          smsAlertOn: !!res.data.sms_alert_enabled
-        };
-        if (res.data.main_provider === 'claude' || res.data.main_provider === 'gemini') {
-          patch.mainBrain = res.data.main_provider;
-        }
-        savePrefs(patch);
-      }
-    }).catch(function () {});
-  }
-
-
   function loadPrefs() {
     try {
       var raw = sessionStorage.getItem(STORAGE_KEY);
@@ -73,8 +62,6 @@
       mainBrain: 'claude',
       backupProviders: ['gemini'],
       autoBackup: true,
-      smsAlertOn: true,
-      smsPhone: '',
       routingEmail: ''
     };
   }
@@ -91,7 +78,9 @@
   }
 
   function brainLabel(id) {
-    return id === 'gemini' ? 'Gemini' : 'Claude';
+    if (id === 'gemini') return 'Gemini';
+    if (id === 'grok') return 'Grok';
+    return 'Claude';
   }
 
   function otherBrain(id) {
@@ -104,6 +93,40 @@
 
   var lang = (document.documentElement.lang || 'en').toLowerCase().indexOf('de') === 0 ? 'de' : 'en';
   var prefs = loadPrefs();
+
+  // Live verification state hydrated from /api/keys/status
+  var mainKeyVerified = false;
+  var backupTestFailed = false;
+
+  var keysStatusPromise = setupToken
+    ? callVaultApi('GET', '/api/keys/status').then(function (res) {
+        if (res.ok && res.data && res.data.ok) {
+          var keys = Array.isArray(res.data.keys) ? res.data.keys : [];
+          mainKeyVerified = keys.some(function (k) {
+            return Number(k.priority) === 0 && k.last_test_ok === true;
+          });
+          var patch = { autoBackup: !!res.data.auto_backup };
+          if (res.data.main_provider === 'claude' || res.data.main_provider === 'gemini') {
+            patch.mainBrain = res.data.main_provider;
+          }
+          savePrefs(patch);
+          return res.data;
+        }
+        return null;
+      }).catch(function () { return null; })
+    : Promise.resolve(null);
+
+  var setupStatusPromise = setupToken
+    ? callVaultApi('GET', '/api/setup/status').then(function (res) {
+        if (res.ok && res.data && res.data.ok) {
+          if (res.data.routing_email) {
+            savePrefs({ routingEmail: res.data.routing_email });
+          }
+          return res.data;
+        }
+        return null;
+      }).catch(function () { return null; })
+    : Promise.resolve(null);
 
   // Step 2: Choose main brain
   document.querySelectorAll('[data-pick-brain]').forEach(function (btn) {
@@ -127,85 +150,115 @@
     el.textContent = backupName;
   });
 
-  // Step 3: Main key format check (local-only, never stored or sent)
+  // Step 3: Main key — real provider test + encrypted vault save; failing/unverified key BLOCKS Continue
   var mainKeyInput = document.getElementById('hmMainKey');
   var testKeyBtn = document.getElementById('hmTestKeyBtn');
   var keyStatus = document.getElementById('hmKeyStatus');
+  var mainKeyContinue = document.getElementById('hmMainKeyContinue');
   if (mainKeyInput) {
     mainKeyInput.placeholder = keyHint(prefs.mainBrain) + '••••••••••••••••••••';
+  }
+  if (keyStatus && setupToken) {
+    keysStatusPromise.then(function (st) {
+      if (!st) return;
+      var verifiedMain = (st.keys || []).find(function (k) {
+        return Number(k.priority) === 0 && k.last_test_ok === true;
+      });
+      if (verifiedMain) {
+        mainKeyVerified = true;
+        keyStatus.className = 'setup-status is-visible';
+        keyStatus.classList.remove('is-warn');
+        keyStatus.textContent = lang === 'de'
+          ? brainLabel(verifiedMain.provider) + '-Schlüssel ist bereits geprüft und verschlüsselt gespeichert (' + (verifiedMain.mask || '••••') + '). Sie können fortfahren.'
+          : brainLabel(verifiedMain.provider) + ' key is already verified and saved encrypted (' + (verifiedMain.mask || '••••') + '). You can continue.';
+      }
+    });
   }
   if (testKeyBtn && mainKeyInput && keyStatus) {
     testKeyBtn.addEventListener('click', function () {
       var val = (mainKeyInput.value || '').trim();
-      var prefix = keyHint(prefs.mainBrain);
       keyStatus.className = 'setup-status is-visible';
       if (!val) {
+        mainKeyVerified = false;
         keyStatus.classList.add('is-warn');
         keyStatus.textContent = lang === 'de'
-          ? 'Bitte fügen Sie zuerst Ihren ' + mainName + '-Schlüssel ein — oder klicken Sie unten auf Weiter, um den Ablauf anzusehen.'
-          : 'Paste your ' + mainName + ' key first — or click Continue below to preview the rest of setup.';
+          ? 'Bitte fügen Sie zuerst Ihren ' + mainName + '-Schlüssel ein.'
+          : 'Please paste your ' + mainName + ' key first.';
         return;
       }
       mainKeyInput.value = '';
-      if (setupToken) {
-        keyStatus.textContent = lang === 'de'
-          ? 'Prüfe Ihren ' + mainName + '-Schlüssel über den verschlüsselten Tresor …'
-          : 'Testing your ' + mainName + ' key via the encrypted vault…';
-        callVaultApi('POST', '/api/keys/test', { provider: prefs.mainBrain, api_key: val })
-          .then(function (res) {
-            if (res.ok && res.data && res.data.ok) {
-              return callVaultApi('POST', '/api/keys/save', {
-                scope: 'primary',
-                keys: [{ provider: prefs.mainBrain, api_key: val, label: 'Main', last_test_ok: true }],
-                preferred_main_provider: prefs.mainBrain
-              }).then(function (saveRes) {
-                if (saveRes.ok && saveRes.data && saveRes.data.ok) {
-                  keyStatus.classList.remove('is-warn');
-                  keyStatus.textContent = lang === 'de'
-                    ? mainName + '-Schlüssel geprüft und verschlüsselt im Tresor gespeichert (' + (res.data.mask || '••••') + ').'
-                    : mainName + ' key verified and saved encrypted in your vault (' + (res.data.mask || '••••') + ').';
-                } else {
-                  keyStatus.classList.add('is-warn');
-                  keyStatus.textContent = (saveRes.data && (saveRes.data.detail || saveRes.data.error)) || (lang === 'de'
-                    ? 'Schlüssel geprüft, aber das Speichern im Tresor ist fehlgeschlagen — bitte öffnen Sie Ihren persönlichen Einrichtungslink aus der Willkommens-E-Mail und versuchen Sie es erneut.'
-                    : 'Key verified, but saving to your vault failed — please open the personal setup link from your welcome email and try again.');
-                }
-              });
-            }
-            keyStatus.classList.add('is-warn');
-            keyStatus.textContent = (res.data && res.data.detail) || (lang === 'de'
-              ? 'Schlüsselprüfung fehlgeschlagen — bitte prüfen Sie den Schlüssel.'
-              : 'Key check failed — please double-check this key.');
-          })
-          .catch(function () {
-            if (val.indexOf(prefix) === 0 && val.length >= 16) {
-              keyStatus.classList.remove('is-warn');
-              keyStatus.textContent = lang === 'de'
-                ? 'Format passt zu ' + mainName + '. Der Cloud-Tresor ist noch nicht erreichbar — Ihr Schlüssel wurde im Browser nicht gespeichert.'
-                : 'Format looks right for ' + mainName + '. Cloud vault is not reachable yet — your key was not saved in your browser.';
-            } else {
-              keyStatus.classList.add('is-warn');
-              keyStatus.textContent = lang === 'de'
-                ? 'Hinweis: ' + mainName + '-Schlüssel beginnen normalerweise mit „' + prefix + '“. Kein Schlüssel wurde im Browser gespeichert.'
-                : 'Note: ' + mainName + ' keys usually start with "' + prefix + '". No key was saved in your browser.';
-            }
-          });
-        return;
-      }
-      if (val.indexOf(prefix) === 0 && val.length >= 16) {
-        keyStatus.textContent = lang === 'de'
-          ? 'Format passt zu ' + mainName + '. Um Ihren Schlüssel verschlüsselt in Ihrem KI-Tresor zu speichern, öffnen Sie bitte Ihren persönlichen Einrichtungslink aus der Willkommens-E-Mail. Dieser Schlüssel wurde hier nicht gespeichert.'
-          : 'Format looks right for ' + mainName + '. To save your key encrypted in your SI vault, open the personal setup link from your welcome email. Nothing was saved from this preview page.';
-      } else {
+      if (!setupToken) {
+        mainKeyVerified = false;
         keyStatus.classList.add('is-warn');
         keyStatus.textContent = lang === 'de'
-          ? 'Hinweis: ' + mainName + '-Schlüssel beginnen normalerweise mit „' + prefix + '“. Ihr Schlüssel wurde weder gesendet noch gespeichert. Sie können den Ablauf unten trotzdem weitergehen.'
-          : 'Note: ' + mainName + ' keys usually start with "' + prefix + '". Your key was not sent or saved. You can still continue through the setup steps below.';
+          ? 'Öffnen Sie Ihren persönlichen Einrichtungslink aus der Willkommens-E-Mail, um Ihren Schlüssel live zu prüfen und verschlüsselt zu speichern.'
+          : 'Open the personal setup link from your welcome email to verify your key with a live check and save it encrypted.';
+        return;
+      }
+      testKeyBtn.disabled = true;
+      mainKeyVerified = false;
+      keyStatus.classList.remove('is-warn');
+      keyStatus.textContent = lang === 'de'
+        ? 'Prüfe Ihren ' + mainName + '-Schlüssel mit einem echten Testaufruf …'
+        : 'Testing your ' + mainName + ' key with a real provider check…';
+      callVaultApi('POST', '/api/keys/test', { provider: prefs.mainBrain, api_key: val })
+        .then(function (res) {
+          if (res.ok && res.data && res.data.ok) {
+            return callVaultApi('POST', '/api/keys/save', {
+              scope: 'primary',
+              keys: [{ provider: prefs.mainBrain, api_key: val, label: 'Main', last_test_ok: true }],
+              preferred_main_provider: prefs.mainBrain
+            }).then(function (saveRes) {
+              testKeyBtn.disabled = false;
+              if (saveRes.ok && saveRes.data && saveRes.data.ok) {
+                mainKeyVerified = true;
+                keyStatus.classList.remove('is-warn');
+                keyStatus.textContent = lang === 'de'
+                  ? mainName + '-Schlüssel geprüft und verschlüsselt im Tresor gespeichert (' + (res.data.mask || '••••') + ').'
+                  : mainName + ' key verified and saved encrypted in your vault (' + (res.data.mask || '••••') + ').';
+              } else {
+                mainKeyVerified = false;
+                keyStatus.classList.add('is-warn');
+                keyStatus.textContent = (saveRes.data && (saveRes.data.detail || saveRes.data.error)) || (lang === 'de'
+                  ? 'Schlüssel geprüft, aber das Speichern im Tresor ist fehlgeschlagen — bitte versuchen Sie es erneut.'
+                  : 'Key verified, but saving to your vault failed — please try again.');
+              }
+            });
+          }
+          testKeyBtn.disabled = false;
+          mainKeyVerified = false;
+          keyStatus.classList.add('is-warn');
+          keyStatus.textContent = (res.data && res.data.detail) || (lang === 'de'
+            ? 'Schlüsselprüfung fehlgeschlagen — bitte prüfen Sie den Schlüssel, bevor Sie fortfahren.'
+            : 'Key check failed — please verify your key before continuing.');
+        })
+        .catch(function () {
+          testKeyBtn.disabled = false;
+          mainKeyVerified = false;
+          keyStatus.classList.add('is-warn');
+          keyStatus.textContent = lang === 'de'
+            ? 'Der Schlüsseltresor ist gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.'
+            : 'The key vault is not reachable right now. Please try again in a moment.';
+        });
+    });
+  }
+  if (mainKeyContinue && keyStatus) {
+    mainKeyContinue.addEventListener('click', function (ev) {
+      if (!mainKeyVerified) {
+        ev.preventDefault();
+        keyStatus.className = 'setup-status is-visible is-warn';
+        keyStatus.textContent = !setupToken
+          ? (lang === 'de'
+            ? 'Öffnen Sie Ihren persönlichen Einrichtungslink aus der Willkommens-E-Mail und prüfen Sie Ihren Schlüssel, bevor Sie fortfahren.'
+            : 'Open the personal setup link from your welcome email and verify your key before continuing.')
+          : (lang === 'de'
+            ? 'Bitte prüfen und speichern Sie zuerst Ihren Haupt-Schlüssel, bevor Sie zu Schritt 4 weitergehen.'
+            : 'Verify and save your main key before continuing to Step 4.');
       }
     });
   }
 
-  // Step 4: Multi-backup failover chain + exhausted-keys SMS alert
+  // Step 4: Multi-backup failover chain — real provider test per backup key; failing backup key BLOCKS Continue
   var backupListEl = document.getElementById('hmBackupList');
   var addBackupBtn = document.getElementById('hmAddBackupBtn');
   var checkBackupsBtn = document.getElementById('hmBackupKeyBtn');
@@ -213,8 +266,6 @@
   var chainPreview = document.getElementById('hmChainPreview');
   var skipBackupLink = document.getElementById('hmSkipBackup');
   var autoToggle = document.getElementById('hmAutoBackupToggle');
-  var smsToggle = document.getElementById('hmSmsAlertToggle');
-  var smsPhoneInput = document.getElementById('hmSmsPhone');
   var step4Continue = document.getElementById('hmBackupContinue');
 
   if (backupListEl) {
@@ -271,11 +322,13 @@
         input.spellcheck = false;
         input.setAttribute('data-backup-key-input', String(idx));
         input.placeholder = keyHint(prov) + '••••••••••••••••••••';
-        input.setAttribute('aria-label', (lang === 'de' ? 'API-Schlüssel für Reserve #' : 'API key for Backup #') + (idx + 1));
+        input.addEventListener('input', function () {
+          backupTestFailed = false;
+        });
 
         sel.addEventListener('change', function () {
-          rows[idx] = sel.value === 'claude' ? 'claude' : 'gemini';
-          input.placeholder = keyHint(rows[idx]) + '••••••••••••••••••••';
+          rows[idx] = sel.value;
+          input.placeholder = keyHint(sel.value) + '••••••••••••••••••••';
           syncChainSummary();
         });
 
@@ -288,6 +341,7 @@
           rem.textContent = lang === 'de' ? 'Entfernen' : 'Remove';
           rem.addEventListener('click', function () {
             rows.splice(idx, 1);
+            backupTestFailed = false;
             renderBackupRows();
           });
           controls.appendChild(rem);
@@ -315,81 +369,92 @@
     if (checkBackupsBtn && backupStatus) {
       checkBackupsBtn.addEventListener('click', function () {
         var inputs = backupListEl.querySelectorAll('[data-backup-key-input]');
-        var checked = 0;
-        var formatNotes = [];
         var liveKeys = [];
         inputs.forEach(function (inp, idx) {
           var val = (inp.value || '').trim();
           if (!val) return;
-          checked++;
           var prov = rows[idx] || 'gemini';
-          var prefix = keyHint(prov);
-          liveKeys.push({ provider: prov, api_key: val, label: 'Backup #' + (idx + 1) });
-          if (val.indexOf(prefix) !== 0 || val.length < 16) {
-            formatNotes.push((lang === 'de' ? 'Reserve #' : 'Backup #') + (idx + 1) + ' (' + brainLabel(prov) + ': ' + prefix + '...)');
-          }
-          inp.value = '';
+          liveKeys.push({ provider: prov, api_key: val, label: 'Backup #' + (idx + 1), idx: idx });
         });
-        if (setupToken && liveKeys.length > 0) {
-          var curPrefs = loadPrefs();
-          backupStatus.className = 'setup-status is-visible';
+        backupStatus.className = 'setup-status is-visible';
+        if (liveKeys.length === 0) {
+          backupStatus.classList.add('is-warn');
           backupStatus.textContent = lang === 'de'
-            ? 'Speichere ' + liveKeys.length + ' Reserve-Schlüssel verschlüsselt im Tresor …'
-            : 'Saving ' + liveKeys.length + ' backup key(s) into your encrypted vault…';
-          var backupPayload = {
-            scope: 'backups',
-            keys: liveKeys,
-            auto_backup: !!curPrefs.autoBackup,
-            sms_alert_enabled: !!curPrefs.smsAlertOn
-          };
-          var trimmedPhone = (curPrefs.smsPhone || '').trim();
-          if (trimmedPhone) {
-            backupPayload.sms_phone = trimmedPhone;
+            ? 'Fügen Sie mindestens einen Reserve-Schlüssel ein — oder nutzen Sie unten „Erstmal überspringen“.'
+            : 'Paste at least one backup key first — or use "Skip for now" below.';
+          return;
+        }
+        if (!setupToken) {
+          backupTestFailed = true;
+          backupStatus.classList.add('is-warn');
+          backupStatus.textContent = lang === 'de'
+            ? 'Öffnen Sie Ihren persönlichen Einrichtungslink aus der Willkommens-E-Mail, um Reserve-Schlüssel live zu prüfen und verschlüsselt zu speichern.'
+            : 'Open the personal setup link from your welcome email to verify and save backup keys encrypted.';
+          return;
+        }
+        inputs.forEach(function (inp) { inp.value = ''; });
+        checkBackupsBtn.disabled = true;
+        backupTestFailed = true;
+        backupStatus.classList.remove('is-warn');
+        backupStatus.textContent = lang === 'de'
+          ? 'Prüfe ' + liveKeys.length + ' Reserve-Schlüssel mit echten Testaufrufen …'
+          : 'Testing ' + liveKeys.length + ' backup key(s) with real provider checks…';
+
+        Promise.all(liveKeys.map(function (entry) {
+          return callVaultApi('POST', '/api/keys/test', { provider: entry.provider, api_key: entry.api_key })
+            .then(function (r) { return { entry: entry, res: r }; });
+        })).then(function (results) {
+          var failed = results.filter(function (x) { return !(x.res.ok && x.res.data && x.res.data.ok); });
+          if (failed.length > 0) {
+            checkBackupsBtn.disabled = false;
+            backupTestFailed = true;
+            var first = failed[0];
+            var reason = (first.res.data && first.res.data.detail) || (lang === 'de' ? 'Prüfung fehlgeschlagen.' : 'Verification failed.');
+            backupStatus.classList.add('is-warn');
+            backupStatus.textContent = lang === 'de'
+              ? first.entry.label + ' (' + brainLabel(first.entry.provider) + ') fehlgeschlagen: ' + reason + ' Kein Schlüssel wurde gespeichert.'
+              : first.entry.label + ' (' + brainLabel(first.entry.provider) + ') failed: ' + reason + ' Nothing was saved.';
+            return;
           }
-          callVaultApi('POST', '/api/keys/save', backupPayload).then(function (res) {
-            if (res.ok && res.data && res.data.ok) {
+          var curPrefs = loadPrefs();
+          var verifiedPayload = {
+            scope: 'backups',
+            keys: liveKeys.map(function (e) {
+              return { provider: e.provider, api_key: e.api_key, label: e.label, last_test_ok: true };
+            }),
+            auto_backup: !!curPrefs.autoBackup
+          };
+          return callVaultApi('POST', '/api/keys/save', verifiedPayload).then(function (saveRes) {
+            checkBackupsBtn.disabled = false;
+            if (saveRes.ok && saveRes.data && saveRes.data.ok) {
+              backupTestFailed = false;
               backupStatus.classList.remove('is-warn');
               backupStatus.textContent = lang === 'de'
-                ? liveKeys.length + ' Reserve-Schlüssel verschlüsselt gespeichert. Automatische Reserve und SMS-Einstellung aktiv.'
-                : liveKeys.length + ' backup key(s) saved encrypted in your vault. Auto-backup and SMS alert settings updated.';
+                ? liveKeys.length + ' Reserve-Schlüssel geprüft und verschlüsselt im Tresor gespeichert.'
+                : liveKeys.length + ' backup key(s) verified and saved encrypted in your vault.';
             } else {
+              backupTestFailed = true;
               backupStatus.classList.add('is-warn');
-              backupStatus.textContent = (res.data && res.data.error) || (lang === 'de'
-                ? 'Speichern im Tresor fehlgeschlagen — bitte später erneut versuchen.'
-                : 'Vault save failed — please try again shortly.');
+              backupStatus.textContent = (saveRes.data && saveRes.data.error) || (lang === 'de'
+                ? 'Speichern im Tresor fehlgeschlagen — bitte versuchen Sie es erneut.'
+                : 'Vault save failed — please try again.');
             }
-          }).catch(function () {
-            backupStatus.classList.remove('is-warn');
-            backupStatus.textContent = lang === 'de'
-              ? checked + ' Reserve-Schlüssel geprüft. Der Cloud-Tresor ist noch nicht erreichbar — keine Schlüssel im Browser gespeichert.'
-              : checked + ' backup key(s) checked. Cloud vault is not reachable yet — no keys were saved in your browser.';
           });
-          return;
-        }
-        backupStatus.className = 'setup-status is-visible';
-        if (checked === 0) {
+        }).catch(function () {
+          checkBackupsBtn.disabled = false;
+          backupTestFailed = true;
           backupStatus.classList.add('is-warn');
           backupStatus.textContent = lang === 'de'
-            ? 'Fügen Sie mindestens einen Reserve-Schlüssel ein — oder wählen Sie „Erstmal überspringen“.'
-            : 'Paste at least one backup key to check — or choose "Skip for now" below.';
-          return;
-        }
-        if (formatNotes.length === 0) {
-          backupStatus.textContent = lang === 'de'
-            ? checked + ' Reserve-Schlüssel geprüft (Format passt). Um diese verschlüsselt in Ihrem KI-Tresor zu speichern, öffnen Sie bitte Ihren persönlichen Einrichtungslink aus der Willkommens-E-Mail. Hier wurde nichts gespeichert.'
-            : checked + ' backup key(s) checked (format looks right). To save them encrypted in your SI vault, open the personal setup link from your welcome email. Nothing was saved from this preview page.';
-        } else {
-          backupStatus.classList.add('is-warn');
-          backupStatus.textContent = lang === 'de'
-            ? checked + ' Schlüssel geprüft. Hinweis zum üblichen Präfix bei: ' + formatNotes.join(', ') + '. Kein Schlüssel wurde gesendet oder gespeichert.'
-            : checked + ' key(s) checked. Note on usual prefix for: ' + formatNotes.join(', ') + '. No keys were sent or saved.';
-        }
+            ? 'Der Schlüsseltresor ist gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.'
+            : 'The key vault is not reachable right now. Please try again in a moment.';
+        });
       });
     }
   }
 
   if (skipBackupLink) {
     skipBackupLink.addEventListener('click', function () {
+      backupTestFailed = false;
       savePrefs({ backupProviders: [] });
     });
   }
@@ -410,51 +475,35 @@
     });
   }
 
-  if (smsPhoneInput) {
-    if (prefs.smsPhone) smsPhoneInput.value = prefs.smsPhone;
-    smsPhoneInput.addEventListener('input', function () {
-      savePrefs({ smsPhone: (smsPhoneInput.value || '').trim() });
-    });
-  }
-  if (smsToggle) {
-    function renderSmsToggle() {
-      var cur = loadPrefs();
-      smsToggle.setAttribute('aria-pressed', cur.smsAlertOn ? 'true' : 'false');
-      smsToggle.textContent = lang === 'de'
-        ? (cur.smsAlertOn ? 'SMS-Warnung: ein' : 'SMS-Warnung: aus')
-        : (cur.smsAlertOn ? 'SMS alert: on' : 'SMS alert: off');
-    }
-    renderSmsToggle();
-    smsToggle.addEventListener('click', function () {
-      var cur = loadPrefs();
-      savePrefs({ smsAlertOn: !cur.smsAlertOn });
-      renderSmsToggle();
-    });
-  }
   if (step4Continue) {
     step4Continue.addEventListener('click', function (ev) {
-      var phoneVal = smsPhoneInput ? (smsPhoneInput.value || '').trim() : (loadPrefs().smsPhone || '').trim();
-      savePrefs({ smsPhone: phoneVal });
+      var hasUntestedInput = false;
+      if (backupListEl) {
+        backupListEl.querySelectorAll('[data-backup-key-input]').forEach(function (inp) {
+          if ((inp.value || '').trim()) hasUntestedInput = true;
+        });
+      }
+      if (backupTestFailed || hasUntestedInput) {
+        ev.preventDefault();
+        if (backupStatus) {
+          backupStatus.className = 'setup-status is-visible is-warn';
+          backupStatus.textContent = lang === 'de'
+            ? 'Bitte prüfen Sie Ihren Reserve-Schlüssel zuerst erfolgreich — oder nutzen Sie „Erstmal überspringen“.'
+            : 'Please verify your backup key first — or use "Skip for now" if you do not want a backup key.';
+        }
+        return;
+      }
       if (setupToken) {
         var curPrefs = loadPrefs();
-        var settingsPayload = {
-          scope: 'settings',
-          auto_backup: !!curPrefs.autoBackup,
-          sms_alert_enabled: !!curPrefs.smsAlertOn
-        };
-        if (phoneVal) {
-          settingsPayload.sms_phone = phoneVal;
-        }
         var targetHref = step4Continue.getAttribute('href');
         if (targetHref) {
           ev.preventDefault();
-          callVaultApi('POST', '/api/keys/save', settingsPayload)
-            .catch(function () {})
-            .finally(function () {
-              window.location.href = targetHref;
-            });
-        } else {
-          callVaultApi('POST', '/api/keys/save', settingsPayload).catch(function () {});
+          callVaultApi('POST', '/api/keys/save', {
+            scope: 'settings',
+            auto_backup: !!curPrefs.autoBackup
+          }).catch(function () {}).finally(function () {
+            window.location.href = targetHref;
+          });
         }
       }
     });
@@ -489,15 +538,147 @@
     });
   });
 
-  // Step 6: Routing address
+  // Step 5: show the customer's real Helm address + manage additional inboxes (setup session only)
+  var helmAddrEl = document.getElementById('hmHelmAddress');
+  var helmAddrTag = document.getElementById('hmHelmAddressTag');
+  var inboxList = document.getElementById('hmInboxList');
+  function renderInboxes(d) {
+    if (helmAddrEl && d && d.helm_address) {
+      helmAddrEl.textContent = d.helm_address;
+      if (helmAddrTag) helmAddrTag.textContent = lang === 'de' ? 'Ihre pers\u00f6nliche Adresse' : 'Your personal address';
+    }
+    if (inboxList && d) {
+      var items = [];
+      (d.connected_inboxes || []).forEach(function (a) {
+        items.push('<li>' + escapeHtml(a) + (lang === 'de' ? ' \u2014 verbunden' : ' \u2014 connected') + '</li>');
+      });
+      (d.pending_inboxes || []).forEach(function (a) {
+        items.push('<li>' + escapeHtml(a) + (lang === 'de' ? ' \u2014 wartet auf Best\u00e4tigung' : ' \u2014 waiting for confirmation') + '</li>');
+      });
+      inboxList.innerHTML = items.join('');
+    }
+  }
+  if ((helmAddrEl || inboxList) && setupToken) {
+    setupStatusPromise.then(function (d) {
+      if (d) renderInboxes(d);
+    });
+  }
+  var addInboxBtn = document.getElementById('hmAddInboxBtn');
+  var extraInbox = document.getElementById('hmExtraInbox');
+  var inboxStatus = document.getElementById('hmInboxStatus');
+  if (addInboxBtn && extraInbox && inboxStatus) {
+    addInboxBtn.addEventListener('click', function () {
+      var addr = (extraInbox.value || '').trim();
+      inboxStatus.className = 'setup-status is-visible';
+      if (!EMAIL_RE.test(addr)) {
+        inboxStatus.classList.add('is-warn');
+        inboxStatus.textContent = lang === 'de' ? 'Bitte tragen Sie eine g\u00fcltige E-Mail-Adresse ein.' : 'Please enter a valid email address.';
+        return;
+      }
+      if (!setupToken) {
+        inboxStatus.classList.add('is-warn');
+        inboxStatus.textContent = lang === 'de'
+          ? '\u00d6ffnen Sie die Einrichtung \u00fcber den pers\u00f6nlichen Link in Ihrer Willkommens-E-Mail. Danach k\u00f6nnen Sie hier weitere Postf\u00e4cher hinzuf\u00fcgen.'
+          : 'Open setup from the personal link in your welcome email. Then you can add more inboxes here.';
+        return;
+      }
+      callVaultApi('POST', '/api/setup/inboxes', { action: 'add', address: addr }).then(function (res) {
+        var d = res.data || {};
+        if (res.ok && d.ok) {
+          renderInboxes(d);
+          inboxStatus.classList.remove('is-warn');
+          if (d.status === 'already_connected') {
+            inboxStatus.textContent = lang === 'de' ? addr + ' ist bereits verbunden.' : addr + ' is already connected.';
+          } else {
+            inboxStatus.textContent = lang === 'de'
+              ? 'Fast geschafft: Senden Sie von ' + addr + ' eine E-Mail mit dem Text \u201ePostfach best\u00e4tigen\u201c an ' + (d.helm_address || 'Ihre Helm-Adresse') + '. Richten Sie danach in ' + addr + ' die Weiterleitung an Ihre Helm-Adresse ein.'
+              : 'Almost done: from ' + addr + ', send an email saying "confirm inbox" to ' + (d.helm_address || 'your Helm address') + '. Then set up forwarding in ' + addr + ' to your Helm address.';
+          }
+        } else {
+          inboxStatus.classList.add('is-warn');
+          inboxStatus.textContent = lang === 'de'
+            ? 'Diese Adresse kann Ihrem Konto nicht hinzugef\u00fcgt werden. Bitte pr\u00fcfen Sie die Adresse.'
+            : 'That address cannot be added to your account. Please check the address.';
+        }
+      }).catch(function () {
+        inboxStatus.classList.add('is-warn');
+        inboxStatus.textContent = lang === 'de' ? 'Gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.' : 'Not reachable right now. Please try again in a moment.';
+      });
+    });
+  }
+
+  // Step 6: Routing address — strict email validation + server-side save; invalid or unowned BLOCKS Continue
   var routingInput = document.getElementById('hmRoutingEmail');
   var routingNext = document.getElementById('hmRoutingNext');
+  var routingStatus = document.getElementById('hmRoutingStatus');
   if (routingInput && prefs.routingEmail) {
     routingInput.value = prefs.routingEmail;
   }
+  if (routingInput && setupToken) {
+    setupStatusPromise.then(function (d) {
+      if (d && d.routing_email && !routingInput.value) {
+        routingInput.value = d.routing_email;
+      }
+    });
+  }
   if (routingNext && routingInput) {
-    routingNext.addEventListener('click', function () {
-      savePrefs({ routingEmail: (routingInput.value || '').trim() });
+    routingNext.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var v = (routingInput.value || '').trim();
+      var targetHref = routingNext.getAttribute('href') || '../test/';
+      if (routingStatus) {
+        routingStatus.className = 'setup-status is-visible';
+      }
+      if (!v || !EMAIL_RE.test(v)) {
+        if (routingStatus) {
+          routingStatus.classList.add('is-warn');
+          routingStatus.textContent = lang === 'de'
+            ? 'Bitte geben Sie eine g\u00fcltige E-Mail-Adresse ein, bevor Sie fortfahren.'
+            : 'Please enter a valid email address before continuing.';
+        }
+        routingInput.focus();
+        return;
+      }
+      if (!setupToken) {
+        if (routingStatus) {
+          routingStatus.classList.add('is-warn');
+          routingStatus.textContent = lang === 'de'
+            ? '\u00d6ffnen Sie Ihren pers\u00f6nlichen Einrichtungslink aus der Willkommens-E-Mail, um Ihre Zieladresse zu speichern.'
+            : 'Open the personal setup link from your welcome email to save your routing address.';
+        }
+        return;
+      }
+      if (routingStatus) {
+        routingStatus.classList.remove('is-warn');
+        routingStatus.textContent = lang === 'de' ? 'Speichere Zieladresse …' : 'Saving routing address…';
+      }
+      callVaultApi('POST', '/api/setup/routing', { routing_email: v }).then(function (res) {
+        var d = res.data || {};
+        if (res.ok && d.ok) {
+          savePrefs({ routingEmail: d.routing_email || v });
+          window.location.href = targetHref;
+          return;
+        }
+        if (routingStatus) {
+          routingStatus.classList.add('is-warn');
+          if (d.error === 'routing_must_be_your_own_inbox') {
+            routingStatus.textContent = lang === 'de'
+              ? 'Die Zieladresse muss eines Ihrer verbundenen Postf\u00e4cher aus Schritt 5 sein.'
+              : 'The routing address must be one of your connected inboxes from Step 5.';
+          } else {
+            routingStatus.textContent = lang === 'de'
+              ? 'Zieladresse konnte nicht gespeichert werden. Bitte pr\u00fcfen Sie die Eingabe.'
+              : 'Could not save routing address. Please check the address and try again.';
+          }
+        }
+      }).catch(function () {
+        if (routingStatus) {
+          routingStatus.classList.add('is-warn');
+          routingStatus.textContent = lang === 'de'
+            ? 'Gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.'
+            : 'Not reachable right now. Please try again in a moment.';
+        }
+      });
     });
   }
 
@@ -505,6 +686,11 @@
   var routingDisplay = document.getElementById('hmRoutingDisplay');
   if (routingDisplay && prefs.routingEmail) {
     routingDisplay.textContent = prefs.routingEmail;
+  }
+  if (routingDisplay && setupToken) {
+    setupStatusPromise.then(function (d) {
+      if (d && d.routing_email) routingDisplay.textContent = d.routing_email;
+    });
   }
   var resendBtn = document.getElementById('hmResendTestBtn');
   var resendStatus = document.getElementById('hmResendStatus');
@@ -547,111 +733,81 @@
     });
   }
 
-  // Step 8: Done summary (reflects multi-backup chain + SMS alert)
+  // Step 8: Done summary — ONLY true server-verified statements, NO SMS promise
   var summaryBrains = document.getElementById('hmDoneBrains');
-  if (summaryBrains) {
-    var backups = Array.isArray(prefs.backupProviders) ? prefs.backupProviders : [backupId];
-    var autoTextEn = prefs.autoBackup ? 'auto-backup on' : 'auto-backup off';
-    var autoTextDe = prefs.autoBackup ? 'automatische Reserve ein' : 'automatische Reserve aus';
-    var smsLineEn = prefs.smsAlertOn
-      ? 'If all keys run out: SMS alert on' + (prefs.smsPhone ? ' (' + prefs.smsPhone + ')' : '') + ' + digest notice.'
-      : 'If all keys run out: digest notice (SMS alert off).';
-    var smsLineDe = prefs.smsAlertOn
-      ? 'Falls alle Schlüssel aufgebraucht sind: SMS-Warnung ein' + (prefs.smsPhone ? ' (' + prefs.smsPhone + ')' : '') + ' + Hinweis im Briefing.'
-      : 'Falls alle Schlüssel aufgebraucht sind: Hinweis im Briefing (SMS-Warnung aus).';
-
-    if (lang === 'de') {
-      var backupDescDe = backups.length > 0
-        ? backups.map(function (b, i) { return 'Reserve #' + (i + 1) + ': ' + brainLabel(b); }).join(' &rarr; ')
-        : 'keine Reserve gewählt';
-      summaryBrains.innerHTML = '<strong>' + mainName + '</strong> — Haupt-Assistent &middot; ' + backupDescDe + ' (' + autoTextDe + ').<br>' + smsLineDe + '<br>Jederzeit per E-Mail wechseln: &bdquo;nutze jetzt ' + backupName + '.&ldquo;';
-    } else {
-      var backupDescEn = backups.length > 0
-        ? backups.map(function (b, i) { return 'Backup #' + (i + 1) + ': ' + brainLabel(b); }).join(' &rarr; ')
-        : 'no backup keys yet';
-      summaryBrains.innerHTML = '<strong>' + mainName + '</strong> — main &middot; ' + backupDescEn + ' (' + autoTextEn + ').<br>' + smsLineEn + '<br>Switch anytime by email: &ldquo;use ' + backupName + ' now.&rdquo;';
-    }
-  }
-
-  // Step 5: show the customer's real Helm address + manage additional inboxes (setup session only)
-  var helmAddrEl = document.getElementById('hmHelmAddress');
-  var helmAddrTag = document.getElementById('hmHelmAddressTag');
-  var inboxList = document.getElementById('hmInboxList');
-  function renderInboxes(d) {
-    if (helmAddrEl && d && d.helm_address) {
-      helmAddrEl.textContent = d.helm_address;
-      if (helmAddrTag) helmAddrTag.textContent = lang === 'de' ? 'Ihre pers\u00f6nliche Adresse' : 'Your personal address';
-    }
-    if (inboxList && d) {
-      var items = [];
-      (d.connected_inboxes || []).forEach(function (a) {
-        items.push('<li>' + escapeHtml(a) + (lang === 'de' ? ' \u2014 verbunden' : ' \u2014 connected') + '</li>');
-      });
-      (d.pending_inboxes || []).forEach(function (a) {
-        items.push('<li>' + escapeHtml(a) + (lang === 'de' ? ' \u2014 wartet auf Best\u00e4tigung' : ' \u2014 waiting for confirmation') + '</li>');
-      });
-      inboxList.innerHTML = items.join('');
-    }
-  }
-  function escapeHtml(t) {
-    return String(t || '').replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-  if ((helmAddrEl || inboxList) && setupToken) {
-    callVaultApi('GET', '/api/setup/status').then(function (res) {
-      if (res.ok && res.data && res.data.ok) renderInboxes(res.data);
-    }).catch(function () {});
-  }
-  var addInboxBtn = document.getElementById('hmAddInboxBtn');
-  var extraInbox = document.getElementById('hmExtraInbox');
-  var inboxStatus = document.getElementById('hmInboxStatus');
-  if (addInboxBtn && extraInbox && inboxStatus) {
-    addInboxBtn.addEventListener('click', function () {
-      var addr = (extraInbox.value || '').trim();
-      inboxStatus.className = 'setup-status is-visible';
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(addr)) {
-        inboxStatus.classList.add('is-warn');
-        inboxStatus.textContent = lang === 'de' ? 'Bitte tragen Sie eine g\u00fcltige E-Mail-Adresse ein.' : 'Please enter a valid email address.';
-        return;
+  var summaryMail = document.getElementById('hmDoneMail');
+  var doneLead = document.getElementById('hmDoneLead');
+  var summarySchedule = document.getElementById('hmDoneSchedule');
+  if (summaryBrains && setupToken) {
+    Promise.all([keysStatusPromise, setupStatusPromise]).then(function (pair) {
+      var kst = pair[0];
+      var sst = pair[1];
+      if (doneLead && (kst || sst)) {
+        doneLead.textContent = lang === 'de'
+          ? 'Dies ist Ihr aktueller, bestätigter Stand — jede Zeile ist jederzeit per E-Mail änderbar.'
+          : 'This is your live, verified setup status — every line can be changed anytime by email.';
       }
-      if (!setupToken) {
-        inboxStatus.classList.add('is-warn');
-        inboxStatus.textContent = lang === 'de'
-          ? '\u00d6ffnen Sie die Einrichtung \u00fcber den pers\u00f6nlichen Link in Ihrer Willkommens-E-Mail. Danach k\u00f6nnen Sie hier weitere Postf\u00e4cher hinzuf\u00fcgen.'
-          : 'Open setup from the personal link in your welcome email. Then you can add more inboxes here.';
-        return;
-      }
-      callVaultApi('POST', '/api/setup/inboxes', { action: 'add', address: addr }).then(function (res) {
-        var d = res.data || {};
-        if (res.ok && d.ok) {
-          renderInboxes(d);
-          inboxStatus.classList.remove('is-warn');
-          if (d.status === 'already_connected') {
-            inboxStatus.textContent = lang === 'de' ? addr + ' ist bereits verbunden.' : addr + ' is already connected.';
-          } else {
-            inboxStatus.textContent = lang === 'de'
-              ? 'Fast geschafft: Senden Sie von ' + addr + ' eine E-Mail mit dem Text \u201ePostfach best\u00e4tigen\u201c an ' + (d.helm_address || 'Ihre Helm-Adresse') + '. Richten Sie danach in ' + addr + ' die Weiterleitung an Ihre Helm-Adresse ein.'
-              : 'Almost done: from ' + addr + ', send an email saying "confirm inbox" to ' + (d.helm_address || 'your Helm address') + '. Then set up forwarding in ' + addr + ' to your Helm address.';
+      if (kst) {
+        var keys = Array.isArray(kst.keys) ? kst.keys : [];
+        var mainKey = keys.find(function (k) { return Number(k.priority) === 0 && k.last_test_ok === true; });
+        var backups = keys.filter(function (k) { return Number(k.priority) >= 1 && k.last_test_ok === true; });
+        if (lang === 'de') {
+          var keyHtmlDe = mainKey
+            ? '<strong>GEPRÜFT</strong> — ' + escapeHtml(brainLabel(mainKey.provider)) + ' (' + escapeHtml(mainKey.mask || '••••') + ')'
+            : '<strong>Noch nicht geprüft</strong> — bitte in Schritt 3 einen Haupt-Schlüssel prüfen und speichern.';
+          if (backups.length > 0) {
+            keyHtmlDe += '<br>Reserve-Schlüssel geprüft: ' + backups.map(function (b) {
+              return escapeHtml(brainLabel(b.provider)) + ' (' + escapeHtml(b.mask || '••••') + ')';
+            }).join(' &rarr; ') + ' (' + (kst.auto_backup ? 'automatische Reserve ein' : 'automatische Reserve aus') + ').';
           }
+          keyHtmlDe += '<br>Falls alle Schlüssel aufgebraucht sind: Hinweis im nächsten Morgenbericht.';
+          summaryBrains.innerHTML = keyHtmlDe;
         } else {
-          inboxStatus.classList.add('is-warn');
-          inboxStatus.textContent = lang === 'de'
-            ? 'Diese Adresse kann Ihrem Konto nicht hinzugef\u00fcgt werden. Bitte pr\u00fcfen Sie die Adresse.'
-            : 'That address cannot be added to your account. Please check the address.';
+          var keyHtmlEn = mainKey
+            ? '<strong>VERIFIED</strong> — ' + escapeHtml(brainLabel(mainKey.provider)) + ' (' + escapeHtml(mainKey.mask || '••••') + ')'
+            : '<strong>Not yet verified</strong> — return to Step 3 to verify and save your main key.';
+          if (backups.length > 0) {
+            keyHtmlEn += '<br>Verified backups: ' + backups.map(function (b) {
+              return escapeHtml(brainLabel(b.provider)) + ' (' + escapeHtml(b.mask || '••••') + ')';
+            }).join(' &rarr; ') + ' (' + (kst.auto_backup ? 'auto-backup on' : 'auto-backup off') + ').';
+          }
+          keyHtmlEn += '<br>If all keys run out: notice in your next brief.';
+          summaryBrains.innerHTML = keyHtmlEn;
         }
-      }).catch(function () {
-        inboxStatus.classList.add('is-warn');
-        inboxStatus.textContent = lang === 'de' ? 'Gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.' : 'Not reachable right now. Please try again in a moment.';
-      });
-    });
-  }
-
-  // Step 6: save the routing address to the customer's account
-  if (routingNext && routingInput && setupToken) {
-    routingNext.addEventListener('click', function () {
-      var v = (routingInput.value || '').trim();
-      if (v) callVaultApi('POST', '/api/setup/routing', { routing_email: v }).catch(function () {});
+      }
+      if (summaryMail && sst) {
+        var connected = Array.isArray(sst.connected_inboxes) ? sst.connected_inboxes : [];
+        var pending = Array.isArray(sst.pending_inboxes) ? sst.pending_inboxes : [];
+        var helmAddr = sst.helm_address || '';
+        var routeAddr = sst.routing_email || '';
+        if (summarySchedule && sst.morning_brief_time) {
+          var mT = escapeHtml(sst.morning_brief_time);
+          var eT = sst.evening_brief_time ? escapeHtml(sst.evening_brief_time) : '';
+          if (lang === 'de') {
+            summarySchedule.textContent = 'Morgenbericht: ' + mT + (eT ? ' \u00b7 Abendbericht: ' + eT : ' \u00b7 kein Abendbericht') + '.';
+          } else {
+            summarySchedule.textContent = 'Morning brief: ' + mT + (eT ? ' \u00b7 Evening brief: ' + eT : ' \u00b7 no evening brief') + '.';
+          }
+        }
+        if (lang === 'de') {
+          var mailHtmlDe = connected.length > 0
+            ? '<strong>VERBUNDEN</strong> — ' + connected.map(escapeHtml).join(', ')
+            : '<strong>Noch kein Postfach verbunden</strong>';
+          if (helmAddr) mailHtmlDe += '<br>Helm-Adresse: <code>' + escapeHtml(helmAddr) + '</code>';
+          if (routeAddr) mailHtmlDe += '<br>Zieladresse (Morgenbericht, Abendbericht &amp; Entwürfe): <strong>' + escapeHtml(routeAddr) + '</strong>';
+          if (pending.length > 0) mailHtmlDe += '<br>Wartet auf Bestätigung: ' + pending.map(escapeHtml).join(', ');
+          summaryMail.innerHTML = mailHtmlDe;
+        } else {
+          var mailHtmlEn = connected.length > 0
+            ? '<strong>CONNECTED</strong> — ' + connected.map(escapeHtml).join(', ')
+            : '<strong>Not yet connected</strong>';
+          if (helmAddr) mailHtmlEn += '<br>Helm address: <code>' + escapeHtml(helmAddr) + '</code>';
+          if (routeAddr) mailHtmlEn += '<br>Routing address (briefs &amp; drafts): <strong>' + escapeHtml(routeAddr) + '</strong>';
+          if (pending.length > 0) mailHtmlEn += '<br>Waiting for confirmation: ' + pending.map(escapeHtml).join(', ');
+          summaryMail.innerHTML = mailHtmlEn;
+        }
+      }
     });
   }
 })();
+

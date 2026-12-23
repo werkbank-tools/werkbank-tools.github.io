@@ -57,22 +57,11 @@
     <button id="hmAddBackupBtn" type="button" class="btn-secondary setup-btn-full">+ Weiteren Reserve-Schlüssel hinzufügen</button>
     <button id="hmBackupKeyBtn" type="button" class="btn-primary setup-btn-full">Reserve-Schlüssel prüfen</button>
     <div id="hmBackupStatus" class="setup-status" role="status" aria-live="polite"></div>
-    <div class="setup-card">
-      <strong>Alle API-Schlüssel aufgebraucht — SMS-Warnung.</strong> Wenn jeder Schlüssel in Ihrer Kette sein Nutzungslimit erreicht, schickt Helm Ihnen sofort eine SMS sowie einen Hinweis im Briefing.
-      <div class="setup-toggle-row">
-        <span>SMS-Warnung, wenn alle Schlüssel leer sind</span>
-        <button id="hmSmsAlertToggle" type="button" class="setup-toggle-btn" aria-pressed="true">SMS-Warnung: ein</button>
-      </div>
-      <label class="setup-lbl" for="hmSmsPhone" style="margin-top:12px;">Mobilnummer für SMS-Warnung (optional)</label>
-      <input id="hmSmsPhone" class="setup-input" type="tel" autocomplete="tel" placeholder="+49 170 0000000">
-      <div class="setup-sms-sample"><strong>Beispiel-SMS:</strong> &bdquo;Alle Helm-Mail-API-Schlüssel haben ihr Nutzungslimit erreicht — bitte einen Schlüssel ergänzen oder aufladen.&ldquo;</div>
-      <p class="setup-note" style="margin-top:8px;">Vorschau-Einstellung — wird gespeichert, sobald der verschlüsselte Schlüsseltresor live geht. Schlüssel werden nie im Browser gespeichert.</p>
-    </div>
     <a id="hmBackupContinue" class="btn-primary setup-btn-full" href="../connect/">Weiter zu Schritt 5 &rarr;</a>
     <a id="hmSkipBackup" class="setup-skip-link" href="../connect/">Erstmal überspringen</a>
     <div class="setup-card">
       <strong>Wechseln per einer E-Mail.</strong> <span data-main-brain>Claude</span>-Kontingent fast aufgebraucht? Schreiben Sie Helm &bdquo;nutze jetzt <span data-backup-brain>Gemini</span> — mein Kontingent wird knapp&ldquo;, und Helm wechselt und bestätigt. Umgekehrt genauso.<br><br>
-      <strong>Automatische Reserve.</strong> Fällt Ihr Hauptschlüssel aus oder ist aufgebraucht, geht Helm Ihre Reserve-Liste der Reihe nach durch und meldet es im nächsten Briefing. Jederzeit abschaltbar.
+      <strong>Automatische Reserve.</strong> Fällt Ihr Hauptschlüssel aus oder ist aufgebraucht, geht Helm Ihre Reserve-Liste der Reihe nach durch und meldet es im nächsten Morgenbericht. Jederzeit abschaltbar.
       <div class="setup-toggle-row">
         <span>Automatischer Wechsel entlang der Reserve-Liste</span>
         <button id="hmAutoBackupToggle" type="button" class="setup-toggle-btn" aria-pressed="true">Automatische Reserve: ein</button>

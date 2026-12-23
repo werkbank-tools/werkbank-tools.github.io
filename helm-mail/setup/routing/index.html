@@ -48,7 +48,7 @@
     </div>
     <div class="setup-bar" role="progressbar" aria-valuenow="6" aria-valuemin="1" aria-valuemax="8" aria-label="Step 6 of 8"><i style="width:75%"></i></div>
     <h1>Where Helm <span class="accent">writes to you.</span></h1>
-    <p class="setup-lead">Digests, pings and drafts go to one address you choose. Most people pick the inbox they actually read — it doesn&rsquo;t have to be the one you connected.</p>
+    <p class="setup-lead">Digests, pings and drafts go to one address you choose. Most people pick the inbox they actually read — it has to be one of the inboxes you connected.</p>
     <label class="setup-lbl" for="hmRoutingEmail">Your routing address</label>
     <input id="hmRoutingEmail" class="setup-input" type="email" autocomplete="email" placeholder="you@icloud.com">
     <div class="setup-card">
@@ -60,6 +60,7 @@
       </ul>
     </div>
     <p class="setup-note">Change it anytime by email — &ldquo;route my digests to&hellip;&rdquo; — and Helm moves them and confirms.</p>
+    <div id="hmRoutingStatus" class="setup-status" role="status" aria-live="polite"></div>
     <a id="hmRoutingNext" class="btn-primary setup-btn-full" href="../test/">Continue</a>
   </div>
 </main>

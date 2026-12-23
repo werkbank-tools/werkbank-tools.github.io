@@ -57,17 +57,6 @@
     <button id="hmAddBackupBtn" type="button" class="btn-secondary setup-btn-full">+ Add another backup key</button>
     <button id="hmBackupKeyBtn" type="button" class="btn-primary setup-btn-full">Check backup keys</button>
     <div id="hmBackupStatus" class="setup-status" role="status" aria-live="polite"></div>
-    <div class="setup-card">
-      <strong>All API keys exhausted — SMS alert.</strong> If every key in your chain reaches its usage limit, Helm sends you a text message right away plus a digest notice, so you never miss a beat.
-      <div class="setup-toggle-row">
-        <span>Text / SMS alert when all keys run out</span>
-        <button id="hmSmsAlertToggle" type="button" class="setup-toggle-btn" aria-pressed="true">SMS alert: on</button>
-      </div>
-      <label class="setup-lbl" for="hmSmsPhone" style="margin-top:12px;">Mobile number for SMS alert (optional)</label>
-      <input id="hmSmsPhone" class="setup-input" type="tel" autocomplete="tel" placeholder="+1 (555) 010-0199">
-      <div class="setup-sms-sample"><strong>Example text:</strong> &ldquo;All Helm Mail API keys have reached their usage limit — add or top up a key to resume.&rdquo;</div>
-      <p class="setup-note" style="margin-top:8px;">Preview preference only — saved to your account once the encrypted key vault goes live. Keys are never stored in your browser.</p>
-    </div>
     <a id="hmBackupContinue" class="btn-primary setup-btn-full" href="../connect/">Continue to Step 5 &rarr;</a>
     <a id="hmSkipBackup" class="setup-skip-link" href="../connect/">Skip for now</a>
     <div class="setup-card">

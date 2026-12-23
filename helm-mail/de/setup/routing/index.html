@@ -48,18 +48,19 @@
     </div>
     <div class="setup-bar" role="progressbar" aria-valuenow="6" aria-valuemin="1" aria-valuemax="8" aria-label="Schritt 6 von 8"><i style="width:75%"></i></div>
     <h1>Wohin Helm <span class="accent">Ihnen schreibt.</span></h1>
-    <p class="setup-lead">Briefings, Hinweise und Entwürfe gehen an eine Adresse Ihrer Wahl. Die meisten wählen das Postfach, das sie tatsächlich lesen — es muss nicht dasselbe sein, das Sie verbunden haben.</p>
+    <p class="setup-lead">Briefings, Hinweise und Entwürfe gehen an eine Adresse Ihrer Wahl. Die meisten wählen das Postfach, das sie tatsächlich lesen — es muss eines der Postfächer sein, die Sie verbunden haben.</p>
     <label class="setup-lbl" for="hmRoutingEmail">Ihre Zieladresse</label>
     <input id="hmRoutingEmail" class="setup-input" type="email" autocomplete="email" placeholder="sie@icloud.com">
     <div class="setup-card">
       <ul class="setup-bl">
-        <li><strong>Morgenbriefing</strong> — 07:00, der ganze Tag in einer kurzen Übersicht.</li>
-        <li><strong>Abendbriefing</strong> — 21:00, was erledigt wurde und was noch wartet.</li>
+        <li><strong>Morgenbericht</strong> — 07:00, der ganze Tag in einer kurzen Übersicht.</li>
+        <li><strong>Abendbericht</strong> — 21:00, was erledigt wurde und was noch wartet.</li>
         <li><strong>Sofort-Hinweis</strong> — wenn etwas Gutes eintrifft.</li>
         <li><strong>Entwürfe</strong> — wenn eine Antwort Ihr Ja braucht.</li>
       </ul>
     </div>
     <p class="setup-note">Jederzeit per E-Mail änderbar — &bdquo;sende meine Briefings an&hellip;&ldquo; — und Helm stellt um und bestätigt.</p>
+    <div id="hmRoutingStatus" class="setup-status" role="status" aria-live="polite"></div>
     <a id="hmRoutingNext" class="btn-primary setup-btn-full" href="../test/">Weiter</a>
   </div>
 </main>
