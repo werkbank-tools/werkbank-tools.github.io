@@ -1,0 +1,31 @@
+# Brückentage 2027 — Bridge Day & PTO Maximizer
+
+A free single-page web tool by Werkbank. No login, runs 100% locally in the
+browser, no data is stored or sent anywhere (TrustStamp: No login · Runs
+locally · No data stored).
+
+## What it does
+- Germany: statutory public holidays 2027 for all 16 Bundesländer, computed
+  from the real calendar — fixed dates plus Easter-based movable feasts
+  (Easter Sunday 2027 = March 28; Good Friday Mar 26, Easter Monday Mar 29,
+  Ascension Day May 6, Whit Monday May 17, Corpus Christi May 27) and the
+  state-specific holidays (e.g. Epiphany, International Women's Day,
+  Assumption Day, Reformation Day, All Saints' Day, Day of Repentance and
+  Prayer in Saxony on Nov 17, 2027, World Children's Day in Thuringia).
+- Bridge logic: for every holiday it finds the stretch it enables — bridge
+  one day for a Tuesday/Thursday holiday (1 vacation day → 4 days off),
+  two days around a Wednesday holiday (2 → 5), free long weekends for
+  Monday/Friday holidays, and chained clusters including Christmas/New Year.
+  Output is a ranked list: dates, vacation days spent, total days off.
+- USA: federal holidays 2027 with the same bridge logic, including observed
+  dates when a holiday falls on a weekend (Independence Day Jul 4, 2027 is a
+  Sunday → observed Mon Jul 5; Christmas Dec 25, 2027 is a Saturday →
+  observed Fri Dec 24). Federal level only; state holidays vary.
+- Export: tick the bridges you want and download one .ics calendar file with
+  your vacation days — generated entirely in the browser.
+- Languages: German (default) and English, full UI toggle.
+
+## Who it is for
+Employees in Germany planning their 2027 vacation days around public
+holidays (peak planning window: late December 2026 – January 2027), and
+US employees planning PTO around federal holidays.
