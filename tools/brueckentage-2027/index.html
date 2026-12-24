@@ -119,7 +119,7 @@
   <section class="bt-helm" aria-labelledby="helm-h">
     <h2 id="helm-h" style="display:flex;align-items:center;gap:10px"><img src="/helm-mail/assets/Helm-Logo-8A-mark.png" alt="" width="32" height="32">Helm Mail</h2>
     <p data-en="The free tool for your days off — and a chief of staff for the days you work." data-de="Das kostenlose Tool für deine freien Tage — und ein Stabschef für die Tage, an denen du arbeitest.">Das kostenlose Tool für deine freien Tage — und ein Stabschef für die Tage, an denen du arbeitest.</p>
-    <a class="btn" id="helm-cta" href="https://werkbank-tools.github.io/helm-mail/de/" data-en="Helm Mail — Your inbox is chief of staff. Try Helm Mail free for 14 days." data-de="Helm Mail — Ihr Stabschef für E-Mail. 14 Tage kostenlos testen">Helm Mail — Ihr Stabschef für E-Mail. 14 Tage kostenlos testen</a>
+    <a class="btn" id="helm-cta" data-wb-nolang href="https://werkbank-tools.github.io/helm-mail/de/" data-en="Helm Mail — Your inbox is chief of staff. Try Helm Mail free for 14 days." data-de="Helm Mail — Ihr Stabschef für E-Mail. 14 Tage kostenlos testen">Helm Mail — Ihr Stabschef für E-Mail. 14 Tage kostenlos testen</a>
   </section>
 
   <section id="holidays" aria-labelledby="hol-h">
@@ -493,7 +493,7 @@ function render() {
   document.getElementById('reg-us').classList.toggle('active', state.region === 'us');
   document.getElementById('t-landlabel').textContent = t.land;
   document.getElementById('land-wrap').style.display = state.region === 'de' ? '' : 'none';
-  document.getElementById('t-budgetlabel').textContent = state.region === 'de' ? t.budget : t.budgetUS;
+  document.getElementById('t-budgetlabel').textContent = (state.lang === 'en' && state.region === 'us') ? t.budgetUS : t.budget;
   document.getElementById('budget-out').textContent = state.budget;
   document.getElementById('budget').value = state.budget;
   document.getElementById('t-opps').textContent = state.region === 'de' ? t.oppsDE : t.oppsUS;
@@ -594,6 +594,17 @@ document.getElementById('opps').addEventListener('click', function (ev) {
 });
 document.getElementById('export').addEventListener('click', doExport);
 document.addEventListener('wb:lang', function () { render(); });
+/* German primary: on a first visit (no ?lang= link choice and no earlier toggle stored),
+   open in German even when the browser language is English. An explicit EN/DE click is
+   stored by the site language layer and always wins on later visits. */
+document.addEventListener('DOMContentLoaded', function () {
+  try {
+    var hasParam = /[?&]lang=(de|en)/i.test(location.search);
+    var hasFlip = false;
+    try { hasFlip = !!localStorage.getItem('werkbankLang'); } catch (e) {}
+    if (!hasParam && !hasFlip && window.WBLang && WBLang.get() === 'en') WBLang.set('de', false);
+  } catch (e) {}
+});
 render();
 </script>
 <script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
