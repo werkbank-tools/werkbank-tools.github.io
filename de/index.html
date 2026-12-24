@@ -91,6 +91,7 @@
 
 
 <main id="main" data-wb-human>
+<noscript><div id="checkout-de" role="alert" style="max-width:760px;margin:12px auto;padding:14px 16px;border-radius:10px;border:1px solid #d97706;background:#1c1410;color:#fef3c7;font-size:14.5px;line-height:1.5"><strong>JavaScript erforderlich:</strong> Für den Euro-Checkout (14 Tage kostenlos, danach 10&nbsp;€/Monat) aktivieren Sie bitte JavaScript in Ihrem Browser und laden Sie die Seite neu. So stellen wir sicher, dass Ihr Betrag garantiert in Euro abgerechnet wird.</div></noscript>
   <section class="hero">
     <div class="wrap hero-trial-grid">
       <div>
@@ -143,7 +144,7 @@
               <div class="wb-bench-row">
                 <span class="wb-hm-price"><b>10 €/Monat</b> für Gründungsmitglieder, und er bleibt bei 10 €/Monat — keine Erhöhung nach 24 Monaten</span>
                 <a class="btn" style="padding:7px 14px;font-size:12.5px" href="../helm-mail/de/">Zu Helm Mail →</a>
-                <a class="btn" style="padding:7px 14px;font-size:12.5px" href="https://buy.stripe.com/9B614p5F9ekl7ST0BmdUY04?locale=de">14 Tage kostenlos starten</a>
+                <a class="btn" style="padding:7px 14px;font-size:12.5px" href="#checkout-de" data-helm-checkout="de">14 Tage kostenlos starten</a>
               </div>
             </div>
 
@@ -277,7 +278,7 @@
           <h3 style="display:flex;align-items:center;gap:10px"><img src="../helm-mail/assets/Helm-Logo-8A-mark.png" alt="" width="32" height="32">Helm Mail</h3>
           <div style="font-size:26px;font-weight:900;color:var(--kreide)">14 Tage kostenlos<span style="font-size:15px;font-weight:600">, dann 10 €/Monat</span></div>
           <p style="font-size:13.5px;color:var(--zink)">Ihr Stabschef im Postfach — heute in der Cloud mit Ihrem eigenen Claude- oder Gemini-API-Schlüssel (BYOK, ohne Anbieterbindung, Wechsel per E-Mail); lokale KI-Modell-Briefings kommen mit der Helm-App. Gründerpreis dauerhaft 10 €/Monat, 14 Tage kostenlos, Jede Aktion freigeben.</p>
-          <a class="btn" href="https://buy.stripe.com/9B614p5F9ekl7ST0BmdUY04?locale=de">14 Tage kostenlos starten — dann 10 €/Monat</a>
+          <a class="btn" href="#checkout-de" data-helm-checkout="de">14 Tage kostenlos starten — dann 10 €/Monat</a>
         </div>
         <div class="plan-card" style="border-left:4px solid var(--green)">
           <span class="chip chip-use-now">Jetzt nutzen</span>
@@ -397,5 +398,6 @@
 <footer style="text-align:center;padding:24px;font-size:14px"><a href="/startup-test-pages/de/impressum.html">Impressum</a> · <a href="/startup-test-pages/de/datenschutz.html">Datenschutz</a> · <a href="/startup-test-pages/us/legal.html">Legal Notice</a></footer>
 <script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../assets/wb-switches.js"></script>
+<script src="/helm-mail/assets/checkout-de.js"></script>
 </body>
 </html>
