@@ -358,7 +358,7 @@ var T = {
     holsDE: 'Feiertage 2027', holsUS: 'US-Bundesfeiertage 2027',
     bridge1: 'Brückentag', bridgeN: 'Brückentage',
     observed: 'frei am',
-    eff: function (o) { return o.vacation.length ? ('Effizienz × ' + (o.total / o.vacation.length).toFixed(1).replace('.', ',')) : ' ganz ohne Urlaubstag'; },
+    eff: function (o) { return o.vacation.length ? ('Effizienz × ' + (o.total / o.vacation.length).toFixed(1).replace('.', ',')) : ''; },
     badge: function (o) { return o.vacation.length === 0 ? (o.total + ' Tage frei — ganz ohne Urlaubstag') : (o.vacation.length + (o.vacation.length === 1 ? ' Urlaubstag' : ' Urlaubstage') + ' → ' + o.total + ' freie Tage am Stück'); },
     summaryOpt: function (budget, s, left) {
       var out = 'Mit <strong>' + budget + ' Urlaubstagen</strong> bekommst du <strong>' + s.days + ' freie Tage</strong> in <strong>' + s.count + ' Zeiträumen</strong> — dafür gehen <strong>' + s.vac + ' Urlaubstage</strong> drauf.';
@@ -385,7 +385,7 @@ var T = {
     holsDE: 'Public holidays 2027', holsUS: 'US federal holidays 2027',
     bridge1: 'Bridge day', bridgeN: 'Bridge days',
     observed: 'observed',
-    eff: function (o) { return o.vacation.length ? ('Efficiency × ' + (o.total / o.vacation.length).toFixed(1)) : ' no vacation day needed'; },
+    eff: function (o) { return o.vacation.length ? ('Efficiency × ' + (o.total / o.vacation.length).toFixed(1)) : ''; },
     badge: function (o) { return o.vacation.length === 0 ? (o.total + ' days off — no vacation day needed') : (o.vacation.length + (o.vacation.length === 1 ? ' vacation day' : ' vacation days') + ' → ' + o.total + ' days off in a row'); },
     summaryOpt: function (budget, s, left) {
       var out = 'With <strong>' + budget + ' vacation days</strong> you get <strong>' + s.days + ' days off</strong> across <strong>' + s.count + ' stretches</strong> — using <strong>' + s.vac + ' vacation days</strong>.';
@@ -423,7 +423,8 @@ function optimize(opps, budget) {
     while (j >= 0 && !(items[j].end < it.start)) j--;
     return j;
   });
-  var B = Math.max(0, Math.floor(budget));
+  var totalVac = opps.reduce(function (s, o) { return s + o.vacation.length; }, 0);
+  var B = Math.min(Math.max(0, Math.floor(budget)), totalVac);
   var dp = [], take = [];
   for (var i2 = 0; i2 <= n; i2++) { dp.push(new Array(B + 1).fill(0)); take.push(new Array(B + 1).fill(false)); }
   for (var i3 = 1; i3 <= n; i3++) {
@@ -463,6 +464,9 @@ function checkedIndices() {
 
 function updateSummaryAndExport() {
   var t = T[state.lang], idx = checkedIndices(), s = selectionSummary(idx);
+  /* If the ticked set is exactly what the optimizer picks for this budget, it is the optimized plan again. */
+  var optPicked = optimize(currentOpps, state.budget).picked;
+  if (idx.length === optPicked.size && idx.every(function (i) { return optPicked.has(i); })) state.manual = false;
   document.querySelectorAll('#opps .bt-opp').forEach(function (el) {
     el.classList.toggle('is-in', document.getElementById('cb-' + el.getAttribute('data-i')).checked);
   });
@@ -580,7 +584,11 @@ document.getElementById('budget').addEventListener('input', function (ev) { stat
 document.getElementById('presets').addEventListener('click', function (ev) {
   var b = ev.target.closest('.preset'); if (!b) return;
   if (b.getAttribute('data-n') === 'all') {
-    state.budget = currentOpps.reduce(function (s, o) { return s + o.vacation.length; }, 0);
+    /* "All bridges" = every bridge that can be combined without overlapping,
+       at exactly the vacation days that combination needs. */
+    var resAll = optimize(currentOpps, 100000), usedAll = 0;
+    resAll.picked.forEach(function (i) { usedAll += currentOpps[i].vacation.length; });
+    state.budget = usedAll;
     document.getElementById('budget').max = Math.max(30, state.budget);
   } else { state.budget = +b.getAttribute('data-n'); }
   render();
