@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="de" data-wb-type-default="fraktur">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Brückentage 2027 Rechner — Urlaubstage optimal planen | Werkbank</title>
+<meta name="description" content="Brückentage 2027 für alle 16 Bundesländer und US-Bundesfeiertage: Urlaubstage eingeben, die besten Brücken sofort sehen und als Kalenderdatei (.ics) exportieren. Gratis, ohne Anmeldung, läuft im Browser." />
+<meta name="robots" content="index,follow" />
+<link rel="canonical" href="https://werkbank-tools.github.io/tools/brueckentage-2027/" />
+<link rel="alternate" hreflang="en" href="https://werkbank-tools.github.io/tools/brueckentage-2027/?lang=en" />
+<link rel="alternate" hreflang="de" href="https://werkbank-tools.github.io/tools/brueckentage-2027/?lang=de" />
+<link rel="alternate" hreflang="x-default" href="https://werkbank-tools.github.io/tools/brueckentage-2027/" />
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png?v=2">
+<meta name="theme-color" content="#000000" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Brückentage 2027 Rechner — Urlaubstage optimal planen" />
+<meta property="og:description" content="Alle Feiertage 2027 je Bundesland, die besten Brücken auf einen Blick, .ics-Export. Gratis, ohne Anmeldung, läuft im Browser." />
+<meta property="og:url" content="https://werkbank-tools.github.io/tools/brueckentage-2027/" />
+<meta property="og:image" content="https://werkbank-tools.github.io/assets/og/home.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://werkbank-tools.github.io/tools/brueckentage-2027/", "url": "https://werkbank-tools.github.io/tools/brueckentage-2027/", "name": "Brückentage 2027 Rechner — Urlaubstage optimal planen", "description": "Brückentage 2027 für alle 16 Bundesländer und US-Bundesfeiertage: Urlaubstage eingeben, die besten Brücken sehen und als .ics exportieren.", "inLanguage": "de", "isPartOf": {"@id": "https://werkbank-tools.github.io/#site"}, "dateModified": "2026-12-23"}, {"@type": "SoftwareApplication", "name": "Werkbank: Bridge Days 2027 (Brückentage)", "alternateName": "Brückentage 2027 Rechner", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://werkbank-tools.github.io/tools/brueckentage-2027/", "description": "Plans 2027 bridge days for all 16 German states and US federal holidays: enter vacation days, see the best clusters, export them as an .ics calendar file.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://werkbank-tools.github.io/#org"}}]}</script>
+<script src="/assets/wb-i18n.js"></script>
+<script src="/assets/wb-lang.js"></script>
+<script src="/assets/wb-type/wb-type.js"></script>
+<link rel="stylesheet" href="/assets/wb-type/wb-type.css">
+<link rel="stylesheet" href="/tools/tools.css">
+<link rel="stylesheet" href="/tools/bot-page.css">
+<style>
+.bt-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px}
+.bt-toggle{background:var(--graphit);color:var(--zink);border:2px solid var(--stahl);border-radius:999px;padding:9px 20px;font:800 14px/1.2 inherit;cursor:pointer;min-height:44px}
+.bt-toggle.active{background:var(--orange);color:var(--rost);border-color:var(--orange)}
+.bt-budget{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0 4px}
+.bt-budget label{font-weight:800;font-size:16px}
+.bt-budget input[type=range]{flex:1 1 220px;accent-color:var(--orange);min-height:32px}
+.bt-budget output{font-size:22px;font-weight:900;color:var(--orange);min-width:3.2em}
+.bt-presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
+.bt-summary{background:var(--graphit);border:2px solid var(--orange);border-radius:12px;padding:16px 18px;font-size:17px;margin:18px 0 6px}
+.bt-summary strong{color:var(--orange)}
+.bt-opp{background:var(--graphit);border:2px solid var(--stahl);border-radius:12px;padding:14px 16px;margin:10px 0}
+.bt-opp.is-in{border-color:var(--orange)}
+.bt-opp-main{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.bt-opp input{width:24px;height:24px;margin-top:4px;accent-color:var(--orange);flex:none;cursor:pointer}
+.bt-opp .range{font-weight:800;font-size:17px}
+.bt-opp .badge{display:inline-block;background:var(--orange);color:var(--rost);font-weight:800;border-radius:8px;padding:3px 12px;margin:7px 0 4px;font-size:15px}
+.bt-opp .eff{display:inline-block;margin-left:8px;color:var(--orange);font-weight:800;font-size:14px}
+.bt-opp .meta{color:var(--zink);font-size:14.5px}
+.bt-opp .ics1{margin:10px 0 0 36px;background:transparent;color:var(--orange);border:2px solid var(--stahl);border-radius:8px;padding:8px 14px;font:800 13.5px/1.2 inherit;cursor:pointer;min-height:40px}
+.bt-opp .ics1:hover{border-color:var(--orange)}
+.bt-hol{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--stahl);padding:8px 2px;font-size:15.5px}
+.bt-hol .hn{font-weight:600}
+.bt-hol .hd{color:var(--zink);text-align:right;white-space:nowrap}
+.bt-export{width:100%;background:var(--orange);color:var(--rost);border:0;border-radius:12px;padding:16px;font:800 17px/1.25 inherit;cursor:pointer;margin-top:16px;min-height:52px}
+.bt-export:hover{background:var(--orange-hi)}
+.bt-helm{border:2px solid var(--stahl);border-left:4px solid var(--orange);border-radius:12px;padding:18px;background:var(--graphit);margin:26px 0 6px}
+.bt-helm h2{font-size:22px}
+.bt-helm p{color:var(--zink);font-size:15px;margin:6px 0 12px}
+.bt-helm .btn{display:inline-block}
+@media(max-width:560px){.bt-hol{flex-direction:column;gap:0}.bt-hol .hd{text-align:left}.bt-opp .ics1{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <span class="brand-stripe"></span>
+      <span class="brand-monogram" aria-hidden="true"><i></i><img class="brand-monogram-art" src="/favicon.svg?v=2" alt="" width="77" height="77"></span>
+      <a class="brand-home wb-wordmark" href="/"><span data-wb-type-show="standard">WERKBANK</span><span data-wb-type-show="fraktur">Werkbank</span></a>
+      <span class="brand-slogan" data-en="Free tools &amp; SI agents" data-de="Gratis-Tools &amp; KI-Agenten">Gratis-Tools &amp; KI-Agenten</span>
+    </div>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="/agents.html" data-en="Registry Hub" data-de="Verzeichnis">Verzeichnis</a>
+      <a href="/agents.html#tools" data-en="All tools" data-de="Alle Tools">Alle Tools</a>
+      <a href="/" data-en="Home" data-de="Startseite">Startseite</a>
+      <div class="lang-switch" role="group" aria-label="Language / Sprache">
+        <button type="button" class="lang-btn wb-lang-btn" data-set-lang="en">EN</button>
+        <button type="button" class="lang-btn wb-lang-btn" data-set-lang="de">DE</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Werkbank</a><span>›</span><a href="/#tools" data-en="All tools" data-de="Alle Tools">Alle Tools</a><span>›</span><span data-en="Bridge Days 2027" data-de="Brückentage 2027">Brückentage 2027</span></nav>
+  <section class="tool-hero" aria-labelledby="tool-h">
+    <div class="tool-meta"><code>brueckentage_2027</code><span class="chip chip-de">DE</span><span class="chip chip-de">EN</span><span class="chip chip-st-live" data-en="Free · no signup · nothing stored" data-de="Gratis · ohne Anmeldung · nichts gespeichert">Gratis · ohne Anmeldung · nichts gespeichert</span></div>
+    <h1 id="tool-h" data-en="Bridge Days 2027 — plan vacation days the smart way" data-de="Brückentage 2027 — Urlaubstage optimal planen">Brückentage 2027 — Urlaubstage optimal planen</h1>
+    <p class="lead" data-en="Every 2027 public holiday for all 16 German states, plus US federal holidays. Enter how many vacation days you have — the best bridge clusters appear instantly, ready to export to your calendar." data-de="Alle Feiertage 2027 für alle 16 Bundesländer, plus US-Bundesfeiertage. Gib ein, wie viele Urlaubstage du hast — die besten Brücken erscheinen sofort, bereit für deinen Kalender.">Alle Feiertage 2027 für alle 16 Bundesländer, plus US-Bundesfeiertage. Gib ein, wie viele Urlaubstage du hast — die besten Brücken erscheinen sofort, bereit für deinen Kalender.</p>
+  </section>
+
+  <section id="run" aria-labelledby="run-h">
+    <h2 id="run-h" data-en="Run it here, free" data-de="Hier kostenlos ausführen">Hier kostenlos ausführen</h2>
+
+    <div class="bt-controls" role="group" aria-label="Region">
+      <button class="bt-toggle" id="reg-de" type="button">Deutschland</button>
+      <button class="bt-toggle" id="reg-us" type="button">USA</button>
+    </div>
+
+    <div class="run-form">
+      <label class="fld" id="land-wrap"><span id="t-landlabel">Bundesland</span><select id="land"></select></label>
+    </div>
+
+    <div class="bt-budget">
+      <label id="t-budgetlabel" for="budget">Wie viele Urlaubstage hast du?</label>
+      <input type="range" id="budget" min="0" max="30" step="1" value="12">
+      <output id="budget-out" for="budget">12</output>
+    </div>
+    <div class="bt-presets" id="presets" role="group" aria-label="Presets"></div>
+
+    <div class="bt-summary" id="summary" aria-live="polite"></div>
+
+    <h2 id="t-opps" style="margin-top:26px">Deine Brücken 2027</h2>
+    <div id="opps"></div>
+
+    <button class="bt-export" id="export" type="button"></button>
+    <p class="note" id="export-note"></p>
+  </section>
+
+  <section class="bt-helm" aria-labelledby="helm-h">
+    <h2 id="helm-h" style="display:flex;align-items:center;gap:10px"><img src="/helm-mail/assets/Helm-Logo-8A-mark.png" alt="" width="32" height="32">Helm Mail</h2>
+    <p data-en="The free tool for your days off — and a chief of staff for the days you work." data-de="Das kostenlose Tool für deine freien Tage — und ein Stabschef für die Tage, an denen du arbeitest.">Das kostenlose Tool für deine freien Tage — und ein Stabschef für die Tage, an denen du arbeitest.</p>
+    <a class="btn" id="helm-cta" href="https://werkbank-tools.github.io/helm-mail/de/" data-en="Helm Mail — Your inbox is chief of staff. Try Helm Mail free for 14 days." data-de="Helm Mail — Ihr Stabschef für E-Mail. 14 Tage kostenlos testen">Helm Mail — Ihr Stabschef für E-Mail. 14 Tage kostenlos testen</a>
+  </section>
+
+  <section id="holidays" aria-labelledby="hol-h">
+    <h2 id="hol-h">Feiertage 2027</h2>
+    <div id="hols"></div>
+    <p class="note" id="hol-note"></p>
+  </section>
+
+  <p class="note" data-en="General information, computed from the 2027 calendar. Employer rules vary — many employers also give Christmas Eve and New Year's Eve off. Check your own contract before you rely on a date." data-de="Allgemeine Informationen, berechnet aus dem Kalender 2027. Betriebliche Regelungen sind verschieden — viele Arbeitgeber geben zusätzlich Heiligabend und Silvester frei. Prüfe deinen Vertrag, bevor du dich auf ein Datum verlässt.">Allgemeine Informationen, berechnet aus dem Kalender 2027. Betriebliche Regelungen sind verschieden — viele Arbeitgeber geben zusätzlich Heiligabend und Silvester frei. Prüfe deinen Vertrag, bevor du dich auf ein Datum verlässt.</p>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>© 2026 Werkbank Tools (@werkbanktools) · DE / US Startup Studio</div>
+    <div class="foot-links">
+      <a href="/suite.html" data-en="Free Web Suite" data-de="Gratis Web-Suite">Free Web Suite</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/agents.html" data-en="Agent &amp; MCP Registry" data-de="Agenten- &amp; MCP-Verzeichnis">Agenten- &amp; MCP-Verzeichnis</a>
+      <a href="/startup-test-pages/de/impressum.html">Impressum</a>
+      <a href="/startup-test-pages/us/legal.html">Legal &amp; Datenschutz</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var mark = document.querySelector('.brand-monogram'), art = mark && mark.querySelector('.brand-monogram-art');
+  if (art) { var reveal = function () { if (art.naturalWidth) mark.setAttribute('data-art-ready', ''); }; art.complete ? reveal() : art.addEventListener('load', reveal); }
+})();
+</script>
+
+<script>
+/* CORE-LOGIC-START */
+function d(y, m, day){ return new Date(y, m - 1, day); }
+function addDays(date, n){ return new Date(date.getFullYear(), date.getMonth(), date.getDate() + n); }
+function key(date){ return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0'); }
+function parseKey(k){ var p = k.split('-'); return d(+p[0], +p[1], +p[2]); }
+
+function easterSunday(year){
+  var a = year % 19, b = Math.floor(year / 100), c = year % 100;
+  var dd = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  var h = (19 * a + b - dd - g + 15) % 30;
+  var i = Math.floor(c / 4), k = c % 4;
+  var l = (32 + 2 * e + 2 * i - h - k) % 7;
+  var m = Math.floor((a + 11 * h + 22 * l) / 451);
+  var month = Math.floor((h + l - 7 * m + 114) / 31);
+  var day = ((h + l - 7 * m + 114) % 31) + 1;
+  return d(year, month, day);
+}
+
+function bussUndBettag(year){ /* Wednesday before Nov 23 */
+  var dt = d(year, 11, 23);
+  while (dt.getDay() !== 3) dt = addDays(dt, -1);
+  return dt;
+}
+
+var LANDER = [
+  ['BW','Baden-Württemberg'],['BY','Bayern'],['BE','Berlin'],['BB','Brandenburg'],
+  ['HB','Bremen'],['HH','Hamburg'],['HE','Hessen'],['MV','Mecklenburg-Vorpommern'],
+  ['NI','Niedersachsen'],['NW','Nordrhein-Westfalen'],['RP','Rheinland-Pfalz'],['SL','Saarland'],
+  ['SN','Sachsen'],['ST','Sachsen-Anhalt'],['SH','Schleswig-Holstein'],['TH','Thüringen']
+];
+
+function germanHolidays(year, land){
+  var E = easterSunday(year);
+  var H = [];
+  function add(date, de, en, lands){ if (!lands || lands.indexOf(land) >= 0) H.push({ date: date, de: de, en: en }); }
+  add(d(year,1,1),  'Neujahr', "New Year's Day");
+  add(d(year,1,6),  'Heilige Drei Könige', 'Epiphany', ['BW','BY','ST']);
+  add(d(year,3,8),  'Internationaler Frauentag', "International Women's Day", ['BE','MV']);
+  add(addDays(E,-2), 'Karfreitag', 'Good Friday');
+  add(addDays(E,1),  'Ostermontag', 'Easter Monday');
+  add(d(year,5,1),  'Tag der Arbeit', 'Labour Day');
+  add(addDays(E,39), 'Christi Himmelfahrt', 'Ascension Day');
+  add(addDays(E,50), 'Pfingstmontag', 'Whit Monday');
+  add(addDays(E,60), 'Fronleichnam', 'Corpus Christi', ['BW','BY','HE','NW','RP','SL']);
+  add(d(year,8,15), 'Mariä Himmelfahrt', 'Assumption Day', ['BY','SL']);
+  add(d(year,9,20), 'Weltkindertag', "World Children's Day", ['TH']);
+  add(d(year,10,3), 'Tag der Deutschen Einheit', 'German Unity Day');
+  add(d(year,10,31),'Reformationstag', 'Reformation Day', ['BB','HB','HH','MV','NI','SN','ST','SH','TH']);
+  add(d(year,11,1), 'Allerheiligen', "All Saints' Day", ['BW','BY','NW','RP','SL']);
+  if (land === 'SN') add(bussUndBettag(year), 'Buß- und Bettag', 'Day of Repentance and Prayer');
+  add(d(year,12,25),'1. Weihnachtstag', 'Christmas Day');
+  add(d(year,12,26),'2. Weihnachtstag', "Boxing Day (St. Stephen's Day)");
+  H.sort(function(a,b){ return a.date - b.date; });
+  return H;
+}
+
+function nthWeekday(year, month, weekday, n){
+  var dt = d(year, month, 1);
+  while (dt.getDay() !== weekday) dt = addDays(dt, 1);
+  return addDays(dt, (n - 1) * 7);
+}
+function lastWeekday(year, month, weekday){
+  var dt = new Date(year, month, 0); /* last day of the given (1-based) month */
+  while (dt.getDay() !== weekday) dt = addDays(dt, -1);
+  return dt;
+}
+
+function usFederalHolidays(year){
+  var raw = [
+    { date: d(year,1,1),            en: "New Year's Day",                          de: 'Neujahr (USA)' },
+    { date: nthWeekday(year,1,1,3), en: 'Martin Luther King Jr. Day',              de: 'Martin Luther King Jr. Day' },
+    { date: nthWeekday(year,2,1,3), en: "Washington's Birthday (Presidents Day)",  de: 'Presidents Day' },
+    { date: lastWeekday(year,5,1),  en: 'Memorial Day',                            de: 'Memorial Day' },
+    { date: d(year,6,19),           en: 'Juneteenth National Independence Day',    de: 'Juneteenth' },
+    { date: d(year,7,4),            en: 'Independence Day',                        de: 'Unabhängigkeitstag (USA)' },
+    { date: nthWeekday(year,9,1,1), en: 'Labor Day',                               de: 'Labor Day (USA)' },
+    { date: nthWeekday(year,10,1,2),en: 'Columbus Day',                            de: 'Columbus Day' },
+    { date: d(year,11,11),          en: 'Veterans Day',                            de: 'Veterans Day' },
+    { date: nthWeekday(year,11,4,4),en: 'Thanksgiving Day',                        de: 'Thanksgiving (USA)' },
+    { date: d(year,12,25),          en: 'Christmas Day',                           de: 'Weihnachten (USA)' }
+  ];
+  return raw.map(function(h){
+    var eff = h.date, dow = h.date.getDay();
+    if (dow === 6) eff = addDays(h.date, -1);       /* Saturday -> observed Friday */
+    else if (dow === 0) eff = addDays(h.date, 1);   /* Sunday -> observed Monday */
+    return { date: h.date, effective: eff, observed: eff.getTime() !== h.date.getTime(), de: h.de, en: h.en };
+  });
+}
+
+var WIN_START = d(2026,12,24), WIN_END = d(2028,1,9);
+
+function engineHolidaysDE(land){
+  var list = [];
+  germanHolidays(2026, land).forEach(function(h){ if (h.date >= d(2026,12,20)) list.push(h); });
+  germanHolidays(2027, land).forEach(function(h){ list.push(h); });
+  list.push({ date: d(2028,1,1), de: 'Neujahr', en: "New Year's Day" });
+  return list;
+}
+function engineHolidaysUS(){
+  var list = [];
+  function push(h){ list.push({ date: h.effective, de: h.de, en: h.en }); }
+  usFederalHolidays(2026).forEach(function(h){ if (h.effective >= d(2026,12,20)) push(h); });
+  usFederalHolidays(2027).forEach(push);
+  usFederalHolidays(2028).forEach(function(h){ if (h.effective <= d(2028,1,9)) push(h); });
+  return list;
+}
+
+function computeOpportunities(holidays, winStart, winEnd){
+  var holMap = new Map();
+  holidays.forEach(function(h){
+    var k = key(h.date);
+    if (!holMap.has(k)) holMap.set(k, []);
+    holMap.get(k).push(h);
+  });
+  function isFree(dt){ var dow = dt.getDay(); return dow === 0 || dow === 6 || holMap.has(key(dt)); }
+
+  var blocks = [], cur = null;
+  for (var dt = new Date(winStart); dt <= winEnd; dt = addDays(dt, 1)){
+    if (isFree(dt)){
+      if (!cur) cur = { start: new Date(dt), end: new Date(dt), holidays: [] };
+      cur.end = new Date(dt);
+      if (holMap.has(key(dt))) holMap.get(key(dt)).forEach(function(h){ cur.holidays.push(h); });
+    } else if (cur){ blocks.push(cur); cur = null; }
+  }
+  if (cur) blocks.push(cur);
+
+  function spanDays(a, b){ return Math.round((b - a) / 86400000) + 1; }
+  var opps = [], seen = new Set();
+  function pushOpp(start, end, vacDates, blks){
+    var k = key(start) + '|' + key(end);
+    if (seen.has(k)) return;
+    seen.add(k);
+    var names = [];
+    blks.forEach(function(b){ b.holidays.forEach(function(h){ if (!names.some(function(n){ return n.de === h.de && key(n.date) === key(h.date); })) names.push(h); }); });
+    opps.push({ start: new Date(start), end: new Date(end), vacation: vacDates.map(function(v){ return new Date(v); }), total: spanDays(start, end), names: names });
+  }
+
+  blocks.forEach(function(b){
+    if (b.holidays.length && spanDays(b.start, b.end) >= 3) pushOpp(b.start, b.end, [], [b]);
+  });
+  for (var i = 0; i < blocks.length - 1; i++){
+    var A = blocks[i], B = blocks[i + 1];
+    if (!A.holidays.length && !B.holidays.length) continue; /* an ordinary week is not a bridge */
+    var gap = [];
+    for (var g = addDays(A.end, 1); g < B.start; g = addDays(g, 1)) gap.push(new Date(g));
+    if (gap.length >= 1 && gap.length <= 5) pushOpp(A.start, B.end, gap, [A, B]);
+  }
+
+  opps.sort(function(a, b){
+    var ea = a.vacation.length ? a.total / a.vacation.length : 99;
+    var eb = b.vacation.length ? b.total / b.vacation.length : 99;
+    return (eb - ea) || (b.total - a.total) || (a.start - b.start);
+  });
+  return opps;
+}
+
+function summarize(opps){
+  var vacSet = new Set(), daySet = new Set();
+  opps.forEach(function(o){
+    o.vacation.forEach(function(v){ vacSet.add(key(v)); });
+    for (var dt = new Date(o.start); dt <= o.end; dt = addDays(dt, 1)) daySet.add(key(dt));
+  });
+  return { vac: vacSet.size, days: daySet.size, count: opps.length };
+}
+
+function icsDate(dt){ return dt.getFullYear() + String(dt.getMonth() + 1).padStart(2, '0') + String(dt.getDate()).padStart(2, '0'); }
+function buildICS(dates, lang){
+  var stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Werkbank//Brueckentage 2027//EN', 'CALSCALE:GREGORIAN'];
+  var uniq = Array.from(new Set(dates.map(key))).sort();
+  uniq.forEach(function(k){
+    var dt = parseKey(k);
+    lines.push('BEGIN:VEVENT');
+    lines.push('UID:' + k + '-brueckentage2027@werkbank');
+    lines.push('DTSTAMP:' + stamp);
+    lines.push('DTSTART;VALUE=DATE:' + icsDate(dt));
+    lines.push('DTEND;VALUE=DATE:' + icsDate(addDays(dt, 1)));
+    lines.push('SUMMARY:' + (lang === 'de' ? 'Urlaub (Brückentag)' : 'Vacation (bridge day)'));
+    lines.push('END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n');
+}
+
+if (typeof module !== 'undefined' && module.exports){
+  module.exports = { d: d, addDays: addDays, key: key, parseKey: parseKey, easterSunday: easterSunday,
+    bussUndBettag: bussUndBettag, LANDER: LANDER, germanHolidays: germanHolidays,
+    usFederalHolidays: usFederalHolidays, engineHolidaysDE: engineHolidaysDE, engineHolidaysUS: engineHolidaysUS,
+    computeOpportunities: computeOpportunities, summarize: summarize, buildICS: buildICS,
+    WIN_START: WIN_START, WIN_END: WIN_END };
+}
+/* CORE-LOGIC-END */
+</script>
+
+<script>
+var T = {
+  de: {
+    regionDE: 'Deutschland', regionUS: 'USA',
+    land: 'Bundesland',
+    budget: 'Wie viele Urlaubstage hast du?',
+    budgetUS: 'Wie viele PTO-Tage hast du?',
+    presets: [5, 10, 12, 15, 20],
+    all: 'Alle Brücken',
+    oppsDE: 'Deine Brücken 2027', oppsUS: 'Deine Brücken 2027 (USA, Bundesfeiertage)',
+    holsDE: 'Feiertage 2027', holsUS: 'US-Bundesfeiertage 2027',
+    bridge1: 'Brückentag', bridgeN: 'Brückentage',
+    observed: 'frei am',
+    eff: function (o) { return o.vacation.length ? ('Effizienz × ' + (o.total / o.vacation.length).toFixed(1).replace('.', ',')) : ' ganz ohne Urlaubstag'; },
+    badge: function (o) { return o.vacation.length === 0 ? (o.total + ' Tage frei — ganz ohne Urlaubstag') : (o.vacation.length + (o.vacation.length === 1 ? ' Urlaubstag' : ' Urlaubstage') + ' → ' + o.total + ' freie Tage am Stück'); },
+    summaryOpt: function (budget, s, left) {
+      var out = 'Mit <strong>' + budget + ' Urlaubstagen</strong> bekommst du <strong>' + s.days + ' freie Tage</strong> in <strong>' + s.count + ' Zeiträumen</strong> — dafür gehen <strong>' + s.vac + ' Urlaubstage</strong> drauf.';
+      if (left > 0) out += ' <strong>' + left + (left === 1 ? ' Tag bleibt' : ' Tage bleiben') + '</strong> übrig, weil keine weitere Brücke hineinpasst, ohne sich zu überschneiden.';
+      return out;
+    },
+    summaryManual: function (s) { return 'Deine Auswahl: <strong>' + s.vac + ' Urlaubstage</strong> ergeben <strong>' + s.days + ' freie Tage</strong> in <strong>' + s.count + ' Zeiträumen</strong>.'; },
+    export: function (n) { return 'Alle ausgewählten Brücken als Kalender exportieren (.ics) — ' + n + ' Urlaubstage'; },
+    export1: 'Nur diese Brücke (.ics)',
+    noVac: 'Kein Urlaubstag nötig — nichts zu exportieren.',
+    exportNote: 'Die Datei enthält einen ganztägigen Eintrag pro ausgewähltem Urlaubstag. Einfach in Apple Kalender, Google Kalender oder Outlook importieren.',
+    pickNote: 'Bitte oben mindestens eine Brücke mit Urlaubstagen anhaken.',
+    holNoteDE: function (n, land) { return 'Gesetzliche Feiertage in ' + land + ': ' + n + ' im Jahr 2027. Heiligabend (24.12.) und Silvester (31.12.) sind keine gesetzlichen Feiertage. Mariä Himmelfahrt gilt in Bayern nur in Gemeinden mit überwiegend katholischer Bevölkerung.'; },
+    holNoteUS: 'Nur Bundesfeiertage (Federal Holidays), inklusive der Verschiebung auf den Freitag davor bzw. Montag danach, wenn ein Feiertag aufs Wochenende fällt. Feiertage einzelner US-Staaten kommen hinzu.'
+  },
+  en: {
+    regionDE: 'Germany', regionUS: 'USA',
+    land: 'German state (Bundesland)',
+    budget: 'How many vacation days do you have?',
+    budgetUS: 'How many PTO days do you have?',
+    presets: [5, 10, 12, 15, 20],
+    all: 'All bridges',
+    oppsDE: 'Your bridges 2027', oppsUS: 'Your bridges 2027 (USA, federal holidays)',
+    holsDE: 'Public holidays 2027', holsUS: 'US federal holidays 2027',
+    bridge1: 'Bridge day', bridgeN: 'Bridge days',
+    observed: 'observed',
+    eff: function (o) { return o.vacation.length ? ('Efficiency × ' + (o.total / o.vacation.length).toFixed(1)) : ' no vacation day needed'; },
+    badge: function (o) { return o.vacation.length === 0 ? (o.total + ' days off — no vacation day needed') : (o.vacation.length + (o.vacation.length === 1 ? ' vacation day' : ' vacation days') + ' → ' + o.total + ' days off in a row'); },
+    summaryOpt: function (budget, s, left) {
+      var out = 'With <strong>' + budget + ' vacation days</strong> you get <strong>' + s.days + ' days off</strong> across <strong>' + s.count + ' stretches</strong> — using <strong>' + s.vac + ' vacation days</strong>.';
+      if (left > 0) out += ' <strong>' + left + (left === 1 ? ' day is' : ' days are') + ' left over</strong>, because no further bridge fits without overlapping.';
+      return out;
+    },
+    summaryManual: function (s) { return 'Your selection: <strong>' + s.vac + ' vacation days</strong> turn into <strong>' + s.days + ' days off</strong> across <strong>' + s.count + ' stretches</strong>.'; },
+    export: function (n) { return 'Export all selected bridges to calendar (.ics) — ' + n + ' vacation days'; },
+    export1: 'This bridge only (.ics)',
+    noVac: 'No vacation day needed — nothing to export.',
+    exportNote: 'The file contains one all-day entry per selected vacation day. Import it into Apple Calendar, Google Calendar, or Outlook.',
+    pickNote: 'Tick at least one bridge with vacation days above first.',
+    holNoteDE: function (n, land) { return 'Statutory public holidays in ' + land + ': ' + n + ' in 2027. Christmas Eve (Dec 24) and New Year\u2019s Eve (Dec 31) are not statutory holidays in Germany. Assumption Day in Bavaria applies only in municipalities with a predominantly Catholic population.'; },
+    holNoteUS: 'Federal holidays only — including the standard shift to the Friday before or Monday after when a holiday falls on a weekend. State holidays vary and come on top.'
+  }
+};
+
+var state = { lang: 'de', region: 'de', land: 'BY', budget: 12, manual: false };
+var currentOpps = [];
+
+function loc() { return state.lang === 'de' ? 'de-DE' : 'en-US'; }
+function fmtDay(dt) { return new Intl.DateTimeFormat(loc(), { weekday: 'short', day: 'numeric', month: 'short' }).format(dt); }
+function fmtDayY(dt) { return new Intl.DateTimeFormat(loc(), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(dt); }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function landName(code) { for (var i = 0; i < LANDER.length; i++) if (LANDER[i][0] === code) return LANDER[i][1]; return code; }
+
+function optimize(opps, budget) {
+  /* Exact optimizer: weighted interval scheduling with a vacation-day budget.
+     Maximises total days off; intervals may not overlap, each costs its vacation days. */
+  var items = opps.map(function (o, i) { return { i: i, start: o.start, end: o.end, vac: o.vacation.length, total: o.total }; });
+  items.sort(function (a, b) { return (a.end - b.end) || (a.start - b.start); });
+  var n = items.length;
+  var p = items.map(function (it, idx) {
+    var j = idx - 1;
+    while (j >= 0 && !(items[j].end < it.start)) j--;
+    return j;
+  });
+  var B = Math.max(0, Math.floor(budget));
+  var dp = [], take = [];
+  for (var i2 = 0; i2 <= n; i2++) { dp.push(new Array(B + 1).fill(0)); take.push(new Array(B + 1).fill(false)); }
+  for (var i3 = 1; i3 <= n; i3++) {
+    var it = items[i3 - 1];
+    for (var b = 0; b <= B; b++) {
+      var best = dp[i3 - 1][b], tk = false;
+      if (it.vac <= b) {
+        var cand = it.total + dp[p[i3 - 1] + 1][b - it.vac];
+        if (cand > best) { best = cand; tk = true; }
+      }
+      dp[i3][b] = best; take[i3][b] = tk;
+    }
+  }
+  var picked = new Set(), used = 0, b2 = B, i4 = n;
+  while (i4 > 0) {
+    if (take[i4][b2]) { var it2 = items[i4 - 1]; picked.add(it2.i); used += it2.vac; b2 -= it2.vac; i4 = p[i4 - 1] + 1; }
+    else i4--;
+  }
+  return { picked: picked, leftover: B - used };
+}
+
+function selectionSummary(indices) {
+  var vacSet = new Set(), daySet = new Set(), count = 0;
+  indices.forEach(function (i) {
+    var o = currentOpps[i]; if (!o) return; count++;
+    o.vacation.forEach(function (v) { vacSet.add(key(v)); });
+    for (var dt = new Date(o.start); dt <= o.end; dt = addDays(dt, 1)) daySet.add(key(dt));
+  });
+  return { vac: vacSet.size, days: daySet.size, count: count };
+}
+
+function checkedIndices() {
+  var out = [];
+  document.querySelectorAll('#opps input[type=checkbox]').forEach(function (cb) { if (cb.checked) out.push(+cb.getAttribute('data-i')); });
+  return out;
+}
+
+function updateSummaryAndExport() {
+  var t = T[state.lang], idx = checkedIndices(), s = selectionSummary(idx);
+  document.querySelectorAll('#opps .bt-opp').forEach(function (el) {
+    el.classList.toggle('is-in', document.getElementById('cb-' + el.getAttribute('data-i')).checked);
+  });
+  if (state.manual) {
+    document.getElementById('summary').innerHTML = t.summaryManual(s);
+  } else {
+    document.getElementById('summary').innerHTML = t.summaryOpt(state.budget, s, Math.max(0, state.budget - s.vac));
+  }
+  var vacDays = selectedVacationDays();
+  document.getElementById('export').textContent = t.export(vacDays.length);
+}
+
+function applyOptimizer() {
+  var res = optimize(currentOpps, state.budget);
+  state.manual = false;
+  document.querySelectorAll('#opps input[type=checkbox]').forEach(function (cb) {
+    cb.checked = res.picked.has(+cb.getAttribute('data-i'));
+  });
+  updateSummaryAndExport();
+}
+
+function render() {
+  state.lang = (document.documentElement.lang === 'en') ? 'en' : 'de';
+  var t = T[state.lang];
+  document.getElementById('reg-de').textContent = t.regionDE;
+  document.getElementById('reg-us').textContent = t.regionUS;
+  document.getElementById('reg-de').classList.toggle('active', state.region === 'de');
+  document.getElementById('reg-us').classList.toggle('active', state.region === 'us');
+  document.getElementById('t-landlabel').textContent = t.land;
+  document.getElementById('land-wrap').style.display = state.region === 'de' ? '' : 'none';
+  document.getElementById('t-budgetlabel').textContent = state.region === 'de' ? t.budget : t.budgetUS;
+  document.getElementById('budget-out').textContent = state.budget;
+  document.getElementById('budget').value = state.budget;
+  document.getElementById('t-opps').textContent = state.region === 'de' ? t.oppsDE : t.oppsUS;
+  document.getElementById('hol-h').textContent = state.region === 'de' ? t.holsDE : t.holsUS;
+  document.getElementById('export-note').textContent = t.exportNote;
+  var helm = document.getElementById('helm-cta');
+  helm.href = state.lang === 'de' ? 'https://werkbank-tools.github.io/helm-mail/de/' : 'https://werkbank-tools.github.io/helm-mail/';
+  document.getElementById('presets').innerHTML =
+    t.presets.map(function (n) { return '<button type="button" class="bt-toggle preset" data-n="' + n + '">' + n + '</button>'; }).join('') +
+    '<button type="button" class="bt-toggle preset" data-n="all">' + t.all + '</button>';
+
+  var engine, listHtml, note;
+  if (state.region === 'de') {
+    engine = engineHolidaysDE(state.land);
+    var hols = germanHolidays(2027, state.land);
+    listHtml = hols.map(function (h) {
+      return '<div class="bt-hol"><span class="hn">' + esc(h[state.lang]) + '</span><span class="hd">' + fmtDayY(h.date) + '</span></div>';
+    }).join('');
+    note = t.holNoteDE(hols.length, landName(state.land));
+  } else {
+    engine = engineHolidaysUS();
+    var us = usFederalHolidays(2027);
+    listHtml = us.map(function (h) {
+      var right = fmtDayY(h.date);
+      if (h.observed) right += ' → ' + t.observed + ' ' + fmtDayY(h.effective);
+      return '<div class="bt-hol"><span class="hn">' + esc(h[state.lang]) + '</span><span class="hd">' + right + '</span></div>';
+    }).join('');
+    note = t.holNoteUS;
+  }
+  document.getElementById('hols').innerHTML = listHtml;
+  document.getElementById('hol-note').textContent = note;
+
+  currentOpps = computeOpportunities(engine, WIN_START, WIN_END);
+  document.getElementById('opps').innerHTML = currentOpps.map(function (o, i) {
+    var names = o.names.map(function (h) { return esc(h[state.lang]); }).join(' · ');
+    var bridge = '';
+    if (o.vacation.length) bridge = (o.vacation.length === 1 ? t.bridge1 : t.bridgeN) + ': ' + o.vacation.map(fmtDay).join(', ');
+    var meta = [names, bridge].filter(Boolean).join('<br>');
+    var one = o.vacation.length
+      ? '<button type="button" class="ics1" data-i="' + i + '">' + t.export1 + '</button>'
+      : '<p class="note" style="margin:10px 0 0 36px">' + t.noVac + '</p>';
+    return '<div class="bt-opp" data-i="' + i + '"><label class="bt-opp-main"><input type="checkbox" id="cb-' + i + '" data-i="' + i + '" checked>' +
+      '<span><span class="range">' + fmtDay(o.start) + ' – ' + fmtDayY(o.end) + '</span><br>' +
+      '<span class="badge">' + t.badge(o) + '</span><span class="eff">' + t.eff(o) + '</span><br>' +
+      '<span class="meta">' + meta + '</span></span></label>' + one + '</div>';
+  }).join('');
+  applyOptimizer();
+}
+
+function selectedVacationDays() {
+  var set = new Set();
+  checkedIndices().forEach(function (i) {
+    var o = currentOpps[i];
+    if (o) o.vacation.forEach(function (v) { set.add(key(v)); });
+  });
+  return Array.from(set).sort().map(parseKey);
+}
+
+function downloadICS(dates, lang, filename) {
+  var blob = new Blob([buildICS(dates, lang)], { type: 'text/calendar' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+}
+
+function doExport() {
+  var days = selectedVacationDays();
+  if (!days.length) { document.getElementById('export-note').textContent = T[state.lang].pickNote; return; }
+  document.getElementById('export-note').textContent = T[state.lang].exportNote;
+  downloadICS(days, state.lang, 'brueckentage-2027.ics');
+}
+
+var sel = document.getElementById('land');
+sel.innerHTML = LANDER.map(function (L) { return '<option value="' + L[0] + '">' + L[1] + '</option>'; }).join('');
+sel.value = state.land;
+sel.addEventListener('change', function () { state.land = sel.value; render(); });
+document.getElementById('reg-de').addEventListener('click', function () { state.region = 'de'; render(); });
+document.getElementById('reg-us').addEventListener('click', function () { state.region = 'us'; render(); });
+document.getElementById('budget').addEventListener('input', function (ev) { state.budget = +ev.target.value; document.getElementById('budget-out').textContent = state.budget; applyOptimizer(); });
+document.getElementById('presets').addEventListener('click', function (ev) {
+  var b = ev.target.closest('.preset'); if (!b) return;
+  if (b.getAttribute('data-n') === 'all') {
+    state.budget = currentOpps.reduce(function (s, o) { return s + o.vacation.length; }, 0);
+    document.getElementById('budget').max = Math.max(30, state.budget);
+  } else { state.budget = +b.getAttribute('data-n'); }
+  render();
+});
+document.getElementById('opps').addEventListener('change', function () { state.manual = true; updateSummaryAndExport(); });
+document.getElementById('opps').addEventListener('click', function (ev) {
+  var b = ev.target.closest('.ics1'); if (!b) return;
+  ev.preventDefault();
+  var o = currentOpps[+b.getAttribute('data-i')];
+  if (o && o.vacation.length) downloadICS(o.vacation, state.lang, 'brueckentage-2027-' + key(o.start) + '.ics');
+});
+document.getElementById('export').addEventListener('click', doExport);
+document.addEventListener('wb:lang', function () { render(); });
+render();
+</script>
+<script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

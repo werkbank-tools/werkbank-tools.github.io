@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "base_host": "werkbank-tools.github.io",
   "maintainer": "Ben Krempp (Werkbank Studio)",
-  "last_verified": "2026-12-21",
+  "last_verified": "2026-12-23",
   "policy": {
     "unlisted_apps_and_downloads_excluded_by_default": true,
     "require_separate_release_approval_for_downloads": true,
@@ -89,6 +89,42 @@
   ],
   "tools": [
     {
+      "id": "brueckentage-2027",
+      "name_en": "Bridge Days 2027 Calculator",
+      "name_de": "Brückentage 2027 Rechner",
+      "status": "use_now",
+      "category": "bots-people",
+      "supported_languages": [
+        "en",
+        "de"
+      ],
+      "canonical_path": "/tools/brueckentage-2027/",
+      "preview_url": "/tools/brueckentage-2027/",
+      "for_whom_en": "Everyone planning 2027 vacation in Germany or the US",
+      "for_whom_de": "Alle, die ihren Urlaub 2027 in Deutschland oder den USA planen",
+      "produces_en": "Shows the best 2027 bridge-day clusters for all 16 German states and US federal holidays: enter vacation days, see X vacation days → Y days off in a row with exact dates and efficiency, and export the picks as an .ics calendar file.",
+      "produces_de": "Zeigt die besten Brücken 2027 für alle 16 Bundesländer und die US-Bundesfeiertage: Urlaubstage eingeben, X Urlaubstage → Y freie Tage am Stück mit genauen Daten und Effizienz sehen und die Auswahl als .ics-Kalenderdatei exportieren.",
+      "click_does_en": "Runs right on the page, 100% in your browser. Nothing is stored.",
+      "click_does_de": "Läuft direkt auf der Seite, zu 100 % im Browser. Nichts wird gespeichert.",
+      "cta_en": "Plan bridge days",
+      "cta_de": "Brückentage planen",
+      "claims": {
+        "free": true,
+        "no_signup": true,
+        "stays_on_device": true,
+        "requires_api_key": false,
+        "note_en": "Free · No signup · Runs 100% on your device",
+        "note_de": "Kostenlos · Ohne Anmeldung · Bleibt auf Ihrem Gerät"
+      },
+      "featured_on_bio": true,
+      "featured_rank": 1,
+      "latest_approved_post": true,
+      "beacon_promotable": true,
+      "promotion_type": "browser_tool",
+      "owner": "Ben Krempp",
+      "last_verified": "2026-12-23"
+    },
+    {
       "id": "kfz-kva",
       "name_en": "Repair Quote Generator (Kfz)",
       "name_de": "Kfz-Kostenvoranschlag-Generator",
@@ -117,8 +153,8 @@
         "note_de": "Kostenlos · Ohne Anmeldung · Bleibt auf Ihrem Gerät"
       },
       "featured_on_bio": true,
-      "featured_rank": 1,
-      "latest_approved_post": true,
+      "featured_rank": 2,
+      "latest_approved_post": false,
       "beacon_promotable": true,
       "promotion_type": "browser_tool",
       "owner": "Ben Krempp",
@@ -152,7 +188,7 @@
         "note_de": "Kostenlos · Ohne Anmeldung · Bleibt auf Ihrem Gerät"
       },
       "featured_on_bio": true,
-      "featured_rank": 2,
+      "featured_rank": 3,
       "latest_approved_post": false,
       "beacon_promotable": true,
       "promotion_type": "browser_tool",
@@ -187,7 +223,7 @@
         "note_de": "Kostenlos · Ohne Anmeldung · Bleibt auf Ihrem Gerät"
       },
       "featured_on_bio": true,
-      "featured_rank": 3,
+      "featured_rank": 4,
       "latest_approved_post": false,
       "beacon_promotable": true,
       "promotion_type": "browser_tool",
@@ -222,7 +258,7 @@
         "note_de": "Kostenlos · Ohne Anmeldung · Bleibt auf Ihrem Gerät"
       },
       "featured_on_bio": true,
-      "featured_rank": 4,
+      "featured_rank": 5,
       "latest_approved_post": false,
       "beacon_promotable": true,
       "promotion_type": "browser_tool",
