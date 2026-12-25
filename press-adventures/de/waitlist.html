@@ -73,13 +73,14 @@
     </div>
 
     <button class="join" type="submit">Auf die Warteliste</button>
+    <p class="fine" id="wl-error" role="alert" style="display:none">Wir konnten eure Anmeldung nicht bestätigen. Bitte versucht es später erneut.</p>
     <p class="fine">Eine Bestätigungs-E-Mail, dann Stille, bis es echte Neuigkeiten gibt — einen Starttermin,
     eine Gründungsöffnung oder ein erstes Spiel zum Ausprobieren. Keine Tropf-Kampagne, kein Verkauf eurer Adresse.
     Wenn Adventures nicht zustande kommt, sagen wir es euch ehrlich und löschen die Liste.</p>
   </form>
 
   <div class="done" id="done">
-    <h2>Ihr seid auf der Liste.</h2>
+    <h2>Eure Anfrage wurde gesendet.</h2>
     <p class="muted">Wir schreiben, sobald es echte Neuigkeiten gibt. Habt ihr die kostenlose Szene noch nicht gespielt?
     Sie endet mitten im Fall — fair gewarnt.</p>
     <a class="btn" href="play.html">▶ Die kostenlose Eröffnungsszene spielen</a>
@@ -107,6 +108,12 @@ if(params.get('first')) pick('first', params.get('first'));
 if(params.get('role')) pick('role', params.get('role'));
 if(params.get('lang')) pick('lang', params.get('lang'));
 
+document.querySelectorAll('.chip').forEach(function(c){
+  c.tabIndex = 0; c.setAttribute('role','button');
+  c.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); c.click(); }
+  });
+});
 document.querySelectorAll('.chips').forEach(function(g){
   g.addEventListener('click', function(e){
     if(e.target.classList.contains('chip')){
@@ -119,8 +126,12 @@ function val(field){
   var el = document.querySelector('[data-field="'+field+'"] .chip.on');
   return el ? el.getAttribute('data-v') : '';
 }
+var sending = false;
 function join(e){
   e.preventDefault();
+  if(sending){ return false; }
+  var err = document.getElementById('wl-error');
+  err.style.display='none';
   var data = {
     email: document.getElementById('email').value,
     role: val('role'), lang: val('lang'), first: val('first'),
@@ -132,15 +143,22 @@ function join(e){
     document.getElementById('wl').style.display='none';
     document.getElementById('done').style.display='block';
   }
-  if(ENDPOINT){
-    fetch(ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify(data) }).then(done).catch(done);
-  } else {
-    var list = JSON.parse(localStorage.getItem('press-adventures-waitlist') || '[]');
-    list.push(data);
-    localStorage.setItem('press-adventures-waitlist', JSON.stringify(list));
+  function failed(){ sending = false; err.style.display='block'; }
+  if(!ENDPOINT){ failed(); return false; }
+  sending = true;
+  if(typeof AbortController !== 'function'){ failed(); return false; }
+  var ctrl = new AbortController();
+  var timeout = setTimeout(function(){ctrl.abort();}, 12000);
+  Promise.resolve().then(function(){
+    return fetch(ENDPOINT, { method:'POST', signal:ctrl.signal,
+      headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) });
+  }).then(function(r){
+    if(!r.ok) throw Error('HTTP');
+    return r.json();
+  }).then(function(j){
+    if(!j || (j.success !== true && j.success !== 'true')) throw Error('Unconfirmed');
     done();
-  }
+  }).catch(failed).finally(function(){clearTimeout(timeout);});
   return false;
 }
 </script>
