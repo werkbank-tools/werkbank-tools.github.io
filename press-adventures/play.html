@@ -73,6 +73,8 @@
 var S = { health:10, items:[], clues:0, flags:{} };
 var STATS = { persuasion:3, observation:4, deduction:3, grit:2 };
 
+var rolling = false, rollTimer = null; // one roll at a time: choices wait until the result lands
+
 function rollD20(){ return 1+Math.floor(Math.random()*20); }
 
 function showDice(stat, target, roll, success, note){
@@ -93,12 +95,13 @@ function render(){
 function scene(where, text, choices){
   document.getElementById('where').textContent = where;
   document.getElementById('narr').textContent = text;
+  rolling = false;
   var box = document.getElementById('choices'); box.innerHTML='';
   choices.forEach(function(c){
     var b = document.createElement('button');
     b.className = 'choice' + (c.locked ? ' locked' : '');
     b.textContent = c.label;
-    if(!c.locked){ b.onclick = c.go; }
+    if(!c.locked){ b.onclick = function(){ if(!rolling){ c.go(); } }; }
     box.appendChild(b);
   });
   render();
@@ -108,11 +111,16 @@ function scene(where, text, choices){
 function check(stat, target, onWin, onLose, winNote, loseNote){
   var r = rollD20(), ok = (r + STATS[stat]) >= target;
   showDice(stat, target, r, ok, ok ? winNote : loseNote);
-  setTimeout(ok ? onWin : onLose, 650);
+  rolling = true;
+  rollTimer = setTimeout(function(){ rolling = false; (ok ? onWin : onLose)(); }, 650);
 }
 
 // ---- The case (from the Holmes example pack, scenes 1 and 3, ending at the left-luggage office) ----
 function start(){
+  clearTimeout(rollTimer); rolling = false;
+  S = { health:10, items:[], clues:0, flags:{} };
+  document.getElementById('dice').style.display='none';
+  document.getElementById('end').style.display='none';
   scene('221B BAKER STREET · TUESDAY MORNING',
     'Mrs Eleanor Wexford sits by the fire with her gloves still on, too anxious to take tea.\n\n' +
     'Her son Thomas has been missing for three days. The will reading is on Friday. ' +
@@ -205,6 +213,7 @@ function sceneLuggage(){
           document.getElementById('end').style.display='block';
           render();
         }},
+      ...(hasStub ? [] : [{ label:"Return to Thomas's study for the ticket", go:sceneStudy }]),
       { label:'Ask whose box it is', go:function(){
           document.getElementById('dice').style.display='block';
           document.getElementById('dice').innerHTML =
@@ -216,5 +225,6 @@ function sceneLuggage(){
 
 start();
 </script>
+<div style="text-align:center;margin:16px 0"><button id="restartBtn" class="btn ghost" type="button" onclick="start()">Restart scene</button></div>
 </body>
 </html>

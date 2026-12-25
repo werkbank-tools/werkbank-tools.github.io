@@ -75,6 +75,8 @@ var S = { health:10, items:[], clues:0, flags:{} };
 var STATS = { observation:4, deduction:2, persuasion:2, grit:0 };
 var NAMES = { observation:'Beobachtung', deduction:'Schlussfolgerung', persuasion:'Überredung', grit:'Standhaftigkeit' };
 
+var rolling = false, rollTimer = null; // one roll at a time: choices wait until the result lands
+
 function rollD20(){ return 1+Math.floor(Math.random()*20); }
 
 function showDice(stat, target, roll, success, note){
@@ -95,12 +97,13 @@ function render(){
 function scene(where, text, choices){
   document.getElementById('where').textContent = where;
   document.getElementById('narr').textContent = text;
+  rolling = false;
   var box = document.getElementById('choices'); box.innerHTML='';
   choices.forEach(function(c){
     var b = document.createElement('button');
     b.className = 'choice' + (c.locked ? ' locked' : '');
     b.textContent = c.label;
-    if(!c.locked){ b.onclick = c.go; }
+    if(!c.locked){ b.onclick = function(){ if(!rolling){ c.go(); } }; }
     box.appendChild(b);
   });
   render();
@@ -110,11 +113,16 @@ function scene(where, text, choices){
 function check(stat, target, onWin, onLose, winNote, loseNote){
   var r = rollD20(), ok = (r + STATS[stat]) >= target;
   showDice(stat, target, r, ok, ok ? winNote : loseNote);
-  setTimeout(ok ? onWin : onLose, 650);
+  rolling = true;
+  rollTimer = setTimeout(function(){ rolling = false; (ok ? onWin : onLose)(); }, 650);
 }
 
 // ---- Der Fall (aus dem deutschen Holmes-Paket, Szenen 1, 2 und 5, Ende in der Gepäckaufbewahrung) ----
 function start(){
+  clearTimeout(rollTimer); rolling = false;
+  S = { health:10, items:[], clues:0, flags:{} };
+  document.getElementById('dice').style.display='none';
+  document.getElementById('end').style.display='none';
   scene('221B BAKER STREET · MITTWOCHMORGEN',
     'Clara Bell sitzt aufrecht am Feuer, einen schwarzen Koffer auf den Knien — den Koffer, den ihr Vater ' +
     'gestern aus Paddington nach Hause trug, leer bis auf braunes Papier.\n\n' +
@@ -234,5 +242,6 @@ function sceneLuggage(){
 
 start();
 </script>
+<div style="text-align:center;margin:16px 0"><button id="restartBtn" class="btn ghost" type="button" onclick="start()">Neu starten</button></div>
 </body>
 </html>

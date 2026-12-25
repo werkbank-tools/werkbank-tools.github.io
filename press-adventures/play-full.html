@@ -90,6 +90,8 @@ var S = { health:10, items:[], itemIds:{}, clues:0, flags:{} };
 var STATS = { persuasion:3, observation:4, deduction:3, grit:2 };
 var drawerHurt = false;
 
+var rolling = false, rollTimer = null; // one roll at a time: choices wait until the result lands
+
 function rollD20(){ return 1+Math.floor(Math.random()*20); }
 
 function showDice(stat, target, roll, success, note){
@@ -152,12 +154,13 @@ function render(){
 function scene(where, text, choices){
   document.getElementById('where').textContent = where;
   document.getElementById('narr').textContent = text;
+  rolling = false;
   var box = document.getElementById('choices'); box.innerHTML='';
   choices.forEach(function(c){
     var b = document.createElement('button');
     b.className = 'choice' + (c.locked ? ' locked' : '') + (c.travel ? ' travel' : '');
     b.textContent = c.label;
-    if(!c.locked){ b.onclick = c.go; }
+    if(!c.locked){ b.onclick = function(){ if(!rolling){ c.go(); } }; }
     box.appendChild(b);
   });
   render();
@@ -167,7 +170,8 @@ function scene(where, text, choices){
 function check(stat, target, onWin, onLose, winNote, loseNote){
   var r = rollD20(), ok = (r + STATS[stat]) >= target;
   showDice(stat, target, r, ok, ok ? winNote : loseNote);
-  setTimeout(ok ? onWin : onLose, 650);
+  rolling = true;
+  rollTimer = setTimeout(function(){ rolling = false; (ok ? onWin : onLose)(); }, 650);
 }
 
 // ============================================================
@@ -504,6 +508,12 @@ function yardGeneral(){
 // ============================================================
 function luggageChoices(){
   var ch = [];
+  if(hasItem('deed-box')){
+    return [
+      { label:'To the platforms — look for Thomas among the porters', go:sceneThomas, travel:true },
+      { label:'Leave — back to the Bloomsbury Cab Rank', go:cabRank, travel:true }
+    ];
+  }
   ch.push({ label: flag('ticket-stub-found')
       ? 'Show Billy the torn ticket stub'
       : 'Show Billy the torn ticket stub (you don’t have it — search the desk at Wexford House)',
@@ -745,7 +755,6 @@ function readingBegin(){
     choices.push({ label:'Open the deed box at the table', go:readingOpenBox });
   } else {
     text += 'There is no deed box on the table. Whatever it holds, it holds it still on shelf four.';
-    choices.push({ label:'Let the reading conclude', go:readingEnd });
   }
   choices.push({ label:'Let the reading conclude', go:readingEnd });
   render();
