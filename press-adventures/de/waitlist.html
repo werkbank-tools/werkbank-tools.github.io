@@ -36,7 +36,7 @@
 <body>
 <div class="wrap">
   <div class="brand">Press <em>Adventures</em></div>
-  <div class="lang"><a href="../waitlist.html">English</a> · Deutsch · <a href="index.html">Startseite</a></div>
+  <div class="lang"><a id="wl-locale" data-base="../waitlist.html" href="../waitlist.html">English</a> · Deutsch · <a href="index.html">Startseite</a></div>
   <h1>Auf die Warteliste</h1>
   <p class="muted">Geschichten-Spiele, die ihr gemeinsam spielt — gebt einen Tisch, Freunde spielen kostenlos,
   und jede und jeder kann eine Welt bauen und sie einstecken. Gastgeber €29.95/Monat, Flagship €39.95/Monat,
@@ -99,17 +99,30 @@ var ENDPOINT = "https://formsubmit.co/ajax/ksystemnotifications@gmail.com";
 
 var params = new URLSearchParams(location.search);
 var SRC = params.get('src') || 'direct';
+// Accept only options actually on this form; invalid query values keep its defaults.
 function pick(group, v){
-  document.querySelectorAll('[data-field="'+group+'"] .chip').forEach(function(c){
-    c.classList.toggle('on', c.getAttribute('data-v')===v);
+  var chips = Array.prototype.slice.call(document.querySelectorAll('[data-field="'+group+'"] .chip'));
+  if(!chips.some(function(c){ return c.getAttribute('data-v')===v; })) return false;
+  chips.forEach(function(c){
+    var on = c.getAttribute('data-v')===v;
+    c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on));
   });
+  return true;
 }
 if(params.get('first')) pick('first', params.get('first'));
 if(params.get('role')) pick('role', params.get('role'));
-if(params.get('lang')) pick('lang', params.get('lang'));
-
+var explicitLang = !!params.get('lang') && pick('lang', params.get('lang'));
+// Locale switch keeps the chosen role, pack and safe source tag, never the email or arbitrary query fields.
+function syncLocaleLink(){
+  var a=document.getElementById('wl-locale'); if(!a) return;
+  var q=new URLSearchParams();
+  ['role','first'].forEach(function(field){ var v=val(field); if(v) q.set(field,v); });
+  if(explicitLang && val('lang')) q.set('lang',val('lang'));
+  if(SRC!=='direct' && /^[A-Za-z0-9_.:-]{1,80}$/.test(SRC)) q.set('src',SRC);
+  a.href=a.getAttribute('data-base')+(q.toString()?'?'+q.toString():'');
+}
 document.querySelectorAll('.chip').forEach(function(c){
-  c.tabIndex = 0; c.setAttribute('role','button');
+  c.tabIndex = 0; c.setAttribute('role','button'); c.setAttribute('aria-pressed',String(c.classList.contains('on')));
   c.addEventListener('keydown', function(e){
     if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); c.click(); }
   });
@@ -117,11 +130,13 @@ document.querySelectorAll('.chip').forEach(function(c){
 document.querySelectorAll('.chips').forEach(function(g){
   g.addEventListener('click', function(e){
     if(e.target.classList.contains('chip')){
-      g.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('on'); });
-      e.target.classList.add('on');
+      var group=g.getAttribute('data-field');
+      if(pick(group,e.target.getAttribute('data-v')) && group==='lang') explicitLang=true;
+      syncLocaleLink();
     }
   });
 });
+syncLocaleLink();
 function val(field){
   var el = document.querySelector('[data-field="'+field+'"] .chip.on');
   return el ? el.getAttribute('data-v') : '';
