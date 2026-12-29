@@ -122,6 +122,49 @@
         <div id="hmPrefsStatus" class="setup-status" role="status" aria-live="polite"></div>
       </div>
 
+      <div class="setup-card" id="hmBriefPrefsCard">
+        <strong>Your brief</strong>
+        <p style="margin:8px 0 0;">Pick the look, length, and sections of your briefs. Every option is built from Helm&rsquo;s designed template, so your briefs always arrive clean and readable.</p>
+        <label class="setup-lbl" for="hmBriefTheme">Theme</label>
+        <select id="hmBriefTheme" class="setup-input"></select>
+        <label class="setup-lbl" for="hmBriefLength">Length</label>
+        <select id="hmBriefLength" class="setup-input"></select>
+        <label class="setup-lbl">Sections (show/hide and order)</label>
+        <ul class="hm-sec-list" id="hmBriefSections"></ul>
+        <label class="hm-toggle-row">
+          <input type="checkbox" id="hmBriefSeparateToggle">
+          <span>Use different settings for morning or evening</span>
+        </label>
+        <div id="hmBriefSeparateWrap" hidden>
+          <div class="hm-sub-group">
+            <div class="hm-sub-group-title">Morning brief override</div>
+            <label class="setup-lbl" for="hmBriefMorningTheme" style="margin-top:8px;">Morning theme</label>
+            <select id="hmBriefMorningTheme" class="setup-input"></select>
+            <label class="setup-lbl" for="hmBriefMorningLength">Morning length</label>
+            <select id="hmBriefMorningLength" class="setup-input"></select>
+            <label class="hm-toggle-row">
+              <input type="checkbox" id="hmBriefMorningSecToggle">
+              <span>Custom sections for morning</span>
+            </label>
+            <ul class="hm-sec-list" id="hmBriefMorningSections" hidden></ul>
+          </div>
+          <div class="hm-sub-group">
+            <div class="hm-sub-group-title">Evening brief override</div>
+            <label class="setup-lbl" for="hmBriefEveningTheme" style="margin-top:8px;">Evening theme</label>
+            <select id="hmBriefEveningTheme" class="setup-input"></select>
+            <label class="setup-lbl" for="hmBriefEveningLength">Evening length</label>
+            <select id="hmBriefEveningLength" class="setup-input"></select>
+            <label class="hm-toggle-row">
+              <input type="checkbox" id="hmBriefEveningSecToggle">
+              <span>Custom sections for evening</span>
+            </label>
+            <ul class="hm-sec-list" id="hmBriefEveningSections" hidden></ul>
+          </div>
+        </div>
+        <button id="hmBriefPrefsBtn" type="button" class="btn-primary setup-btn-full">Save brief settings</button>
+        <div id="hmBriefPrefsStatus" class="setup-status" role="status" aria-live="polite"></div>
+      </div>
+
       <div class="setup-card">
         <div class="t t-champagne">Pause your briefs</div>
         <p style="margin:8px 0 0;" id="hmPauseState">Your briefs are running.</p>
@@ -250,6 +293,7 @@
         if (prefs.language) document.getElementById('hmLanguage').value = prefs.language;
         if (prefs.morning_brief_time) document.getElementById('hmMorning').value = prefs.morning_brief_time;
         if (prefs.evening_brief_time) document.getElementById('hmEvening').value = prefs.evening_brief_time;
+        if (window.hmRenderBriefPrefs) window.hmRenderBriefPrefs(prefs);
         if (prefs.subscription_portal_url) {
           document.getElementById('hmSubLink').href = prefs.subscription_portal_url;
           document.getElementById('hmSubLinkWrap').hidden = false;
@@ -455,5 +499,6 @@
 })();
 </script>
 <script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assets/helm-mail-brief-prefs.js"></script>
 </body>
 </html>

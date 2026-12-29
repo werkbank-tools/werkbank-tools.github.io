@@ -48,19 +48,34 @@
     </div>
     <div class="setup-bar" role="progressbar" aria-valuenow="7" aria-valuemin="1" aria-valuemax="8" aria-label="Schritt 7 von 8"><i style="width:88%"></i></div>
     <h1>Die <span class="accent">Testrunde.</span></h1>
-    <p class="setup-lead">Bevor Helm live geht, ein echter Rundlauf. Helm sendet eine Test-Mail an <strong id="hmRoutingDisplay">Ihre Zieladresse</strong>, sobald Ihr Postfach aktiv ist.</p>
+    <p class="setup-lead">Bevor Helm live geht, ein echter Muster-Morgenbericht. Helm sendet einen gestalteten Muster-Morgenbericht an <strong id="hmRoutingDisplay">Ihre Zieladresse</strong>, damit Sie sehen, wie Ihre täglichen Berichte aussehen.</p>
     <div class="setup-card">
-      <strong>1.</strong> Öffnen Sie die Test-Mail — Betreff &bdquo;Helm Mail — Test&ldquo;.<br>
-      <strong>2.</strong> Antworten Sie mit einem Wort: <strong>status</strong>.<br>
-      <strong>3.</strong> Helm antwortet mit Ihrem Status — der Beweis, dass Wache, Assistent und Postfach zusammenarbeiten.
+      <strong>1.</strong> Senden oder öffnen Sie Ihren Muster-Morgenbericht in <strong id="hmRoutingDisplayInline">Ihrem Zielpostfach</strong>.<br>
+      <strong>2.</strong> Bestätigen Sie unten, dass er gestaltet angekommen ist — nicht als einfacher Textblock.<br>
+      <strong>3.</strong> Optional: Antworten Sie mit einem Wort (<strong>status</strong>), und Helm antwortet mit Ihrem Live-Status über <strong data-main-brain>Claude</strong> (oder mailen Sie &bdquo;nutze jetzt <span data-backup-brain>Gemini</span>&ldquo; für das Backup).
     </div>
-    <div class="setup-card hot">
-      <strong style="color:var(--gold-bright)">So sieht der Erfolg aus:</strong> Ihre Antwort kommt an, und Helm meldet sich eine Minute später — über <strong data-main-brain>Claude</strong>, Ihren Haupt-Assistenten, mit Ihrem Schlüssel. Dieselbe Runde klappt auch mit der Reserve: Schreiben Sie &bdquo;nutze jetzt <span data-backup-brain>Gemini</span>&ldquo; und probieren Sie es erneut.
+    <button id="hmResendTestBtn" type="button" class="btn-secondary setup-btn-full">Muster-Morgenbericht senden</button>
+    <div id="hmResendStatus" class="setup-status" role="status" aria-live="polite"></div>
+    <div class="setup-card hot" id="hmTestConfirmCard">
+      <strong style="color:var(--gold-bright)">Sieht er so aus?</strong>
+      <p style="margin:8px 0 0;">Oben ein dunkelblauer Helm-Kopf, darunter eine helle Karte mit klaren Abschnitten und guten Abständen — kein einfacher oder zitierter Textblock.</p>
+      <div class="hm-btn-row">
+        <button id="hmConfirmDesignedBtn" type="button" class="btn-primary">Ja, sieht gestaltet aus</button>
+        <button id="hmConfirmPlainBtn" type="button" class="btn-secondary">Sieht wie einfacher Text aus</button>
+      </div>
+      <div id="hmConfirmStatus" class="setup-status" role="status" aria-live="polite"></div>
+    </div>
+    <div class="setup-card" id="hmTestPlainFix" hidden>
+      <strong>Sieht der Bericht wie einfacher Text aus? Prüfen Sie dies:</strong>
+      <ol class="setup-bl">
+        <li>Stellen Sie Ihr E-Mail-Programm wieder auf HTML-Ansicht (schalten Sie &bdquo;Als reinen Text anzeigen&ldquo; aus oder erlauben Sie externe Inhalte für Ihre Helm-Adresse).</li>
+        <li>Öffnen Sie dieselbe E-Mail im Webmail (icloud.com, gmail.com oder outlook.com), um zu prüfen, ob ein Programm die Gestaltung entfernt.</li>
+        <li>Lassen Sie Ihre Zieladresse direkt auf Ihr Postfach zeigen — leiten Sie Berichte nicht über ein Desktop-Mailprogramm weiter.</li>
+      </ol>
+      <p style="margin:10px 0 0;"><a href="../../hilfe/#hmFixPlain">Alle Lösungen auf der Hilfe-Seite öffnen &rarr;</a></p>
     </div>
     <a id="hmFinishBtn" class="btn-primary setup-btn-full" href="../done/">Hat geklappt — Einrichtung abschließen</a>
     <div id="hmFinishStatus" class="setup-status" role="status" aria-live="polite"></div>
-    <button id="hmResendTestBtn" type="button" class="setup-skip-link">Nichts angekommen — Test erneut senden</button>
-    <div id="hmResendStatus" class="setup-status" role="status" aria-live="polite"></div>
     <div class="setup-card" id="hmTestFix">
       <strong>Nichts angekommen? Pr&uuml;fen Sie Folgendes selbst:</strong>
       <ol class="setup-bl">

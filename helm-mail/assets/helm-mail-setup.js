@@ -716,6 +716,102 @@
       if (d && d.routing_email) routingDisplay.textContent = d.routing_email;
     });
   }
+  var routingDisplayInline = document.getElementById('hmRoutingDisplayInline');
+  if (routingDisplayInline) {
+    setupStatusPromise.then(function (d) {
+      if (d && d.routing_email) routingDisplayInline.textContent = d.routing_email;
+    });
+  }
+  var confirmCard = document.getElementById('hmTestConfirmCard');
+  var confirmDesignedBtn = document.getElementById('hmConfirmDesignedBtn');
+  var confirmPlainBtn = document.getElementById('hmConfirmPlainBtn');
+  var confirmStatus = document.getElementById('hmConfirmStatus');
+  var plainFixCard = document.getElementById('hmTestPlainFix');
+
+  function applySetupTestState(stTest) {
+    if (!stTest) return;
+    if (stTest.looks_designed === true && confirmStatus) {
+      confirmStatus.className = 'setup-status is-visible';
+      confirmStatus.textContent = lang === 'de'
+        ? 'Best\u00e4tigt \u2014 Ihr Muster-Morgenbericht ist gestaltet angekommen.'
+        : 'Confirmed \u2014 your sample brief arrived designed.';
+    } else if (stTest.flagged_plain === true || stTest.looks_designed === false) {
+      if (plainFixCard) plainFixCard.hidden = false;
+      if (confirmStatus) {
+        confirmStatus.className = 'setup-status is-visible is-warn';
+        confirmStatus.textContent = lang === 'de'
+          ? 'Als einfacher Text gemeldet \u2014 pr\u00fcfen Sie die L\u00f6sungen unten.'
+          : 'Flagged as plain text \u2014 check the steps below.';
+      }
+    }
+  }
+
+  if (confirmCard) {
+    setupStatusPromise.then(function (d) {
+      if (d && d.setup_test) applySetupTestState(d.setup_test);
+    });
+  }
+
+  function submitTestConfirm(looksDesigned) {
+    if (!looksDesigned && plainFixCard) plainFixCard.hidden = false;
+    if (!confirmStatus) return;
+    confirmStatus.className = 'setup-status is-visible';
+    if (!setupToken) {
+      confirmStatus.classList.add('is-warn');
+      confirmStatus.textContent = looksDesigned
+        ? (lang === 'de'
+            ? '\u00d6ffnen Sie die Einrichtung \u00fcber Ihren pers\u00f6nlichen Link, damit Helm diese Best\u00e4tigung speichern kann.'
+            : 'Open setup from your personal link so Helm can save this confirmation.')
+        : (lang === 'de'
+            ? 'Pr\u00fcfen Sie die Schritte unten, um die Gestaltung einzuschalten.'
+            : 'Check the steps below to restore the designed view.');
+      return;
+    }
+    if (confirmDesignedBtn) confirmDesignedBtn.disabled = true;
+    if (confirmPlainBtn) confirmPlainBtn.disabled = true;
+    confirmStatus.classList.remove('is-warn');
+    confirmStatus.textContent = lang === 'de' ? 'Speichern \u2026' : 'Saving\u2026';
+    callVaultApi('POST', '/api/setup/test-brief/confirm', { looks_designed: Boolean(looksDesigned) }).then(function (res) {
+      if (confirmDesignedBtn) confirmDesignedBtn.disabled = false;
+      if (confirmPlainBtn) confirmPlainBtn.disabled = false;
+      var d = res.data || {};
+      if (res.ok && d.ok) {
+        if (looksDesigned) {
+          if (plainFixCard) plainFixCard.hidden = true;
+          confirmStatus.classList.remove('is-warn');
+          confirmStatus.textContent = lang === 'de'
+            ? 'Best\u00e4tigt \u2014 Ihr Muster-Morgenbericht ist gestaltet angekommen.'
+            : 'Confirmed \u2014 your sample brief arrived designed.';
+        } else {
+          if (plainFixCard) plainFixCard.hidden = false;
+          confirmStatus.classList.add('is-warn');
+          confirmStatus.textContent = lang === 'de'
+            ? 'Vermerkt. Pr\u00fcfen Sie die Schritte unten und senden Sie danach gern einen neuen Muster-Morgenbericht.'
+            : 'Noted. Check the steps below, then feel free to send a fresh sample brief.';
+        }
+      } else {
+        confirmStatus.classList.add('is-warn');
+        confirmStatus.textContent = lang === 'de'
+          ? 'Konnte gerade nicht gespeichert werden. Bitte versuchen Sie es noch einmal.'
+          : 'Could not save right now. Please try again.';
+      }
+    }).catch(function () {
+      if (confirmDesignedBtn) confirmDesignedBtn.disabled = false;
+      if (confirmPlainBtn) confirmPlainBtn.disabled = false;
+      confirmStatus.classList.add('is-warn');
+      confirmStatus.textContent = lang === 'de'
+        ? 'Gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.'
+        : 'Not reachable right now. Please try again in a moment.';
+    });
+  }
+
+  if (confirmDesignedBtn) {
+    confirmDesignedBtn.addEventListener('click', function () { submitTestConfirm(true); });
+  }
+  if (confirmPlainBtn) {
+    confirmPlainBtn.addEventListener('click', function () { submitTestConfirm(false); });
+  }
+
   var resendBtn = document.getElementById('hmResendTestBtn');
   var resendStatus = document.getElementById('hmResendStatus');
   if (resendBtn && resendStatus) {
@@ -724,30 +820,31 @@
       if (!setupToken) {
         resendStatus.classList.add('is-warn');
         resendStatus.textContent = lang === 'de'
-          ? '\u00d6ffnen Sie die Einrichtung \u00fcber den pers\u00f6nlichen Link in Ihrer Willkommens-E-Mail, damit Helm die Test-Mail erneut senden kann. Pr\u00fcfen Sie au\u00dferdem die Punkte unten.'
-          : 'Open setup from the personal link in your welcome email so Helm can resend the test mail. Also check the points below.';
+          ? '\u00d6ffnen Sie die Einrichtung \u00fcber den pers\u00f6nlichen Link in Ihrer Willkommens-E-Mail, damit Helm den Muster-Morgenbericht senden kann. Pr\u00fcfen Sie au\u00dferdem die Punkte unten.'
+          : 'Open setup from the personal link in your welcome email so Helm can send the sample brief. Also check the points below.';
         return;
       }
       resendBtn.disabled = true;
-      resendStatus.textContent = lang === 'de' ? 'Helm sendet die Test-Mail erneut\u2026' : 'Helm is resending the test mail\u2026';
+      resendStatus.textContent = lang === 'de' ? 'Helm sendet Ihren Muster-Morgenbericht\u2026' : 'Helm is sending your sample brief\u2026';
       callVaultApi('POST', '/api/setup/test-mail', {}).then(function (res) {
         resendBtn.disabled = false;
         var d = res.data || {};
         if (res.ok && d.ok && d.dry_run) {
           resendStatus.classList.add('is-warn');
           resendStatus.textContent = lang === 'de'
-            ? 'Die Test-Mail wurde vorbereitet, aber der Versand ist gerade im Testmodus. Pr\u00fcfen Sie die Punkte unten.'
-            : 'The test mail was prepared, but sending is currently in test mode. Check the points below.';
+            ? 'Der Muster-Morgenbericht wurde vorbereitet, aber der Versand ist gerade im Testmodus. Pr\u00fcfen Sie die Punkte unten.'
+            : 'The sample brief was prepared, but sending is currently in test mode. Check the points below.';
         } else if (res.ok && d.ok) {
           resendStatus.classList.remove('is-warn');
           resendStatus.textContent = lang === 'de'
-            ? 'Die Test-Mail wurde erneut an ' + (d.to || 'Ihre Zieladresse') + ' gesendet. Pr\u00fcfen Sie auch Ihren Spam-Ordner.'
-            : 'The test mail was sent again to ' + (d.to || 'your routing address') + '. Check your spam folder too.';
+            ? 'Ein gestalteter Muster-Morgenbericht wurde an ' + (d.to || 'Ihre Zieladresse') + ' gesendet. \u00d6ffnen Sie ihn und best\u00e4tigen Sie unten, ob er gestaltet aussieht.'
+            : 'A designed sample brief was sent to ' + (d.to || 'your routing address') + '. Open it and confirm below whether it looks designed.';
+          if (confirmCard) confirmCard.hidden = false;
         } else {
           resendStatus.classList.add('is-warn');
           resendStatus.textContent = lang === 'de'
-            ? 'Die Test-Mail konnte nicht gesendet werden' + (d.error === 'routing_must_be_your_own_inbox' ? ': Die Zieladresse muss eines Ihrer verbundenen Postf\u00e4cher sein.' : '. Pr\u00fcfen Sie die Punkte unten.')
-            : 'The test mail could not be sent' + (d.error === 'routing_must_be_your_own_inbox' ? ': the routing address has to be one of your connected inboxes.' : '. Check the points below.');
+            ? 'Der Muster-Morgenbericht konnte nicht gesendet werden' + (d.error === 'routing_must_be_your_own_inbox' ? ': Die Zieladresse muss eines Ihrer verbundenen Postf\u00e4cher sein.' : '. Pr\u00fcfen Sie die Punkte unten.')
+            : 'The sample brief could not be sent' + (d.error === 'routing_must_be_your_own_inbox' ? ': the routing address has to be one of your connected inboxes.' : '. Check the points below.');
         }
       }).catch(function () {
         resendBtn.disabled = false;

@@ -48,7 +48,7 @@
     </div>
     <h1>Problems, <span class="accent">fixed here.</span></h1>
     <p class="setup-lead">Most Helm Mail problems have a five-minute fix, and it is on this page — no email conversation needed.</p>
-    <p class="setup-note"><a href="../account/">My account</a> &middot; <a href="../approvals/">Approvals</a> &middot; <a href="../setup/">Setup wizard</a></p>
+    <p class="setup-note"><a href="../account/">My account</a> &middot; <a href="../approvals/">Approvals</a> &middot; <a href="../setup/">Setup wizard</a> &middot; <a href="../guide/">SI assistant guide</a></p>
 
     <div class="setup-card" id="hmLiveCard" hidden>
       <strong>Your Helm Mail, right now:</strong>
@@ -127,6 +127,22 @@
         <li><strong>When is the next one due?</strong> Your morning and evening brief times are in <a href="../account/">My account</a> — and at the top of this page when you open it from your personal link.</li>
         <li><strong>Check spam.</strong> Look for mail from your Helm address in spam or junk, and mark it as not spam once.</li>
       </ol>
+    </div>
+
+    <div class="setup-card" id="hmFixPlain">
+      <strong>Brief looks like plain text?</strong>
+      <ol class="setup-bl">
+        <li><strong>Check your email app&rsquo;s display setting.</strong> Some mail apps (Apple Mail, Outlook, Gmail, or work security filters) have a &ldquo;View as plain text&rdquo; or &ldquo;Show remote content&rdquo; setting. Switch back to HTML / rich view for mail from your Helm address.</li>
+        <li><strong>Open the same brief in webmail or on another device.</strong> Helm always sends a designed card together with a plain fallback. If it looks designed on icloud.com, gmail.com, or outlook.com, the mail app on that device is stripping formatting.</li>
+        <li><strong>Avoid forwarding through a desktop Mail app.</strong> Re-forwarding a brief through a local Mail app or plain-text rule can strip its layout. Point your routing address straight to your real inbox in <a href="../account/">My account</a>.</li>
+        <li><strong>Still looks plain everywhere?</strong> Send a fresh sample brief in <a href="../setup/test/">Setup Step 7</a> (or email &ldquo;morning brief&rdquo; to your Helm address) and check the <strong>Last brief</strong> line at the top of this page.</li>
+      </ol>
+    </div>
+
+    <div class="setup-card" id="hmGuideCard">
+      <div class="t t-champagne">Customize Helm Mail with an SI assistant</div>
+      <p style="margin:8px 0 0;">Want to use ChatGPT, Claude, or another SI assistant to tune your brief times, theme, sections, tone, or library without breaking your setup? Follow our step-by-step guide — it includes a starter prompt, safety rules, and a two-minute test checklist.</p>
+      <p style="margin:10px 0 0;"><a class="btn-secondary" href="../guide/">Open the SI assistant guide</a></p>
     </div>
 
     <div class="setup-card">
@@ -224,6 +240,35 @@
       }
       if (st.routing_email) items.push('<li><strong>Routing address:</strong> ' + esc(st.routing_email) + '</li>');
       if (st.morning_brief_time) items.push('<li><strong>Next briefs:</strong> morning ' + esc(st.morning_brief_time) + (st.evening_brief_time ? ', evening ' + esc(st.evening_brief_time) : '') + '</li>');
+      (function () {
+        var lb = st.last_brief;
+        function fmtAt(iso) {
+          if (!iso) return '';
+          var d = new Date(iso);
+          if (isNaN(d.getTime())) return String(iso);
+          var now = new Date();
+          var hh = String(d.getHours()).padStart(2, '0');
+          var mm = String(d.getMinutes()).padStart(2, '0');
+          var sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+          if (sameDay) return 'today ' + hh + ':' + mm;
+          var y = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+          if (d.getFullYear() === y.getFullYear() && d.getMonth() === y.getMonth() && d.getDate() === y.getDate()) return 'yesterday ' + hh + ':' + mm;
+          return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + ' ' + hh + ':' + mm;
+        }
+        if (!lb) {
+          items.push('<li><strong>Last brief:</strong> none sent yet</li>');
+        } else if (lb.ok) {
+          var when = fmtAt(lb.at);
+          items.push('<li><strong>Last brief:</strong> ' + (when ? esc(when) + ', ' : '') + 'sent' + (lb.designed ? ', designed' : '') + '</li>');
+        } else if (lb.retrying) {
+          items.push('<li><strong>Last brief:</strong> not sent, we are retrying</li>');
+        } else {
+          items.push('<li><strong>Last brief:</strong> not sent</li>');
+        }
+        if (st.setup_test && st.setup_test.flagged_plain) {
+          items.push('<li><strong>Sample brief check:</strong> flagged as plain text — see <a href="#hmFixPlain">Brief looks like plain text?</a> below.</li>');
+        }
+      })();
       liveList.innerHTML = items.join('');
       liveCard.hidden = false;
     });

@@ -398,3 +398,98 @@ ul.setup-bl strong {
   font-size: 12.5px;
   color: var(--text-muted);
 }
+
+
+/* Brief customization & Step 7 confirm (2026-12-29) */
+.hm-sec-list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.hm-sec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+.hm-sec-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+  flex: 1;
+}
+.hm-sec-label input[type="checkbox"] {
+  accent-color: var(--gold);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.hm-sec-actions {
+  display: flex;
+  gap: 6px;
+}
+.hm-sec-btn {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.hm-sec-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--champagne);
+}
+.hm-sec-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.hm-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+}
+.hm-toggle-row input[type="checkbox"] {
+  accent-color: var(--gold);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.hm-sub-group {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+.hm-sub-group-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--champagne);
+  margin: 0 0 6px;
+}
+.hm-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.hm-btn-row button {
+  cursor: pointer;
+}

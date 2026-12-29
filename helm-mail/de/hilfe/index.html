@@ -48,7 +48,7 @@
     </div>
     <h1>Probleme, <span class="accent">hier behoben.</span></h1>
     <p class="setup-lead">Die meisten Helm-Mail-Probleme sind in fünf Minuten gelöst, und die Lösung steht auf dieser Seite — ganz ohne E-Mail-Gespräch.</p>
-    <p class="setup-note"><a href="../konto/">Mein Konto</a> &middot; <a href="../freigaben/">Freigaben</a> &middot; <a href="../setup/">Einrichtung</a></p>
+    <p class="setup-note"><a href="../konto/">Mein Konto</a> &middot; <a href="../freigaben/">Freigaben</a> &middot; <a href="../setup/">Einrichtung</a> &middot; <a href="../anleitung/">KI-Assistent-Anleitung</a></p>
 
     <div class="setup-card" id="hmLiveCard" hidden>
       <strong>Ihre Helm Mail, gerade jetzt:</strong>
@@ -127,6 +127,22 @@
         <li><strong>Wann ist der nächste fällig?</strong> Ihre Zeiten für Morgenbericht und Abendbericht stehen in <a href="../konto/">Mein Konto</a> — und oben auf dieser Seite, wenn Sie sie über Ihren persönlichen Link öffnen.</li>
         <li><strong>Spam prüfen.</strong> Suchen Sie in Spam oder Junk nach Post von Ihrer Helm-Adresse und markieren Sie sie einmal als kein Spam.</li>
       </ol>
+    </div>
+
+    <div class="setup-card" id="hmFixPlain">
+      <strong>Ihr Bericht sieht wie einfacher Text aus?</strong>
+      <ol class="setup-bl">
+        <li><strong>Anzeige-Einstellung Ihres E-Mail-Programms prüfen.</strong> Manche Programme (Apple Mail, Outlook, Gmail oder Firmen-Sicherheitsfilter) haben eine Option wie &bdquo;Als reinen Text anzeigen&ldquo; oder &bdquo;Externe Inhalte laden&ldquo;. Stellen Sie für Post von Ihrer Helm-Adresse wieder auf HTML-Ansicht um.</li>
+        <li><strong>Denselben Bericht im Webmail oder auf einem anderen Gerät öffnen.</strong> Helm sendet immer eine gestaltete Karte zusammen mit einer Textfassung. Sieht er auf icloud.com, gmail.com oder outlook.com gestaltet aus, entfernt das E-Mail-Programm auf dem anderen Gerät die Gestaltung.</li>
+        <li><strong>Keine Weiterleitung über ein Desktop-Mailprogramm.</strong> Das Weiterleiten eines Berichts über ein lokales Mailprogramm oder eine Nur-Text-Regel kann das Design entfernen. Lassen Sie Ihre Zieladresse unter <a href="../konto/">Mein Konto</a> direkt auf Ihr echtes Postfach zeigen.</li>
+        <li><strong>Sieht überall wie einfacher Text aus?</strong> Senden Sie in <a href="../setup/test/">Schritt 7 der Einrichtung</a> einen neuen Muster-Morgenbericht (oder senden Sie &bdquo;Morgenbericht&ldquo; an Ihre Helm-Adresse) und prüfen Sie oben auf dieser Seite die Zeile <strong>Letzter Bericht</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="setup-card" id="hmGuideCard">
+      <div class="t t-champagne">Helm Mail mit einem KI-Assistenten anpassen</div>
+      <p style="margin:8px 0 0;">Sie möchten ChatGPT, Claude oder einen anderen KI-Assistenten nutzen, um Berichtszeiten, Design, Abschnitte, Tonfall oder Ihre Bibliothek anzupassen, ohne etwas zu beschädigen? Unsere Schritt-für-Schritt-Anleitung enthält einen fertigen Starttext, Sicherheitsregeln und eine kurze Test-Checkliste.</p>
+      <p style="margin:10px 0 0;"><a class="btn-secondary" href="../anleitung/">Zur KI-Assistent-Anleitung</a></p>
     </div>
 
     <div class="setup-card">
@@ -223,6 +239,35 @@
       }
       if (st.routing_email) items.push('<li><strong>Zieladresse:</strong> ' + esc(st.routing_email) + '</li>');
       if (st.morning_brief_time) items.push('<li><strong>Nächste Berichte:</strong> Morgenbericht ' + esc(st.morning_brief_time) + ' Uhr' + (st.evening_brief_time ? ', Abendbericht ' + esc(st.evening_brief_time) + ' Uhr' : '') + '</li>');
+      (function () {
+        var lb = st.last_brief;
+        function fmtAt(iso) {
+          if (!iso) return '';
+          var d = new Date(iso);
+          if (isNaN(d.getTime())) return String(iso);
+          var now = new Date();
+          var hh = String(d.getHours()).padStart(2, '0');
+          var mm = String(d.getMinutes()).padStart(2, '0');
+          var sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+          if (sameDay) return 'heute ' + hh + ':' + mm;
+          var y = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+          if (d.getFullYear() === y.getFullYear() && d.getMonth() === y.getMonth() && d.getDate() === y.getDate()) return 'gestern ' + hh + ':' + mm;
+          return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + ' ' + hh + ':' + mm;
+        }
+        if (!lb) {
+          items.push('<li><strong>Letzter Bericht:</strong> noch keiner gesendet</li>');
+        } else if (lb.ok) {
+          var when = fmtAt(lb.at);
+          items.push('<li><strong>Letzter Bericht:</strong> ' + (when ? esc(when) + ', ' : '') + 'gesendet' + (lb.designed ? ', gestaltet' : '') + '</li>');
+        } else if (lb.retrying) {
+          items.push('<li><strong>Letzter Bericht:</strong> nicht gesendet, wir versuchen es erneut</li>');
+        } else {
+          items.push('<li><strong>Letzter Bericht:</strong> nicht gesendet</li>');
+        }
+        if (st.setup_test && st.setup_test.flagged_plain) {
+          items.push('<li><strong>Muster-Morgenbericht:</strong> als einfacher Text gemeldet — siehe <a href="#hmFixPlain">Ihr Bericht sieht wie einfacher Text aus?</a> unten.</li>');
+        }
+      })();
       liveList.innerHTML = items.join('');
       liveCard.hidden = false;
     });

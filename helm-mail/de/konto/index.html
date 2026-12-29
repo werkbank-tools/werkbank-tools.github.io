@@ -122,6 +122,49 @@
         <div id="hmPrefsStatus" class="setup-status" role="status" aria-live="polite"></div>
       </div>
 
+      <div class="setup-card" id="hmBriefPrefsCard">
+        <strong>Ihr Bericht</strong>
+        <p style="margin:8px 0 0;">Wählen Sie Design, Länge und Abschnitte Ihrer Berichte. Jede Auswahl wird aus Helms gestalteter Vorlage erzeugt, damit Ihre Berichte immer sauber und lesbar ankommen.</p>
+        <label class="setup-lbl" for="hmBriefTheme">Design</label>
+        <select id="hmBriefTheme" class="setup-input"></select>
+        <label class="setup-lbl" for="hmBriefLength">Länge</label>
+        <select id="hmBriefLength" class="setup-input"></select>
+        <label class="setup-lbl">Abschnitte (ein-/ausblenden und sortieren)</label>
+        <ul class="hm-sec-list" id="hmBriefSections"></ul>
+        <label class="hm-toggle-row">
+          <input type="checkbox" id="hmBriefSeparateToggle">
+          <span>Morgenbericht und Abendbericht unterschiedlich einstellen</span>
+        </label>
+        <div id="hmBriefSeparateWrap" hidden>
+          <div class="hm-sub-group">
+            <div class="hm-sub-group-title">Morgenbericht (optional anders)</div>
+            <label class="setup-lbl" for="hmBriefMorningTheme" style="margin-top:8px;">Design für den Morgenbericht</label>
+            <select id="hmBriefMorningTheme" class="setup-input"></select>
+            <label class="setup-lbl" for="hmBriefMorningLength">Länge für den Morgenbericht</label>
+            <select id="hmBriefMorningLength" class="setup-input"></select>
+            <label class="hm-toggle-row">
+              <input type="checkbox" id="hmBriefMorningSecToggle">
+              <span>Eigene Abschnitte für den Morgenbericht</span>
+            </label>
+            <ul class="hm-sec-list" id="hmBriefMorningSections" hidden></ul>
+          </div>
+          <div class="hm-sub-group">
+            <div class="hm-sub-group-title">Abendbericht (optional anders)</div>
+            <label class="setup-lbl" for="hmBriefEveningTheme" style="margin-top:8px;">Design für den Abendbericht</label>
+            <select id="hmBriefEveningTheme" class="setup-input"></select>
+            <label class="setup-lbl" for="hmBriefEveningLength">Länge für den Abendbericht</label>
+            <select id="hmBriefEveningLength" class="setup-input"></select>
+            <label class="hm-toggle-row">
+              <input type="checkbox" id="hmBriefEveningSecToggle">
+              <span>Eigene Abschnitte für den Abendbericht</span>
+            </label>
+            <ul class="hm-sec-list" id="hmBriefEveningSections" hidden></ul>
+          </div>
+        </div>
+        <button id="hmBriefPrefsBtn" type="button" class="btn-primary setup-btn-full">Berichtseinstellungen speichern</button>
+        <div id="hmBriefPrefsStatus" class="setup-status" role="status" aria-live="polite"></div>
+      </div>
+
       <div class="setup-card">
         <div class="t t-champagne">Berichte pausieren</div>
         <p style="margin:8px 0 0;" id="hmPauseState">Ihre Berichte laufen.</p>
@@ -249,6 +292,7 @@
         if (prefs.language) document.getElementById('hmLanguage').value = prefs.language;
         if (prefs.morning_brief_time) document.getElementById('hmMorning').value = prefs.morning_brief_time;
         if (prefs.evening_brief_time) document.getElementById('hmEvening').value = prefs.evening_brief_time;
+        if (window.hmRenderBriefPrefs) window.hmRenderBriefPrefs(prefs);
         if (prefs.subscription_portal_url) {
           document.getElementById('hmSubLink').href = prefs.subscription_portal_url;
           document.getElementById('hmSubLinkWrap').hidden = false;
@@ -454,5 +498,6 @@
 })();
 </script>
 <script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../../assets/helm-mail-brief-prefs.js"></script>
 </body>
 </html>
