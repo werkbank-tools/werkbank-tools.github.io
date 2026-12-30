@@ -497,6 +497,35 @@
   });
 })();
 </script>
+<script>
+(function () {
+  /* Carry a valid personal token on the home, setup, account, approvals and help links. */
+  var KEY = 'hm_setup_session_token';
+  var SHAPE = /^[A-Za-z0-9_-]{16,600}\.[0-9a-f]{32}$/;
+  var TARGETS = ['/helm-mail/home/', '/helm-mail/setup/', '/helm-mail/setup/choose/', '/helm-mail/account/', '/helm-mail/approvals/', '/helm-mail/help/',
+    '/helm-mail/de/start/', '/helm-mail/de/setup/', '/helm-mail/de/setup/choose/', '/helm-mail/de/konto/', '/helm-mail/de/freigaben/', '/helm-mail/de/hilfe/'];
+  var tok = '';
+  try { tok = (new URLSearchParams(location.search).get('token') || '').trim(); } catch (e) {}
+  if (!tok) { try { tok = (sessionStorage.getItem(KEY) || '').trim(); } catch (e) {} }
+  if (!SHAPE.test(tok)) return;
+  try { sessionStorage.setItem(KEY, tok); } catch (e) {}
+  function carry() {
+    var links = document.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      var u;
+      try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { continue; }
+      if (u.origin !== location.origin || TARGETS.indexOf(u.pathname) === -1) continue;
+      if (u.searchParams.get('token') === tok) continue;
+      u.searchParams.set('token', tok);
+      a.setAttribute('href', u.pathname + u.search + u.hash);
+    }
+  }
+  carry();
+  if (window.MutationObserver) new MutationObserver(carry).observe(document.documentElement, { childList: true, subtree: true });
+  window.hmCarryToken = tok;
+})();
+</script>
 <script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../../assets/helm-mail-brief-prefs.js"></script>
 </body>

@@ -17,14 +17,14 @@
       const {reference, email, portal} = await response.json();
       if (!/^sub_[a-zA-Z0-9]+$/.test(reference || '') || typeof email !== 'string' || !email.includes('@')) return;
       status.textContent = de
-        ? 'Anmeldung bestätigt für ' + email + '. Abo-Referenz: ' + reference + '. Wir prüfen die Freischaltung manuell und melden uns innerhalb von 24 Stunden.'
-        : 'Checkout confirmed for ' + email + '. Subscription reference: ' + reference + '. We’ll check activation manually and email you within 24 hours.';
+        ? 'Anmeldung bestätigt für ' + email + '. Abo-Referenz: ' + reference + '. Ihr Helm-Mail-Konto wird gerade erstellt. Sehen Sie in einer Minute in Ihrem Posteingang nach: Dort finden Sie Ihre Willkommens-E-Mail mit Ihrem persönlichen Einrichtungslink.'
+        : 'Checkout confirmed for ' + email + '. Subscription reference: ' + reference + '. Your Helm Mail account is being created. Check your inbox in a minute for your welcome email with your personal setup link.';
       if (portal && new URL(portal).origin === 'https://billing.stripe.com') {
         const manage = document.getElementById('manage');
         manage.href = portal;
         manage.textContent = de ? 'Abonnement verwalten oder kündigen' : 'Manage or cancel subscription';
       }
       document.dispatchEvent(new Event('helm:confirmed'));
-    } catch { /* Keep the manual activation and support path visible. */ }
+    } catch { /* Keep the automatic-setup note and support path visible. */ }
   });
 })();

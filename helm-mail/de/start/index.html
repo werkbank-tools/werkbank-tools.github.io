@@ -42,7 +42,7 @@
       <p style="margin:8px 0 0;">Von hier aus, sobald Sie drin sind: <a href="../hilfe/">Hilfe</a> &middot; <a href="../konto/">Mein Konto</a> &middot; <a href="../freigaben/">Freigaben</a></p>
     </div>
 
-    <div class="setup-card">
+    <div class="setup-card" id="hmLostLink">
       <div class="t t-champagne">Link verloren?</div>
       <p style="margin:8px 0 0;">Falls die Willkommens-E-Mail weg ist: Tragen Sie die E-Mail-Adresse ein, mit der Sie Helm Mail gekauft haben. Helm sendet einen neuen persönlichen Link an genau diese Adresse. Die Antwort auf dieser Seite ist immer dieselbe — damit niemand prüfen kann, wer Kunde ist.</p>
       <label class="setup-lbl" for="hmRecoverEmail">Die E-Mail-Adresse Ihres Kaufs</label>
@@ -121,6 +121,8 @@
     .then(function (d) {
       var g = document.getElementById('hmGlance');
       if (!d || !d.ok) { g.textContent = 'Helm konnte Ihren Stand gerade nicht laden. Ihre Berichte sind davon nicht betroffen — versuchen Sie es gleich noch einmal.'; return; }
+      var lostCard = document.getElementById('hmLostLink');
+      if (lostCard) lostCard.hidden = true;
       var lines = [];
       lines.push('Ihre Helm-Adresse: <strong>' + esc(d.helm_address || '—') + '</strong>');
       lines.push('Berichte: Morgenbericht ' + esc(d.morning_brief_time || '07:00') + ' &middot; Abendbericht ' + esc(d.evening_brief_time || '21:00'));
@@ -170,6 +172,35 @@
       status.textContent = de ? 'Gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.' : 'Not reachable right now. Please try again in a moment.';
     }).finally(function () { btn.disabled = false; });
   });
+})();
+</script>
+<script>
+(function () {
+  /* Carry a valid personal token on the home, setup, account, approvals and help links. */
+  var KEY = 'hm_setup_session_token';
+  var SHAPE = /^[A-Za-z0-9_-]{16,600}\.[0-9a-f]{32}$/;
+  var TARGETS = ['/helm-mail/home/', '/helm-mail/setup/', '/helm-mail/setup/choose/', '/helm-mail/account/', '/helm-mail/approvals/', '/helm-mail/help/',
+    '/helm-mail/de/start/', '/helm-mail/de/setup/', '/helm-mail/de/setup/choose/', '/helm-mail/de/konto/', '/helm-mail/de/freigaben/', '/helm-mail/de/hilfe/'];
+  var tok = '';
+  try { tok = (new URLSearchParams(location.search).get('token') || '').trim(); } catch (e) {}
+  if (!tok) { try { tok = (sessionStorage.getItem(KEY) || '').trim(); } catch (e) {} }
+  if (!SHAPE.test(tok)) return;
+  try { sessionStorage.setItem(KEY, tok); } catch (e) {}
+  function carry() {
+    var links = document.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      var u;
+      try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { continue; }
+      if (u.origin !== location.origin || TARGETS.indexOf(u.pathname) === -1) continue;
+      if (u.searchParams.get('token') === tok) continue;
+      u.searchParams.set('token', tok);
+      a.setAttribute('href', u.pathname + u.search + u.hash);
+    }
+  }
+  carry();
+  if (window.MutationObserver) new MutationObserver(carry).observe(document.documentElement, { childList: true, subtree: true });
+  window.hmCarryToken = tok;
 })();
 </script>
 <script data-goatcounter="https://werkbank-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
