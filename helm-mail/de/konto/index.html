@@ -120,6 +120,24 @@
         <input id="hmEvening" class="setup-input" type="time">
         <button id="hmPrefsBtn" type="button" class="btn-primary setup-btn-full">Sprache und Zeiten speichern</button>
         <div id="hmPrefsStatus" class="setup-status" role="status" aria-live="polite"></div>
+
+      </div>
+
+      <div class="setup-card" id="hmInboxPrefsCard">
+        <strong>Ihre Einstellungen</strong>
+        <label class="setup-lbl" for="hmInboxType">Art des Postfachs</label>
+        <select id="hmInboxType" class="setup-input">
+          <option value="personal">Privat</option>
+          <option value="business">Gesch&auml;ftlich</option>
+        </select>
+        <p class="setup-note" style="margin-top:6px;">Gesch&auml;ftlich: Entw&uuml;rfe in der Stimme Ihres Unternehmens, und Kunden-E-Mails, die eine Antwort brauchen, werden hervorgehoben.</p>
+        <label class="hm-toggle-row">
+          <input type="checkbox" id="hmMinimalistMode">
+          <span>Minimalmodus (nur Morgenbericht)</span>
+        </label>
+        <p class="setup-note" style="margin-top:6px;">Im Minimalmodus sendet Helm nur den Morgenbericht. Wenn Sie ihn wieder ausschalten, gelten Ihre vorherigen Einstellungen wieder.</p>
+        <button id="hmInboxPrefsBtn" type="button" class="btn-primary setup-btn-full">Einstellungen speichern</button>
+        <div id="hmInboxPrefsStatus" class="setup-status" role="status" aria-live="polite"></div>
       </div>
 
       <div class="setup-card" id="hmBriefPrefsCard">
@@ -302,6 +320,44 @@
     });
   }
   loadAll();
+
+  // Inbox type (Business/Personal) + minimalist mode — read from GET /api/setup/status, saved with POST /api/setup/preferences
+  (function () {
+    var sel = document.getElementById('hmInboxType');
+    var box = document.getElementById('hmMinimalistMode');
+    var btn = document.getElementById('hmInboxPrefsBtn');
+    var st = document.getElementById('hmInboxPrefsStatus');
+    if (!sel || !box || !btn) return;
+    var DE = (document.documentElement.lang || '').toLowerCase().indexOf('de') === 0;
+    function apply(d) {
+      if (!d) return;
+      if (d.inbox_type === 'business' || d.inbox_type === 'personal') sel.value = d.inbox_type;
+      if (typeof d.minimalist_mode === 'boolean') box.checked = d.minimalist_mode;
+    }
+    api('GET', '/api/setup/status').then(function (res) {
+      if (res.ok && res.data && res.data.ok) apply(res.data);
+    }).catch(function () {});
+    btn.addEventListener('click', function () {
+      if (st) { st.className = 'setup-status is-visible'; st.classList.remove('is-warn'); st.textContent = DE ? 'Speichere \u2026' : 'Saving\u2026'; }
+      btn.disabled = true;
+      api('POST', '/api/setup/preferences', {
+        inbox_type: sel.value === 'business' ? 'business' : 'personal',
+        minimalist_mode: Boolean(box.checked)
+      }).then(function (res) {
+        btn.disabled = false;
+        if (res.ok && res.data && res.data.ok) {
+          apply(res.data);
+          if (st) st.textContent = DE ? 'Gespeichert.' : 'Saved.';
+        } else if (st) {
+          st.classList.add('is-warn');
+          st.textContent = DE ? 'Die Einstellungen konnten nicht gespeichert werden. Bitte versuchen Sie es noch einmal.' : 'Those preferences could not be saved. Please try again.';
+        }
+      }).catch(function () {
+        btn.disabled = false;
+        if (st) { st.classList.add('is-warn'); st.textContent = DE ? 'Gerade nicht erreichbar.' : 'Not reachable right now.'; }
+      });
+    });
+  })();
 
   document.getElementById('hmAddInboxBtn').addEventListener('click', function () {
     var addr = (document.getElementById('hmExtraInbox').value || '').trim();

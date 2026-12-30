@@ -60,6 +60,22 @@
       </ul>
     </div>
     <p class="setup-note">Jederzeit per E-Mail änderbar — &bdquo;sende meine Briefings an&hellip;&ldquo; — und Helm stellt um und bestätigt.</p>
+    <div class="setup-card" id="hmInboxPrefsCard">
+      <strong>Ihre Einstellungen</strong>
+      <label class="setup-lbl" for="hmInboxType">Art des Postfachs</label>
+      <select id="hmInboxType" class="setup-input">
+        <option value="personal">Privat</option>
+        <option value="business">Gesch&auml;ftlich</option>
+      </select>
+      <p class="setup-note" style="margin-top:6px;">Gesch&auml;ftlich: Entw&uuml;rfe in der Stimme Ihres Unternehmens, und Kunden-E-Mails, die eine Antwort brauchen, werden hervorgehoben.</p>
+      <label class="hm-toggle-row">
+        <input type="checkbox" id="hmMinimalistMode">
+        <span>Minimalmodus (nur Morgenbericht)</span>
+      </label>
+      <p class="setup-note" style="margin-top:6px;">Im Minimalmodus sendet Helm nur den Morgenbericht. Wenn Sie ihn wieder ausschalten, gelten Ihre vorherigen Einstellungen wieder.</p>
+      <button id="hmInboxPrefsBtn" type="button" class="btn-secondary setup-btn-full">Einstellungen speichern</button>
+      <div id="hmInboxPrefsStatus" class="setup-status" role="status" aria-live="polite"></div>
+    </div>
     <div id="hmRoutingStatus" class="setup-status" role="status" aria-live="polite"></div>
     <a id="hmRoutingNext" class="btn-primary setup-btn-full" href="../test/">Weiter</a>
   </div>

@@ -569,7 +569,7 @@
   function renderInboxes(d) {
     if (helmAddrEl && d && d.helm_address) {
       helmAddrEl.textContent = d.helm_address;
-      if (helmAddrTag) helmAddrTag.textContent = lang === 'de' ? 'Ihre pers\u00f6nliche Adresse' : 'Your personal address';
+      if (helmAddrTag) helmAddrTag.textContent = lang === 'de' ? 'Ihre Postfachadresse' : 'Your inbox address';
     }
     if (inboxList && d) {
       var items = [];
@@ -704,6 +704,74 @@
         }
       });
     });
+  }
+
+
+  // Step 6: Inbox type (Business/Personal) + minimalist mode — GET /api/setup/status, POST /api/setup/preferences
+  var inboxTypeSel = document.getElementById('hmInboxType');
+  var minimalistBox = document.getElementById('hmMinimalistMode');
+  var inboxPrefsBtn = document.getElementById('hmInboxPrefsBtn');
+  var inboxPrefsStatus = document.getElementById('hmInboxPrefsStatus');
+  function applyInboxPrefs(d) {
+    if (!d) return;
+    if (inboxTypeSel && (d.inbox_type === 'business' || d.inbox_type === 'personal')) inboxTypeSel.value = d.inbox_type;
+    if (minimalistBox && typeof d.minimalist_mode === 'boolean') minimalistBox.checked = d.minimalist_mode;
+  }
+  function inboxPrefsMsg(kind) {
+    var de = lang === 'de';
+    if (kind === 'saving') return de ? 'Speichere Einstellungen \u2026' : 'Saving preferences\u2026';
+    if (kind === 'saved') return de ? 'Gespeichert.' : 'Saved.';
+    if (kind === 'notoken') return de ? '\u00d6ffnen Sie Ihren pers\u00f6nlichen Einrichtungslink aus der Willkommens-E-Mail, um Ihre Einstellungen zu speichern.' : 'Open the personal setup link from your welcome email to save your preferences.';
+    if (kind === 'offline') return de ? 'Gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.' : 'Not reachable right now. Please try again in a moment.';
+    return de ? 'Die Einstellungen konnten nicht gespeichert werden. Bitte versuchen Sie es noch einmal.' : 'Those preferences could not be saved. Please try again.';
+  }
+  function saveInboxPrefs() {
+    if (!inboxTypeSel || !minimalistBox) return Promise.resolve(true);
+    if (inboxPrefsStatus) { inboxPrefsStatus.className = 'setup-status is-visible'; inboxPrefsStatus.classList.remove('is-warn'); }
+    if (!setupToken) {
+      if (inboxPrefsStatus) { inboxPrefsStatus.classList.add('is-warn'); inboxPrefsStatus.textContent = inboxPrefsMsg('notoken'); }
+      return Promise.resolve(false);
+    }
+    if (inboxPrefsStatus) inboxPrefsStatus.textContent = inboxPrefsMsg('saving');
+    var body = {
+      inbox_type: inboxTypeSel.value === 'business' ? 'business' : 'personal',
+      minimalist_mode: Boolean(minimalistBox.checked)
+    };
+    return callVaultApi('POST', '/api/setup/preferences', body).then(function (res) {
+      var d = res.data || {};
+      if (res.ok && d.ok) {
+        applyInboxPrefs(d);
+        if (inboxPrefsStatus) inboxPrefsStatus.textContent = inboxPrefsMsg('saved');
+        return true;
+      }
+      if (inboxPrefsStatus) { inboxPrefsStatus.classList.add('is-warn'); inboxPrefsStatus.textContent = inboxPrefsMsg('fail'); }
+      return false;
+    }).catch(function () {
+      if (inboxPrefsStatus) { inboxPrefsStatus.classList.add('is-warn'); inboxPrefsStatus.textContent = inboxPrefsMsg('offline'); }
+      return false;
+    });
+  }
+  if (inboxTypeSel && minimalistBox) {
+    if (setupToken) setupStatusPromise.then(applyInboxPrefs);
+    if (inboxPrefsBtn) inboxPrefsBtn.addEventListener('click', function () { saveInboxPrefs(); });
+    if (routingNext) {
+      routingNext.addEventListener('click', function (ev) {
+        if (routingNext.getAttribute('data-hm-prefs-saved') === '1') {
+          routingNext.removeAttribute('data-hm-prefs-saved');
+          return;
+        }
+        if (!setupToken) return;
+        var v = routingInput ? (routingInput.value || '').trim() : '';
+        if (!v || !EMAIL_RE.test(v)) return;
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        saveInboxPrefs().then(function (ok) {
+          if (!ok) return;
+          routingNext.setAttribute('data-hm-prefs-saved', '1');
+          routingNext.click();
+        });
+      }, true);
+    }
   }
 
   // Step 7: Test round resend notice + routing address display

@@ -60,6 +60,22 @@
       </ul>
     </div>
     <p class="setup-note">Change it anytime by email — &ldquo;route my digests to&hellip;&rdquo; — and Helm moves them and confirms.</p>
+    <div class="setup-card" id="hmInboxPrefsCard">
+      <strong>Your preferences</strong>
+      <label class="setup-lbl" for="hmInboxType">Inbox type</label>
+      <select id="hmInboxType" class="setup-input">
+        <option value="personal">Personal</option>
+        <option value="business">Business</option>
+      </select>
+      <p class="setup-note" style="margin-top:6px;">Business: drafts in your business&rsquo;s own voice, and customer emails that need a reply are flagged.</p>
+      <label class="hm-toggle-row">
+        <input type="checkbox" id="hmMinimalistMode">
+        <span>Minimalist mode (morning brief only)</span>
+      </label>
+      <p class="setup-note" style="margin-top:6px;">In minimalist mode, Helm sends only the morning brief. Switching it off restores your previous settings.</p>
+      <button id="hmInboxPrefsBtn" type="button" class="btn-secondary setup-btn-full">Save preferences</button>
+      <div id="hmInboxPrefsStatus" class="setup-status" role="status" aria-live="polite"></div>
+    </div>
     <div id="hmRoutingStatus" class="setup-status" role="status" aria-live="polite"></div>
     <a id="hmRoutingNext" class="btn-primary setup-btn-full" href="../test/">Continue</a>
   </div>
