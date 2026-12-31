@@ -73,6 +73,13 @@
         <span>Minimalist mode (morning brief only)</span>
       </label>
       <p class="setup-note" style="margin-top:6px;">In minimalist mode, Helm sends only the morning brief. Switching it off restores your previous settings.</p>
+      <label class="setup-lbl" for="hmSiteUrl">Your website</label>
+      <input id="hmSiteUrl" class="setup-input" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com" aria-describedby="hmLinksHint hmSiteUrlError">
+      <div id="hmSiteUrlError" class="setup-status" role="alert"></div>
+      <label class="setup-lbl" for="hmArchiveUrl">Your archive or past issues page (optional)</label>
+      <input id="hmArchiveUrl" class="setup-input" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com/archive" aria-describedby="hmLinksHint hmArchiveUrlError">
+      <div id="hmArchiveUrlError" class="setup-status" role="alert"></div>
+      <p id="hmLinksHint" class="setup-note" style="margin-top:6px;">Drafts use the link to point readers to the right page.</p>
       <button id="hmInboxPrefsBtn" type="button" class="btn-secondary setup-btn-full">Save preferences</button>
       <div id="hmInboxPrefsStatus" class="setup-status" role="status" aria-live="polite"></div>
     </div>

@@ -73,6 +73,13 @@
         <span>Minimalmodus (nur Morgenbericht)</span>
       </label>
       <p class="setup-note" style="margin-top:6px;">Im Minimalmodus sendet Helm nur den Morgenbericht. Wenn Sie ihn wieder ausschalten, gelten Ihre vorherigen Einstellungen wieder.</p>
+      <label class="setup-lbl" for="hmSiteUrl">Ihre Website</label>
+      <input id="hmSiteUrl" class="setup-input" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com" aria-describedby="hmLinksHint hmSiteUrlError">
+      <div id="hmSiteUrlError" class="setup-status" role="alert"></div>
+      <label class="setup-lbl" for="hmArchiveUrl">Ihr Archiv bzw. fr&uuml;here Ausgaben (optional)</label>
+      <input id="hmArchiveUrl" class="setup-input" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com/archive" aria-describedby="hmLinksHint hmArchiveUrlError">
+      <div id="hmArchiveUrlError" class="setup-status" role="alert"></div>
+      <p id="hmLinksHint" class="setup-note" style="margin-top:6px;">Entw&uuml;rfe verwenden diesen Link, um Leser auf die richtige Seite zu verweisen.</p>
       <button id="hmInboxPrefsBtn" type="button" class="btn-secondary setup-btn-full">Einstellungen speichern</button>
       <div id="hmInboxPrefsStatus" class="setup-status" role="status" aria-live="polite"></div>
     </div>

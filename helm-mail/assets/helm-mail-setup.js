@@ -712,8 +712,56 @@
   var minimalistBox = document.getElementById('hmMinimalistMode');
   var inboxPrefsBtn = document.getElementById('hmInboxPrefsBtn');
   var inboxPrefsStatus = document.getElementById('hmInboxPrefsStatus');
-  function applyInboxPrefs(d) {
+  var links = [
+    { key: 'site_url', input: document.getElementById('hmSiteUrl'), error: document.getElementById('hmSiteUrlError'), available: false },
+    { key: 'archive_url', input: document.getElementById('hmArchiveUrl'), error: document.getElementById('hmArchiveUrlError'), available: false }
+  ];
+  links.forEach(function (link) {
+    if (link.input) link.input.addEventListener('input', function () { link.available = true; link.edited = true; });
+  });
+  function applyLinks(d, initial) {
+    links.forEach(function (link) {
+      if (link.input && typeof d[link.key] === 'string') {
+        if (!(initial && link.edited)) link.input.value = d[link.key];
+        if (!initial) link.edited = false;
+        link.available = true;
+      }
+    });
+  }
+  function addLinks(body) {
+    links.forEach(function (link) {
+      if (link.error) { link.error.className = 'setup-status'; link.error.textContent = ''; }
+      if (link.input) {
+        link.input.removeAttribute('aria-invalid');
+        // Do not overwrite saved links if the initial settings have not loaded.
+        if (link.available) body[link.key] = link.input.value.trim();
+      }
+    });
+  }
+  function showLinkError(res) {
+    var d = res.data || {};
+    if (res.status !== 400) return false;
+    var de = lang === 'de';
+    var message = de ? 'Bitte geben Sie eine Webadresse ein, die mit https:// beginnt, oder lassen Sie dieses Feld leer.' : 'Please enter a web address starting with https://, or leave this field empty.';
+    var target = null;
+    links.forEach(function (link) {
+      if (d.error === link.key + '_invalid') target = link;
+    });
+    if (!target) return false;
+    if (target.error) {
+      target.error.className = 'setup-status is-visible is-warn';
+      target.error.style.marginTop = '8px';
+      target.error.textContent = message;
+    }
+    if (target.input) {
+      target.input.setAttribute('aria-invalid', 'true');
+      target.input.focus();
+    }
+    return true;
+  }
+  function applyInboxPrefs(d, initial) {
     if (!d) return;
+    applyLinks(d, initial === true);
     if (inboxTypeSel && (d.inbox_type === 'business' || d.inbox_type === 'personal')) inboxTypeSel.value = d.inbox_type;
     if (minimalistBox && typeof d.minimalist_mode === 'boolean') minimalistBox.checked = d.minimalist_mode;
   }
@@ -737,12 +785,21 @@
       inbox_type: inboxTypeSel.value === 'business' ? 'business' : 'personal',
       minimalist_mode: Boolean(minimalistBox.checked)
     };
+    addLinks(body);
     return callVaultApi('POST', '/api/setup/preferences', body).then(function (res) {
       var d = res.data || {};
       if (res.ok && d.ok) {
         applyInboxPrefs(d);
         if (inboxPrefsStatus) inboxPrefsStatus.textContent = inboxPrefsMsg('saved');
         return true;
+      }
+      if (showLinkError(res)) {
+        if (inboxPrefsStatus) { inboxPrefsStatus.className = 'setup-status'; inboxPrefsStatus.textContent = ''; }
+        return false;
+      }
+      if (res.status === 400) {
+        if (inboxPrefsStatus) { inboxPrefsStatus.classList.add('is-warn'); inboxPrefsStatus.textContent = lang === 'de' ? 'Bitte \u00fcberpr\u00fcfen Sie Ihre Eingaben und versuchen Sie es noch einmal.' : 'Please check your entries and try again.'; }
+        return false;
       }
       if (inboxPrefsStatus) { inboxPrefsStatus.classList.add('is-warn'); inboxPrefsStatus.textContent = inboxPrefsMsg('fail'); }
       return false;
@@ -752,7 +809,7 @@
     });
   }
   if (inboxTypeSel && minimalistBox) {
-    if (setupToken) setupStatusPromise.then(applyInboxPrefs);
+    if (setupToken) setupStatusPromise.then(function (d) { applyInboxPrefs(d, true); });
     if (inboxPrefsBtn) inboxPrefsBtn.addEventListener('click', function () { saveInboxPrefs(); });
     if (routingNext) {
       routingNext.addEventListener('click', function (ev) {

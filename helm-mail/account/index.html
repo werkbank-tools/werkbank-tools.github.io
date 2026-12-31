@@ -136,6 +136,13 @@
           <span>Minimalist mode (morning brief only)</span>
         </label>
         <p class="setup-note" style="margin-top:6px;">In minimalist mode, Helm sends only the morning brief. Switching it off restores your previous settings.</p>
+        <label class="setup-lbl" for="hmSiteUrl">Your website</label>
+        <input id="hmSiteUrl" class="setup-input" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com" aria-describedby="hmLinksHint hmSiteUrlError">
+        <div id="hmSiteUrlError" class="setup-status" role="alert"></div>
+        <label class="setup-lbl" for="hmArchiveUrl">Your archive or past issues page (optional)</label>
+        <input id="hmArchiveUrl" class="setup-input" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com/archive" aria-describedby="hmLinksHint hmArchiveUrlError">
+        <div id="hmArchiveUrlError" class="setup-status" role="alert"></div>
+        <p id="hmLinksHint" class="setup-note" style="margin-top:6px;">Drafts use the link to point readers to the right page.</p>
         <button id="hmInboxPrefsBtn" type="button" class="btn-primary setup-btn-full">Save preferences</button>
         <div id="hmInboxPrefsStatus" class="setup-status" role="status" aria-live="polite"></div>
       </div>
@@ -256,7 +263,7 @@
     var opts = { method: method, headers: { 'Authorization': 'Bearer ' + token } };
     if (body !== undefined) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
     return fetch(API_BASE + path, opts).then(function (r) {
-      return r.json().then(function (d) { return { ok: r.ok, data: d }; });
+      return r.json().then(function (d) { return { status: r.status, ok: r.ok, data: d }; });
     });
   }
   function esc(t) {
@@ -330,25 +337,80 @@
     var st = document.getElementById('hmInboxPrefsStatus');
     if (!sel || !box || !btn) return;
     var DE = (document.documentElement.lang || '').toLowerCase().indexOf('de') === 0;
-    function apply(d) {
+    var links = [
+      { key: 'site_url', input: document.getElementById('hmSiteUrl'), error: document.getElementById('hmSiteUrlError'), available: false },
+      { key: 'archive_url', input: document.getElementById('hmArchiveUrl'), error: document.getElementById('hmArchiveUrlError'), available: false }
+    ];
+    links.forEach(function (link) {
+      if (link.input) link.input.addEventListener('input', function () { link.available = true; link.edited = true; });
+    });
+    function applyLinks(d, initial) {
+      links.forEach(function (link) {
+        if (link.input && typeof d[link.key] === 'string') {
+          if (!(initial && link.edited)) link.input.value = d[link.key];
+          if (!initial) link.edited = false;
+          link.available = true;
+        }
+      });
+    }
+    function addLinks(body) {
+      links.forEach(function (link) {
+        if (link.error) { link.error.className = 'setup-status'; link.error.textContent = ''; }
+        if (link.input) {
+          link.input.removeAttribute('aria-invalid');
+          // Do not overwrite saved links if the initial settings have not loaded.
+          if (link.available) body[link.key] = link.input.value.trim();
+        }
+      });
+    }
+    function showLinkError(res) {
+      var d = res.data || {};
+      if (res.status !== 400) return false;
+      var de = DE;
+      var message = de ? 'Bitte geben Sie eine Webadresse ein, die mit https:// beginnt, oder lassen Sie dieses Feld leer.' : 'Please enter a web address starting with https://, or leave this field empty.';
+      var target = null;
+      links.forEach(function (link) {
+        if (d.error === link.key + '_invalid') target = link;
+      });
+      if (!target) return false;
+      if (target.error) {
+        target.error.className = 'setup-status is-visible is-warn';
+        target.error.style.marginTop = '8px';
+        target.error.textContent = message;
+      }
+      if (target.input) {
+        target.input.setAttribute('aria-invalid', 'true');
+        target.input.focus();
+      }
+      return true;
+    }
+    function apply(d, initial) {
       if (!d) return;
+      applyLinks(d, initial === true);
       if (d.inbox_type === 'business' || d.inbox_type === 'personal') sel.value = d.inbox_type;
       if (typeof d.minimalist_mode === 'boolean') box.checked = d.minimalist_mode;
     }
     api('GET', '/api/setup/status').then(function (res) {
-      if (res.ok && res.data && res.data.ok) apply(res.data);
+      if (res.ok && res.data && res.data.ok) apply(res.data, true);
     }).catch(function () {});
     btn.addEventListener('click', function () {
       if (st) { st.className = 'setup-status is-visible'; st.classList.remove('is-warn'); st.textContent = DE ? 'Speichere \u2026' : 'Saving\u2026'; }
       btn.disabled = true;
-      api('POST', '/api/setup/preferences', {
+      var body = {
         inbox_type: sel.value === 'business' ? 'business' : 'personal',
         minimalist_mode: Boolean(box.checked)
-      }).then(function (res) {
+      };
+      addLinks(body);
+      api('POST', '/api/setup/preferences', body).then(function (res) {
         btn.disabled = false;
         if (res.ok && res.data && res.data.ok) {
           apply(res.data);
           if (st) st.textContent = DE ? 'Gespeichert.' : 'Saved.';
+        } else if (showLinkError(res)) {
+          if (st) { st.className = 'setup-status'; st.textContent = ''; }
+        } else if (st && res.status === 400) {
+          st.classList.add('is-warn');
+          st.textContent = DE ? 'Bitte \u00fcberpr\u00fcfen Sie Ihre Eingaben und versuchen Sie es noch einmal.' : 'Please check your entries and try again.';
         } else if (st) {
           st.classList.add('is-warn');
           st.textContent = DE ? 'Die Einstellungen konnten nicht gespeichert werden. Bitte versuchen Sie es noch einmal.' : 'Those preferences could not be saved. Please try again.';
