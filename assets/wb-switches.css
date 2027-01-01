@@ -66,6 +66,7 @@ html[data-theme="light"] .result-box { background: #FFFFFF; }
   header.wb-header > .wrap.wb-nav { flex-wrap: wrap; row-gap: 10px; }
 }
 @media (max-width: 480px) {
-  .wb-brand { flex-wrap: wrap; max-width: 100%; }
+  /* row-gap 2027-01-01: the 52px logo is taller than its row, so a wrapped slogan (German) ran under it */
+  .wb-brand { flex-wrap: wrap; max-width: 100%; row-gap: 20px; }
   .wb-brand .brand-slogan { white-space: normal; }
 }

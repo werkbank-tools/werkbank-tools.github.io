@@ -10,8 +10,8 @@
   --champagne: #E8C68A;
   --gold-bright: #E5C76B;
   --gold-muted: #C9A24D;
-  --amber: #E59A3C;
-  --amber-hover: #F0AA4E;
+  --amber: #E8B870;
+  --amber-hover: #F1CB90;
   --text: #F4F1EA;
   --text-muted: #B8B2A6;
   --text-dim: #8A8478;
@@ -35,7 +35,7 @@ body {
   margin: 0;
   background:
     radial-gradient(900px 420px at 78% -40px, rgba(212, 175, 55, 0.09), transparent 70%),
-    radial-gradient(700px 360px at 12% 18%, rgba(229, 154, 60, 0.05), transparent 70%),
+    radial-gradient(700px 360px at 12% 18%, rgba(232, 184, 112, 0.05), transparent 70%),
     var(--bg);
   color: var(--text);
   overflow-x: hidden;
@@ -160,7 +160,7 @@ img { max-width: 100%; height: auto; display: block; }
   padding: 14px 24px;
   border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 226, 168, 0.35);
-  box-shadow: 0 8px 24px rgba(229, 154, 60, 0.22);
+  box-shadow: 0 8px 24px rgba(232, 184, 112, 0.22);
   transition: transform 0.12s ease, filter 0.15s ease;
   text-align: center;
 }
@@ -840,7 +840,7 @@ img { max-width: 100%; height: auto; display: block; }
   --zink: #B8B2A6;
   --graphit: #111318;
   --stahl: rgba(212, 175, 55, 0.22);
-  --orange: #E59A3C;
+  --orange: #E8B870;
   --rost: #090806;
 }
 

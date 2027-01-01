@@ -260,6 +260,14 @@
     });
   }
   if (mainKeyContinue && keyStatus) {
+    // 2027-01-01: look unavailable until the key is verified. The click handler below still explains why.
+    var showContinueState = function () {
+      mainKeyContinue.setAttribute('aria-disabled', mainKeyVerified ? 'false' : 'true');
+      mainKeyContinue.style.opacity = mainKeyVerified ? '' : '0.5';
+    };
+    showContinueState();
+    new MutationObserver(showContinueState).observe(keyStatus, { childList: true, attributes: true, characterData: true, subtree: true });
+    keysStatusPromise.then(showContinueState, showContinueState);
     mainKeyContinue.addEventListener('click', function (ev) {
       if (!mainKeyVerified) {
         ev.preventDefault();

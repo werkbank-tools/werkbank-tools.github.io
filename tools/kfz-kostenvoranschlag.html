@@ -19,6 +19,7 @@
 <style>
 :root { --wb-w-mask: url('../assets/brand/schwabacher/werkbank-w-schwabacher-white-mask-384.png'); }
 .tool-grid { display:grid; grid-template-columns:1.15fr 0.85fr; gap:20px; align-items:start; }
+@media (max-width: 520px) { .chip-use-now { white-space:normal; text-align:center; } }
 @media (max-width: 860px) { .tool-grid { grid-template-columns:1fr; } }
 .panel { background:var(--graphit); border:2px solid var(--stahl); border-radius:12px; padding:20px; }
 .panel h2 { font-size:18px; font-weight:900; margin-bottom:12px; }
@@ -60,7 +61,7 @@ input, select { width:100%; background:#000; color:var(--kreide); border:1.5px s
           <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
           <button type="button" class="lang-btn" data-set-lang="de">DE</button>
         </div>
-        <div class="lang-switch wb-font-switch" role="group" aria-label="Typography style">
+        <div class="lang-switch wb-font-switch" data-wb-type-switch role="group" aria-label="Typography style">
           <button type="button" class="lang-btn" data-wb-type-value="standard" aria-pressed="false">W</button>
           <button type="button" class="lang-btn" data-wb-type-value="fraktur" aria-pressed="true"><span style="font-family:'WerkbankSchwabacher',serif">W</span></button>
         </div>
@@ -74,7 +75,7 @@ input, select { width:100%; background:#000; color:var(--kreide); border:1.5px s
     <div class="wrap">
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
         <span class="chip chip-use-now" data-i18n-en="Use now · Free · No signup · Runs 100% on your device" data-i18n-de="Jetzt nutzen · Kostenlos · Ohne Anmeldung · Bleibt auf Ihrem Gerät">Use now · Free · No signup · Runs 100% on your device</span>
-        <a href="../links/index.html" style="font-size:12.5px;font-weight:700" data-i18n-en="← Back to /links/" data-i18n-de="← Zurück zu /links/">&larr; Back to /links/</a>
+        <a href="../links/index.html" style="font-size:12.5px;font-weight:700" data-i18n-en="← Back to all tools" data-i18n-de="← Zurück zu allen Werkzeugen">&larr; Back to all tools</a>
       </div>
       <h1 style="font-size:clamp(24px,4vw,36px);font-weight:900;margin-bottom:6px" data-i18n-en="Repair Quote Generator (Kfz)" data-i18n-de="Kfz-Kostenvoranschlag-Generator">Repair Quote Generator (Kfz)</h1>
       <p style="color:var(--zink);margin-bottom:22px;max-width:720px" data-i18n-en="Enter vehicle, parts, and labor below. Prints clean to PDF or copies a ready-to-send WhatsApp summary." data-i18n-de="Fahrzeug, Teile und Arbeitszeit eingeben. Direkt als PDF druckbar oder als WhatsApp-Zusammenfassung kopierbar.">Enter vehicle, parts, and labor below. Prints clean to PDF or copies a ready-to-send WhatsApp summary.</p>

@@ -35,7 +35,7 @@
       'width:100%',
       'box-sizing:border-box',
       'border-radius:10px',
-      'border:1px solid #d97706',
+      'border:1px solid #E8B870',
       'background:#1c1410',
       'color:#fef3c7',
       'font-size:14.5px',
@@ -60,7 +60,7 @@
     retryBtn.style.cssText = [
       'padding:8px 14px',
       'border-radius:8px',
-      'border:1px solid #f59e0b',
+      'border:1px solid #E8B870',
       'background:#b45309',
       'color:#ffffff',
       'font:inherit',
