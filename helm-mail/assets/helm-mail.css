@@ -1000,3 +1000,24 @@ img { max-width: 100%; height: auto; display: block; }
   white-space: normal;
 }
 .helm-overview-bar a:hover { color: var(--gold-bright); text-decoration: underline; }
+
+/* 2027-01-02 round 13: header slogan, one line to the right of the Helm Mail wordmark. */
+.hm-brand::after{content:"Your inbox's chief of staff";display:inline-flex;align-items:center;flex:0 0 auto;font-family:-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Roboto,sans-serif;font-size:12px;font-weight:700;color:#E8B870;letter-spacing:.02em;line-height:1.2;padding-left:10px;margin-left:10px;border-left:2px solid rgba(232,184,112,.45);white-space:nowrap}
+html[lang="de"] .hm-brand::after{content:"Ihr Stabschef für das Postfach"}
+@media (max-width:600px){
+  .hm-header .wrap{padding-left:8px!important;padding-right:8px!important}
+  .hm-brand{gap:6px!important;flex-shrink:0}
+  .hm-brand-logo{width:24px!important;height:24px!important}
+  .hm-brand-name{font-size:11px!important;letter-spacing:.06em!important;white-space:nowrap!important}
+  .hm-brand-text{white-space:nowrap}
+  .lang-btn{padding:6px 6px!important}
+  .hm-brand::after{font-size:11px;padding-left:7px;margin-left:7px}
+}
+@media (max-width:374px){
+  .hm-header .wrap{padding-left:6px!important;padding-right:6px!important}
+  .hm-brand{gap:5px!important}
+  .hm-brand-logo{width:20px!important;height:20px!important}
+  .hm-brand-name{font-size:10px!important;letter-spacing:.04em!important}
+  .lang-btn{padding:6px 4px!important;letter-spacing:.02em!important}
+  .hm-nav{gap:6px!important}
+}
